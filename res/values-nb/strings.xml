@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2016 The Android Open Source Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+  -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_label">Klokke</string>
+    <string name="label">Etikett</string>
+    <string name="default_label">Alarm</string>
+    <string name="alarm_vibrate">Vibrer</string>
+    <string name="delete">Slett</string>
+    <string name="default_alarm_ringtone_title">Standard alarmlyd</string>
+    <string name="alarm_sound">Alarmlyd</string>
+    <string name="timer_sound">Tidtakerlyd</string>
+    <string name="add_new_sound">Legg til ny</string>
+    <string name="remove_sound">Fjern</string>
+    <string name="confirm_remove_custom_ringtone">Alarmer og tidtakere som bruker denne lyden, spiller av standardlyden i stedet.</string>
+    <string name="your_sounds">Lydene dine</string>
+    <string name="device_sounds">Lyder fra enheten</string>
+    <string name="custom_ringtone_lost_permissions">Lydinnholdet kan ikke nås.</string>
+    <string name="default_timer_ringtone_title">Tidtakeren er utgått</string>
+    <string name="alarm_tomorrow">I morgen</string>
+    <string name="alarm_today">I dag</string>
+    <string name="alarm_alert_dismiss_text">Slå av</string>
+    <string name="alarm_missed_title">Tapt alarm</string>
+    <string name="alarm_missed_text"><xliff:g id="ALARM_TIME">%1$s</xliff:g> – <xliff:g id="ALARM_LABEL">%2$s</xliff:g></string>
+    <string name="alarm_alert_snoozed_text">Utsatt</string>
+    <plurals name="alarm_alert_snooze_duration">
+        <item quantity="one">1 min</item>
+        <item quantity="other"><xliff:g id="NUMBER">%d</xliff:g> min</item>
+    </plurals>
+    <string name="alarm_alert_off_text">Alarmen er av</string>
+    <string name="alarm_alert_snooze_text">Slumre</string>
+    <plurals name="alarm_alert_snooze_set">
+        <item quantity="one">Slumrer i 1 minutt.</item>
+        <item quantity="other">Slumrer i <xliff:g id="MINUTES">%d</xliff:g> minutter.</item>
+    </plurals>
+    <string name="alarm_alert_snooze_until">Slumrer til <xliff:g id="TIME">%s</xliff:g></string>
+    <string name="alarm_alert_predismiss_title">Kommende alarm</string>
+    <string name="missed_alarm_has_been_deleted">Alarmen du gikk glipp av er slettet</string>
+    <string name="timer_notifications_less_min">Mindre enn ett minutt igjen</string>
+    <string name="timer_notifications_hours"><xliff:g id="HOURS">%1$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_minutes"><xliff:g id="MINUTES">%2$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_hours_minutes"><xliff:g id="HOURS">%1$s</xliff:g><xliff:g id="MINUTES"> %2$s</xliff:g> igjen</string>
+    <string name="timer_notifications_seconds"><xliff:g id="SECONDS">%4$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_minutes_seconds"><xliff:g id="MINUTES">%2$s</xliff:g> <xliff:g id="SECONDS"> %4$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_hours_seconds"><xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="SECONDS"> %4$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_hours_minutes_seconds"><xliff:g id="HOURS">%1$s</xliff:g><xliff:g id="MINUTES"> %2$s</xliff:g><xliff:g id="SECONDS"> %4$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_accessibility_one_minute_added">Ett minutt er lagt til for tidtakeren, <xliff:g id="TIME">%1$s</xliff:g></string>
+    <string name="timer_remaining_single">igjen</string>
+    <string name="timer_remaining_multiple">igjen</string>
+    <string-array name="alarm_set">
+        <item>Alarmen ringer om mindre enn ett minutt.</item>
+        <item>Alarmen ringer om <xliff:g id="DAYS">%1$s</xliff:g>.</item>
+        <item>Alarmen ringer om <xliff:g id="HOURS">%2$s</xliff:g>.</item>
+        <item>Alarmen ringer om <xliff:g id="DAYS">%1$s</xliff:g> og <xliff:g id="HOURS">%2$s</xliff:g>.</item>
+        <item>Alarmen ringer om <xliff:g id="MINUTES">%3$s</xliff:g>.</item>
+        <item>Alarmen ringer om <xliff:g id="DAYS">%1$s</xliff:g> og <xliff:g id="MINUTES">%3$s</xliff:g>.</item>
+        <item>Alarmen ringer om <xliff:g id="HOURS">%2$s</xliff:g> og <xliff:g id="MINUTES">%3$s</xliff:g>.</item>
+        <item>Alarmen ringer om <xliff:g id="DAYS">%1$s</xliff:g>, <xliff:g id="HOURS">%2$s</xliff:g> og <xliff:g id="MINUTES">%3$s</xliff:g>.</item>
+    </string-array>
+    <plurals name="days">
+        <item quantity="one">1 dag</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> dager</item>
+    </plurals>
+    <plurals name="hours">
+        <item quantity="one">1 time</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> timer</item>
+    </plurals>
+    <plurals name="hours_short">
+        <item quantity="one">1 t</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> t</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="one">1 minutt</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> minutter</item>
+    </plurals>
+    <plurals name="minutes_short">
+        <item quantity="one">1 min</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> min</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="one">1 sekund</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> sekunder</item>
+    </plurals>
+    <string name="every_day">Hver dag</string>
+    <string name="day_concat">", "</string>
+    <string name="loading_widget">Laster inn …</string>
+    <string name="analog_gadget">Analog klokke</string>
+    <string name="digital_gadget">Digital klokke</string>
+    <string name="settings">Innstillinger</string>
+    <string name="snooze_duration_title">Slumretid</string>
+    <string name="crescendo_duration_title">Øk volumet gradvis</string>
+    <string name="auto_silence_title">Slå av etter</string>
+    <plurals name="auto_silence_summary">
+        <item quantity="one">1 minutt</item>
+        <item quantity="other"><xliff:g id="FORMATTED_NUMBER">%s</xliff:g> minutter</item>
+    </plurals>
+    <string name="auto_silence_never">Aldri</string>
+    <string-array name="auto_silence_entries">
+        <item>1 minutt</item>
+        <item>5 minutter</item>
+        <item>10 minutter</item>
+        <item>15 minutter</item>
+        <item>20 minutter</item>
+        <item>25 minutter</item>
+        <item>Aldri</item>
+    </string-array>
+    <string-array name="crescendo_entries">
+        <item>Av</item>
+        <item>5 sekunder</item>
+        <item>10 sekunder</item>
+        <item>15 sekunder</item>
+        <item>20 sekunder</item>
+        <item>25 sekunder</item>
+        <item>30 sekunder</item>
+        <item>35 sekunder</item>
+        <item>40 sekunder</item>
+        <item>45 sekunder</item>
+        <item>50 sekunder</item>
+        <item>55 sekunder</item>
+        <item>60 sekunder</item>
+    </string-array>
+    <string-array name="snooze_duration_entries">
+        <item>1 minutt</item>
+        <item>2 minutter</item>
+        <item>3 minutter</item>
+        <item>4 minutter</item>
+        <item>5 minutter</item>
+        <item>6 minutter</item>
+        <item>7 minutter</item>
+        <item>8 minutter</item>
+        <item>9 minutter</item>
+        <item>10 minutter</item>
+        <item>11 minutter</item>
+        <item>12 minutter</item>
+        <item>13 minutter</item>
+        <item>14 minutter</item>
+        <item>15 minutter</item>
+        <item>16 minutter</item>
+        <item>17 minutter</item>
+        <item>18 minutter</item>
+        <item>19 minutter</item>
+        <item>20 minutter</item>
+        <item>21 minutter</item>
+        <item>22 minutter</item>
+        <item>23 minutter</item>
+        <item>24 minutter</item>
+        <item>25 minutter</item>
+        <item>26 minutter</item>
+        <item>27 minutter</item>
+        <item>28 minutter</item>
+        <item>29 minutter</item>
+        <item>30 minutter</item>
+    </string-array>
+    <string name="week_start_title">Begynn uken på</string>
+    <string-array name="week_start_entries">
+        <item>Lørdag</item>
+        <item>Søndag</item>
+        <item>Mandag</item>
+    </string-array>
+    <string name="alarm_volume_title">Alarmvolum</string>
+    <string name="silent_ringtone_title">Lydløs</string>
+    <string name="unknown_ringtone_title">Ukjent</string>
+    <string name="alarm_volume_muted">Alarmlyden er slått av</string>
+    <string name="unmute_alarm_volume">Slå på lyden</string>
+    <string name="silent_default_alarm_ringtone">Ringelyden som er angitt som standard, er lydløs</string>
+    <string name="change_setting_action">Endre</string>
+    <string name="app_notifications_blocked">Klokkevarsler er blokkert</string>
+    <string name="alarms_blocked_by_dnd">Enheten er angitt til total stillhet</string>
+    <string name="volume_button_setting_title">Volumknapper</string>
+    <string-array name="volume_button_setting_entries">
+        <item>Slumre</item>
+        <item>Avvis</item>
+        <item>Kontrollér volumet</item>
+    </string-array>
+    <string name="label_description">Etikett</string>
+    <string name="ringtone_description">Ringetone</string>
+    <string name="menu_alarm">Alarm</string>
+    <string name="menu_timer">Tidtaker</string>
+    <string name="menu_clock">Klokke</string>
+    <string name="menu_stopwatch">Stoppeklokke</string>
+    <string name="button_alarms">Legg til alarm</string>
+    <string name="button_cities">Byer</string>
+    <string name="menu_item_settings">Innstillinger</string>
+    <string name="menu_item_sort_by_gmt_offset">Sortér etter tid</string>
+    <string name="menu_item_sort_by_name">Sortér etter navn</string>
+    <string name="selected_cities_label">Utvalgte byer</string>
+    <string name="sw_resume_button">Gjenoppta</string>
+    <string name="sw_reset_button">Tilbakestill</string>
+    <string name="sw_start_button">Start</string>
+    <string name="sw_pause_button">Pause</string>
+    <string name="sw_lap_button">Runde</string>
+    <string name="sw_share_button">Del</string>
+    <string name="hours_label">t</string>
+    <string name="minutes_label">m</string>
+    <string name="seconds_label">s</string>
+    <string name="timer_setup_description"><xliff:g id="HOURS">%1$s</xliff:g>, <xliff:g id="MINUTES">%2$s</xliff:g>, <xliff:g id="SECONDS">%3$s</xliff:g></string>
+    <string name="lap_number_single_digit">Nr. <xliff:g id="LAPNUMBER">%d</xliff:g></string>
+    <string name="lap_number_double_digit">Nr. <xliff:g id="LAPNUMBER">%02d</xliff:g></string>
+    <string name="sw_share_main">Tiden min er <xliff:g id="TIME">%s</xliff:g></string>
+    <string name="sw_share_laps">Rundetider:</string>
+    <string name="sw_notification_lap_number">Runde <xliff:g id="NUMBER">%d</xliff:g></string>
+    <string name="timer_add_timer">Legg til tidtaker</string>
+    <string name="timer_start">Start</string>
+    <string name="timer_delete">Slett</string>
+    <string name="timer_descriptive_delete">Slett <xliff:g id="NUMBER_STRING">%s</xliff:g></string>
+    <string name="timer_plus_one">Legg til 1 minutt</string>
+    <string name="timer_add_minute">+ 1:00</string>
+    <string name="timer_plus_1_min">Legg til 1 min</string>
+    <string name="timer_stop">Stopp</string>
+    <string name="timer_stop_all">Stopp alle tidtakere</string>
+    <string name="timer_reset">Tilbakestill</string>
+    <string name="timer_cancel">Avbryt</string>
+    <string name="timer_canceled">Tidtakeren er avbrutt</string>
+    <string name="timer_times_up">Tiden er ute</string>
+    <string name="timer_multi_times_up"><xliff:g id="NUM_TIMERS">%d</xliff:g> tidtakere har utløpt</string>
+    <string name="timer_multi_missed"><xliff:g id="NUMBER">%d</xliff:g> oversette tidtakere</string>
+    <string name="timer_notification_label">Tidtaker</string>
+    <string name="missed_timer_notification_label">Oversett tidtaker</string>
+    <string name="missed_named_timer_notification_label">Oversett tidtaker: <xliff:g id="NAME">%s</xliff:g></string>
+    <string name="timer_pause">Sett på pause</string>
+    <string name="timer_reset_all">Tilbakestill alle tidtakere</string>
+    <string name="hours_minutes_seconds"><xliff:g id="HOURS">%1$d</xliff:g>:<xliff:g id="MINUTES">%2$02d</xliff:g>:<xliff:g id="SECONDS">%3$02d</xliff:g></string>
+    <string name="minutes_seconds"><xliff:g id="MINUTES">%1$d</xliff:g>:<xliff:g id="SECONDS">%2$02d</xliff:g></string>
+    <string-array name="sw_share_strings" translatable="true">
+        <item>Du er litt av et fartsmonster.</item>
+        <item>Høst fruktene av arbeidet ditt.</item>
+        <item>Androider er kjent for å være raske, men ikke så raske som deg!</item>
+        <item>Puh.</item>
+        <item>L33t-tider.</item>
+        <item>Kolossalt høy hastighet.</item>
+        <item>La oss gjøre tidsspranget igjen.</item>
+        <item>Bare et hopp til venstre.</item>
+        <item>Du liker å ha hastverk</item>
+        <item>Lysets hastighet.</item>
+    </string-array>
+    <string name="home_label">Hjemme</string>
+    <string name="cities_activity_title">Byer</string>
+    <string name="clock_settings">Klokke</string>
+    <string name="clock_style">Stil</string>
+    <string name="display_clock_seconds_pref">Vis klokkeslettet med sekunder</string>
+    <string name="open_date_settings">Endre dato og tid</string>
+    <string-array name="clock_style_entries">
+        <item>Analog</item>
+        <item>Digital</item>
+    </string-array>
+    <string name="automatic_home_clock">Klokkeslett hjemme</string>
+    <string name="automatic_home_clock_summary">Når du reiser utenfor den vanlige tidssonen din, kan du legge til en klokke for hjemmetidssonen</string>
+    <string name="home_time_zone">Hjemmetidssone</string>
+    <string name="home_time_zone_title">Hjemmetidssone</string>
+    <string name="city_checked">Det er merket av for <xliff:g id="CITY_NAME">%s</xliff:g></string>
+    <string name="city_unchecked">Det er ikke merket av for <xliff:g id="CITY_NAME">%s</xliff:g></string>
+    <string-array name="timezone_labels" tools:ignore="Typos">
+        <item>"Marshalløyene"</item>
+        <item>"Midwayøyene"</item>
+        <item>"Hawaii"</item>
+        <item>"Alaska"</item>
+        <item>"Stillehavskysten"</item>
+        <item>"Tijuana"</item>
+        <item>"Arizona"</item>
+        <item>"Chihuahua"</item>
+        <item>"Rocky Mountains"</item>
+        <item>"Mellom-Amerika"</item>
+        <item>"Sentraltid"</item>
+        <item>"Mexico by"</item>
+        <item>"Saskatchewan"</item>
+        <item>"Bogotá"</item>
+        <item>"ET (Østkysten)"</item>
+        <item>"Venezuela"</item>
+        <item>"Atlanterhavstid (Barbados)"</item>
+        <item>"Atlanterhavstid (Canada)"</item>
+        <item>"Manaus"</item>
+        <item>"Santiago"</item>
+        <item>"Newfoundland"</item>
+        <item>"Brasilia"</item>
+        <item>"Buenos Aires"</item>
+        <item>"Grønland"</item>
+        <item>"Montevideo"</item>
+        <item>"Midt-Atlanteren"</item>
+        <item>"Azorene"</item>
+        <item>"Kapp Verde-øyene"</item>
+        <item>"Casablanca"</item>
+        <item>"London, Dublin"</item>
+        <item>"Amsterdam, Berlin"</item>
+        <item>"Beograd"</item>
+        <item>"Brussel"</item>
+        <item>"Sarajevo"</item>
+        <item>"Windhoek"</item>
+        <item>"Vestafrika-tid"</item>
+        <item>"Amman, Jordan"</item>
+        <item>"Aten, Istanbul"</item>
+        <item>"Beirut, Libanon"</item>
+        <item>"Kairo"</item>
+        <item>"Helsinki"</item>
+        <item>"Jerusalem"</item>
+        <item>"Minsk"</item>
+        <item>"Harare"</item>
+        <item>"Bagdad"</item>
+        <item>"Moskva"</item>
+        <item>"Kuwait"</item>
+        <item>"Nairobi"</item>
+        <item>"Teheran"</item>
+        <item>"Baku"</item>
+        <item>"Tbilisi"</item>
+        <item>"Jerevan"</item>
+        <item>"Dubai"</item>
+        <item>"Kabul"</item>
+        <item>"Islamabad, Karachi"</item>
+        <item>"Ural'sk"</item>
+        <item>"Yekaterinburg"</item>
+        <item>"Kolkata"</item>
+        <item>"Sri Lanka"</item>
+        <item>"Kathmandu"</item>
+        <item>"Astana"</item>
+        <item>"Yangon"</item>
+        <item>"Krasnoyarsk"</item>
+        <item>"Bangkok"</item>
+        <item>"Beijing"</item>
+        <item>"Hongkong"</item>
+        <item>"Irkutsk"</item>
+        <item>"Kuala Lumpur"</item>
+        <item>"Perth"</item>
+        <item>"Taipei"</item>
+        <item>"Seoul"</item>
+        <item>"Tokyo, Osaka"</item>
+        <item>"Yakutsk"</item>
+        <item>"Adelaide"</item>
+        <item>"Darwin"</item>
+        <item>"Brisbane"</item>
+        <item>"Hobart"</item>
+        <item>"Sydney, Canberra"</item>
+        <item>"Vladivostok"</item>
+        <item>"Guam"</item>
+        <item>"Magadan"</item>
+        <item>"Auckland"</item>
+        <item>"Fiji"</item>
+        <item>"Tonga"</item>
+        <item>"Jakarta"</item>
+    </string-array>
+    <string name="shortcut_new_alarm_short">Ny alarm</string>
+    <string name="shortcut_new_alarm_long">Still inn en ny alarm</string>
+    <string name="shortcut_new_timer_short">Ny tidtaker</string>
+    <string name="shortcut_new_timer_long">Opprett en ny tidtaker</string>
+    <string name="shortcut_start_stopwatch_short">Start</string>
+    <string name="shortcut_start_stopwatch_long">Start stoppeklokken</string>
+    <string name="shortcut_pause_stopwatch_short">Sett på pause</string>
+    <string name="shortcut_pause_stopwatch_long">Sett stoppeklokken på vent</string>
+    <string name="shortcut_start_screensaver_short">Skjermspar</string>
+    <string name="shortcut_start_screensaver_long">Start skjermsparer</string>
+    <string name="alarm_settings">Alarmer</string>
+    <string name="timer_service_desc">Prosesserer handlingene fra stoppeklokkevarsler.</string>
+    <string name="stopwatch_service_desc">Behandler handlingene fra stoppeklokkevarsler.</string>
+    <string name="swn_paused">Satt på pause</string>
+    <string name="description_direction_right">Sveip til høyre for å slå av</string>
+    <string name="description_direction_left">Sveip til venstre for å slumre</string>
+    <string name="description_direction_both">Sveip til venstre for å slumre eller til høyre for å avvise</string>
+    <string name="timer_settings">Tidtakere</string>
+    <string name="timer_vibrate_title">Tidtakervibrering</string>
+    <string name="timer_paused">Tidtaker er satt på pause</string>
+    <string name="timers_stopped"><xliff:g id="NUMBER">%d</xliff:g> tidtakere satt på pause</string>
+    <string name="timers_in_use"><xliff:g id="NUMBER">%d</xliff:g> nedtellinger</string>
+    <string name="screensaver_settings">Innstillinger for skjermspareren</string>
+    <string name="night_mode_title">Nattmodus</string>
+    <string name="night_mode_summary">Svakere lys (for mørke rom)</string>
+    <string name="expand_alarm">Vis alarmen</string>
+    <string name="collapse_alarm">Skjul alarmen</string>
+    <string name="alarm_undo">angre</string>
+    <string name="alarm_deleted">Alarmen ble slettet</string>
+    <string name="world_day_of_week_label">/ <xliff:g id="LABEL">%s</xliff:g></string>
+    <string name="world_time_ahead"><xliff:g id="TIME">%1$s</xliff:g> foran</string>
+    <string name="world_time_behind"><xliff:g id="TIME">%1$s</xliff:g> bak</string>
+    <string name="world_hours_minutes_ahead"><xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="MINUTES">%2$s</xliff:g> foran</string>
+    <string name="world_hours_minutes_behind"><xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="MINUTES">%2$s</xliff:g> bak</string>
+    <string name="world_hours_tomorrow">I morgen, <xliff:g id="TIME">%1$s</xliff:g></string>
+    <string name="world_hours_yesterday">I går kl. <xliff:g id="TIME">%1$s</xliff:g></string>
+    <string name="next_alarm_description">Neste alarm: <xliff:g id="ALARM_TIME">%s</xliff:g></string>
+    <string name="no_alarms">Ingen alarmer</string>
+    <string name="invalid_time">Ugyldig tid <xliff:g id="INVALID_HOUR">%1$d</xliff:g>:<xliff:g id="INVALID_MINUTES">%2$d</xliff:g> <xliff:g id="INVALID_AMPM">%3$s</xliff:g></string>
+    <string name="no_alarm_at">Ingen alarm kl. <xliff:g id="ALARM_TIME_HOUR">%1$d</xliff:g>:<xliff:g id="ALARM_TIME_MINUTES">%2$d</xliff:g></string>
+    <string name="no_scheduled_alarms">Ingen alarmer er angitt</string>
+    <string name="no_label_specified">Ingen etikett er spesifisert</string>
+    <string name="no_alarms_with_label">Ingen alarmer inneholder etiketten</string>
+    <string name="no_alarm_scheduled_for_this_time">Ingen alarm er angitt for dette tidspunktet</string>
+    <string name="alarm_is_dismissed">Alarmen <xliff:g id="ALARM_TIME">%s</xliff:g> er fjernet</string>
+    <string name="alarm_is_set">Alarmen er angitt for <xliff:g id="ALARM_TIME">%s</xliff:g></string>
+    <string name="timer_created">Tidtakeren er opprettet</string>
+    <plurals name="expired_timers_dismissed">
+        <item quantity="one">Tidtakeren ble avvist</item>
+        <item quantity="other"><xliff:g id="NUMBER">%d</xliff:g> tidtakere ble avvist</item>
+    </plurals>
+    <string name="timer_deleted">Tidtakeren er slettet</string>
+    <string name="invalid_timer_length">Ugyldig tidtakerlengde</string>
+    <string name="invalid_timer">En ugyldig tidtaker er valgt</string>
+    <string name="no_expired_timers">Ingen utløpte tidtakere</string>
+    <string name="alarm_cant_be_dismissed_still_more_than_24_hours_away">Alarmen <xliff:g id="ALARM_TIME">%s</xliff:g> kan ikke fjernes ennå – tidspunktet er fortsatt over 24 timer frem i tid</string>
+    <string name="dismiss_alarm">Slå av alarm</string>
+    <string name="pick_alarm_to_dismiss">Velg hvilken alarm du vil fjerne</string>
+    <string name="no_firing_alarms">Ingen alarmer ringer nå</string>
+    <string name="alarm_is_snoozed">Alarmen <xliff:g id="ALARM_TIME">%s</xliff:g> slumrer i ti minutter</string>
+</resources>

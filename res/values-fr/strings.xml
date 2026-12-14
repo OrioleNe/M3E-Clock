@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2016 The Android Open Source Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+  -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_label">Horloge</string>
+    <string name="label">Titre</string>
+    <string name="default_label">Alarme</string>
+    <string name="alarm_vibrate">Vibreur</string>
+    <string name="delete">Supprimer</string>
+    <string name="default_alarm_ringtone_title">Son de l\'alarme par défaut</string>
+    <string name="alarm_sound">Son de l\'alarme</string>
+    <string name="timer_sound">Son du minuteur</string>
+    <string name="add_new_sound">Ajouter</string>
+    <string name="remove_sound">Supprimer</string>
+    <string name="confirm_remove_custom_ringtone">Les alarmes et les minuteurs qui utilisaient ce son émettront le son par défaut.</string>
+    <string name="your_sounds">Vos sons</string>
+    <string name="device_sounds">Sons de l\'appareil</string>
+    <string name="custom_ringtone_lost_permissions">Impossible d\'accéder au contenu sonore.</string>
+    <string name="default_timer_ringtone_title">Minuteur arrivé à expiration</string>
+    <string name="alarm_tomorrow">Demain</string>
+    <string name="alarm_today">Aujourd\'hui</string>
+    <string name="alarm_alert_dismiss_text">Quitter</string>
+    <string name="alarm_missed_title">Alarme manquée</string>
+    <string name="alarm_missed_text"><xliff:g id="ALARM_TIME">%1$s</xliff:g> – <xliff:g id="ALARM_LABEL">%2$s</xliff:g></string>
+    <string name="alarm_alert_snoozed_text">Répétée</string>
+    <plurals name="alarm_alert_snooze_duration">
+        <item quantity="one"><xliff:g id="NUMBER">%d</xliff:g> min</item>
+        <item quantity="other"><xliff:g id="NUMBER">%d</xliff:g> min</item>
+    </plurals>
+    <string name="alarm_alert_off_text">Alarme arrêtée</string>
+    <string name="alarm_alert_snooze_text">Répéter</string>
+    <plurals name="alarm_alert_snooze_set">
+        <item quantity="one">Répétition après <xliff:g id="MINUTES">%d</xliff:g> minute</item>
+        <item quantity="other">Répétition après <xliff:g id="MINUTES">%d</xliff:g> minutes</item>
+    </plurals>
+    <string name="alarm_alert_snooze_until">Répétition jusqu\'à <xliff:g id="TIME">%s</xliff:g></string>
+    <string name="alarm_alert_predismiss_title">Alarme imminente</string>
+    <string name="missed_alarm_has_been_deleted">Votre alarme manquée a été supprimée.</string>
+    <string name="timer_notifications_less_min">Dans moins d\'une minute</string>
+    <string name="timer_notifications_hours"><xliff:g id="REMAINING"> %3$s</xliff:g> <xliff:g id="HOURS">%1$s</xliff:g></string>
+    <string name="timer_notifications_minutes"><xliff:g id="REMAINING"> %3$s</xliff:g> <xliff:g id="MINUTES">%2$s</xliff:g></string>
+    <string name="timer_notifications_hours_minutes">Il reste <xliff:g id="HOURS">%1$s</xliff:g> et <xliff:g id="MINUTES"> %2$s</xliff:g>.</string>
+    <string name="timer_notifications_seconds"><xliff:g id="SECONDS">%4$s</xliff:g> <xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_minutes_seconds"><xliff:g id="MINUTES">%2$s</xliff:g> <xliff:g id="SECONDS"> %4$s</xliff:g> <xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_hours_seconds"><xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="SECONDS"> %4$s</xliff:g> <xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_hours_minutes_seconds"><xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="MINUTES"> %2$s</xliff:g> <xliff:g id="SECONDS"> %4$s</xliff:g> <xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_accessibility_one_minute_added">1 minute ajoutée au minuteur, <xliff:g id="TIME">%1$s</xliff:g></string>
+    <string name="timer_remaining_single">Dans</string>
+    <string name="timer_remaining_multiple">Dans</string>
+    <string-array name="alarm_set">
+        <item>Prochaine alarme prévue dans moins d\'une minute.</item>
+        <item>Prochaine alarme prévue dans <xliff:g id="DAYS">%1$s</xliff:g>.</item>
+        <item>Prochaine alarme prévue dans <xliff:g id="HOURS">%2$s</xliff:g>.</item>
+        <item>Prochaine alarme prévue dans <xliff:g id="DAYS">%1$s</xliff:g> et <xliff:g id="HOURS">%2$s</xliff:g>.</item>
+        <item>Prochaine alarme prévue dans <xliff:g id="MINUTES">%3$s</xliff:g>.</item>
+        <item>Prochaine alarme prévue dans <xliff:g id="DAYS">%1$s</xliff:g> et <xliff:g id="MINUTES">%3$s</xliff:g>.</item>
+        <item>Prochaine alarme prévue dans <xliff:g id="HOURS">%2$s</xliff:g> et <xliff:g id="MINUTES">%3$s</xliff:g>.</item>
+        <item>La prochaine alarme est prévue dans <xliff:g id="DAYS">%1$s</xliff:g>, <xliff:g id="HOURS">%2$s</xliff:g> et <xliff:g id="MINUTES">%3$s</xliff:g>.</item>
+    </string-array>
+    <plurals name="days">
+        <item quantity="one"><xliff:g id="NUMBER">%s</xliff:g> jour</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> jours</item>
+    </plurals>
+    <plurals name="hours">
+        <item quantity="one"><xliff:g id="NUMBER">%s</xliff:g> heure</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> heures</item>
+    </plurals>
+    <plurals name="hours_short">
+        <item quantity="one"><xliff:g id="NUMBER">%s</xliff:g> h</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> h</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="one"><xliff:g id="NUMBER">%s</xliff:g> minute</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> minutes</item>
+    </plurals>
+    <plurals name="minutes_short">
+        <item quantity="one"><xliff:g id="NUMBER">%s</xliff:g> min</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> min</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="one"><xliff:g id="NUMBER">%s</xliff:g> seconde</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> secondes</item>
+    </plurals>
+    <string name="every_day">Tous les jours</string>
+    <string name="day_concat">", "</string>
+    <string name="loading_widget">Chargement…</string>
+    <string name="analog_gadget">Horloge analogique</string>
+    <string name="digital_gadget">Horloge numérique</string>
+    <string name="settings">Paramètres</string>
+    <string name="snooze_duration_title">Durée de la répétition</string>
+    <string name="crescendo_duration_title">Augmenter le volume progressivement</string>
+    <string name="auto_silence_title">Arrêter la sonnerie après</string>
+    <plurals name="auto_silence_summary">
+        <item quantity="one"><xliff:g id="FORMATTED_NUMBER">%s</xliff:g> minute</item>
+        <item quantity="other"><xliff:g id="FORMATTED_NUMBER">%s</xliff:g> minutes</item>
+    </plurals>
+    <string name="auto_silence_never">Jamais</string>
+    <string-array name="auto_silence_entries">
+        <item>Une minute</item>
+        <item>5 minutes</item>
+        <item>10 minutes</item>
+        <item>15 minutes</item>
+        <item>20 minutes</item>
+        <item>25 minutes</item>
+        <item>Jamais</item>
+    </string-array>
+    <string-array name="crescendo_entries">
+        <item>Désactivé</item>
+        <item>5 secondes</item>
+        <item>10 secondes</item>
+        <item>15 secondes</item>
+        <item>20 secondes</item>
+        <item>25 secondes</item>
+        <item>30 secondes</item>
+        <item>35 secondes</item>
+        <item>40 secondes</item>
+        <item>45 secondes</item>
+        <item>50 secondes</item>
+        <item>55 secondes</item>
+        <item>60 secondes</item>
+    </string-array>
+    <string-array name="snooze_duration_entries">
+        <item>1 minute</item>
+        <item>2 minutes</item>
+        <item>3 minutes</item>
+        <item>4 minutes</item>
+        <item>5 minutes</item>
+        <item>6 minutes</item>
+        <item>7 minutes</item>
+        <item>8 minutes</item>
+        <item>9 minutes</item>
+        <item>10 minutes</item>
+        <item>11 minutes</item>
+        <item>12 minutes</item>
+        <item>13 minutes</item>
+        <item>14 minutes</item>
+        <item>15 minutes</item>
+        <item>16 minutes</item>
+        <item>17 minutes</item>
+        <item>18 minutes</item>
+        <item>19 minutes</item>
+        <item>20 minutes</item>
+        <item>21 minutes</item>
+        <item>22 minutes</item>
+        <item>23 minutes</item>
+        <item>24 minutes</item>
+        <item>25 minutes</item>
+        <item>26 minutes</item>
+        <item>27 minutes</item>
+        <item>28 minutes</item>
+        <item>29 minutes</item>
+        <item>30 minutes</item>
+    </string-array>
+    <string name="week_start_title">Premier jour de la semaine</string>
+    <string-array name="week_start_entries">
+        <item>Samedi</item>
+        <item>Dimanche</item>
+        <item>Lundi</item>
+    </string-array>
+    <string name="alarm_volume_title">Volume</string>
+    <string name="silent_ringtone_title">Silencieux</string>
+    <string name="unknown_ringtone_title">Inconnue</string>
+    <string name="alarm_volume_muted">Volume de l\'alarme coupé</string>
+    <string name="unmute_alarm_volume">Réactiver le son</string>
+    <string name="silent_default_alarm_ringtone">La sonnerie d\'alarme par défaut est silencieuse.</string>
+    <string name="change_setting_action">Modifier</string>
+    <string name="app_notifications_blocked">Les notifications d\'horloge sont bloquées</string>
+    <string name="alarms_blocked_by_dnd">L\'appareil est défini sur \"Aucune interruption\".</string>
+    <string name="volume_button_setting_title">Boutons du volume</string>
+    <string-array name="volume_button_setting_entries">
+        <item>Répéter</item>
+        <item>Ignorer</item>
+        <item>Contrôler le volume</item>
+    </string-array>
+    <string name="label_description">Titre</string>
+    <string name="ringtone_description">Sonnerie</string>
+    <string name="menu_alarm">Alarme</string>
+    <string name="menu_timer">Minuteur</string>
+    <string name="menu_clock">Horloge</string>
+    <string name="menu_stopwatch">Chronomètre</string>
+    <string name="button_alarms">Ajouter une alarme</string>
+    <string name="button_cities">Villes</string>
+    <string name="menu_item_settings">Paramètres</string>
+    <string name="menu_item_sort_by_gmt_offset">Trier par heure</string>
+    <string name="menu_item_sort_by_name">Trier par nom</string>
+    <string name="selected_cities_label">Villes sélectionnées</string>
+    <string name="sw_resume_button">Reprendre</string>
+    <string name="sw_reset_button">Réinitialiser</string>
+    <string name="sw_start_button">Démarrer</string>
+    <string name="sw_pause_button">Pause</string>
+    <string name="sw_lap_button">Intervalle</string>
+    <string name="sw_share_button">Partager</string>
+    <string name="hours_label">h</string>
+    <string name="minutes_label">min</string>
+    <string name="seconds_label">s</string>
+    <string name="timer_setup_description"><xliff:g id="HOURS">%1$s</xliff:g>, <xliff:g id="MINUTES">%2$s</xliff:g>, <xliff:g id="SECONDS">%3$s</xliff:g></string>
+    <string name="lap_number_single_digit">Tour <xliff:g id="LAPNUMBER">%d</xliff:g></string>
+    <string name="lap_number_double_digit">Tour <xliff:g id="LAPNUMBER">%02d</xliff:g></string>
+    <string name="sw_share_main">Mon heure est <xliff:g id="TIME">%s</xliff:g></string>
+    <string name="sw_share_laps">Temps de circuit :</string>
+    <string name="sw_notification_lap_number">Tour <xliff:g id="NUMBER">%d</xliff:g></string>
+    <string name="timer_add_timer">Ajouter un minuteur</string>
+    <string name="timer_start">Départ</string>
+    <string name="timer_delete">Supprimer</string>
+    <string name="timer_descriptive_delete">Supprimer le numéro \"<xliff:g id="NUMBER_STRING">%s</xliff:g>\"</string>
+    <string name="timer_plus_one">Ajouter 1 minute</string>
+    <string name="timer_add_minute">+ 1:00</string>
+    <string name="timer_plus_1_min">Ajouter 1 min</string>
+    <string name="timer_stop">Arrêter</string>
+    <string name="timer_stop_all">Arrêter tous les minuteurs</string>
+    <string name="timer_reset">Réinitialiser</string>
+    <string name="timer_cancel">Annuler</string>
+    <string name="timer_canceled">Le minuteur a été annulé.</string>
+    <string name="timer_times_up">Le temps est écoulé.</string>
+    <string name="timer_multi_times_up"><xliff:g id="NUM_TIMERS">%d</xliff:g> minuteurs ont expiré.</string>
+    <string name="timer_multi_missed"><xliff:g id="NUMBER">%d</xliff:g> rappels manqués</string>
+    <string name="timer_notification_label">Minuteur</string>
+    <string name="missed_timer_notification_label">Rappel manqué</string>
+    <string name="missed_named_timer_notification_label">Rappel manqué : <xliff:g id="NAME">%s</xliff:g></string>
+    <string name="timer_pause">Interrompre</string>
+    <string name="timer_reset_all">Réinit. minuteurs</string>
+    <string name="hours_minutes_seconds"><xliff:g id="HOURS">%1$d</xliff:g>:<xliff:g id="MINUTES">%2$02d</xliff:g>:<xliff:g id="SECONDS">%3$02d</xliff:g></string>
+    <string name="minutes_seconds"><xliff:g id="MINUTES">%1$d</xliff:g>:<xliff:g id="SECONDS">%2$02d</xliff:g></string>
+    <string name="seconds"><xliff:g id="seconds" example="44">%d</xliff:g></string>
+    <string-array name="sw_share_strings" translatable="true">
+        <item>On peut dire que vous êtes rapide.</item>
+        <item>Profitez du fruit de votre travail.</item>
+        <item>Les appareils Android sont connus pour leur rapidité, mais ils ne sont pas aussi rapides que vous !</item>
+        <item>Ouf !</item>
+        <item>Temps record !</item>
+        <item>Quelle vitesse prodigieuse !</item>
+        <item>Distorsion temporelle</item>
+        <item>Un bond vers la gauche</item>
+        <item>Quoi qu\'il arrive, vous n\'êtes jamais en retard.</item>
+        <item>Vitesse photonique</item>
+    </string-array>
+    <string name="home_label">Domicile</string>
+    <string name="cities_activity_title">Villes</string>
+    <string name="clock_settings">Horloge</string>
+    <string name="clock_style">Style</string>
+    <string name="display_clock_seconds_pref">Afficher l\'heure avec les secondes</string>
+    <string name="open_date_settings">Modifier la date et l\'heure</string>
+    <string-array name="clock_style_entries">
+        <item>Analogique</item>
+        <item>Numérique</item>
+    </string-array>
+    <string name="automatic_home_clock">Horloge avec heure du domicile</string>
+    <string name="automatic_home_clock_summary">Lors de vos déplacements dans des régions où le fuseau horaire est différent, ajoutez une horloge pour connaître l\'heure de votre domicile.</string>
+    <string name="home_time_zone">Mon fuseau horaire</string>
+    <string name="home_time_zone_title">Mon fuseau horaire</string>
+    <string name="city_checked">Case \"<xliff:g id="CITY_NAME">%s</xliff:g>\" cochée</string>
+    <string name="city_unchecked">Case \"<xliff:g id="CITY_NAME">%s</xliff:g>\" décochée</string>
+    <string-array name="timezone_labels" tools:ignore="Typos">
+        <item>"Îles Marshall"</item>
+        <item>"Atoll de Midway"</item>
+        <item>"Hawaï"</item>
+        <item>"Alaska"</item>
+        <item>"Heure du Pacifique"</item>
+        <item>"Tijuana"</item>
+        <item>"Arizona"</item>
+        <item>"Chihuahua"</item>
+        <item>"Montagnes Rocheuses"</item>
+        <item>"Amérique centrale"</item>
+        <item>"Centre"</item>
+        <item>"Mexico"</item>
+        <item>"Saskatchewan"</item>
+        <item>"Bogota"</item>
+        <item>"Est"</item>
+        <item>"Venezuela"</item>
+        <item>"Atlantique (la Barbade)"</item>
+        <item>"Atlantique (Canada)"</item>
+        <item>"Manaus"</item>
+        <item>"Santiago"</item>
+        <item>"Terre-Neuve-et-Labrador"</item>
+        <item>"Brasilia"</item>
+        <item>"Buenos Aires"</item>
+        <item>"Groenland"</item>
+        <item>"Montevideo"</item>
+        <item>"États du Mid-Atlantic"</item>
+        <item>"Açores"</item>
+        <item>"Cap-Vert"</item>
+        <item>"Casablanca"</item>
+        <item>"Londres, Dublin"</item>
+        <item>"Amsterdam, Berlin"</item>
+        <item>"Belgrade"</item>
+        <item>"Bruxelles"</item>
+        <item>"Sarajevo"</item>
+        <item>"Windhoek"</item>
+        <item>"Afrique occidentale"</item>
+        <item>"Amman, Jordanie"</item>
+        <item>"Athènes, Istanbul"</item>
+        <item>"Beyrouth, Liban"</item>
+        <item>"Le Caire"</item>
+        <item>"Helsinki"</item>
+        <item>"Jérusalem"</item>
+        <item>"Minsk"</item>
+        <item>"Harare"</item>
+        <item>"Bagdad"</item>
+        <item>"Moscou"</item>
+        <item>"Koweït"</item>
+        <item>"Nairobi"</item>
+        <item>"Téhéran"</item>
+        <item>"Baku"</item>
+        <item>"Tbilissi"</item>
+        <item>"Erevan"</item>
+        <item>"Dubaï"</item>
+        <item>"Kaboul"</item>
+        <item>"Islamabad, Karachi"</item>
+        <item>"Ouralsk"</item>
+        <item>"Ekaterinbourg"</item>
+        <item>"Calcutta"</item>
+        <item>"Sri Lanka"</item>
+        <item>"Katmandou"</item>
+        <item>"Astana"</item>
+        <item>"Yangon"</item>
+        <item>"Krasnoïarsk"</item>
+        <item>"Bangkok"</item>
+        <item>"Beijing"</item>
+        <item>"Hong Kong"</item>
+        <item>"Irkoutsk"</item>
+        <item>"Kuala Lumpur"</item>
+        <item>"Perth"</item>
+        <item>"Taipei"</item>
+        <item>"Séoul"</item>
+        <item>"Tokyo, Osaka"</item>
+        <item>"Iakoutsk"</item>
+        <item>"Adélaïde"</item>
+        <item>"Darwin"</item>
+        <item>"Brisbane"</item>
+        <item>"Hobart"</item>
+        <item>"Sydney, Canberra"</item>
+        <item>"Vladivostok"</item>
+        <item>"Guam"</item>
+        <item>"Magadan"</item>
+        <item>"Auckland"</item>
+        <item>"Fidji"</item>
+        <item>"Tonga"</item>
+        <item>"Jakarta"</item>
+    </string-array>
+    <string name="shortcut_new_alarm_short">Nouvelle alarme</string>
+    <string name="shortcut_new_alarm_long">Créer une alarme</string>
+    <string name="shortcut_new_timer_short">Nouveau minuteur</string>
+    <string name="shortcut_new_timer_long">Créer un minuteur</string>
+    <string name="shortcut_start_stopwatch_short">Démarrer</string>
+    <string name="shortcut_start_stopwatch_long">Lancer le chronomètre</string>
+    <string name="shortcut_pause_stopwatch_short">Suspendre</string>
+    <string name="shortcut_pause_stopwatch_long">Suspendre le chronomètre</string>
+    <string name="shortcut_start_screensaver_short">Économ. d\'écran</string>
+    <string name="shortcut_start_screensaver_long">Démarrer l\'éco. d\'écran</string>
+    <string name="alarm_settings">Alarmes</string>
+    <string name="timer_service_desc">Traite les actions issues des notifications du minuteur.</string>
+    <string name="stopwatch_service_desc">Traite les actions issues des notifications du chronomètre.</string>
+    <string name="swn_paused">Interrompu</string>
+    <string name="description_direction_right">Faire glisser le doigt vers la droite pour ignorer</string>
+    <string name="description_direction_left">Faire glisser le doigt vers la gauche pour répéter</string>
+    <string name="description_direction_both">Faire glisser le doigt vers la gauche pour répéter ou vers la droite pour ignorer</string>
+    <string name="timer_settings">Minuteurs</string>
+    <string name="timer_vibrate_title">Minuteur en mode vibreur</string>
+    <string name="timer_paused">Minuteur interrompu</string>
+    <string name="timers_stopped"><xliff:g id="NUMBER">%d</xliff:g> minuteurs interrompus</string>
+    <string name="timers_in_use"><xliff:g id="NUMBER">%d</xliff:g> minuteurs</string>
+    <string name="screensaver_settings">Paramètres de l\'économiseur d\'écran</string>
+    <string name="night_mode_title">Mode Nuit</string>
+    <string name="night_mode_summary">Affichage peu lumineux (pour les pièces sombres)</string>
+    <string name="expand_alarm">Développer l\'alarme</string>
+    <string name="collapse_alarm">Réduire l\'alarme</string>
+    <string name="alarm_undo">Annuler</string>
+    <string name="alarm_deleted">Alarme supprimée</string>
+    <string name="world_day_of_week_label">/<xliff:g id="LABEL">%s</xliff:g></string>
+    <string name="world_time_ahead"><xliff:g id="TIME">%1$s</xliff:g> de plus</string>
+    <string name="world_time_behind"><xliff:g id="TIME">%1$s</xliff:g> de moins</string>
+    <string name="world_hours_minutes_ahead"><xliff:g id="HOURS">%1$s</xliff:g> et <xliff:g id="MINUTES">%2$s</xliff:g> de plus</string>
+    <string name="world_hours_minutes_behind"><xliff:g id="HOURS">%1$s</xliff:g> et <xliff:g id="MINUTES">%2$s</xliff:g> de moins</string>
+    <string name="world_hours_tomorrow">J+1, <xliff:g id="TIME">%1$s</xliff:g></string>
+    <string name="world_hours_yesterday">Hier, <xliff:g id="TIME">%1$s</xliff:g></string>
+    <string name="next_alarm_description">Prochaine alarme : <xliff:g id="ALARM_TIME">%s</xliff:g></string>
+    <string name="no_alarms">Aucune alarme</string>
+    <string name="invalid_time">Heure non valide <xliff:g id="INVALID_HOUR">%1$d</xliff:g>:<xliff:g id="INVALID_MINUTES">%2$d</xliff:g> <xliff:g id="INVALID_AMPM">%3$s</xliff:g></string>
+    <string name="no_alarm_at">Aucune alarme définie à <xliff:g id="ALARM_TIME_HOUR">%1$d</xliff:g>:<xliff:g id="ALARM_TIME_MINUTES">%2$d</xliff:g>.</string>
+    <string name="no_scheduled_alarms">Aucune alarme n\'est programmée.</string>
+    <string name="no_label_specified">Aucun libellé spécifié.</string>
+    <string name="no_alarms_with_label">Aucune alarme ne comporte le libellé</string>
+    <string name="no_alarm_scheduled_for_this_time">Aucune alarme n\'est programmée à cette heure.</string>
+    <string name="alarm_is_dismissed">L\'alarme de <xliff:g id="ALARM_TIME">%s</xliff:g> a été ignorée.</string>
+    <string name="alarm_is_set">Alarme à <xliff:g id="ALARM_TIME">%s</xliff:g></string>
+    <string name="timer_created">Le minuteur a bien été créé.</string>
+    <plurals name="expired_timers_dismissed">
+        <item quantity="one"><xliff:g id="NUMBER">%d</xliff:g> minuteur ignoré</item>
+        <item quantity="other"><xliff:g id="NUMBER">%d</xliff:g> minuteurs ignorés</item>
+    </plurals>
+    <string name="timer_deleted">Le minuteur a été supprimé.</string>
+    <string name="invalid_timer_length">Durée de minuteur incorrecte.</string>
+    <string name="invalid_timer">Minuteur non valide sélectionné</string>
+    <string name="no_expired_timers">Aucun minuteur expiré</string>
+    <string name="alarm_cant_be_dismissed_still_more_than_24_hours_away">Impossible d\'ignorer l\'alarme de <xliff:g id="ALARM_TIME">%s</xliff:g> pour le moment, car celle-ci est prévue pour dans plus de 24 heures.</string>
+    <string name="dismiss_alarm">Ignorer l\'alarme</string>
+    <string name="pick_alarm_to_dismiss">Veuillez sélectionner l\'alarme que vous souhaitez ignorer.</string>
+    <string name="no_firing_alarms">Aucune alarme n\'a été déclenchée.</string>
+    <string name="alarm_is_snoozed">L\'alarme de <xliff:g id="ALARM_TIME">%s</xliff:g> a été reportée de 10 minutes.</string>
+</resources>

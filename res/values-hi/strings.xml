@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2016 The Android Open Source Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+  -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_label">घड़ी</string>
+    <string name="label">लेबल</string>
+    <string name="default_label">अलार्म</string>
+    <string name="alarm_vibrate">कंपन</string>
+    <string name="delete">हटाएं</string>
+    <string name="default_alarm_ringtone_title">डिफ़ॉल्ट अलार्म ध्वनि</string>
+    <string name="alarm_sound">अलार्म ध्वनि</string>
+    <string name="timer_sound">टाइमर की आवाज़</string>
+    <string name="add_new_sound">नया जोड़ें</string>
+    <string name="remove_sound">निकालें</string>
+    <string name="confirm_remove_custom_ringtone">इस ध्वनि का उपयोग करने वाले अलार्म और टाइमर इसके बजाय डिफ़ॉल्ट ध्वनि बजाएंगे.</string>
+    <string name="your_sounds">आपकी ध्वनियां</string>
+    <string name="device_sounds">डिवाइस की ध्वनियां</string>
+    <string name="custom_ringtone_lost_permissions">ध्वनि संबंधी सामग्री ऐक्सेस नहीं की जा सकती.</string>
+    <string name="default_timer_ringtone_title">टाइमर की समय सीमा समाप्‍त हो गई</string>
+    <string name="alarm_tomorrow">कल</string>
+    <string name="alarm_today">आज</string>
+    <string name="alarm_alert_dismiss_text">खारिज करें</string>
+    <string name="alarm_missed_title">छूटा हुआ अलार्म</string>
+    <string name="alarm_missed_text"><xliff:g id="ALARM_TIME">%1$s</xliff:g> - <xliff:g id="ALARM_LABEL">%2$s</xliff:g></string>
+    <string name="alarm_alert_snoozed_text">याद दिलाया</string>
+    <plurals name="alarm_alert_snooze_duration">
+        <item quantity="one"><xliff:g id="NUMBER">%d</xliff:g> मिनट</item>
+        <item quantity="other"><xliff:g id="NUMBER">%d</xliff:g> मिनट</item>
+    </plurals>
+    <string name="alarm_alert_off_text">अलार्म बंद</string>
+    <string name="alarm_alert_snooze_text">याद दिलाएं</string>
+    <plurals name="alarm_alert_snooze_set">
+        <item quantity="one"><xliff:g id="MINUTES">%d</xliff:g> मिनट के लिए याद दिलाया जा रहा है.</item>
+        <item quantity="other"><xliff:g id="MINUTES">%d</xliff:g> मिनट के लिए याद दिलाया जा रहा है.</item>
+    </plurals>
+    <string name="alarm_alert_snooze_until"><xliff:g id="TIME">%s</xliff:g> के बाद दोबारा याद दिलाया जाएगा</string>
+    <string name="alarm_alert_predismiss_title">आगामी अलार्म</string>
+    <string name="missed_alarm_has_been_deleted">आपका छूटा हुआ अलार्म हटा दिया गया है</string>
+    <string name="timer_notifications_less_min">एक मिनट से कम समय शेष है</string>
+    <string name="timer_notifications_hours"><xliff:g id="HOURS">%1$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_minutes"><xliff:g id="MINUTES">%2$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_hours_minutes"><xliff:g id="HOURS">%1$s</xliff:g><xliff:g id="MINUTES"> %2$s</xliff:g> शेष</string>
+    <string name="timer_notifications_seconds"><xliff:g id="SECONDS">%4$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_minutes_seconds"><xliff:g id="MINUTES">%2$s</xliff:g> <xliff:g id="SECONDS"> %4$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_hours_seconds"><xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="SECONDS"> %4$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_hours_minutes_seconds"><xliff:g id="HOURS">%1$s</xliff:g><xliff:g id="MINUTES"> %2$s</xliff:g><xliff:g id="SECONDS"> %4$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_accessibility_one_minute_added">टाइमर में एक मिनट जोड़ा गया, <xliff:g id="TIME">%1$s</xliff:g></string>
+    <string name="timer_remaining_single">शेष</string>
+    <string name="timer_remaining_multiple">शेष</string>
+    <string-array name="alarm_set">
+        <item>अब से 1 मिनट या उससे भी कम के भीतर का अलार्म सेट है.</item>
+        <item>अलार्म अब से <xliff:g id="DAYS">%1$s</xliff:g> के लिए सेट.</item>
+        <item>अलार्म अब से <xliff:g id="HOURS">%2$s</xliff:g> के लिए सेट.</item>
+        <item>अलार्म अब से <xliff:g id="DAYS">%1$s</xliff:g> और <xliff:g id="HOURS">%2$s</xliff:g> के लिए सेट.</item>
+        <item>अलार्म अब से <xliff:g id="MINUTES">%3$s</xliff:g> के लिए सेट.</item>
+        <item>अलार्म अब से <xliff:g id="DAYS">%1$s</xliff:g> और <xliff:g id="MINUTES">%3$s</xliff:g> के लिए सेट.</item>
+        <item>अलार्म अब से <xliff:g id="HOURS">%2$s</xliff:g> और <xliff:g id="MINUTES">%3$s</xliff:g> के लिए सेट.</item>
+        <item>अलार्म अब से <xliff:g id="DAYS">%1$s</xliff:g>, <xliff:g id="HOURS">%2$s</xliff:g>, और <xliff:g id="MINUTES">%3$s</xliff:g> के लिए सेट हो गया है.</item>
+    </string-array>
+    <plurals name="days">
+        <item quantity="one"><xliff:g id="NUMBER">%s</xliff:g> दिन</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> दिन</item>
+    </plurals>
+    <plurals name="hours">
+        <item quantity="one"><xliff:g id="NUMBER">%s</xliff:g> घंटे</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> घंटे</item>
+    </plurals>
+    <plurals name="hours_short">
+        <item quantity="one"><xliff:g id="NUMBER">%s</xliff:g> घंटा</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> घंटा</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="one"><xliff:g id="NUMBER">%s</xliff:g> मिनट</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> मिनट</item>
+    </plurals>
+    <plurals name="minutes_short">
+        <item quantity="one"><xliff:g id="NUMBER">%s</xliff:g> मिनट</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> मिनट</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="one"><xliff:g id="NUMBER">%s</xliff:g> सेकंड</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> सेकंड</item>
+    </plurals>
+    <string name="every_day">प्रत्येक दिन</string>
+    <string name="day_concat">", "</string>
+    <string name="loading_widget">लोड हो रहा है…</string>
+    <string name="analog_gadget">ऐनालॉग घड़ी</string>
+    <string name="digital_gadget">डिजिटल घड़ी</string>
+    <string name="settings">सेटिंग</string>
+    <string name="snooze_duration_title">इतनी देर के बाद याद दिलाएं</string>
+    <string name="crescendo_duration_title">धीरे-धीरे वॉल्‍यूम बढ़ाएं</string>
+    <string name="auto_silence_title">इतनी देर के बाद शांत करें</string>
+    <plurals name="auto_silence_summary">
+        <item quantity="one"><xliff:g id="FORMATTED_NUMBER">%s</xliff:g> मिनट</item>
+        <item quantity="other"><xliff:g id="FORMATTED_NUMBER">%s</xliff:g> मिनट</item>
+    </plurals>
+    <string name="auto_silence_never">कभी नहीं</string>
+    <string-array name="auto_silence_entries">
+        <item>1 मिनट</item>
+        <item>5 मिनट</item>
+        <item>10 मिनट</item>
+        <item>15 मिनट</item>
+        <item>20 मिनट</item>
+        <item>25 मिनट</item>
+        <item>कभी नहीं</item>
+    </string-array>
+    <string-array name="crescendo_entries">
+        <item>बंद करें</item>
+        <item>5 सेकंड</item>
+        <item>10 सेकंड</item>
+        <item>15 सेकंड</item>
+        <item>20 सेकंड</item>
+        <item>25 सेकंड</item>
+        <item>30 सेकंड</item>
+        <item>35 सेकंड</item>
+        <item>40 सेकंड</item>
+        <item>45 सेकंड</item>
+        <item>50 सेकंड</item>
+        <item>55 सेकंड</item>
+        <item>60 सेकंड</item>
+    </string-array>
+    <string-array name="snooze_duration_entries">
+        <item>1 मिनट</item>
+        <item>2 मिनट</item>
+        <item>3 मिनट</item>
+        <item>4 मिनट</item>
+        <item>5 मिनट</item>
+        <item>6 मिनट</item>
+        <item>7 मिनट</item>
+        <item>8 मिनट</item>
+        <item>9 मिनट</item>
+        <item>10 मिनट</item>
+        <item>11 मिनट</item>
+        <item>12 मिनट</item>
+        <item>13 मिनट</item>
+        <item>14 मिनट</item>
+        <item>15 मिनट</item>
+        <item>16 मिनट</item>
+        <item>17 मिनट</item>
+        <item>18 मिनट</item>
+        <item>19 मिनट</item>
+        <item>20 मिनट</item>
+        <item>21 मिनट</item>
+        <item>22 मिनट</item>
+        <item>23 मिनट</item>
+        <item>24 मिनट</item>
+        <item>25 मिनट</item>
+        <item>26 मिनट</item>
+        <item>27 मिनट</item>
+        <item>28 मिनट</item>
+        <item>29 मिनट</item>
+        <item>30 मिनट</item>
+    </string-array>
+    <string name="week_start_title">सप्‍ताह प्रारंभ</string>
+    <string-array name="week_start_entries">
+        <item>शनिवार</item>
+        <item>रविवार</item>
+        <item>सोमवार</item>
+    </string-array>
+    <string name="alarm_volume_title">अलार्म का वॉल्‍यूम</string>
+    <string name="silent_ringtone_title">मौन</string>
+    <string name="unknown_ringtone_title">अज्ञात</string>
+    <string name="alarm_volume_muted">अलार्म का वॉल्‍यूम म्‍यूट किया हुआ है</string>
+    <string name="unmute_alarm_volume">अनम्यूट करें</string>
+    <string name="silent_default_alarm_ringtone">डिफ़ॉल्ट अलार्म रिंगटोन मौन है</string>
+    <string name="change_setting_action">बदलें</string>
+    <string name="app_notifications_blocked">घड़ी नोटिफ़िकेशन अवरोधित हैं</string>
+    <string name="alarms_blocked_by_dnd">डिवाइस पूरी तरह से मौन पर सेट है</string>
+    <string name="volume_button_setting_title">वॉल्‍यूम बटन को दबाने पर</string>
+    <string-array name="volume_button_setting_entries">
+        <item>बाद में याद दिलाएं</item>
+        <item>बंद करें</item>
+        <item>वॉल्यूम नियंत्रित करें</item>
+    </string-array>
+    <string name="label_description">लेबल</string>
+    <string name="ringtone_description">रिंगटोन</string>
+    <string name="menu_alarm">अलार्म</string>
+    <string name="menu_timer">टाइमर</string>
+    <string name="menu_clock">घड़ी</string>
+    <string name="menu_stopwatch">स्टॉपवॉच</string>
+    <string name="button_alarms">अलार्म जोड़ें</string>
+    <string name="button_cities">शहर</string>
+    <string name="menu_item_settings">सेटिंग</string>
+    <string name="menu_item_sort_by_gmt_offset">समय द्वारा क्रमित करें</string>
+    <string name="menu_item_sort_by_name">नाम द्वारा क्रमित करें</string>
+    <string name="selected_cities_label">चुनिंदा शहर</string>
+    <string name="sw_resume_button">फिर से शुरू करें</string>
+    <string name="sw_reset_button">रीसेट करें</string>
+    <string name="sw_start_button">प्रारंभ करें</string>
+    <string name="sw_pause_button">पॉज़ करें</string>
+    <string name="sw_lap_button">लैप</string>
+    <string name="sw_share_button">शेयर करें</string>
+    <string name="hours_label">घं.</string>
+    <string name="minutes_label">मि.</string>
+    <string name="seconds_label">से.</string>
+    <string name="timer_setup_description"><xliff:g id="HOURS">%1$s</xliff:g>, <xliff:g id="MINUTES">%2$s</xliff:g>, <xliff:g id="SECONDS">%3$s</xliff:g></string>
+    <string name="lap_number_single_digit"># <xliff:g id="LAPNUMBER">%d</xliff:g></string>
+    <string name="lap_number_double_digit"># <xliff:g id="LAPNUMBER">%02d</xliff:g></string>
+    <string name="sw_share_main">मेरा समय <xliff:g id="TIME">%s</xliff:g> है</string>
+    <string name="sw_share_laps">लैप अवधियां:</string>
+    <string name="sw_notification_lap_number">लैप <xliff:g id="NUMBER">%d</xliff:g></string>
+    <string name="timer_add_timer">टाइमर जोड़ें</string>
+    <string name="timer_start">प्रारंभ करें</string>
+    <string name="timer_delete">हटाएं</string>
+    <string name="timer_descriptive_delete"><xliff:g id="NUMBER_STRING">%s</xliff:g> हटाएं</string>
+    <string name="timer_plus_one">1 मिनट जोड़ें</string>
+    <string name="timer_add_minute">+ 1:00</string>
+    <string name="timer_plus_1_min">1 मिनट जोड़ें</string>
+    <string name="timer_stop">रोकें</string>
+    <string name="timer_stop_all">सभी टाइमर रोकें</string>
+    <string name="timer_reset">रीसेट करें</string>
+    <string name="timer_cancel">अभी नहीं</string>
+    <string name="timer_canceled">टाइमर रोक दिया गया</string>
+    <string name="timer_times_up">समय खत्म</string>
+    <string name="timer_multi_times_up"><xliff:g id="NUM_TIMERS">%d</xliff:g> टाइमर की समय-सीमा खत्म</string>
+    <string name="timer_multi_missed"><xliff:g id="NUMBER">%d</xliff:g> टाइमर छूट गए</string>
+    <string name="timer_notification_label">टाइमर</string>
+    <string name="missed_timer_notification_label">छूटा हुआ टाइमर</string>
+    <string name="missed_named_timer_notification_label">छूटा हुआ टाइमर: <xliff:g id="NAME">%s</xliff:g></string>
+    <string name="timer_pause">रोकें</string>
+    <string name="timer_reset_all">सभी टाइमर रीसेट करें</string>
+    <string name="hours_minutes_seconds"><xliff:g id="HOURS">%1$d</xliff:g>:<xliff:g id="MINUTES">%2$02d</xliff:g>:<xliff:g id="SECONDS">%3$02d</xliff:g></string>
+    <string name="minutes_seconds"><xliff:g id="MINUTES">%1$d</xliff:g>:<xliff:g id="SECONDS">%2$02d</xliff:g></string>
+    <string-array name="sw_share_strings" translatable="true">
+        <item>आप गति को बहुत पसंद करते हैं.</item>
+        <item>अपने परिश्रम के फल का आनंद लें.</item>
+        <item>Android तेज़ होने के लिए जाने जाते हैं, लेकिन उतने नहीं जितने आप हैं!</item>
+        <item>ओह.</item>
+        <item>L33t बार.</item>
+        <item>कितना अद्भुत वेग.</item>
+        <item>आइए फिर से समय को समेटें.</item>
+        <item>बस बाईं ओर जाएं.</item>
+        <item>आपको जल्दबाज़ी की आदत है.</item>
+        <item>फ़ोटॉनिक वेग.</item>
+    </string-array>
+    <string name="home_label">देश का समय</string>
+    <string name="cities_activity_title">शहर</string>
+    <string name="clock_settings">घड़ी</string>
+    <string name="clock_style">शैली</string>
+    <string name="display_clock_seconds_pref">सेकंड के साथ समय प्रदर्शित करें</string>
+    <string name="open_date_settings">तारीख और समय बदलें</string>
+    <string-array name="clock_style_entries">
+        <item>ऐनालॉग</item>
+        <item>डिजिटल</item>
+    </string-array>
+    <string name="automatic_home_clock">स्वचालित रूप से देश की घड़ी दिखाएं</string>
+    <string name="automatic_home_clock_summary">भिन्न समय वाले किसी क्षेत्र में यात्रा करते समय, अपने देश की घड़ी जोड़ें</string>
+    <string name="home_time_zone">देश का समय क्षेत्र</string>
+    <string name="home_time_zone_title">देश का समय क्षेत्र</string>
+    <string name="city_checked"><xliff:g id="CITY_NAME">%s</xliff:g> को चेक किया गया</string>
+    <string name="city_unchecked"><xliff:g id="CITY_NAME">%s</xliff:g> को अनचेक किया गया</string>
+    <string-array name="timezone_labels" tools:ignore="Typos">
+        <item>"मार्शल द्वीप समूह"</item>
+        <item>"मिडवे द्वीप"</item>
+        <item>"हवाई"</item>
+        <item>"अलास्का"</item>
+        <item>"प्रशांत समय"</item>
+        <item>"तिहुआना"</item>
+        <item>"ऐरीज़ोना"</item>
+        <item>"चिहुआहुआ"</item>
+        <item>"पर्वतीय समय"</item>
+        <item>"मध्य अमेरिका"</item>
+        <item>"केंद्रीय समय"</item>
+        <item>"मेक्सिको सिटी"</item>
+        <item>"सास्केचवान"</item>
+        <item>"बोगोटा"</item>
+        <item>"पूर्वी समय"</item>
+        <item>"वेनेज़ुएला"</item>
+        <item>"अटलांटिक समय (बारबाडोस)"</item>
+        <item>"अटलांटिक समय (कनाडा)"</item>
+        <item>"मानाउस"</item>
+        <item>"सैंटियागो"</item>
+        <item>"न्यूफ़ाउंडलैंड"</item>
+        <item>"ब्राज़ीलिया"</item>
+        <item>"ब्यूनस आयर्स"</item>
+        <item>"ग्रीनलैंड"</item>
+        <item>"मॉन्टेवीडियो"</item>
+        <item>"मध्य-अटलांटिक"</item>
+        <item>"एज़ॉर्स"</item>
+        <item>"केप वर्दे द्वीप समूह"</item>
+        <item>"कासाब्लांका"</item>
+        <item>"लंदन, डबलिन"</item>
+        <item>"एम्सटर्डम, बर्लिन"</item>
+        <item>"बेलग्रेड"</item>
+        <item>"ब्रुसेल्स"</item>
+        <item>"सारायेवो"</item>
+        <item>"विंडहोक"</item>
+        <item>"प. अफ़्रीका समय"</item>
+        <item>"अम्मान, जॉर्डन"</item>
+        <item>"एथेंस, इस्तांबुल"</item>
+        <item>"बेरूत, लेबनॉन"</item>
+        <item>"काहिरा"</item>
+        <item>"हेलसिंकी"</item>
+        <item>"यरुशलम"</item>
+        <item>"मिन्स्क"</item>
+        <item>"हरारे"</item>
+        <item>"बगदाद"</item>
+        <item>"मॉस्को"</item>
+        <item>"कुवैत"</item>
+        <item>"नैरोबी"</item>
+        <item>"तेहरान"</item>
+        <item>"बा‍कू"</item>
+        <item>"तबीलसी"</item>
+        <item>"येरेवान"</item>
+        <item>"दुबई"</item>
+        <item>"काबुल"</item>
+        <item>"इस्लामाबाद, कराची"</item>
+        <item>"युराल्स्क"</item>
+        <item>"येकेतेरिनबर्ग"</item>
+        <item>"कोलकाता"</item>
+        <item>"श्रीलंका"</item>
+        <item>"काठमांडू"</item>
+        <item>"अस्टाना"</item>
+        <item>"यांगून"</item>
+        <item>"क्रास्नोयार्स्क"</item>
+        <item>"बैंकॉक"</item>
+        <item>"बीजिंग"</item>
+        <item>"हांगकांग"</item>
+        <item>"इर्कुत्स्क"</item>
+        <item>"कुआलालंपुर"</item>
+        <item>"पर्थ"</item>
+        <item>"ताईपेई"</item>
+        <item>"सिओल"</item>
+        <item>"टोक्यो, ओसाका"</item>
+        <item>"याकूत्स्क"</item>
+        <item>"एडीलेड"</item>
+        <item>"डार्विन"</item>
+        <item>"ब्रिस्बेन"</item>
+        <item>"होबार्ट"</item>
+        <item>"सिडनी, कैनबरा"</item>
+        <item>"व्लादीवोस्तोक"</item>
+        <item>"गुआम"</item>
+        <item>"मागाडान"</item>
+        <item>"ऑकलैंड"</item>
+        <item>"फ़ि‍जी"</item>
+        <item>"टोंगा"</item>
+        <item>"जकार्ता"</item>
+    </string-array>
+    <string name="shortcut_new_alarm_short">नया अलार्म</string>
+    <string name="shortcut_new_alarm_long">नया अलार्म बनाएं</string>
+    <string name="shortcut_new_timer_short">नया टाइमर</string>
+    <string name="shortcut_new_timer_long">नया टाइमर बनाएं</string>
+    <string name="shortcut_start_stopwatch_short">शुरू करें</string>
+    <string name="shortcut_start_stopwatch_long">स्टॉपवॉच शुरू करें</string>
+    <string name="shortcut_pause_stopwatch_short">रोकें</string>
+    <string name="shortcut_pause_stopwatch_long">स्टॉपवॉच रोकें</string>
+    <string name="shortcut_start_screensaver_short">स्क्रीनसेवर</string>
+    <string name="shortcut_start_screensaver_long">स्क्रीन सेवर शुरू करें</string>
+    <string name="alarm_settings">अलार्म</string>
+    <string name="timer_service_desc">टाइमर नोटिफ़िकेशन से कार्यवाइयां संसाधित करती है.</string>
+    <string name="stopwatch_service_desc">स्‍टॉपवॉच नोटिफ़िकेशन से कार्यवाइयां संसाधित करती है.</string>
+    <string name="swn_paused">रोका गया</string>
+    <string name="description_direction_right">ख़ारिज करने के लिए दाएं स्वाइप करें</string>
+    <string name="description_direction_left">याद दिलाने के लिए बाएं स्वाइप करें</string>
+    <string name="description_direction_both">याद दिलाने के लिए बाएं या ख़ारिज करने के लिए दाएं स्‍वाइप करें</string>
+    <string name="timer_settings">टाइमर</string>
+    <string name="timer_vibrate_title">टाइमर कंपन</string>
+    <string name="timer_paused">टाइमर रोका गया</string>
+    <string name="timers_stopped"><xliff:g id="NUMBER">%d</xliff:g> टाइमर रोके गए</string>
+    <string name="timers_in_use"><xliff:g id="NUMBER">%d</xliff:g> टाइमर</string>
+    <string name="screensaver_settings">स्क्रीन सेवर सेटिंग</string>
+    <string name="night_mode_title">नाइट मोड</string>
+    <string name="night_mode_summary">बहुत कम रोशनी वाला डिसप्ले (अंधेरे कमरों के लिए)</string>
+    <string name="expand_alarm">अलार्म विस्तृत करें</string>
+    <string name="collapse_alarm">अलार्म संक्षिप्त करें</string>
+    <string name="alarm_undo">वापस लाएं</string>
+    <string name="alarm_deleted">अलार्म हटा दिया गया</string>
+    <string name="world_day_of_week_label">/ <xliff:g id="LABEL">%s</xliff:g></string>
+    <string name="world_time_ahead"><xliff:g id="TIME">%1$s</xliff:g> आगे</string>
+    <string name="world_time_behind"><xliff:g id="TIME">%1$s</xliff:g> पीछे</string>
+    <string name="world_hours_minutes_ahead"><xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="MINUTES">%2$s</xliff:g> आगे</string>
+    <string name="world_hours_minutes_behind"><xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="MINUTES">%2$s</xliff:g> पीछे</string>
+    <string name="world_hours_tomorrow">कल, <xliff:g id="TIME">%1$s</xliff:g> बजे</string>
+    <string name="world_hours_yesterday">कल, <xliff:g id="TIME">%1$s</xliff:g> बजे</string>
+    <string name="next_alarm_description">अगला अलार्म: <xliff:g id="ALARM_TIME">%s</xliff:g></string>
+    <string name="no_alarms">कोई अलार्म नहीं</string>
+    <string name="invalid_time">अमान्य समय <xliff:g id="INVALID_HOUR">%1$d</xliff:g>:<xliff:g id="INVALID_MINUTES">%2$d</xliff:g> <xliff:g id="INVALID_AMPM">%3$s</xliff:g></string>
+    <string name="no_alarm_at"><xliff:g id="ALARM_TIME_HOUR">%1$d</xliff:g>:<xliff:g id="ALARM_TIME_MINUTES">%2$d</xliff:g> बजे का कोई अलार्म नहीं</string>
+    <string name="no_scheduled_alarms">कोई शेड्यूल किया गया अलार्म नहीं</string>
+    <string name="no_label_specified">कोई भी लेबल निर्दिष्‍ट नहीं है</string>
+    <string name="no_alarms_with_label">किसी भी अलार्म में लेबल शामिल नहीं है</string>
+    <string name="no_alarm_scheduled_for_this_time">इस समय के लिए कोई अलार्म शेड्यूल नहीं किया गया है</string>
+    <string name="alarm_is_dismissed"><xliff:g id="ALARM_TIME">%s</xliff:g> अलार्म को ख़ारिज किया गया</string>
+    <string name="alarm_is_set"><xliff:g id="ALARM_TIME">%s</xliff:g> के लिए अलार्म सेट है</string>
+    <string name="timer_created">टाइमर बनाया गया</string>
+    <plurals name="expired_timers_dismissed">
+        <item quantity="one"><xliff:g id="NUMBER">%d</xliff:g> टाइमर खारिज किए गए</item>
+        <item quantity="other"><xliff:g id="NUMBER">%d</xliff:g> टाइमर खारिज किए गए</item>
+    </plurals>
+    <string name="timer_deleted">टाइमर हटाया गया</string>
+    <string name="invalid_timer_length">अमान्य टाइमर अवधि</string>
+    <string name="invalid_timer">गलत टाइमर चुना गया</string>
+    <string name="no_expired_timers">खारिज करने के लिए, समय सीमा पूरी कर चुका कोई टाइमर नहीं है</string>
+    <string name="alarm_cant_be_dismissed_still_more_than_24_hours_away"><xliff:g id="ALARM_TIME">%s</xliff:g> अलार्म को अभी ख़ारिज नहीं किया जा सकता, अभी इसमें 24 घंटे का समय शेष है</string>
+    <string name="dismiss_alarm">अलार्म ख़ारिज करें</string>
+    <string name="pick_alarm_to_dismiss">वह अलार्म चुनें जिसे ख़ारिज किया जाना है</string>
+    <string name="no_firing_alarms">कोई सक्रिय अलार्म नहीं</string>
+    <string name="alarm_is_snoozed"><xliff:g id="ALARM_TIME">%s</xliff:g> अलार्म को 10 मिनट के लिए स्नूज़ किया गया</string>
+</resources>

@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2016 The Android Open Source Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+  -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_label">Saa</string>
+    <string name="label">Lebo</string>
+    <string name="default_label">Kengele</string>
+    <string name="alarm_vibrate">Mtetemo</string>
+    <string name="delete">Futa</string>
+    <string name="default_alarm_ringtone_title">Sauti chaguomsingi ya kengele</string>
+    <string name="alarm_sound">Mlio wa kengele</string>
+    <string name="timer_sound">Mlio wa kipima muda</string>
+    <string name="add_new_sound">Ongeza mpya</string>
+    <string name="remove_sound">Ondoa</string>
+    <string name="confirm_remove_custom_ringtone">Kengele na vipima muda vinavyotumia sauti hii vitacheza sauti chaguomsingi badala yake.</string>
+    <string name="your_sounds">Sauti zako</string>
+    <string name="device_sounds">Sauti za kifaa</string>
+    <string name="custom_ringtone_lost_permissions">Maudhui ya sauti hayawezi kufikiwa.</string>
+    <string name="default_timer_ringtone_title">Muda wa kulia umepita</string>
+    <string name="alarm_tomorrow">Kesho</string>
+    <string name="alarm_today">Leo</string>
+    <string name="alarm_alert_dismiss_text">Ondoa</string>
+    <string name="alarm_missed_title">Kengele ambayo haikushughulikiwa</string>
+    <string name="alarm_missed_text"><xliff:g id="ALARM_TIME">%1$s</xliff:g> - <xliff:g id="ALARM_LABEL">%2$s</xliff:g></string>
+    <string name="alarm_alert_snoozed_text">Imeahirishwa</string>
+    <plurals name="alarm_alert_snooze_duration">
+        <item quantity="one">Dak 1</item>
+        <item quantity="other">Dak <xliff:g id="NUMBER">%d</xliff:g> </item>
+    </plurals>
+    <string name="alarm_alert_off_text">Kengele imezimwa</string>
+    <string name="alarm_alert_snooze_text">Nikumbushe baadaye</string>
+    <plurals name="alarm_alert_snooze_set">
+        <item quantity="one">Inapumzisha kwa dakika 1.</item>
+        <item quantity="other">Inapumzisha kwa dakika <xliff:g id="MINUTES">%d</xliff:g>.</item>
+    </plurals>
+    <string name="alarm_alert_snooze_until">Imeahirishwa hadi <xliff:g id="TIME">%s</xliff:g></string>
+    <string name="alarm_alert_predismiss_title">Kengele ijayo</string>
+    <string name="missed_alarm_has_been_deleted">Kengele ambayo haikuitikiwa imefutwa</string>
+    <string name="timer_notifications_less_min">Imesalia chini ya dakika moja</string>
+    <string name="timer_notifications_hours"><xliff:g id="HOURS">%1$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_minutes"><xliff:g id="MINUTES">%2$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_hours_minutes">Zimesalia <xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="MINUTES"> %2$s</xliff:g></string>
+    <string name="timer_notifications_seconds"><xliff:g id="SECONDS">%4$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_minutes_seconds"><xliff:g id="MINUTES">%2$s</xliff:g> <xliff:g id="SECONDS"> %4$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_hours_seconds"><xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="SECONDS"> %4$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_hours_minutes_seconds"><xliff:g id="HOURS">%1$s</xliff:g><xliff:g id="MINUTES"> %2$s</xliff:g><xliff:g id="SECONDS"> %4$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_accessibility_one_minute_added">Dakika moja imeongezwa kwenye kipima wakati, <xliff:g id="TIME">%1$s</xliff:g></string>
+    <string name="timer_remaining_single">imesalia</string>
+    <string name="timer_remaining_multiple">zimesalia</string>
+    <string-array name="alarm_set">
+        <item>Kengele imewashwa na italia baada ya chini ya dakika 1 kutoka sasa.</item>
+        <item>Kengele imewashwa na italia baada ya <xliff:g id="DAYS">%1$s</xliff:g> kutoka sasa.</item>
+        <item>Kengele imewashwa na italia baada ya <xliff:g id="HOURS">%2$s</xliff:g> kutoka sasa.</item>
+        <item>Kengele imewashwa na italia baada ya <xliff:g id="DAYS">%1$s</xliff:g> na <xliff:g id="HOURS">%2$s</xliff:g> kutoka sasa.</item>
+        <item>Kengele imewashwa na italia dakika <xliff:g id="MINUTES">%3$s</xliff:g> kutoka sasa.</item>
+        <item>Kengele imewashwa na italia baada ya <xliff:g id="DAYS">%1$s</xliff:g> na <xliff:g id="MINUTES">%3$s</xliff:g> kutoka sasa.</item>
+        <item>Kengele imewashwa na italia baada ya <xliff:g id="HOURS">%2$s</xliff:g> na <xliff:g id="MINUTES">%3$s</xliff:g> kutoka sasa.</item>
+        <item>Kengele imewashwa na italia baada ya <xliff:g id="DAYS">%1$s</xliff:g>, <xliff:g id="HOURS">%2$s</xliff:g> na <xliff:g id="MINUTES">%3$s</xliff:g> kutoka sasa.</item>
+    </string-array>
+    <plurals name="days">
+        <item quantity="one">Siku 1</item>
+        <item quantity="other">Siku <xliff:g id="NUMBER">%s</xliff:g></item>
+    </plurals>
+    <plurals name="hours">
+        <item quantity="one">Saa 1</item>
+        <item quantity="other">Saa <xliff:g id="NUMBER">%s</xliff:g></item>
+    </plurals>
+    <plurals name="hours_short">
+        <item quantity="one">Saa 1</item>
+        <item quantity="other">Saa <xliff:g id="NUMBER">%s</xliff:g></item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="one">Dakika 1</item>
+        <item quantity="other">Dakika <xliff:g id="NUMBER">%s</xliff:g></item>
+    </plurals>
+    <plurals name="minutes_short">
+        <item quantity="one">Dakika 1</item>
+        <item quantity="other">Dakika <xliff:g id="NUMBER">%s</xliff:g></item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="one">Sekunde 1</item>
+        <item quantity="other">Sekunde <xliff:g id="NUMBER">%s</xliff:g></item>
+    </plurals>
+    <string name="every_day">Kila siku</string>
+    <string name="day_concat">", "</string>
+    <string name="loading_widget">Inapakia...</string>
+    <string name="analog_gadget">Saa ya analojia</string>
+    <string name="digital_gadget">Saa dijitali</string>
+    <string name="settings">Mipangilio</string>
+    <string name="snooze_duration_title">Nikumbushe baada ya</string>
+    <string name="crescendo_duration_title">Ongeza sauti taratibu</string>
+    <string name="auto_silence_title">Inyamaze baada ya</string>
+    <plurals name="auto_silence_summary">
+        <item quantity="one">Dakika 1</item>
+        <item quantity="other">Dakika <xliff:g id="FORMATTED_NUMBER">%s</xliff:g> </item>
+    </plurals>
+    <string name="auto_silence_never">Isirudie</string>
+    <string-array name="auto_silence_entries">
+        <item>Dakika 1</item>
+        <item>Dakika 5</item>
+        <item>Dakika 10</item>
+        <item>Dakika 15</item>
+        <item>Dakika 20</item>
+        <item>Dakika 25</item>
+        <item>Isirudie</item>
+    </string-array>
+    <string-array name="crescendo_entries">
+        <item>Kimezimwa</item>
+        <item>Sekunde 5</item>
+        <item>Sekunde 10</item>
+        <item>Sekunde 15</item>
+        <item>Sekunde 20</item>
+        <item>Sekunde 25</item>
+        <item>Sekunde 30</item>
+        <item>Sekunde 35</item>
+        <item>Sekunde 40</item>
+        <item>Sekunde 45</item>
+        <item>Sekunde 50</item>
+        <item>Sekunde 55</item>
+        <item>Sekunde 60</item>
+    </string-array>
+    <string-array name="snooze_duration_entries">
+        <item>Dakika 1</item>
+        <item>Dakika 2</item>
+        <item>Dakika 3</item>
+        <item>Dakika 4</item>
+        <item>Dakika 5</item>
+        <item>Dakika 6</item>
+        <item>Dakika 7</item>
+        <item>Dakika 8</item>
+        <item>Dakika 9</item>
+        <item>Dakika 10</item>
+        <item>Dakika 11</item>
+        <item>Dakika 12</item>
+        <item>Dakika 13</item>
+        <item>Dakika 14</item>
+        <item>Dakika 15</item>
+        <item>Dakika 16</item>
+        <item>Dakika 17</item>
+        <item>Dakika 18</item>
+        <item>Dakika 19</item>
+        <item>Dakika 20</item>
+        <item>Dakika 21</item>
+        <item>Dakika 22</item>
+        <item>Dakika 23</item>
+        <item>Dakika 24</item>
+        <item>Dakika 25</item>
+        <item>Dakika 26</item>
+        <item>Dakika 27</item>
+        <item>Dakika 28</item>
+        <item>Dakika 29</item>
+        <item>Dakika 30</item>
+    </string-array>
+    <string name="week_start_title">Anza wiki siku ya</string>
+    <string-array name="week_start_entries">
+        <item>Jumamosi</item>
+        <item>Jumapili</item>
+        <item>Jumatatu</item>
+    </string-array>
+    <string name="alarm_volume_title">Sauti ya kengele</string>
+    <string name="silent_ringtone_title">Kimya</string>
+    <string name="unknown_ringtone_title">Isiyojulikana</string>
+    <string name="alarm_volume_muted">Sauti ya kengele imezimwa</string>
+    <string name="unmute_alarm_volume">Iwashe</string>
+    <string name="silent_default_alarm_ringtone">Mlio chaguomsingi wa kengele ni kimya</string>
+    <string name="change_setting_action">Badilisha</string>
+    <string name="app_notifications_blocked">Arifa za saa zimezuiwa</string>
+    <string name="alarms_blocked_by_dnd">Kifaa kimewekwa katika hali ya kimya</string>
+    <string name="volume_button_setting_title">Vitufe vya kudhibiti sauti</string>
+    <string-array name="volume_button_setting_entries">
+        <item>Nikumbushe baadaye</item>
+        <item>Ondoa</item>
+        <item>Dhibiti kiwango cha sauti</item>
+    </string-array>
+    <string name="label_description">Lebo</string>
+    <string name="ringtone_description">Mlio wa simu</string>
+    <string name="menu_alarm">Kengele</string>
+    <string name="menu_timer">Kipima wakati</string>
+    <string name="menu_clock">Saa</string>
+    <string name="menu_stopwatch">Saa ya kusitisha</string>
+    <string name="button_alarms">Ongeza kengele</string>
+    <string name="button_cities">Miji</string>
+    <string name="menu_item_settings">Mipangilio</string>
+    <string name="menu_item_sort_by_gmt_offset">Panga kwa saa</string>
+    <string name="menu_item_sort_by_name">Panga kwa jina</string>
+    <string name="selected_cities_label">Miji Iliyochaguliwa</string>
+    <string name="sw_resume_button">Endelea</string>
+    <string name="sw_reset_button">Anza upya</string>
+    <string name="sw_start_button">Anza</string>
+    <string name="sw_pause_button">Sitisha</string>
+    <string name="sw_lap_button">Mzunguko</string>
+    <string name="sw_share_button">Shiriki</string>
+    <string name="hours_label">s</string>
+    <string name="minutes_label">d</string>
+    <string name="seconds_label">s</string>
+    <string name="timer_setup_description"><xliff:g id="HOURS">%1$s</xliff:g>, <xliff:g id="MINUTES">%2$s</xliff:g>, <xliff:g id="SECONDS">%3$s</xliff:g></string>
+    <string name="lap_number_single_digit"># <xliff:g id="LAPNUMBER">%d</xliff:g></string>
+    <string name="lap_number_double_digit"># <xliff:g id="LAPNUMBER">%02d</xliff:g></string>
+    <string name="sw_share_main">Muda wangu ni <xliff:g id="TIME">%s</xliff:g></string>
+    <string name="sw_share_laps">Muda wa mzunguko:</string>
+    <string name="sw_notification_lap_number">Mzunguko wa <xliff:g id="NUMBER">%d</xliff:g></string>
+    <string name="timer_add_timer">Ongeza Kipima wakati</string>
+    <string name="timer_start">Anza</string>
+    <string name="timer_delete">Futa</string>
+    <string name="timer_descriptive_delete">Futa <xliff:g id="NUMBER_STRING">%s</xliff:g></string>
+    <string name="timer_plus_one">Ongeza Dakika 1</string>
+    <string name="timer_add_minute">+ 1:00</string>
+    <string name="timer_plus_1_min">Ongeza dakika 1</string>
+    <string name="timer_stop">Simamisha</string>
+    <string name="timer_stop_all">Komesha vipima muda vyote</string>
+    <string name="timer_reset">Anza upya</string>
+    <string name="timer_cancel">Ghairi</string>
+    <string name="timer_canceled">Kipima muda kimeghairiwa</string>
+    <string name="timer_times_up">Muda umekwisha</string>
+    <string name="timer_multi_times_up">Muda wa vipima muda <xliff:g id="NUM_TIMERS">%d</xliff:g> umekwisha</string>
+    <string name="timer_multi_missed">Vipima muda <xliff:g id="NUMBER">%d</xliff:g> ambavyo hukusikia</string>
+    <string name="timer_notification_label">Kipima wakati</string>
+    <string name="missed_timer_notification_label">Kipima muda ambacho hukusikia</string>
+    <string name="missed_named_timer_notification_label">Kipima muda ambacho hukusikia: <xliff:g id="NAME">%s</xliff:g></string>
+    <string name="timer_pause">Sitisha</string>
+    <string name="timer_reset_all">Anzisha vipima wakati vyote upya</string>
+    <string name="hours_minutes_seconds"><xliff:g id="HOURS">%1$d</xliff:g>:<xliff:g id="MINUTES">%2$02d</xliff:g>:<xliff:g id="SECONDS">%3$02d</xliff:g></string>
+    <string name="minutes_seconds"><xliff:g id="MINUTES">%1$d</xliff:g>:<xliff:g id="SECONDS">%2$02d</xliff:g></string>
+    <string-array name="sw_share_strings" translatable="true">
+        <item>Una kasi ya ajabu.</item>
+        <item>Furahia matunda ya kazi yako.</item>
+        <item>Androids zinajulikana kwa kasi, lakini si kasi kama yako!</item>
+        <item>Pumua.</item>
+        <item>Nyakati za L33t.</item>
+        <item>Kasi hiyo ya kupendeza.</item>
+        <item>Hebu tufanye mabadiliko ya muda tena.</item>
+        <item>Ruka tu kushoto.</item>
+        <item>Una safu ya rangi ya kasi.</item>
+        <item>Kasi ya picha.</item>
+    </string-array>
+    <string name="home_label">Mwanzo</string>
+    <string name="cities_activity_title">Miji</string>
+    <string name="clock_settings">Saa</string>
+    <string name="clock_style">Mtindo</string>
+    <string name="display_clock_seconds_pref">Onyesha sekunde kwenye saa</string>
+    <string name="open_date_settings">Badilisha tarehe na saa</string>
+    <string-array name="clock_style_entries">
+        <item>Analogi</item>
+        <item>Dijito</item>
+    </string-array>
+    <string name="automatic_home_clock">Saa otomatiki ya nyumbani</string>
+    <string name="automatic_home_clock_summary">Unaposafiri katika eneo ambalo majira ya saa ni tofauti, ongeza saa ya nyumbani</string>
+    <string name="home_time_zone">Majira ya nyumbani</string>
+    <string name="home_time_zone_title">Majira ya nyumbani</string>
+    <string name="city_checked"><xliff:g id="CITY_NAME">%s</xliff:g> imeteuliwa</string>
+    <string name="city_unchecked"><xliff:g id="CITY_NAME">%s</xliff:g> imeondolewa uteuzi</string>
+    <string-array name="timezone_labels" tools:ignore="Typos">
+        <item>"Visiwa vya Marshall"</item>
+        <item>"Kisiwa cha Midway"</item>
+        <item>"Hawaii"</item>
+        <item>"Alaska"</item>
+        <item>"Saa za Pasifiki"</item>
+        <item>"Tijuana"</item>
+        <item>"Arizona"</item>
+        <item>"Chihuahua"</item>
+        <item>"Saa za Mountain"</item>
+        <item>"Amerika ya Kati"</item>
+        <item>"Saa za Kati"</item>
+        <item>"Jji la Mexico"</item>
+        <item>"Saskatchewan"</item>
+        <item>"Bogota"</item>
+        <item>"Saa za Mashariki"</item>
+        <item>"Venezuela"</item>
+        <item>"Saa za Atlantiki (Barbados)"</item>
+        <item>"Saa za Atlantiki (Kanada)"</item>
+        <item>"Manaus"</item>
+        <item>"Santiago"</item>
+        <item>"Newfoundland"</item>
+        <item>"Brasilia"</item>
+        <item>"Buenos Aires"</item>
+        <item>"Grinlandi"</item>
+        <item>"Montevideo"</item>
+        <item>"Atlantiki ya Kati"</item>
+        <item>"Azores"</item>
+        <item>"Visiwa vya Kepuvade"</item>
+        <item>"Kasablanka"</item>
+        <item>"London, Dublin"</item>
+        <item>"Amsterdam, Berlin"</item>
+        <item>"Belgrade"</item>
+        <item>"Brussels"</item>
+        <item>"Sarajevo"</item>
+        <item>"Windhoek"</item>
+        <item>"Saa za Afrika Magharibi"</item>
+        <item>"Amman, Jordan"</item>
+        <item>"Athens, Istanbul"</item>
+        <item>"Beirut, Lebanon"</item>
+        <item>"Kairo"</item>
+        <item>"Helsinki"</item>
+        <item>"Jerusalem"</item>
+        <item>"Minsk"</item>
+        <item>"Harare"</item>
+        <item>"Baghdad"</item>
+        <item>"Moscow"</item>
+        <item>"Kuwait"</item>
+        <item>"Nairobi"</item>
+        <item>"Tehran"</item>
+        <item>"Baku"</item>
+        <item>"Tbilisi"</item>
+        <item>"Yerevan"</item>
+        <item>"Dubai"</item>
+        <item>"Kabul"</item>
+        <item>"Islamabad, Karachi"</item>
+        <item>"Ural'sk"</item>
+        <item>"Yekaterinburg"</item>
+        <item>"Kolkata"</item>
+        <item>"Srilanka"</item>
+        <item>"Kathmandu"</item>
+        <item>"Astana"</item>
+        <item>"Yangon"</item>
+        <item>"Krasnoyarsk"</item>
+        <item>"Bangkok"</item>
+        <item>"Beijing"</item>
+        <item>"Hong Kong"</item>
+        <item>"Irkutsk"</item>
+        <item>"Kuala Lumpur"</item>
+        <item>"Perth"</item>
+        <item>"Taipei"</item>
+        <item>"Seoul"</item>
+        <item>"Tokyo, Osaka"</item>
+        <item>"Yakutsk"</item>
+        <item>"Adelaide"</item>
+        <item>"Darwin"</item>
+        <item>"Brisbane"</item>
+        <item>"Hobart"</item>
+        <item>"Sydney, Canberra"</item>
+        <item>"Vladivostok"</item>
+        <item>"Guam"</item>
+        <item>"Magadan"</item>
+        <item>"Auckland"</item>
+        <item>"Fiji"</item>
+        <item>"Tonga"</item>
+        <item>"Jakarta"</item>
+    </string-array>
+    <string name="shortcut_new_alarm_short">Kengele mpya</string>
+    <string name="shortcut_new_alarm_long">Weka kengele mpya</string>
+    <string name="shortcut_new_timer_short">Kipima wakati kipya</string>
+    <string name="shortcut_new_timer_long">Weka kipima wakati kipya</string>
+    <string name="shortcut_start_stopwatch_short">Anzisha</string>
+    <string name="shortcut_start_stopwatch_long">Anzisha kipima muda</string>
+    <string name="shortcut_pause_stopwatch_short">Sitisha</string>
+    <string name="shortcut_pause_stopwatch_long">Sitisha kipima muda</string>
+    <string name="shortcut_start_screensaver_short">Taswira ya skrini</string>
+    <string name="shortcut_start_screensaver_long">Anzisha taswira ya skrini</string>
+    <string name="alarm_settings">Kengele</string>
+    <string name="timer_service_desc">Huchakata vitendo kutoka arifa za kipima muda.</string>
+    <string name="stopwatch_service_desc">Huchakata vitendo kutoka arifa za saa ya kupima muda.</string>
+    <string name="swn_paused">Imesitishwa</string>
+    <string name="description_direction_right">Telezesha kidole kulia ili uondoe</string>
+    <string name="description_direction_left">Telezesha kidole kushoto ili uahirishe</string>
+    <string name="description_direction_both">Telezesha kidole kushoto ili uhairishe au kulia ili uondoe</string>
+    <string name="timer_settings">Vipima muda</string>
+    <string name="timer_vibrate_title">Mtetemo wa kipima muda</string>
+    <string name="timer_paused">Kipima wakati kimesitishwa</string>
+    <string name="timers_stopped">Vipima wakati <xliff:g id="NUMBER">%d</xliff:g> vimesitishwa</string>
+    <string name="timers_in_use">Vipima wakati <xliff:g id="NUMBER">%d</xliff:g></string>
+    <string name="screensaver_settings">Mipangilio ya taswira ya skrini</string>
+    <string name="night_mode_title">Modi ya usiku</string>
+    <string name="night_mode_summary">Katika vyumba vyenye giza, skrini iwe na mwangaza hafifu.</string>
+    <string name="expand_alarm">Panua kengele</string>
+    <string name="collapse_alarm">Kunja kengele</string>
+    <string name="alarm_undo">tendua</string>
+    <string name="alarm_deleted">Kengele imefutwa</string>
+    <string name="world_day_of_week_label">/ <xliff:g id="LABEL">%s</xliff:g></string>
+    <string name="world_time_ahead">Mbele kwa <xliff:g id="TIME">%1$s</xliff:g></string>
+    <string name="world_time_behind">Nyuma kwa <xliff:g id="TIME">%1$s</xliff:g></string>
+    <string name="world_hours_minutes_ahead">Mbele kwa <xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="MINUTES">%2$s</xliff:g></string>
+    <string name="world_hours_minutes_behind">Nyuma kwa <xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="MINUTES">%2$s</xliff:g></string>
+    <string name="world_hours_tomorrow">Kesho, <xliff:g id="TIME">%1$s</xliff:g></string>
+    <string name="world_hours_yesterday">Jana, <xliff:g id="TIME">%1$s</xliff:g></string>
+    <string name="next_alarm_description">Kengele inayofuata: <xliff:g id="ALARM_TIME">%s</xliff:g></string>
+    <string name="no_alarms">Hakuna Kengele Zilizowekwa</string>
+    <string name="invalid_time">Wakati usio sahihi <xliff:g id="INVALID_HOUR">%1$d</xliff:g>:<xliff:g id="INVALID_MINUTES">%2$d</xliff:g> <xliff:g id="INVALID_AMPM">%3$s</xliff:g></string>
+    <string name="no_alarm_at">Hakuna kengele ya saa <xliff:g id="ALARM_TIME_HOUR">%1$d</xliff:g>:<xliff:g id="ALARM_TIME_MINUTES">%2$d</xliff:g></string>
+    <string name="no_scheduled_alarms">Hakuna kengele zilizoratibiwa</string>
+    <string name="no_label_specified">Hakuna lebo iliyobainishwa</string>
+    <string name="no_alarms_with_label">Hakuna kengele zilizo na lebo hii</string>
+    <string name="no_alarm_scheduled_for_this_time">Hakuna kengele iliyoratibiwa wakati huu</string>
+    <string name="alarm_is_dismissed">Kengele ya <xliff:g id="ALARM_TIME">%s</xliff:g> imeondolewa</string>
+    <string name="alarm_is_set">Kengele imewashwa na italia <xliff:g id="ALARM_TIME">%s</xliff:g></string>
+    <string name="timer_created">Kipimaji muda kimewekwa</string>
+    <plurals name="expired_timers_dismissed">
+        <item quantity="one">Umeondoa kipima muda</item>
+        <item quantity="other">Umeondoa vipima muda <xliff:g id="NUMBER">%d</xliff:g></item>
+    </plurals>
+    <string name="timer_deleted">Kipima muda kimefutwa</string>
+    <string name="invalid_timer_length">Urefu usio sahihi wa kipimaji muda</string>
+    <string name="invalid_timer">Umechagua kipima muda kisicho sahihi</string>
+    <string name="no_expired_timers">Hakuna vipima muda vilivyokwisha</string>
+    <string name="alarm_cant_be_dismissed_still_more_than_24_hours_away">Kengele ya saa <xliff:g id="ALARM_TIME">%s</xliff:g> bado haiwezi kuondolewa, ina zaidi ya saa 24 kabla muda wake ufike</string>
+    <string name="dismiss_alarm">Ondoa kengele</string>
+    <string name="pick_alarm_to_dismiss">Chagua kengele utakayoondoa</string>
+    <string name="no_firing_alarms">Hakuna kengele zinazolia</string>
+    <string name="alarm_is_snoozed">Kengele ya <xliff:g id="ALARM_TIME">%s</xliff:g> imeahirishwa kwa dakika 10</string>
+</resources>

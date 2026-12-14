@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2016 The Android Open Source Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+  -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_label">Hodiny</string>
+    <string name="label">Popisek</string>
+    <string name="default_label">Budík</string>
+    <string name="alarm_vibrate">Vibrace</string>
+    <string name="delete">Smazat</string>
+    <string name="default_alarm_ringtone_title">Výchozí zvuk budíku</string>
+    <string name="alarm_sound">Zvuk budíku</string>
+    <string name="timer_sound">Zvuk časovače</string>
+    <string name="add_new_sound">Přidat nový</string>
+    <string name="remove_sound">Odstranit</string>
+    <string name="confirm_remove_custom_ringtone">Budíky a časovače, které používají tento zvuk, budou místo něj přehrávat výchozí zvuk.</string>
+    <string name="your_sounds">Vybrané zvuky</string>
+    <string name="device_sounds">Zvuky zařízení</string>
+    <string name="custom_ringtone_lost_permissions">Zvukový obsah nelze otevřít.</string>
+    <string name="default_timer_ringtone_title">Časovač vypršel</string>
+    <string name="alarm_tomorrow">Zítra</string>
+    <string name="alarm_today">Dnes</string>
+    <string name="alarm_alert_dismiss_text">Zavřít</string>
+    <string name="alarm_missed_title">Zmeškaný budík</string>
+    <string name="alarm_missed_text"><xliff:g id="ALARM_TIME">%1$s</xliff:g> – <xliff:g id="ALARM_LABEL">%2$s</xliff:g></string>
+    <string name="alarm_alert_snoozed_text">Odloženo</string>
+    <plurals name="alarm_alert_snooze_duration">
+        <item quantity="one">1 min</item>
+        <item quantity="few"><xliff:g id="NUMBER">%d</xliff:g> min</item>
+        <item quantity="many"><xliff:g id="NUMBER">%d</xliff:g> min</item>
+        <item quantity="other"><xliff:g id="NUMBER">%d</xliff:g> min</item>
+    </plurals>
+    <string name="alarm_alert_off_text">Budík je vypnut</string>
+    <string name="alarm_alert_snooze_text">Odložit</string>
+    <plurals name="alarm_alert_snooze_set">
+        <item quantity="one">Odloženo o 1 minutu.</item>
+        <item quantity="few">Odloženo o <xliff:g id="MINUTES">%d</xliff:g> minuty.</item>
+        <item quantity="many">Odloženo o <xliff:g id="MINUTES">%d</xliff:g> minuty.</item>
+        <item quantity="other">Odloženo o <xliff:g id="MINUTES">%d</xliff:g> minut.</item>
+    </plurals>
+    <string name="alarm_alert_snooze_until">Odloženo do <xliff:g id="TIME">%s</xliff:g></string>
+    <string name="alarm_alert_predismiss_title">Nadcházející budík</string>
+    <string name="missed_alarm_has_been_deleted">Zmeškaný budík byl smazán</string>
+    <string name="timer_notifications_less_min">Zbývající čas: méně než minuta</string>
+    <string name="timer_notifications_hours"><xliff:g id="REMAINING"> %3$s</xliff:g>: <xliff:g id="HOURS">%1$s</xliff:g></string>
+    <string name="timer_notifications_minutes"><xliff:g id="REMAINING"> %3$s</xliff:g>: <xliff:g id="MINUTES">%2$s</xliff:g></string>
+    <string name="timer_notifications_hours_minutes">Zbývající čas: <xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="MINUTES"> %2$s</xliff:g></string>
+    <string name="timer_notifications_seconds"><xliff:g id="REMAINING"> %3$s</xliff:g> <xliff:g id="SECONDS">%4$s</xliff:g></string>
+    <string name="timer_notifications_minutes_seconds"><xliff:g id="REMAINING"> %3$s</xliff:g> <xliff:g id="MINUTES">%2$s</xliff:g> <xliff:g id="SECONDS"> %4$s</xliff:g></string>
+    <string name="timer_notifications_hours_seconds"><xliff:g id="REMAINING"> %3$s</xliff:g> <xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="SECONDS"> %4$s</xliff:g></string>
+    <string name="timer_notifications_hours_minutes_seconds"><xliff:g id="REMAINING"> %3$s</xliff:g> <xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="MINUTES"> %2$s</xliff:g> <xliff:g id="SECONDS"> %4$s</xliff:g></string>
+    <string name="timer_accessibility_one_minute_added">K časovači byla přidána jedna minuta, <xliff:g id="TIME">%1$s</xliff:g></string>
+    <string name="timer_remaining_single">Zbývající čas</string>
+    <string name="timer_remaining_multiple">Zbývající čas</string>
+    <string-array name="alarm_set">
+        <item>Budík se spustí za méně než 1 minutu.</item>
+        <item>Budík se spustí za <xliff:g id="DAYS">%1$s</xliff:g>.</item>
+        <item>Budík se spustí za: <xliff:g id="HOURS">%2$s</xliff:g>.</item>
+        <item>Budík se spustí za: <xliff:g id="DAYS">%1$s</xliff:g> a <xliff:g id="HOURS">%2$s</xliff:g></item>
+        <item>Budík se spustí za: <xliff:g id="MINUTES">%3$s</xliff:g>.</item>
+        <item>Budík se spustí za: <xliff:g id="DAYS">%1$s</xliff:g> a <xliff:g id="MINUTES">%3$s</xliff:g>.</item>
+        <item>Budík se spustí za: <xliff:g id="HOURS">%2$s</xliff:g> a <xliff:g id="MINUTES">%3$s</xliff:g>.</item>
+        <item>Budík se spustí za: <xliff:g id="DAYS">%1$s</xliff:g>, <xliff:g id="HOURS">%2$s</xliff:g> a <xliff:g id="MINUTES">%3$s</xliff:g>.</item>
+    </string-array>
+    <plurals name="days">
+        <item quantity="one">1 den</item>
+        <item quantity="few"><xliff:g id="NUMBER">%s</xliff:g> dny</item>
+        <item quantity="many"><xliff:g id="NUMBER">%s</xliff:g> dne</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> dnů</item>
+    </plurals>
+    <plurals name="hours">
+        <item quantity="one">1 hodina</item>
+        <item quantity="few"><xliff:g id="NUMBER">%s</xliff:g> hodiny</item>
+        <item quantity="many"><xliff:g id="NUMBER">%s</xliff:g> hodiny</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> hodin</item>
+    </plurals>
+    <plurals name="hours_short">
+        <item quantity="one">1 h</item>
+        <item quantity="few"><xliff:g id="NUMBER">%s</xliff:g> h</item>
+        <item quantity="many"><xliff:g id="NUMBER">%s</xliff:g> h</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> h</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="one">1 minuta</item>
+        <item quantity="few"><xliff:g id="NUMBER">%s</xliff:g> minuty</item>
+        <item quantity="many"><xliff:g id="NUMBER">%s</xliff:g> minuty</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> minut</item>
+    </plurals>
+    <plurals name="minutes_short">
+        <item quantity="one">1 min</item>
+        <item quantity="few"><xliff:g id="NUMBER">%s</xliff:g> min</item>
+        <item quantity="many"><xliff:g id="NUMBER">%s</xliff:g> min</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> min</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="one">1 sekunda</item>
+        <item quantity="few"><xliff:g id="NUMBER">%s</xliff:g> sekundy</item>
+        <item quantity="many"><xliff:g id="NUMBER">%s</xliff:g> sekundy</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> sekund</item>
+    </plurals>
+    <string name="every_day">Každý den</string>
+    <string name="day_concat">", "</string>
+    <string name="loading_widget">Načítání…</string>
+    <string name="analog_gadget">Analogové hodiny</string>
+    <string name="digital_gadget">Digitální hodiny</string>
+    <string name="settings">Nastavení</string>
+    <string name="snooze_duration_title">Délka odložení zvonění</string>
+    <string name="crescendo_duration_title">Postupně zvyšovat hlasitost</string>
+    <string name="auto_silence_title">Ztišit po</string>
+    <plurals name="auto_silence_summary">
+        <item quantity="one">1 minutě</item>
+        <item quantity="few"><xliff:g id="FORMATTED_NUMBER">%s</xliff:g> minutách</item>
+        <item quantity="many"><xliff:g id="FORMATTED_NUMBER">%s</xliff:g> minutách</item>
+        <item quantity="other"><xliff:g id="FORMATTED_NUMBER">%s</xliff:g> minutách</item>
+    </plurals>
+    <string name="auto_silence_never">Nikdy</string>
+    <string-array name="auto_silence_entries">
+        <item>1 minutě</item>
+        <item>5 minutách</item>
+        <item>10 minutách</item>
+        <item>15 minutách</item>
+        <item>20 minutách</item>
+        <item>25 minutách</item>
+        <item>Nikdy</item>
+    </string-array>
+    <string-array name="crescendo_entries">
+        <item>Vypnuto</item>
+        <item>5 sekund</item>
+        <item>10 sekund</item>
+        <item>15 sekund</item>
+        <item>20 sekund</item>
+        <item>25 sekund</item>
+        <item>30 sekund</item>
+        <item>35 sekund</item>
+        <item>40 sekund</item>
+        <item>45 sekund</item>
+        <item>50 sekund</item>
+        <item>55 sekund</item>
+        <item>60 sekund</item>
+    </string-array>
+    <string-array name="snooze_duration_entries">
+        <item>1 minuta</item>
+        <item>2 minuty</item>
+        <item>3 minuty</item>
+        <item>4 minuty</item>
+        <item>5 min</item>
+        <item>6 minut</item>
+        <item>7 minut</item>
+        <item>8 minut</item>
+        <item>9 minut</item>
+        <item>10 minut</item>
+        <item>11 minut</item>
+        <item>12 minut</item>
+        <item>13 minut</item>
+        <item>14 minut</item>
+        <item>15 minut</item>
+        <item>16 minut</item>
+        <item>17 minut</item>
+        <item>18 minut</item>
+        <item>19 minut</item>
+        <item>20 minut</item>
+        <item>21 minut</item>
+        <item>22 minut</item>
+        <item>23 minut</item>
+        <item>24 minut</item>
+        <item>25 minut</item>
+        <item>26 minut</item>
+        <item>27 minut</item>
+        <item>28 minut</item>
+        <item>29 minut</item>
+        <item>30 minut</item>
+    </string-array>
+    <string name="week_start_title">Počáteční den týdne</string>
+    <string-array name="week_start_entries">
+        <item>sobota</item>
+        <item>neděle</item>
+        <item>pondělí</item>
+    </string-array>
+    <string name="alarm_volume_title">Hlasitost budíku</string>
+    <string name="silent_ringtone_title">Tiché</string>
+    <string name="unknown_ringtone_title">Neznámé</string>
+    <string name="alarm_volume_muted">Hlasitost budíku ztlumena</string>
+    <string name="unmute_alarm_volume">Zapnout zvuk</string>
+    <string name="silent_default_alarm_ringtone">Výchozí tón budíku je tichý</string>
+    <string name="change_setting_action">Změnit</string>
+    <string name="app_notifications_blocked">Oznámení z hodinek jsou blokována</string>
+    <string name="alarms_blocked_by_dnd">Zařízení je nastaveno na úplné ticho</string>
+    <string name="volume_button_setting_title">Tlačítka hlasitosti</string>
+    <string-array name="volume_button_setting_entries">
+        <item>Odložit zvonění</item>
+        <item>Zavřít</item>
+        <item>Ovládání hlasitosti</item>
+    </string-array>
+    <string name="label_description">Štítek</string>
+    <string name="ringtone_description">Vyzváněcí tón</string>
+    <string name="menu_alarm">Budík</string>
+    <string name="menu_timer">Časovač</string>
+    <string name="menu_clock">Hodiny</string>
+    <string name="menu_stopwatch">Stopky</string>
+    <string name="button_alarms">Přidat budík</string>
+    <string name="button_cities">Města</string>
+    <string name="menu_item_settings">Nastavení</string>
+    <string name="menu_item_sort_by_gmt_offset">Seřadit podle času</string>
+    <string name="menu_item_sort_by_name">Seřadit podle názvu</string>
+    <string name="selected_cities_label">Vybraná města</string>
+    <string name="sw_resume_button">Obnovit</string>
+    <string name="sw_reset_button">Resetovat</string>
+    <string name="sw_start_button">Spustit</string>
+    <string name="sw_pause_button">Pozastavit</string>
+    <string name="sw_lap_button">Úsek</string>
+    <string name="sw_share_button">Sdílet</string>
+    <string name="hours_label">h</string>
+    <string name="minutes_label">m</string>
+    <string name="seconds_label">s</string>
+    <string name="timer_setup_description"><xliff:g id="HOURS">%1$s</xliff:g>, <xliff:g id="MINUTES">%2$s</xliff:g>, <xliff:g id="SECONDS">%3$s</xliff:g></string>
+    <string name="lap_number_single_digit">č. <xliff:g id="LAPNUMBER">%d</xliff:g></string>
+    <string name="lap_number_double_digit">č. <xliff:g id="LAPNUMBER">%02d</xliff:g></string>
+    <string name="sw_share_main">Můj čas je <xliff:g id="TIME">%s</xliff:g>.</string>
+    <string name="sw_share_laps">Časy etap:</string>
+    <string name="sw_notification_lap_number"><xliff:g id="NUMBER">%d</xliff:g>. úsek</string>
+    <string name="timer_add_timer">Přidat časovač</string>
+    <string name="timer_start">Spustit</string>
+    <string name="timer_delete">Smazat</string>
+    <string name="timer_descriptive_delete">Smazat <xliff:g id="NUMBER_STRING">%s</xliff:g></string>
+    <string name="timer_plus_one">Přidat 1 minutu</string>
+    <string name="timer_add_minute">+ 1:00</string>
+    <string name="timer_plus_1_min">Přidat 1 min</string>
+    <string name="timer_stop">Zastavit</string>
+    <string name="timer_stop_all">Zastavit všechny časovače</string>
+    <string name="timer_reset">Resetovat</string>
+    <string name="timer_cancel">Zrušit</string>
+    <string name="timer_canceled">Časovač zrušen</string>
+    <string name="timer_times_up">Čas vypršel</string>
+    <string name="timer_multi_times_up">Vypršené časovače: <xliff:g id="NUM_TIMERS">%d</xliff:g></string>
+    <string name="timer_multi_missed">Zmeškané časovače: <xliff:g id="NUMBER">%d</xliff:g></string>
+    <string name="timer_notification_label">Časovač</string>
+    <string name="missed_timer_notification_label">Zmeškaný časovač</string>
+    <string name="missed_named_timer_notification_label">Zmeškaný časovač: <xliff:g id="NAME">%s</xliff:g></string>
+    <string name="timer_pause">Pozastavit</string>
+    <string name="timer_reset_all">Reset časovačů</string>
+    <string name="hours_minutes_seconds"><xliff:g id="HOURS">%1$d</xliff:g>:<xliff:g id="MINUTES">%2$02d</xliff:g>:<xliff:g id="SECONDS">%3$02d</xliff:g></string>
+    <string name="minutes_seconds"><xliff:g id="MINUTES">%1$d</xliff:g>:<xliff:g id="SECONDS">%2$02d</xliff:g></string>
+    <string-array name="sw_share_strings" translatable="true">
+        <item>Jste rychlí jako ďas.</item>
+        <item>Vychutnejte si plody své práce.</item>
+        <item>Androidy jsou rychlé, ale ne tak rychlé jako vy.</item>
+        <item>Uf.</item>
+        <item>Časy tajných kódů.</item>
+        <item>Taková úžasná rychlost.</item>
+        <item>Pojďme si zase hrát s časem.</item>
+        <item>Jen skok doleva.</item>
+        <item>Máte proč pospíchat.</item>
+        <item>Fotonická rychlost.</item>
+    </string-array>
+    <string name="home_label">Doma</string>
+    <string name="cities_activity_title">Města</string>
+    <string name="clock_settings">Hodiny</string>
+    <string name="clock_style">Styl</string>
+    <string name="display_clock_seconds_pref">Zobrazit čas se sekundami</string>
+    <string name="open_date_settings">Změnit datum a čas</string>
+    <string-array name="clock_style_entries">
+        <item>Analogové</item>
+        <item>Digitální</item>
+    </string-array>
+    <string name="automatic_home_clock">Domácí hodiny automaticky</string>
+    <string name="automatic_home_clock_summary">Při cestování do jiného časového pásma přidat hodiny s domácím časem.</string>
+    <string name="home_time_zone">Domácí časové pásmo</string>
+    <string name="home_time_zone_title">Domácí časové pásmo</string>
+    <string name="city_checked">Město <xliff:g id="CITY_NAME">%s</xliff:g> je zaškrtnuto</string>
+    <string name="city_unchecked">Město <xliff:g id="CITY_NAME">%s</xliff:g> není zaškrtnuto</string>
+    <string-array name="timezone_labels" tools:ignore="Typos">
+        <item>"Marshallovy ostrovy"</item>
+        <item>"Midwayské ostrovy"</item>
+        <item>"Havaj"</item>
+        <item>"Aljaška"</item>
+        <item>"Severoamerický pacifický čas"</item>
+        <item>"Tijuana"</item>
+        <item>"Arizona"</item>
+        <item>"Chihuahua"</item>
+        <item>"Horský čas"</item>
+        <item>"Střední Amerika"</item>
+        <item>"Centrální čas"</item>
+        <item>"Ciudad de México"</item>
+        <item>"Saskatchewan"</item>
+        <item>"Bogotá"</item>
+        <item>"Východní čas"</item>
+        <item>"Venezuela"</item>
+        <item>"Atlantický čas (Barbados)"</item>
+        <item>"Atlantický čas (Kanada)"</item>
+        <item>"Manaus"</item>
+        <item>"Santiago"</item>
+        <item>"Newfoundland"</item>
+        <item>"Brasília"</item>
+        <item>"Buenos Aires"</item>
+        <item>"Grónsko"</item>
+        <item>"Montevideo"</item>
+        <item>"Středoatlantická oblast"</item>
+        <item>"Azory"</item>
+        <item>"Kapverdské ostrovy"</item>
+        <item>"Casablanca"</item>
+        <item>"Londýn, Dublin"</item>
+        <item>"Amsterdam, Berlín"</item>
+        <item>"Bělehrad"</item>
+        <item>"Brusel"</item>
+        <item>"Sarajevo"</item>
+        <item>"Windhoek"</item>
+        <item>"Západoafrický čas"</item>
+        <item>"Ammán, Jordánsko"</item>
+        <item>"Athény, Istanbul"</item>
+        <item>"Bejrút, Libanon"</item>
+        <item>"Káhira"</item>
+        <item>"Helsinki"</item>
+        <item>"Jeruzalém"</item>
+        <item>"Minsk"</item>
+        <item>"Harare"</item>
+        <item>"Bagdád"</item>
+        <item>"Moskva"</item>
+        <item>"Kuvajt"</item>
+        <item>"Nairobi"</item>
+        <item>"Teherán"</item>
+        <item>"Baku"</item>
+        <item>"Tbilisi"</item>
+        <item>"Jerevan"</item>
+        <item>"Dubaj"</item>
+        <item>"Kábul"</item>
+        <item>"Islámábád, Karáčí"</item>
+        <item>"Uralsk"</item>
+        <item>"Jekatěrinburg"</item>
+        <item>"Kalkata"</item>
+        <item>"Srí Lanka"</item>
+        <item>"Káthmándú"</item>
+        <item>"Astana"</item>
+        <item>"Rangún"</item>
+        <item>"Krasnojarsk"</item>
+        <item>"Bangkok"</item>
+        <item>"Peking"</item>
+        <item>"Hongkong"</item>
+        <item>"Irkutsk"</item>
+        <item>"Kuala Lumpur"</item>
+        <item>"Perth"</item>
+        <item>"Taipei"</item>
+        <item>"Soul"</item>
+        <item>"Tokio, Ósaka"</item>
+        <item>"Jakutsk"</item>
+        <item>"Adelaide"</item>
+        <item>"Darwin"</item>
+        <item>"Brisbane"</item>
+        <item>"Hobart"</item>
+        <item>"Sydney, Canberra"</item>
+        <item>"Vladivostok"</item>
+        <item>"Guam"</item>
+        <item>"Magadan"</item>
+        <item>"Auckland"</item>
+        <item>"Fidži"</item>
+        <item>"Tonga"</item>
+        <item>"Jakarta"</item>
+    </string-array>
+    <string name="shortcut_new_alarm_short">Nový budík</string>
+    <string name="shortcut_new_alarm_long">Vytvořit nový budík</string>
+    <string name="shortcut_new_timer_short">Nový časovač</string>
+    <string name="shortcut_new_timer_long">Vytvořit nový časovač</string>
+    <string name="shortcut_start_stopwatch_short">Spustit</string>
+    <string name="shortcut_start_stopwatch_long">Spustit stopky</string>
+    <string name="shortcut_pause_stopwatch_short">Pozastavit</string>
+    <string name="shortcut_pause_stopwatch_long">Pozastavit stopky</string>
+    <string name="shortcut_start_screensaver_short">Spořič obrazovky</string>
+    <string name="shortcut_start_screensaver_long">Spustit spořič obrazovky</string>
+    <string name="alarm_settings">Budíky</string>
+    <string name="timer_service_desc">Zpracovává akce z oznámení časovače.</string>
+    <string name="stopwatch_service_desc">Zpracovává akce z oznámení stopek.</string>
+    <string name="swn_paused">Pozastaveno</string>
+    <string name="description_direction_right">Přejetím prstem vpravo budík zrušíte.</string>
+    <string name="description_direction_left">Přejetím prsem vlevo budík odložíte.</string>
+    <string name="description_direction_both">Přejetím vlevo budík odložíte, přejetím vpravo jej zrušíte</string>
+    <string name="timer_settings">Časovače</string>
+    <string name="timer_vibrate_title">Vibrace časovače</string>
+    <string name="timer_paused">Časovač pozastaven</string>
+    <string name="timers_stopped">Pozastavené časovače: <xliff:g id="NUMBER">%d</xliff:g></string>
+    <string name="timers_in_use">Časovače (<xliff:g id="NUMBER">%d</xliff:g>)</string>
+    <string name="screensaver_settings">Nastavení spořiče obrazovky</string>
+    <string name="night_mode_title">Noční režim</string>
+    <string name="night_mode_summary">Velmi ztlumený jas displeje (pro tmavé místnosti)</string>
+    <string name="expand_alarm">Rozbalit budík</string>
+    <string name="collapse_alarm">Sbalit budík</string>
+    <string name="alarm_undo">vrátit zpět</string>
+    <string name="alarm_deleted">Budík byl smazán</string>
+    <string name="world_day_of_week_label">/ <xliff:g id="LABEL">%s</xliff:g></string>
+    <string name="world_time_ahead"><xliff:g id="TIME">%1$s</xliff:g> napřed</string>
+    <string name="world_time_behind"><xliff:g id="TIME">%1$s</xliff:g> pozadu</string>
+    <string name="world_hours_minutes_ahead"><xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="MINUTES">%2$s</xliff:g> napřed</string>
+    <string name="world_hours_minutes_behind"><xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="MINUTES">%2$s</xliff:g> pozadu</string>
+    <string name="world_hours_tomorrow">Zítra, <xliff:g id="TIME">%1$s</xliff:g></string>
+    <string name="world_hours_yesterday">Včera, <xliff:g id="TIME">%1$s</xliff:g></string>
+    <string name="next_alarm_description">Další budík: <xliff:g id="ALARM_TIME">%s</xliff:g></string>
+    <string name="no_alarms">Žádné budíky</string>
+    <string name="invalid_time">Čas <xliff:g id="INVALID_HOUR">%1$d</xliff:g>:<xliff:g id="INVALID_MINUTES">%2$d</xliff:g> <xliff:g id="INVALID_AMPM">%3$s</xliff:g> je neplatný</string>
+    <string name="no_alarm_at">Na čas <xliff:g id="ALARM_TIME_HOUR">%1$d</xliff:g>:<xliff:g id="ALARM_TIME_MINUTES">%2$d</xliff:g> není nastaven žádný budík.</string>
+    <string name="no_scheduled_alarms">Žádné plánované budíky</string>
+    <string name="no_label_specified">Není zadán žádný štítek</string>
+    <string name="no_alarms_with_label">Tento štítek neobsahují žádné budíky</string>
+    <string name="no_alarm_scheduled_for_this_time">Na tento čas není naplánován žádný budík.</string>
+    <string name="alarm_is_dismissed">Budík v čase <xliff:g id="ALARM_TIME">%s</xliff:g> byl zrušen</string>
+    <string name="alarm_is_set">Budík je nastaven na <xliff:g id="ALARM_TIME">%s</xliff:g></string>
+    <string name="timer_created">Časovač byl vytvořen</string>
+    <plurals name="expired_timers_dismissed">
+        <item quantity="one">Časovač byl ukončen</item>
+        <item quantity="few"><xliff:g id="NUMBER">%d</xliff:g> časovače byly ukončeny</item>
+        <item quantity="many"><xliff:g id="NUMBER">%d</xliff:g> časovače bylo ukončeno</item>
+        <item quantity="other"><xliff:g id="NUMBER">%d</xliff:g> časovačů bylo ukončeno</item>
+    </plurals>
+    <string name="timer_deleted">Časovač byl smazán</string>
+    <string name="invalid_timer_length">Neplatná délka časovače</string>
+    <string name="invalid_timer">Byl vybrán neplatný časovač</string>
+    <string name="no_expired_timers">Žádné uplynulé časovače</string>
+    <string name="alarm_cant_be_dismissed_still_more_than_24_hours_away">Budík v čase <xliff:g id="ALARM_TIME">%s</xliff:g> zatím nelze zrušit, protože do jeho aktivování zbývá více než 24 hodin</string>
+    <string name="dismiss_alarm">Zrušit budík</string>
+    <string name="pick_alarm_to_dismiss">Vyberte, který budík chcete zrušit.</string>
+    <string name="no_firing_alarms">Žádné zvonící budíky</string>
+    <string name="alarm_is_snoozed">Budík v čase <xliff:g id="ALARM_TIME">%s</xliff:g> byl odložen o 10 minut</string>
+</resources>

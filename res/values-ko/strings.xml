@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2016 The Android Open Source Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+  -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_label">시계</string>
+    <string name="label">라벨</string>
+    <string name="default_label">알람</string>
+    <string name="alarm_vibrate">진동</string>
+    <string name="delete">삭제</string>
+    <string name="default_alarm_ringtone_title">기본 알람 소리</string>
+    <string name="alarm_sound">알람 소리</string>
+    <string name="timer_sound">타이머 소리</string>
+    <string name="add_new_sound">새로 추가</string>
+    <string name="remove_sound">삭제</string>
+    <string name="confirm_remove_custom_ringtone">이 사운드를 사용하는 알람 및 타이머에서 대신 기본 사운드를 사용합니다.</string>
+    <string name="your_sounds">내 벨소리</string>
+    <string name="device_sounds">기기 벨소리</string>
+    <string name="custom_ringtone_lost_permissions">소리 콘텐츠에 액세스할 수 없습니다.</string>
+    <string name="default_timer_ringtone_title">타이머 만료됨</string>
+    <string name="alarm_tomorrow">내일</string>
+    <string name="alarm_today">오늘</string>
+    <string name="alarm_alert_dismiss_text">알람 해제</string>
+    <string name="alarm_missed_title">부재중 알람</string>
+    <string name="alarm_missed_text"><xliff:g id="ALARM_TIME">%1$s</xliff:g> - <xliff:g id="ALARM_LABEL">%2$s</xliff:g></string>
+    <string name="alarm_alert_snoozed_text">일시 중지됨</string>
+    <plurals name="alarm_alert_snooze_duration">
+        <item quantity="other"><xliff:g id="NUMBER">%d</xliff:g>분</item>
+    </plurals>
+    <string name="alarm_alert_off_text">알람 끄기</string>
+    <string name="alarm_alert_snooze_text">다시 울림</string>
+    <plurals name="alarm_alert_snooze_set">
+        <item quantity="other"><xliff:g id="MINUTES">%d</xliff:g>분 동안 알림 일시 중지</item>
+    </plurals>
+    <string name="alarm_alert_snooze_until"><xliff:g id="TIME">%s</xliff:g>에 다시 울림</string>
+    <string name="alarm_alert_predismiss_title">예정된 알람</string>
+    <string name="missed_alarm_has_been_deleted">부재중 알람이 삭제되었습니다.</string>
+    <string name="timer_notifications_less_min">1분 미만 남음</string>
+    <string name="timer_notifications_hours"><xliff:g id="HOURS">%1$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_minutes"><xliff:g id="MINUTES">%2$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_hours_minutes"><xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="MINUTES"> %2$s</xliff:g> 남음</string>
+    <string name="timer_notifications_seconds"><xliff:g id="SECONDS">%4$s</xliff:g> <xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_minutes_seconds"><xliff:g id="MINUTES">%2$s</xliff:g> <xliff:g id="SECONDS"> %4$s</xliff:g> <xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_hours_seconds"><xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="SECONDS"> %4$s</xliff:g> <xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_hours_minutes_seconds"><xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="MINUTES"> %2$s</xliff:g> <xliff:g id="SECONDS"> %4$s</xliff:g> <xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_accessibility_one_minute_added">타이머에 1분 추가됨, <xliff:g id="TIME">%1$s</xliff:g></string>
+    <string name="timer_remaining_single">남음</string>
+    <string name="timer_remaining_multiple">남음</string>
+    <string-array name="alarm_set">
+        <item>알람 시간이 지금으로부터 1분 이내입니다.</item>
+        <item>지금부터 <xliff:g id="DAYS">%1$s</xliff:g> 후로 알람이 설정됩니다.</item>
+        <item>지금부터 <xliff:g id="HOURS">%2$s</xliff:g> 후로 알람이 설정됩니다.</item>
+        <item>지금부터 <xliff:g id="DAYS">%1$s</xliff:g>, <xliff:g id="HOURS">%2$s</xliff:g> 후로 알람이 설정됩니다.</item>
+        <item>지금부터 <xliff:g id="MINUTES">%3$s</xliff:g> 후로 알람이 설정됩니다.</item>
+        <item>지금부터 <xliff:g id="DAYS">%1$s</xliff:g> <xliff:g id="MINUTES">%3$s</xliff:g> 후로 알람이 설정됩니다.</item>
+        <item>지금부터 <xliff:g id="HOURS">%2$s</xliff:g> <xliff:g id="MINUTES">%3$s</xliff:g> 후로 알람이 설정됩니다.</item>
+        <item>지금부터 <xliff:g id="DAYS">%1$s</xliff:g> <xliff:g id="HOURS">%2$s</xliff:g> <xliff:g id="MINUTES">%3$s</xliff:g> 후로 알람이 설정되었습니다.</item>
+    </string-array>
+    <plurals name="days">
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g>일</item>
+    </plurals>
+    <plurals name="hours">
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g>시간</item>
+    </plurals>
+    <plurals name="hours_short">
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g>시간</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g>분</item>
+    </plurals>
+    <plurals name="minutes_short">
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g>분</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g>초</item>
+    </plurals>
+    <string name="every_day">매일</string>
+    <string name="day_concat">", "</string>
+    <string name="loading_widget">로드 중…</string>
+    <string name="analog_gadget">아날로그 시계</string>
+    <string name="digital_gadget">디지털 시계</string>
+    <string name="settings">설정</string>
+    <string name="snooze_duration_title">다시 울림 간격</string>
+    <string name="crescendo_duration_title">볼륨 점점 크게</string>
+    <string name="auto_silence_title">알람 해제 시간</string>
+    <plurals name="auto_silence_summary">
+        <item quantity="other"><xliff:g id="FORMATTED_NUMBER">%s</xliff:g>분</item>
+    </plurals>
+    <string name="auto_silence_never">사용 안함</string>
+    <string-array name="auto_silence_entries">
+        <item>1분</item>
+        <item>5분</item>
+        <item>10분</item>
+        <item>15분</item>
+        <item>20분</item>
+        <item>25분</item>
+        <item>사용 안함</item>
+    </string-array>
+    <string-array name="crescendo_entries">
+        <item>꺼짐</item>
+        <item>5초</item>
+        <item>10초</item>
+        <item>15초</item>
+        <item>20초</item>
+        <item>25초</item>
+        <item>30초</item>
+        <item>35초</item>
+        <item>40초</item>
+        <item>45초</item>
+        <item>50초</item>
+        <item>55초</item>
+        <item>60초</item>
+    </string-array>
+    <string-array name="snooze_duration_entries">
+        <item>1분</item>
+        <item>2분</item>
+        <item>3분</item>
+        <item>4분</item>
+        <item>5분</item>
+        <item>6분</item>
+        <item>7분</item>
+        <item>8분</item>
+        <item>9분</item>
+        <item>10분</item>
+        <item>11분</item>
+        <item>12분</item>
+        <item>13분</item>
+        <item>14분</item>
+        <item>15분</item>
+        <item>16분</item>
+        <item>17분</item>
+        <item>18분</item>
+        <item>19분</item>
+        <item>20분</item>
+        <item>21분</item>
+        <item>22분</item>
+        <item>23분</item>
+        <item>24분</item>
+        <item>25분</item>
+        <item>26분</item>
+        <item>27분</item>
+        <item>28분</item>
+        <item>29분</item>
+        <item>30분</item>
+    </string-array>
+    <string name="week_start_title">1주일 시작일:</string>
+    <string-array name="week_start_entries">
+        <item>토요일</item>
+        <item>일요일</item>
+        <item>월요일</item>
+    </string-array>
+    <string name="alarm_volume_title">알람 볼륨</string>
+    <string name="silent_ringtone_title">무음</string>
+    <string name="unknown_ringtone_title">알 수 없음</string>
+    <string name="alarm_volume_muted">알람 볼륨이 음소거되었습니다.</string>
+    <string name="unmute_alarm_volume">음소거 해제</string>
+    <string name="silent_default_alarm_ringtone">기본 알람 벨소리: 무음</string>
+    <string name="change_setting_action">변경</string>
+    <string name="app_notifications_blocked">시계 알림이 차단되었습니다.</string>
+    <string name="alarms_blocked_by_dnd">기기가 모두 차단으로 설정됨</string>
+    <string name="volume_button_setting_title">볼륨 버튼</string>
+    <string-array name="volume_button_setting_entries">
+        <item>다시 울림</item>
+        <item>알람 해제</item>
+        <item>볼륨 조절</item>
+    </string-array>
+    <string name="label_description">라벨</string>
+    <string name="ringtone_description">벨소리</string>
+    <string name="menu_alarm">알람</string>
+    <string name="menu_timer">타이머</string>
+    <string name="menu_clock">시계</string>
+    <string name="menu_stopwatch">스톱워치</string>
+    <string name="button_alarms">알람 추가</string>
+    <string name="button_cities">도시</string>
+    <string name="menu_item_settings">설정</string>
+    <string name="menu_item_sort_by_gmt_offset">시간순 정렬</string>
+    <string name="menu_item_sort_by_name">이름순 정렬</string>
+    <string name="selected_cities_label">선택된 도시</string>
+    <string name="sw_resume_button">다시 시작</string>
+    <string name="sw_reset_button">초기화</string>
+    <string name="sw_start_button">시작</string>
+    <string name="sw_pause_button">일시중지</string>
+    <string name="sw_lap_button">랩 타임</string>
+    <string name="sw_share_button">공유</string>
+    <string name="hours_label">시</string>
+    <string name="minutes_label">분</string>
+    <string name="seconds_label">초</string>
+    <string name="timer_setup_description"><xliff:g id="HOURS">%1$s</xliff:g>시간 <xliff:g id="MINUTES">%2$s</xliff:g>분 <xliff:g id="SECONDS">%3$s</xliff:g>초</string>
+    <string name="lap_number_single_digit">랩 <xliff:g id="LAPNUMBER">%d</xliff:g></string>
+    <string name="lap_number_double_digit">랩 <xliff:g id="LAPNUMBER">%02d</xliff:g></string>
+    <string name="sw_share_main">내 시간: <xliff:g id="TIME">%s</xliff:g></string>
+    <string name="sw_share_laps">랩 타임:</string>
+    <string name="sw_notification_lap_number">랩 타임 <xliff:g id="NUMBER">%d</xliff:g></string>
+    <string name="timer_add_timer">타이머 추가</string>
+    <string name="timer_start">시작</string>
+    <string name="timer_delete">삭제</string>
+    <string name="timer_descriptive_delete"><xliff:g id="NUMBER_STRING">%s</xliff:g> 삭제</string>
+    <string name="timer_plus_one">1분 추가</string>
+    <string name="timer_add_minute">1분 추가</string>
+    <string name="timer_plus_1_min">1분 추가</string>
+    <string name="timer_stop">중지</string>
+    <string name="timer_stop_all">모든 타이머 정지</string>
+    <string name="timer_reset">초기화</string>
+    <string name="timer_cancel">취소</string>
+    <string name="timer_canceled">타이머 취소됨</string>
+    <string name="timer_times_up">시간이 다 되었습니다.</string>
+    <string name="timer_multi_times_up"><xliff:g id="NUM_TIMERS">%d</xliff:g>개 타이머 만료</string>
+    <string name="timer_multi_missed">확인하지 못한 타이머 <xliff:g id="NUMBER">%d</xliff:g>개</string>
+    <string name="timer_notification_label">타이머</string>
+    <string name="missed_timer_notification_label">확인하지 못한 타이머</string>
+    <string name="missed_named_timer_notification_label">부재중 타이머: <xliff:g id="NAME">%s</xliff:g></string>
+    <string name="timer_pause">일시중지</string>
+    <string name="timer_reset_all">모든 타이머 재설정</string>
+    <string name="hours_minutes_seconds"><xliff:g id="HOURS">%1$d</xliff:g>:<xliff:g id="MINUTES">%2$02d</xliff:g>:<xliff:g id="SECONDS">%3$02d</xliff:g></string>
+    <string name="minutes_seconds"><xliff:g id="MINUTES">%1$d</xliff:g>:<xliff:g id="SECONDS">%2$02d</xliff:g></string>
+    <string-array name="sw_share_strings" translatable="true">
+        <item>속도광이시군요.</item>
+        <item>결과를 확인하세요.</item>
+        <item>Android의 속도도 아주 빠르지만 당신이 더 빠르군요.</item>
+        <item>휴...</item>
+        <item>엄청나게 많군요.</item>
+        <item>엄청난 속도군요.</item>
+        <item>다시 타임 와프를 하세요.</item>
+        <item>왼쪽으로 점프하세요.</item>
+        <item>서두르세요.</item>
+        <item>엄청난 속도입니다.</item>
+    </string-array>
+    <string name="home_label">기본</string>
+    <string name="cities_activity_title">도시</string>
+    <string name="clock_settings">시계</string>
+    <string name="clock_style">종류</string>
+    <string name="display_clock_seconds_pref">초 단위로 시간 표시</string>
+    <string name="open_date_settings">날짜 및 시간 변경</string>
+    <string-array name="clock_style_entries">
+        <item>아날로그</item>
+        <item>디지털</item>
+    </string-array>
+    <string name="automatic_home_clock">자동 기본 시간대 시계</string>
+    <string name="automatic_home_clock_summary">시차가 있는 지역을 여행할 때 기본 시간대 시계 추가</string>
+    <string name="home_time_zone">기본 시간대</string>
+    <string name="home_time_zone_title">기본 시간대</string>
+    <string name="city_checked"><xliff:g id="CITY_NAME">%s</xliff:g> 선택됨</string>
+    <string name="city_unchecked"><xliff:g id="CITY_NAME">%s</xliff:g> 선택 해제됨</string>
+    <string-array name="timezone_labels" tools:ignore="Typos">
+        <item>"마샬 제도"</item>
+        <item>"미드웨이 제도"</item>
+        <item>"하와이"</item>
+        <item>"알래스카"</item>
+        <item>"태평양 표준시"</item>
+        <item>"티후아나"</item>
+        <item>"애리조나"</item>
+        <item>"치와와"</item>
+        <item>"산지 표준시"</item>
+        <item>"중앙 아메리카"</item>
+        <item>"중부 표준시"</item>
+        <item>"멕시코시티"</item>
+        <item>"서스캐처원"</item>
+        <item>"보고타"</item>
+        <item>"동부 표준시"</item>
+        <item>"베네수엘라"</item>
+        <item>"대서양(바베이도스)"</item>
+        <item>"대서양(캐나다)"</item>
+        <item>"마나우스"</item>
+        <item>"산티아고"</item>
+        <item>"뉴펀들랜드"</item>
+        <item>"브라질리아"</item>
+        <item>"부에노스아이레스"</item>
+        <item>"그린란드"</item>
+        <item>"몬테비데오"</item>
+        <item>"중부 대서양"</item>
+        <item>"아조레스"</item>
+        <item>"카보베르데 제도"</item>
+        <item>"카사블랑카"</item>
+        <item>"런던, 더블린"</item>
+        <item>"암스테르담, 베를린"</item>
+        <item>"베오그라드"</item>
+        <item>"브뤼셀"</item>
+        <item>"사라예보"</item>
+        <item>"빈트후크"</item>
+        <item>"서아프리카 시간대"</item>
+        <item>"암만, 요르단"</item>
+        <item>"아테네, 이스탄불"</item>
+        <item>"베이루트, 레바논"</item>
+        <item>"카이로"</item>
+        <item>"헬싱키"</item>
+        <item>"예루살렘"</item>
+        <item>"민스크"</item>
+        <item>"하라레"</item>
+        <item>"바그다드"</item>
+        <item>"모스크바"</item>
+        <item>"쿠웨이트"</item>
+        <item>"나이로비"</item>
+        <item>"테헤란"</item>
+        <item>"바쿠"</item>
+        <item>"트빌리시"</item>
+        <item>"예레반"</item>
+        <item>"두바이"</item>
+        <item>"카불"</item>
+        <item>"이슬라마바드, 카라치"</item>
+        <item>"우랄스크"</item>
+        <item>"에카테린부르크"</item>
+        <item>"콜카타"</item>
+        <item>"스리랑카"</item>
+        <item>"카트만두"</item>
+        <item>"아스타나"</item>
+        <item>"양곤"</item>
+        <item>"크라스노야르스크"</item>
+        <item>"방콕"</item>
+        <item>"베이징"</item>
+        <item>"홍콩"</item>
+        <item>"이르쿠츠크"</item>
+        <item>"쿠알라룸푸르"</item>
+        <item>"퍼스"</item>
+        <item>"타이페이"</item>
+        <item>"서울"</item>
+        <item>"도쿄, 오사카"</item>
+        <item>"야쿠츠크"</item>
+        <item>"애들레이드"</item>
+        <item>"다윈"</item>
+        <item>"브리즈번"</item>
+        <item>"호바트"</item>
+        <item>"시드니, 캔버라"</item>
+        <item>"블라디보스토크"</item>
+        <item>"괌"</item>
+        <item>"마가단"</item>
+        <item>"오클랜드"</item>
+        <item>"피지"</item>
+        <item>"통가"</item>
+        <item>"자카르타"</item>
+    </string-array>
+    <string name="shortcut_new_alarm_short">새 알람</string>
+    <string name="shortcut_new_alarm_long">새 알람 설정</string>
+    <string name="shortcut_new_timer_short">새 타이머</string>
+    <string name="shortcut_new_timer_long">새 타이머 설정</string>
+    <string name="shortcut_start_stopwatch_short">시작</string>
+    <string name="shortcut_start_stopwatch_long">스톱워치 시작</string>
+    <string name="shortcut_pause_stopwatch_short">일시중지</string>
+    <string name="shortcut_pause_stopwatch_long">스톱워치 일시중지</string>
+    <string name="shortcut_start_screensaver_short">화면 보호기</string>
+    <string name="shortcut_start_screensaver_long">화면 보호기 시작</string>
+    <string name="alarm_settings">알람</string>
+    <string name="timer_service_desc">타이머 알림에서 작업 처리</string>
+    <string name="stopwatch_service_desc">스톱워치 알림에서 작업 처리</string>
+    <string name="swn_paused">일시중지됨</string>
+    <string name="description_direction_right">오른쪽으로 스와이프하여 해제</string>
+    <string name="description_direction_left">왼쪽으로 스와이프하여 일시 중지</string>
+    <string name="description_direction_both">왼쪽으로 스와이프하여 일시 중지하거나 오른쪽으로 스와이프하여 해제</string>
+    <string name="timer_settings">타이머</string>
+    <string name="timer_vibrate_title">타이머 진동</string>
+    <string name="timer_paused">타이머가 일시중지됨</string>
+    <string name="timers_stopped">타이머 <xliff:g id="NUMBER">%d</xliff:g>개 일시중지됨</string>
+    <string name="timers_in_use">타이머 <xliff:g id="NUMBER">%d</xliff:g>개</string>
+    <string name="screensaver_settings">화면 보호기 설정</string>
+    <string name="night_mode_title">야간 모드</string>
+    <string name="night_mode_summary">디스플레이 아주 어둡게 하기(어두운 장소용)</string>
+    <string name="expand_alarm">알람 펼치기</string>
+    <string name="collapse_alarm">알람 접기</string>
+    <string name="alarm_undo">실행취소</string>
+    <string name="alarm_deleted">알람이 삭제되었습니다.</string>
+    <string name="world_day_of_week_label">/ <xliff:g id="LABEL">%s</xliff:g></string>
+    <string name="world_time_ahead"><xliff:g id="TIME">%1$s</xliff:g> 빠름</string>
+    <string name="world_time_behind"><xliff:g id="TIME">%1$s</xliff:g> 늦음</string>
+    <string name="world_hours_minutes_ahead"><xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="MINUTES">%2$s</xliff:g> 빠름</string>
+    <string name="world_hours_minutes_behind"><xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="MINUTES">%2$s</xliff:g> 늦음</string>
+    <string name="world_hours_tomorrow">내일 <xliff:g id="TIME">%1$s</xliff:g></string>
+    <string name="world_hours_yesterday">어제 <xliff:g id="TIME">%1$s</xliff:g></string>
+    <string name="next_alarm_description">다음 알람: <xliff:g id="ALARM_TIME">%s</xliff:g></string>
+    <string name="no_alarms">알람 없음</string>
+    <string name="invalid_time">잘못된 시간입니다. <xliff:g id="INVALID_HOUR">%1$d</xliff:g>:<xliff:g id="INVALID_MINUTES">%2$d</xliff:g> <xliff:g id="INVALID_AMPM">%3$s</xliff:g></string>
+    <string name="no_alarm_at"><xliff:g id="ALARM_TIME_HOUR">%1$d</xliff:g>:<xliff:g id="ALARM_TIME_MINUTES">%2$d</xliff:g>에 지정된 알람 없음</string>
+    <string name="no_scheduled_alarms">예약된 알람 없음</string>
+    <string name="no_label_specified">지정된 라벨이 없습니다.</string>
+    <string name="no_alarms_with_label">라벨이 포함된 알람이 없습니다.</string>
+    <string name="no_alarm_scheduled_for_this_time">이 시간에 예약된 알람 없음</string>
+    <string name="alarm_is_dismissed"><xliff:g id="ALARM_TIME">%s</xliff:g> 알람 제거됨</string>
+    <string name="alarm_is_set">알람 설정 시간: <xliff:g id="ALARM_TIME">%s</xliff:g></string>
+    <string name="timer_created">타이머가 생성됨</string>
+    <plurals name="expired_timers_dismissed">
+        <item quantity="other">타이머 <xliff:g id="NUMBER">%d</xliff:g>개 취소됨</item>
+    </plurals>
+    <string name="timer_deleted">타이머 삭제됨</string>
+    <string name="invalid_timer_length">타이머 기간이 잘못됨</string>
+    <string name="invalid_timer">타이머 선택이 잘못됨</string>
+    <string name="no_expired_timers">만료된 타이머 없음</string>
+    <string name="alarm_cant_be_dismissed_still_more_than_24_hours_away">알람 시간이 아직 24시간 이상 남아 있으므로 <xliff:g id="ALARM_TIME">%s</xliff:g> 알람을 아직 취소할 수 없습니다.</string>
+    <string name="dismiss_alarm">알람 해제</string>
+    <string name="pick_alarm_to_dismiss">취소할 알람 선택</string>
+    <string name="no_firing_alarms">실행 중인 알람 없음</string>
+    <string name="alarm_is_snoozed"><xliff:g id="ALARM_TIME">%s</xliff:g> 알람이 10분 동안 일시 중지됨</string>
+</resources>

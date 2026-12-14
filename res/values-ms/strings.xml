@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2016 The Android Open Source Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+  -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_label">Jam</string>
+    <string name="label">Label</string>
+    <string name="default_label">Penggera</string>
+    <string name="alarm_vibrate">Getar</string>
+    <string name="delete">Padam</string>
+    <string name="default_alarm_ringtone_title">Bunyi penggera lalai</string>
+    <string name="alarm_sound">Bunyi penggera</string>
+    <string name="timer_sound">Bunyi pemasa</string>
+    <string name="add_new_sound">Tambah nada dering baharu</string>
+    <string name="remove_sound">Alih keluar</string>
+    <string name="confirm_remove_custom_ringtone">Penggera dan pemasa yang menggunakan bunyi ini sebaliknya akan memainkan bunyi lalai.</string>
+    <string name="your_sounds">Bunyi peranti anda</string>
+    <string name="device_sounds">Bunyi peranti</string>
+    <string name="custom_ringtone_lost_permissions">Kandungan bunyi tidak boleh diakses.</string>
+    <string name="default_timer_ringtone_title">Pemasa Tamat</string>
+    <string name="alarm_tomorrow">Esok</string>
+    <string name="alarm_today">Hari ini</string>
+    <string name="alarm_alert_dismiss_text">Tutup</string>
+    <string name="alarm_missed_title">Penggera terlepas</string>
+    <string name="alarm_missed_text"><xliff:g id="ALARM_TIME">%1$s</xliff:g> - <xliff:g id="ALARM_LABEL">%2$s</xliff:g></string>
+    <string name="alarm_alert_snoozed_text">Ditunda</string>
+    <plurals name="alarm_alert_snooze_duration">
+        <item quantity="other"><xliff:g id="NUMBER">%d</xliff:g> min</item>
+    </plurals>
+    <string name="alarm_alert_off_text">Penggera dimatikan</string>
+    <string name="alarm_alert_snooze_text">Tunda</string>
+    <plurals name="alarm_alert_snooze_set">
+        <item quantity="other">Ditunda selama <xliff:g id="MINUTES">%d</xliff:g> minit.</item>
+    </plurals>
+    <string name="alarm_alert_snooze_until">Ditunda sehingga <xliff:g id="TIME">%s</xliff:g></string>
+    <string name="alarm_alert_predismiss_title">Penggera akan datang</string>
+    <string name="missed_alarm_has_been_deleted">Penggera terlepas anda telah dipadamkan</string>
+    <string name="timer_notifications_less_min">Kurang seminit lagi</string>
+    <string name="timer_notifications_hours"><xliff:g id="HOURS">%1$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_minutes"><xliff:g id="MINUTES">%2$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_hours_minutes"><xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="MINUTES"> %2$s</xliff:g> lagi</string>
+    <string name="timer_notifications_seconds"><xliff:g id="SECONDS">%4$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_minutes_seconds"><xliff:g id="MINUTES">%2$s</xliff:g> <xliff:g id="SECONDS"> %4$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_hours_seconds"><xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="SECONDS"> %4$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_hours_minutes_seconds"><xliff:g id="HOURS">%1$s</xliff:g><xliff:g id="MINUTES"> %2$s</xliff:g><xliff:g id="SECONDS"> %4$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_accessibility_one_minute_added">Seminit ditambahkan pada pemasa, <xliff:g id="TIME">%1$s</xliff:g></string>
+    <string name="timer_remaining_single">lagi</string>
+    <string name="timer_remaining_multiple">lagi</string>
+    <string-array name="alarm_set">
+        <item>Penggera ditetapkan pada kurang daripada 1 minit dari sekarang.</item>
+        <item>Penggera ditetapkan pada <xliff:g id="DAYS">%1$s</xliff:g> dari sekarang.</item>
+        <item>Penggera ditetapkan pada <xliff:g id="HOURS">%2$s</xliff:g> dari sekarang.</item>
+        <item>Penggera ditetapkan pada <xliff:g id="DAYS">%1$s</xliff:g> dan <xliff:g id="HOURS">%2$s</xliff:g> dari sekarang.</item>
+        <item>Penggera ditetapkan pada <xliff:g id="MINUTES">%3$s</xliff:g> dari sekarang.</item>
+        <item>Penggera ditetapkan pada <xliff:g id="DAYS">%1$s</xliff:g> dan <xliff:g id="MINUTES">%3$s</xliff:g> dari sekarang.</item>
+        <item>Penggera ditetapkan pada <xliff:g id="HOURS">%2$s</xliff:g> dan <xliff:g id="MINUTES">%3$s</xliff:g> dari sekarang.</item>
+        <item>Penggera ditetapkan untuk <xliff:g id="DAYS">%1$s</xliff:g>, <xliff:g id="HOURS">%2$s</xliff:g> dan <xliff:g id="MINUTES">%3$s</xliff:g> dari sekarang.</item>
+    </string-array>
+    <plurals name="days">
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> hari</item>
+    </plurals>
+    <plurals name="hours">
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> jam</item>
+    </plurals>
+    <plurals name="hours_short">
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> jam</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> minit</item>
+    </plurals>
+    <plurals name="minutes_short">
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> min</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> saat</item>
+    </plurals>
+    <string name="every_day">Setiap hari</string>
+    <string name="day_concat">", "</string>
+    <string name="loading_widget">Memuatkan…</string>
+    <string name="analog_gadget">Jam analog</string>
+    <string name="digital_gadget">Jam digital</string>
+    <string name="settings">Tetapan</string>
+    <string name="snooze_duration_title">Tempoh tunda</string>
+    <string name="crescendo_duration_title">Tinggikan kelantangan beransur-ansur</string>
+    <string name="auto_silence_title">Senyap selepas</string>
+    <plurals name="auto_silence_summary">
+        <item quantity="other"><xliff:g id="FORMATTED_NUMBER">%s</xliff:g> minit</item>
+    </plurals>
+    <string name="auto_silence_never">Jangan sekali-kali</string>
+    <string-array name="auto_silence_entries">
+        <item>1 minit</item>
+        <item>5 minit</item>
+        <item>10 minit</item>
+        <item>15 minit</item>
+        <item>20 minit</item>
+        <item>25 minit</item>
+        <item>Jangan sekali-kali</item>
+    </string-array>
+    <string-array name="crescendo_entries">
+        <item>Dimatikan</item>
+        <item>5 saat</item>
+        <item>10 saat</item>
+        <item>15 saat</item>
+        <item>20 saat</item>
+        <item>25 saat</item>
+        <item>30 saat</item>
+        <item>35 saat</item>
+        <item>40 saat</item>
+        <item>45 saat</item>
+        <item>50 saat</item>
+        <item>55 saat</item>
+        <item>60 saat</item>
+    </string-array>
+    <string-array name="snooze_duration_entries">
+        <item>1 minit</item>
+        <item>2 minit</item>
+        <item>3 minit</item>
+        <item>4 minit</item>
+        <item>5 minit</item>
+        <item>6 minit</item>
+        <item>7 minit</item>
+        <item>8 minit</item>
+        <item>9 minit</item>
+        <item>10 minit</item>
+        <item>11 minit</item>
+        <item>12 minit</item>
+        <item>13 minit</item>
+        <item>14 minit</item>
+        <item>15 minit</item>
+        <item>16 minit</item>
+        <item>17 minit</item>
+        <item>18 minit</item>
+        <item>19 minit</item>
+        <item>20 minit</item>
+        <item>21 minit</item>
+        <item>22 minit</item>
+        <item>23 minit</item>
+        <item>24 minit</item>
+        <item>25 minit</item>
+        <item>26 minit</item>
+        <item>27 minit</item>
+        <item>28 minit</item>
+        <item>29 minit</item>
+        <item>30 minit</item>
+    </string-array>
+    <string name="week_start_title">Mulakan minggu pada</string>
+    <string-array name="week_start_entries">
+        <item>Sabtu</item>
+        <item>Ahad</item>
+        <item>Isnin</item>
+    </string-array>
+    <string name="alarm_volume_title">Kelantangan penggera</string>
+    <string name="silent_ringtone_title">Senyap</string>
+    <string name="unknown_ringtone_title">Tidak diketahui</string>
+    <string name="alarm_volume_muted">Kelantangan penggera diredamkan</string>
+    <string name="unmute_alarm_volume">Nyahredam</string>
+    <string name="silent_default_alarm_ringtone">Nada dering penggera lalai ialah senyap</string>
+    <string name="change_setting_action">Tukar</string>
+    <string name="app_notifications_blocked">Pemberitahuan jam disekat</string>
+    <string name="alarms_blocked_by_dnd">Peranti ditetapkan kepada senyap sepenuhnya</string>
+    <string name="volume_button_setting_title">Butang kelantangan</string>
+    <string-array name="volume_button_setting_entries">
+        <item>Tunda</item>
+        <item>Tutup</item>
+        <item>Kawal kelantangan</item>
+    </string-array>
+    <string name="label_description">Label</string>
+    <string name="ringtone_description">Nada dering</string>
+    <string name="menu_alarm">Penggera</string>
+    <string name="menu_timer">Pemasa</string>
+    <string name="menu_clock">Jam</string>
+    <string name="menu_stopwatch">Jam randik</string>
+    <string name="button_alarms">Tambah penggera</string>
+    <string name="button_cities">Bandar</string>
+    <string name="menu_item_settings">Tetapan</string>
+    <string name="menu_item_sort_by_gmt_offset">Isih mengikut waktu</string>
+    <string name="menu_item_sort_by_name">Isih mengikut nama</string>
+    <string name="selected_cities_label">Bandar Terpilih</string>
+    <string name="sw_resume_button">Sambung semula</string>
+    <string name="sw_reset_button">Tetapkan semula</string>
+    <string name="sw_start_button">Mula</string>
+    <string name="sw_pause_button">Jeda</string>
+    <string name="sw_lap_button">Pusingan</string>
+    <string name="sw_share_button">Kongsi</string>
+    <string name="hours_label">j</string>
+    <string name="minutes_label">m</string>
+    <string name="seconds_label">s</string>
+    <string name="timer_setup_description"><xliff:g id="HOURS">%1$s</xliff:g>, <xliff:g id="MINUTES">%2$s</xliff:g>, <xliff:g id="SECONDS">%3$s</xliff:g></string>
+    <string name="lap_number_single_digit"># <xliff:g id="LAPNUMBER">%d</xliff:g></string>
+    <string name="lap_number_double_digit"># <xliff:g id="LAPNUMBER">%02d</xliff:g></string>
+    <string name="sw_share_main">Masa saya ialah <xliff:g id="TIME">%s</xliff:g></string>
+    <string name="sw_share_laps">Masa pusingan:</string>
+    <string name="sw_notification_lap_number">Pusingan <xliff:g id="NUMBER">%d</xliff:g></string>
+    <string name="timer_add_timer">Tambah Pemasa</string>
+    <string name="timer_start">Bermula</string>
+    <string name="timer_delete">Padam</string>
+    <string name="timer_descriptive_delete">Padamkan <xliff:g id="NUMBER_STRING">%s</xliff:g></string>
+    <string name="timer_plus_one">Tambah 1 Minit</string>
+    <string name="timer_add_minute">+ 1:00</string>
+    <string name="timer_plus_1_min">Tambah 1 min</string>
+    <string name="timer_stop">Berhenti</string>
+    <string name="timer_stop_all">Hentikan semua pemasa</string>
+    <string name="timer_reset">Tetapkan semula</string>
+    <string name="timer_cancel">Batalkan</string>
+    <string name="timer_canceled">Pemasa dibatalkan</string>
+    <string name="timer_times_up">Masa tamat</string>
+    <string name="timer_multi_times_up"><xliff:g id="NUM_TIMERS">%d</xliff:g> pemasa tamat tempoh</string>
+    <string name="timer_multi_missed"><xliff:g id="NUMBER">%d</xliff:g> pemasa terlepas</string>
+    <string name="timer_notification_label">Pemasa</string>
+    <string name="missed_timer_notification_label">Pemasa terlepas</string>
+    <string name="missed_named_timer_notification_label">Pemasa terlepas: <xliff:g id="NAME">%s</xliff:g></string>
+    <string name="timer_pause">Jeda</string>
+    <string name="timer_reset_all">Ttpkn sml pmasa</string>
+    <string name="hours_minutes_seconds"><xliff:g id="HOURS">%1$d</xliff:g>:<xliff:g id="MINUTES">%2$02d</xliff:g>:<xliff:g id="SECONDS">%3$02d</xliff:g></string>
+    <string name="minutes_seconds"><xliff:g id="MINUTES">%1$d</xliff:g>:<xliff:g id="SECONDS">%2$02d</xliff:g></string>
+    <string-array name="sw_share_strings" translatable="true">
+        <item>Anda memang pantas.</item>
+        <item>Nikmati hasil usaha anda.</item>
+        <item>Android memang diketahui cepat, tetapi tidak secepat anda!</item>
+        <item>Huh.</item>
+        <item>L33t kali.</item>
+        <item>Halaju yang luar biasa.</item>
+        <item>Mari kita buat pelompatan masa lagi.</item>
+        <item>Hanya melompat ke kiri.</item>
+        <item>Anda suka tergesa-gesa.</item>
+        <item>Halaju fotonik.</item>
+    </string-array>
+    <string name="home_label">Tempatan</string>
+    <string name="cities_activity_title">Bandar</string>
+    <string name="clock_settings">Jam</string>
+    <string name="clock_style">Gaya</string>
+    <string name="display_clock_seconds_pref">Paparkan masa dengan saat</string>
+    <string name="open_date_settings">Tukar tarikh &amp; masa</string>
+    <string-array name="clock_style_entries">
+        <item>Analog</item>
+        <item>Digital</item>
+    </string-array>
+    <string name="automatic_home_clock">Jam rumah automatik</string>
+    <string name="automatic_home_clock_summary">Semasa dalam perjalanan di kawasan dengan waktu berbeza, tambahkan jam untuk rumah</string>
+    <string name="home_time_zone">Zon waktu rumah</string>
+    <string name="home_time_zone_title">Zon waktu rumah</string>
+    <string name="city_checked"><xliff:g id="CITY_NAME">%s</xliff:g> ditandai</string>
+    <string name="city_unchecked"><xliff:g id="CITY_NAME">%s</xliff:g> dinyahtanda</string>
+    <string-array name="timezone_labels" tools:ignore="Typos">
+        <item>"Kepulauan Marshall"</item>
+        <item>"Pulau Midway"</item>
+        <item>"Hawaii"</item>
+        <item>"Alaska"</item>
+        <item>"Waktu Pasifik"</item>
+        <item>"Tijuana"</item>
+        <item>"Arizona"</item>
+        <item>"Chihuahua"</item>
+        <item>"Waktu Pergunungan"</item>
+        <item>"Amerika Tengah"</item>
+        <item>"Waktu Zon Tengah"</item>
+        <item>"Kota Mexico"</item>
+        <item>"Saskatchewan"</item>
+        <item>"Bogota"</item>
+        <item>"Waktu Timur"</item>
+        <item>"Venezuela"</item>
+        <item>"Waktu Atlantik (Barbados)"</item>
+        <item>"Waktu Atlantik (Kanada)"</item>
+        <item>"Manaus"</item>
+        <item>"Santiago"</item>
+        <item>"Newfoundland"</item>
+        <item>"Brasilia"</item>
+        <item>"Buenos Aires"</item>
+        <item>"Greenland"</item>
+        <item>"Montevideo"</item>
+        <item>"Atlantik Tengah"</item>
+        <item>"Azores"</item>
+        <item>"Kepulauan Cape Verde"</item>
+        <item>"Casablanca"</item>
+        <item>"London, Dublin"</item>
+        <item>"Amsterdam, Berlin"</item>
+        <item>"Belgrade"</item>
+        <item>"Brussels"</item>
+        <item>"Sarajevo"</item>
+        <item>"Windhoek"</item>
+        <item>"Waktu Afrika Barat"</item>
+        <item>"Amman, Jordan"</item>
+        <item>"Athens, Istanbul"</item>
+        <item>"Beirut, Lubnan"</item>
+        <item>"Kaherah"</item>
+        <item>"Helsinki"</item>
+        <item>"Baitulmuqaddis"</item>
+        <item>"Minsk"</item>
+        <item>"Harare"</item>
+        <item>"Baghdad"</item>
+        <item>"Moscow"</item>
+        <item>"Kuwait"</item>
+        <item>"Nairobi"</item>
+        <item>"Tehran"</item>
+        <item>"Baku"</item>
+        <item>"Tbilisi"</item>
+        <item>"Yerevan"</item>
+        <item>"Dubai"</item>
+        <item>"Kabul"</item>
+        <item>"Islamabad, Karachi"</item>
+        <item>"Ural'sk"</item>
+        <item>"Yekaterinburg"</item>
+        <item>"Kolkata"</item>
+        <item>"Sri Lanka"</item>
+        <item>"Kathmandu"</item>
+        <item>"Astana"</item>
+        <item>"Yangon"</item>
+        <item>"Krasnoyarsk"</item>
+        <item>"Bangkok"</item>
+        <item>"Beijing"</item>
+        <item>"Hong Kong"</item>
+        <item>"Irkutsk"</item>
+        <item>"Kuala Lumpur"</item>
+        <item>"Perth"</item>
+        <item>"Taipei"</item>
+        <item>"Seoul"</item>
+        <item>"Tokyo, Osaka"</item>
+        <item>"Yakutsk"</item>
+        <item>"Adelaide"</item>
+        <item>"Darwin"</item>
+        <item>"Brisbane"</item>
+        <item>"Hobart"</item>
+        <item>"Sydney, Canberra"</item>
+        <item>"Vladivostok"</item>
+        <item>"Guam"</item>
+        <item>"Magadan"</item>
+        <item>"Auckland"</item>
+        <item>"Fiji"</item>
+        <item>"Tonga"</item>
+        <item>"Jakarta"</item>
+    </string-array>
+    <string name="shortcut_new_alarm_short">Pgera baru</string>
+    <string name="shortcut_new_alarm_long">Buat penggera baharu</string>
+    <string name="shortcut_new_timer_short">Pmasa baru</string>
+    <string name="shortcut_new_timer_long">Buat pemasa baharu</string>
+    <string name="shortcut_start_stopwatch_short">Mula</string>
+    <string name="shortcut_start_stopwatch_long">Mulakan jam randik</string>
+    <string name="shortcut_pause_stopwatch_short">Jeda</string>
+    <string name="shortcut_pause_stopwatch_long">Jeda jam randik</string>
+    <string name="shortcut_start_screensaver_short">Pylmt skrn</string>
+    <string name="shortcut_start_screensaver_long">Mulakan penyelamat skrin</string>
+    <string name="alarm_settings">Penggera</string>
+    <string name="timer_service_desc">Memproses tindakan daripada pemberitahuan pemasa.</string>
+    <string name="stopwatch_service_desc">Memproses tindakan daripada pemberitahuan jam randik.</string>
+    <string name="swn_paused">Dijeda</string>
+    <string name="description_direction_right">Leret ke kanan untuk mengenepikan</string>
+    <string name="description_direction_left">Leret ke kiri untuk menunda</string>
+    <string name="description_direction_both">Leret ke kiri untuk menunda atau ke kanan untuk mengetepikan</string>
+    <string name="timer_settings">Pemasa</string>
+    <string name="timer_vibrate_title">Getaran pemasa</string>
+    <string name="timer_paused">Pemasa dijeda</string>
+    <string name="timers_stopped"><xliff:g id="NUMBER">%d</xliff:g> pemasa dijeda</string>
+    <string name="timers_in_use"><xliff:g id="NUMBER">%d</xliff:g> pemasa</string>
+    <string name="screensaver_settings">Tetapan penyelamat skrin</string>
+    <string name="night_mode_title">Mod malam</string>
+    <string name="night_mode_summary">Paparan sangat malap (untuk bilik gelap)</string>
+    <string name="expand_alarm">Kembangkan penggera</string>
+    <string name="collapse_alarm">Runtuhkan penggera</string>
+    <string name="alarm_undo">buat asal</string>
+    <string name="alarm_deleted">Penggera dikesan</string>
+    <string name="world_day_of_week_label">/ <xliff:g id="LABEL">%s</xliff:g></string>
+    <string name="world_time_ahead"><xliff:g id="TIME">%1$s</xliff:g> awal</string>
+    <string name="world_time_behind"><xliff:g id="TIME">%1$s</xliff:g> lewat</string>
+    <string name="world_hours_minutes_ahead"><xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="MINUTES">%2$s</xliff:g> awal</string>
+    <string name="world_hours_minutes_behind"><xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="MINUTES">%2$s</xliff:g> lewat</string>
+    <string name="world_hours_tomorrow">Esok, <xliff:g id="TIME">%1$s</xliff:g></string>
+    <string name="world_hours_yesterday">Semalam, <xliff:g id="TIME">%1$s</xliff:g></string>
+    <string name="next_alarm_description">Penggera seterusnya: <xliff:g id="ALARM_TIME">%s</xliff:g></string>
+    <string name="no_alarms">Tiada Penggera</string>
+    <string name="invalid_time">Masa tidak sah <xliff:g id="INVALID_HOUR">%1$d</xliff:g>:<xliff:g id="INVALID_MINUTES">%2$d</xliff:g> <xliff:g id="INVALID_AMPM">%3$s</xliff:g></string>
+    <string name="no_alarm_at">Tiada penggera pada <xliff:g id="ALARM_TIME_HOUR">%1$d</xliff:g>:<xliff:g id="ALARM_TIME_MINUTES">%2$d</xliff:g></string>
+    <string name="no_scheduled_alarms">Tiada penggera yang dijadualkan</string>
+    <string name="no_label_specified">Tiada label dinyatakan</string>
+    <string name="no_alarms_with_label">Tiada penggera yang mengandungi label ini</string>
+    <string name="no_alarm_scheduled_for_this_time">Tiada penggera yang dijadualkan untuk masa ini</string>
+    <string name="alarm_is_dismissed">Penggera <xliff:g id="ALARM_TIME">%s</xliff:g> diketepikan</string>
+    <string name="alarm_is_set">Penggera ditetapkan pada <xliff:g id="ALARM_TIME">%s</xliff:g></string>
+    <string name="timer_created">Pemasa dibuat</string>
+    <plurals name="expired_timers_dismissed">
+        <item quantity="other"><xliff:g id="NUMBER">%d</xliff:g> pemasa diketepikan</item>
+    </plurals>
+    <string name="timer_deleted">Pemasa dipadamkan</string>
+    <string name="invalid_timer_length">Tempoh pemasa tidak sah</string>
+    <string name="invalid_timer">Pemasa tidak sah dipilih</string>
+    <string name="no_expired_timers">Tiada pemasa yang tamat tempoh</string>
+    <string name="alarm_cant_be_dismissed_still_more_than_24_hours_away">Penggera <xliff:g id="ALARM_TIME">%s</xliff:g> belum boleh diketepikan lagi, masih ada lebih 24 jam sebelum penggera itu berbunyi</string>
+    <string name="dismiss_alarm">Ketepikan penggera</string>
+    <string name="pick_alarm_to_dismiss">Pilih penggera yang hendak diketepikan</string>
+    <string name="no_firing_alarms">Tiada penggera yang berbunyi</string>
+    <string name="alarm_is_snoozed">Penggera <xliff:g id="ALARM_TIME">%s</xliff:g> ditunda selama 10 minit</string>
+</resources>

@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2016 The Android Open Source Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+  -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_label">Saat</string>
+    <string name="label">Etiket</string>
+    <string name="default_label">Siqnal</string>
+    <string name="alarm_vibrate">Vibrasiya</string>
+    <string name="delete">Sil</string>
+    <string name="default_alarm_ringtone_title">Defolt siqnal səsi</string>
+    <string name="alarm_sound">Siqnal səsi</string>
+    <string name="timer_sound">Taymer səsi</string>
+    <string name="add_new_sound">Yenisini əlavə edin</string>
+    <string name="remove_sound">Silin</string>
+    <string name="confirm_remove_custom_ringtone">Bu səsi istifadə edən zəngli saat və taymerlər əvəzinə defolt səsi istifadə edəcək.</string>
+    <string name="your_sounds">Sizin səslər</string>
+    <string name="device_sounds">Cihazın səsləri</string>
+    <string name="custom_ringtone_lost_permissions">Səs kontentinə daxil olmaq olmur.</string>
+    <string name="default_timer_ringtone_title">Taymerin Vaxtı Bitdi</string>
+    <string name="alarm_tomorrow">Sabah</string>
+    <string name="alarm_today">Bu gün</string>
+    <string name="alarm_alert_dismiss_text">Burax</string>
+    <string name="alarm_missed_title">Buraxılmış zənglər</string>
+    <string name="alarm_missed_text"><xliff:g id="ALARM_TIME">%1$s</xliff:g> - <xliff:g id="ALARM_LABEL">%2$s</xliff:g></string>
+    <string name="alarm_alert_snoozed_text">Mürgülü</string>
+    <plurals name="alarm_alert_snooze_duration">
+        <item quantity="one">1 dəq</item>
+        <item quantity="other"><xliff:g id="NUMBER">%d</xliff:g> dəq</item>
+    </plurals>
+    <string name="alarm_alert_off_text">Alarm deaktiv</string>
+    <string name="alarm_alert_snooze_text">Təxirə sal</string>
+    <plurals name="alarm_alert_snooze_set">
+        <item quantity="one">1 dəqiqəlik ertələmə.</item>
+        <item quantity="other"><xliff:g id="MINUTES">%d</xliff:g> dəqiqəlik ertələmə.</item>
+    </plurals>
+    <string name="alarm_alert_snooze_until"><xliff:g id="TIME">%s</xliff:g> qədər təxirə salma</string>
+    <string name="alarm_alert_predismiss_title">Gələcək zənglər</string>
+    <string name="missed_alarm_has_been_deleted">Buraxdığınız zəng silindi</string>
+    <string name="timer_notifications_less_min">Bir dəqiqədən az qaldı.</string>
+    <string name="timer_notifications_hours"><xliff:g id="HOURS">%1$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_minutes"><xliff:g id="MINUTES">%2$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_hours_minutes"><xliff:g id="HOURS">%1$s</xliff:g><xliff:g id="MINUTES"> %2$s</xliff:g> qalır</string>
+    <string name="timer_notifications_seconds"><xliff:g id="SECONDS">%4$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_minutes_seconds"><xliff:g id="MINUTES">%2$s</xliff:g> <xliff:g id="SECONDS"> %4$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_hours_seconds"><xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="SECONDS"> %4$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_notifications_hours_minutes_seconds"><xliff:g id="HOURS">%1$s</xliff:g><xliff:g id="MINUTES"> %2$s</xliff:g><xliff:g id="SECONDS"> %4$s</xliff:g><xliff:g id="REMAINING"> %3$s</xliff:g></string>
+    <string name="timer_accessibility_one_minute_added">Taymerə bir dəqiqə əlavə edildi, <xliff:g id="TIME">%1$s</xliff:g></string>
+    <string name="timer_remaining_single">qaldı</string>
+    <string name="timer_remaining_multiple">qaldı</string>
+    <string-array name="alarm_set">
+        <item>Siqnalı ən az 1 dəqiqə sonraya qur.</item>
+        <item>Siqnalı <xliff:g id="DAYS">%1$s</xliff:g> sonraya qur.</item>
+        <item>Siqnalı <xliff:g id="HOURS">%2$s</xliff:g> sonraya qur.</item>
+        <item>Siqnalı <xliff:g id="DAYS">%1$s</xliff:g> və <xliff:g id="HOURS">%2$s</xliff:g> sonraya qur.</item>
+        <item>Siqnalı <xliff:g id="MINUTES">%3$s</xliff:g> sonraya qur.</item>
+        <item>Siqnalı <xliff:g id="DAYS">%1$s</xliff:g> və <xliff:g id="MINUTES">%3$s</xliff:g> sonraya qur.</item>
+        <item>Siqnalı <xliff:g id="HOURS">%2$s</xliff:g> və <xliff:g id="MINUTES">%3$s</xliff:g> sonraya qur.</item>
+        <item>Siqnalı <xliff:g id="DAYS">%1$s</xliff:g>, <xliff:g id="HOURS">%2$s</xliff:g> və <xliff:g id="MINUTES">%3$s</xliff:g> sonraya qur.</item>
+    </string-array>
+    <plurals name="days">
+        <item quantity="one">1 gün</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> gün</item>
+    </plurals>
+    <plurals name="hours">
+        <item quantity="one">1 saat</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> saat</item>
+    </plurals>
+    <plurals name="hours_short">
+        <item quantity="one">1 saat</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> saat</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="one">1 dəqiqə</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> dəqiqə</item>
+    </plurals>
+    <plurals name="minutes_short">
+        <item quantity="one">1 dəq</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> dəq</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="one">1 saniyə</item>
+        <item quantity="other"><xliff:g id="NUMBER">%s</xliff:g> saniyə</item>
+    </plurals>
+    <string name="every_day">Hər gün</string>
+    <string name="day_concat">", "</string>
+    <string name="loading_widget">Yüklənir…</string>
+    <string name="analog_gadget">Analoq saat</string>
+    <string name="digital_gadget">Rəqəmsal saat</string>
+    <string name="settings">Ayarlar</string>
+    <string name="snooze_duration_title">Ertələmə intervalı</string>
+    <string name="crescendo_duration_title">Tədricən həcmi artırın</string>
+    <string name="auto_silence_title">Avtomatik susma</string>
+    <plurals name="auto_silence_summary">
+        <item quantity="one">1 dəqiqə</item>
+        <item quantity="other"><xliff:g id="FORMATTED_NUMBER">%s</xliff:g> dəqiqə</item>
+    </plurals>
+    <string name="auto_silence_never">Heç vaxt</string>
+    <string-array name="auto_silence_entries">
+        <item>1 dəqiqə</item>
+        <item>5 dəqiqə</item>
+        <item>10 dəqiqə</item>
+        <item>15 dəqiqə</item>
+        <item>20 dəqiqə</item>
+        <item>25 dəqiqə</item>
+        <item>Heç vaxt</item>
+    </string-array>
+    <string-array name="crescendo_entries">
+        <item>Qapalı</item>
+        <item>5 saniyə</item>
+        <item>10 saniyə</item>
+        <item>15 saniyə</item>
+        <item>20 saniyə</item>
+        <item>25 saniyə</item>
+        <item>30 saniyə</item>
+        <item>35 saniyə</item>
+        <item>40 saniyə</item>
+        <item>45 saniyə</item>
+        <item>50 saniyə</item>
+        <item>55 saniyə</item>
+        <item>60 saniyə</item>
+    </string-array>
+    <string-array name="snooze_duration_entries">
+        <item>1 dəqiqə</item>
+        <item>2 dəqiqə</item>
+        <item>3 dəqiqə</item>
+        <item>4 dəqiqə</item>
+        <item>5 dəqiqə</item>
+        <item>6 dəqiqə</item>
+        <item>7 dəqiqə</item>
+        <item>8 dəqiqə</item>
+        <item>9 dəqiqə</item>
+        <item>10 dəqiqə</item>
+        <item>11 dəqiqə</item>
+        <item>12 dəqiqə</item>
+        <item>13 dəqiqə</item>
+        <item>14 dəqiqə</item>
+        <item>15 dəqiqə</item>
+        <item>16 dəqiqə</item>
+        <item>17 dəqiqə</item>
+        <item>18 dəqiqə</item>
+        <item>19 dəqiqə</item>
+        <item>20 dəqiqə</item>
+        <item>21 dəqiqə</item>
+        <item>22 dəqiqə</item>
+        <item>23 dəqiqə</item>
+        <item>24 dəqiqə</item>
+        <item>25 dəqiqə</item>
+        <item>26 dəqiqə</item>
+        <item>27 dəqiqə</item>
+        <item>28 dəqiqə</item>
+        <item>29 dəqiqə</item>
+        <item>30 dəqiqə</item>
+    </string-array>
+    <string name="week_start_title">Həftə bu gündən başlasın:</string>
+    <string-array name="week_start_entries">
+        <item>Şənbə</item>
+        <item>Bazar</item>
+        <item>Bazar Ertəsi</item>
+    </string-array>
+    <string name="alarm_volume_title">Siqnal səsi</string>
+    <string name="silent_ringtone_title">Səssiz</string>
+    <string name="unknown_ringtone_title">Naməlum</string>
+    <string name="alarm_volume_muted">Siqnal susturulub</string>
+    <string name="unmute_alarm_volume">Susdurmayın</string>
+    <string name="silent_default_alarm_ringtone">Defolt siqnal səssiz rejimdədir</string>
+    <string name="change_setting_action">Dəyişin</string>
+    <string name="app_notifications_blocked">Saat bildirişləri blok edilib</string>
+    <string name="alarms_blocked_by_dnd">Cihaz tam səssiz rejimə ayarlanıb</string>
+    <string name="volume_button_setting_title">Səs düymələri</string>
+    <string-array name="volume_button_setting_entries">
+        <item>Təxirə sal</item>
+        <item>Kənarlaşdır</item>
+        <item>Səsə nəzarət edin</item>
+    </string-array>
+    <string name="label_description">Etiket</string>
+    <string name="ringtone_description">Zəng səsi</string>
+    <string name="menu_alarm">Zəng</string>
+    <string name="menu_timer">Vaxtölçən</string>
+    <string name="menu_clock">Saat</string>
+    <string name="menu_stopwatch">Saniyəölçən</string>
+    <string name="button_alarms">Siqnal əlavə edin</string>
+    <string name="button_cities">Şəhərlər</string>
+    <string name="menu_item_settings">Ayarlar</string>
+    <string name="menu_item_sort_by_gmt_offset">Vaxta görə sırala</string>
+    <string name="menu_item_sort_by_name">Ad üzrə sırala</string>
+    <string name="selected_cities_label">Seçilmiş şəhərlər</string>
+    <string name="sw_resume_button">Davam et</string>
+    <string name="sw_reset_button">Sıfırlayın</string>
+    <string name="sw_start_button">Başlat</string>
+    <string name="sw_pause_button">Fasilə verin</string>
+    <string name="sw_lap_button">Dövrə</string>
+    <string name="sw_share_button">Paylaş</string>
+    <string name="hours_label">st</string>
+    <string name="minutes_label">dq</string>
+    <string name="seconds_label">sn</string>
+    <string name="timer_setup_description"><xliff:g id="HOURS">%1$s</xliff:g>, <xliff:g id="MINUTES">%2$s</xliff:g>, <xliff:g id="SECONDS">%3$s</xliff:g></string>
+    <string name="lap_number_single_digit"># <xliff:g id="LAPNUMBER">%d</xliff:g></string>
+    <string name="lap_number_double_digit"># <xliff:g id="LAPNUMBER">%02d</xliff:g></string>
+    <string name="sw_share_main">Mənim vaxtım <xliff:g id="TIME">%s</xliff:g></string>
+    <string name="sw_share_laps">Dövrə sayısı:</string>
+    <string name="sw_notification_lap_number">Dövrə <xliff:g id="NUMBER">%d</xliff:g></string>
+    <string name="timer_add_timer">Vaxtölçən əlavə et</string>
+    <string name="timer_start">Başlat</string>
+    <string name="timer_delete">Sil</string>
+    <string name="timer_descriptive_delete">Sil <xliff:g id="NUMBER_STRING">%s</xliff:g></string>
+    <string name="timer_plus_one">1 Dəqiqə Əlavə et</string>
+    <string name="timer_add_minute">+ 1:00</string>
+    <string name="timer_plus_1_min">1 dəqiqə əlavə et</string>
+    <string name="timer_stop">Dayandır</string>
+    <string name="timer_stop_all">Bütün taymerləri durdurun</string>
+    <string name="timer_reset">Sıfırlayın</string>
+    <string name="timer_cancel">Ləğv et</string>
+    <string name="timer_canceled">Taymer ləğv edildi</string>
+    <string name="timer_times_up">Vaxt bitdi</string>
+    <string name="timer_multi_times_up"><xliff:g id="NUM_TIMERS">%d</xliff:g> taymerlərin vaxtı keçib</string>
+    <string name="timer_multi_missed"><xliff:g id="NUMBER">%d</xliff:g> taymer buraxıldı</string>
+    <string name="timer_notification_label">Vaxtölçən</string>
+    <string name="missed_timer_notification_label">Buraxılmış taymer</string>
+    <string name="missed_named_timer_notification_label">Buraxılmış taymer: <xliff:g id="NAME">%s</xliff:g></string>
+    <string name="timer_pause">Durdurun</string>
+    <string name="timer_reset_all">Bütün taymerləri sıfırlayın</string>
+    <string name="hours_minutes_seconds"><xliff:g id="HOURS">%1$d</xliff:g>:<xliff:g id="MINUTES">%2$02d</xliff:g>:<xliff:g id="SECONDS">%3$02d</xliff:g></string>
+    <string name="minutes_seconds"><xliff:g id="MINUTES">%1$d</xliff:g>:<xliff:g id="SECONDS">%2$02d</xliff:g></string>
+    <string name="seconds"><xliff:g id="seconds" example="44">%d</xliff:g></string>
+    <string-array name="sw_share_strings" translatable="true">
+        <item>Dəhşət sürətlisiniz.</item>
+        <item>Əməyinizin bəhrəsinin dadını çıxardın.</item>
+        <item>Androidlər sürətli olaraq bilinir, amma sizin qədər deyil.</item>
+        <item>Ohh.</item>
+        <item>L33t dəfə.</item>
+        <item>Son dərəcə gözəl bir sürət.</item>
+        <item>Zaman tunelini bir daha sınayaq.</item>
+        <item>Sadəcə sola hoppan.</item>
+        <item>Tələsmək üçün bir palitranız var.</item>
+        <item>Fotonik sürət.</item>
+    </string-array>
+    <string name="home_label">Ana səhifə</string>
+    <string name="cities_activity_title">Şəhərlər</string>
+    <string name="clock_settings">Saat</string>
+    <string name="clock_style">Üslub</string>
+    <string name="display_clock_seconds_pref">Vaxtı saniyələr ilə göstərin</string>
+    <string name="open_date_settings">Tarix və vaxtı dəyişin</string>
+    <string-array name="clock_style_entries">
+        <item>Analoq</item>
+        <item>Rəqəmsal</item>
+    </string-array>
+    <string name="automatic_home_clock">Avtomatik yerli vaxt</string>
+    <string name="automatic_home_clock_summary">Saat qurşağı fərqli olan sahədə səyahət edərkən, yerli vaxt əlavə edin</string>
+    <string name="home_time_zone">Əsas saat qurşağı</string>
+    <string name="home_time_zone_title">Əsas saat qurşağı</string>
+    <string name="city_checked"><xliff:g id="CITY_NAME">%s</xliff:g> yoxlandı</string>
+    <string name="city_unchecked"><xliff:g id="CITY_NAME">%s</xliff:g> yoxlanmadı</string>
+    <string-array name="timezone_labels" tools:ignore="Typos">
+        <item>"Marşall Adaları"</item>
+        <item>"Miduey adası"</item>
+        <item>"Havay"</item>
+        <item>"Alyaska"</item>
+        <item>"Sakit Okean Saat qurşağı"</item>
+        <item>"Tijuana"</item>
+        <item>"Arizona"</item>
+        <item>"Çihuahua"</item>
+        <item>"Dağ Saat qurşağı"</item>
+        <item>"Mərkəzi Amerika"</item>
+        <item>"Mərkəzi Vaxt"</item>
+        <item>"Meksiko"</item>
+        <item>"Saskaçevan"</item>
+        <item>"Boqota"</item>
+        <item>"Şərq Saat qurşağı"</item>
+        <item>"Venezuela"</item>
+        <item>"Atlantik Saat qurşağı (Barbados)"</item>
+        <item>"Atlantik Saat qurşağı (Kanada)"</item>
+        <item>"Manaus"</item>
+        <item>"Santiaqo"</item>
+        <item>"Nyufaundlend"</item>
+        <item>"Braziliya"</item>
+        <item>"Buenos Ayres"</item>
+        <item>"Qrenlandiya"</item>
+        <item>"Montevideo"</item>
+        <item>"Orta Atlantik"</item>
+        <item>"Azor adaları"</item>
+        <item>"Keyp Verde adaları"</item>
+        <item>"Kasablanka"</item>
+        <item>"London, Dublin"</item>
+        <item>"Amsterdam, Berlin"</item>
+        <item>"Belqrad"</item>
+        <item>"Brüssel"</item>
+        <item>"Sarayevo"</item>
+        <item>"Vindhuk"</item>
+        <item>"Q. Afrika saat qurşağı"</item>
+        <item>"Amman, İordaniya"</item>
+        <item>"Afina, İstanbul"</item>
+        <item>"Beyrut, Livan"</item>
+        <item>"Qahirə"</item>
+        <item>"Helsinki"</item>
+        <item>"Yerusəlim"</item>
+        <item>"Minsk"</item>
+        <item>"Harare"</item>
+        <item>"Bağdad"</item>
+        <item>"Moskva"</item>
+        <item>"Küveyt"</item>
+        <item>"Nayrobi"</item>
+        <item>"Tehran"</item>
+        <item>"Bakı"</item>
+        <item>"Tbilisi"</item>
+        <item>"Yerevan"</item>
+        <item>"Dubay"</item>
+        <item>"Kabil"</item>
+        <item>"İslamabad, Kəraçi"</item>
+        <item>"Ural'sk"</item>
+        <item>"Yekaterinburq"</item>
+        <item>"Kəlkütə"</item>
+        <item>"Şri-Lanka"</item>
+        <item>"Katmandu"</item>
+        <item>"Astana"</item>
+        <item>"Yanqon"</item>
+        <item>"Krasnoyarsk"</item>
+        <item>"Banqkok"</item>
+        <item>"Pekin"</item>
+        <item>"Honkonq"</item>
+        <item>"İrkutsk"</item>
+        <item>"Kuala Lumpur"</item>
+        <item>"Pert"</item>
+        <item>"Taybey"</item>
+        <item>"Seul"</item>
+        <item>"Tokio, Osaka"</item>
+        <item>"Yakutsk"</item>
+        <item>"Adelaida"</item>
+        <item>"Darvin"</item>
+        <item>"Brisban"</item>
+        <item>"Hobart"</item>
+        <item>"Sidney, Kanberra"</item>
+        <item>"Vladivostok"</item>
+        <item>"Quam"</item>
+        <item>"Maqadan"</item>
+        <item>"Okland"</item>
+        <item>"Fici"</item>
+        <item>"Tonqa"</item>
+        <item>"Cakarta"</item>
+    </string-array>
+    <string name="shortcut_new_alarm_short">Yeni siqnal</string>
+    <string name="shortcut_new_alarm_long">Yeni siqnal yaradın</string>
+    <string name="shortcut_new_timer_short">Yeni taymer</string>
+    <string name="shortcut_new_timer_long">Yeni taymer yaradın</string>
+    <string name="shortcut_start_stopwatch_short">Başladın</string>
+    <string name="shortcut_start_stopwatch_long">Saniyəölçəni başladın</string>
+    <string name="shortcut_pause_stopwatch_short">Fasilə verin</string>
+    <string name="shortcut_pause_stopwatch_long">Saniyəölçəni durdurun</string>
+    <string name="shortcut_start_screensaver_short">Ekran qoruyucu</string>
+    <string name="shortcut_start_screensaver_long">Ekran qoruyucunu başladın</string>
+    <string name="alarm_settings">Siqnallar</string>
+    <string name="timer_service_desc">Taymer bildirişlərindən fəaliyyətlər icra olunur.</string>
+    <string name="stopwatch_service_desc">Saniyəölçən bildirişlərindən fəaliyyətlər icra olunur.</string>
+    <string name="swn_paused">Durduruldu</string>
+    <string name="description_direction_right">Kənarlaşdırmaq üçün sağa sürüşdürün</string>
+    <string name="description_direction_left">Mürgü üçün sola sürüşdürün</string>
+    <string name="description_direction_both">Mürgü rejimi üçün sola, və ya ləğv etmək üçün sağa sürüşdürün</string>
+    <string name="timer_settings">Vaxtölçən</string>
+    <string name="timer_vibrate_title">Taymer vibrasiyası</string>
+    <string name="timer_paused">Taymer durdurulub</string>
+    <string name="timers_stopped"><xliff:g id="NUMBER">%d</xliff:g> taymer durdurulub</string>
+    <string name="timers_in_use"><xliff:g id="NUMBER">%d</xliff:g> vaxtölçən</string>
+    <string name="screensaver_settings">Ekran qoruyucu ayarları</string>
+    <string name="night_mode_title">Gecə rejimi</string>
+    <string name="night_mode_summary">Çox zəif ekran (qaranlıq otaqlar üçün)</string>
+    <string name="expand_alarm">Siqnalı genişlət</string>
+    <string name="collapse_alarm">Siqnalı sıradan çıxar</string>
+    <string name="alarm_undo">geri gətir</string>
+    <string name="alarm_deleted">Siqnal silindi.</string>
+    <string name="world_day_of_week_label">/ <xliff:g id="LABEL">%s</xliff:g></string>
+    <string name="world_time_ahead"><xliff:g id="TIME">%1$s</xliff:g> irəlidə</string>
+    <string name="world_time_behind"><xliff:g id="TIME">%1$s</xliff:g> geridə</string>
+    <string name="world_hours_minutes_ahead"><xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="MINUTES">%2$s</xliff:g> irəlidə</string>
+    <string name="world_hours_minutes_behind"><xliff:g id="HOURS">%1$s</xliff:g> <xliff:g id="MINUTES">%2$s</xliff:g> geridə</string>
+    <string name="world_hours_tomorrow">Sabah saat <xliff:g id="TIME">%1$s</xliff:g></string>
+    <string name="world_hours_yesterday">Dünən, <xliff:g id="TIME">%1$s</xliff:g></string>
+    <string name="next_alarm_description">Sonrakı Siqnal: <xliff:g id="ALARM_TIME">%s</xliff:g></string>
+    <string name="no_alarms">Zəng yoxdur</string>
+    <string name="invalid_time">Keçərsiz vaxt <xliff:g id="invalid_hour" example="25">%1$d</xliff:g>:<xliff:g id="invalid_minutes" example="63">%2$d</xliff:g> <xliff:g id="invalid_ampm" example="PM">%3$s</xliff:g></string>
+    <string name="no_alarm_at"><xliff:g id="ALARM_TIME_HOUR">%1$d</xliff:g>:<xliff:g id="ALARM_TIME_MINUTES">%2$d</xliff:g> vaxtına siqnal yoxdur</string>
+    <string name="no_scheduled_alarms">Planlaşdırılmış siqnal yoxdur</string>
+    <string name="no_label_specified">Heç bir etiket təyin edilməyib.</string>
+    <string name="no_alarms_with_label">Etiketə aid heç bir alarm yoxdur</string>
+    <string name="no_alarm_scheduled_for_this_time">Bu vaxt üçün heç bir siqnal təyin olunmayıb</string>
+    <string name="alarm_is_dismissed"><xliff:g id="ALARM_TIME">%s</xliff:g> siqnal deaktiv edildi</string>
+    <string name="alarm_is_set">Alarm <xliff:g id="ALARM_TIME">%s</xliff:g> üçün qurulub</string>
+    <string name="timer_created">Vaxtölçən yaradıldı</string>
+    <plurals name="expired_timers_dismissed">
+        <item quantity="one">Taymer silindi</item>
+        <item quantity="other"><xliff:g id="NUMBER">%d</xliff:g> taymer silindi</item>
+    </plurals>
+    <string name="timer_deleted">Vaxtölçən silindi</string>
+    <string name="invalid_timer_length">Keçərsiz taymer uzunluğu</string>
+    <string name="invalid_timer">Keçərsiz taymer seçildi</string>
+    <string name="no_expired_timers">Vaxtı bitmiş taymer yoxdur</string>
+    <string name="alarm_cant_be_dismissed_still_more_than_24_hours_away"><xliff:g id="ALARM_TIME">%s</xliff:g> siqnalı hələ deaktiv edilə bilməz, 24 saatdan artıq vaxt qalıb.</string>
+    <string name="dismiss_alarm">Zəngli saatı ləğv edin</string>
+    <string name="pick_alarm_to_dismiss">Kənarlaşdırmaq üçün siqnal seçin</string>
+    <string name="no_firing_alarms">Heç bir yanğın siqnalı yoxdur</string>
+    <string name="alarm_is_snoozed"><xliff:g id="ALARM_TIME">%s</xliff:g> siqnal 10 dəqiqəlik ertələndi</string>
+</resources>
