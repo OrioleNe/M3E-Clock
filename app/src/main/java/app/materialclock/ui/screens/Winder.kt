@@ -1,5 +1,7 @@
 package app.materialclock.ui.screens
 
+import androidx.compose.animation.core.animateDecay
+import androidx.compose.animation.core.FloatExponentialDecaySpec
 import androidx.compose.animation.core.animate
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -112,30 +114,23 @@ fun Winder(
                 )
             }
             .pointerInput(range) {
+                val tracker = androidx.compose.ui.input.pointer.util.VelocityTracker()
+                var fling: kotlinx.coroutines.Job? = null
                 detectHorizontalDragGestures(
-                    // Snap. Let go between two graduations and the drum settles onto the nearer
-                    // one rather than resting off-detent, which is what a real wound dial does
-                    // and what makes the value under the marker trustworthy.
-                    //
-                    // Animated rather than assigned, on the expressive *fast spatial* spring:
-                    // under-damped, so it overshoots a hair and comes back, the way a sprung
-                    // mechanism would. Jumping the value would land in the right place and feel
-                    // like nothing happened.
+                    onDragStart = { fling?.cancel(); tracker.resetTracking() },
                     onDragEnd = {
-                        val target = pos.roundToInt()
-                            .coerceIn(range.first, range.last)
-                            .toFloat()
-                        scope.launch {
-                            animate(initialValue = pos, targetValue = target, animationSpec = snapSpec) { v, _ ->
-                                pos = v
+                        // Vuốt nhanh thì chạy thêm theo quán tính rồi khớp vào vạch
+                        val speed = -(tracker.calculateVelocity().x / (size.width / 2f)) / stepRadians
+                        fling = scope.launch {
+                            animateDecay(pos, speed, FloatExponentialDecaySpec(frictionMultiplier = 0.8f)) { v, _ ->
+                                pos = v.coerceIn(range.first.toFloat(), range.last.toFloat())
+                                if (pos.roundToInt() != emitted) { emitted = pos.roundToInt(); onChange(emitted) }
                             }
-                        }
-                        if (pos.roundToInt() != emitted) {
-                            emitted = pos.roundToInt()
-                            onChange(emitted)
+                            animate(initialValue = pos, targetValue = pos.roundToInt().toFloat(), animationSpec = snapSpec) { v, _ -> pos = v }
                         }
                     },
                 ) { change, dx ->
+                    tracker.addPosition(change.uptimeMillis, change.position)
                     change.consume()
                     // Radius comes from the drawn width, so a pixel of drag turns the drum by
                     // dx/R radians and finger and graduations travel together.

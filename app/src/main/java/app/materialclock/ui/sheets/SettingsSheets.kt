@@ -274,7 +274,7 @@ fun StopwatchSettingsSheet(
         Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
             SheetTitle("Appearance")
             ChoiceRow(
-                title = "Theme",
+                title = "Giao diện",
                 value = settings.theme.darkMode,
                 options = DarkMode.entries,
                 label = { it.label },

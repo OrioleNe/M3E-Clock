@@ -171,7 +171,7 @@ fun WidePill(
     // exactly one button; giving every secondary action 136 dp overflows the screen and Compose
     // then squeezes them all, which looks worse than either size chosen deliberately.
     height: Dp = PILL_HEIGHT_DP.dp,
-    // Three pills abreast leave about 120 dp each, and "Reset" at headline-small inside 24 dp of
+    // Three pills abreast leave about 120 dp each, and "Đặt lại" at headline-small inside 24 dp of
     // padding does not fit that. The compact cut trades the display-scale label for a title one
     // rather than letting the text ellipsise, which is the one thing a button must never do.
     compact: Boolean = false,

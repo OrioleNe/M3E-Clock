@@ -113,6 +113,8 @@ private fun SetTimer(
     ) {
         Spacer(Modifier.height(4.dp))
         DraftReadout(hh, mm, ss)
+        val model = androidx.lifecycle.viewmodel.compose.viewModel<app.materialclock.ui.ClockViewModel>()
+        app.materialclock.ui.TimerPresets(total.toInt(), model::setTimerSeconds)
         Spacer(Modifier.height(22.dp))
         Keypad(onDigit = onDigit, onBackspace = onBackspace)
         Spacer(Modifier.height(10.dp))
@@ -125,7 +127,7 @@ private fun SetTimer(
         )
         Spacer(Modifier.height(10.dp))
         WidePill(
-            text = "Start",
+            text = "Bắt đầu",
             icon = Icons.Rounded.PlayArrow,
             onClick = onStart,
             height = 76.dp,
@@ -203,7 +205,7 @@ private fun Keypad(onDigit: (Char) -> Unit, onBackspace: () -> Unit) {
                 modifier = Modifier.weight(1f),
                 onClick = onBackspace,
                 container = Color.Transparent,
-                label = "Delete",
+                label = "Xóa",
             ) {
                 Icon(
                     Icons.AutoMirrored.Rounded.Backspace,
@@ -327,7 +329,7 @@ private fun RunningTimer(
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Box(Modifier.weight(1f)) {
                 WidePill(
-                    text = if (running) "Pause" else "Resume",
+                    text = if (running) "Tạm dừng" else "Tiếp tục",
                     icon = if (running) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
                     onClick = onPauseResume,
                     height = 78.dp,
@@ -346,7 +348,7 @@ private fun RunningTimer(
         }
         Spacer(Modifier.height(8.dp))
         WidePill(
-            text = "Cancel",
+            text = "Hủy",
             icon = Icons.Rounded.Close,
             onClick = onCancel,
             outlined = true,

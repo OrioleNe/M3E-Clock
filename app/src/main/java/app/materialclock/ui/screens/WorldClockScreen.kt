@@ -110,6 +110,7 @@ fun WorldClockScreen(
                     .aspectRatio(1f),
             )
         }
+        item { LocalTimeReadout() }
         items(cities, key = { it.zone.id }) { city ->
             CityRow(
                 city = city,
@@ -356,5 +357,17 @@ private fun CityRow(
             )
         }
     }
+    }
+}
+
+@Composable
+private fun LocalTimeReadout() {
+    var now by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(java.time.ZonedDateTime.now()) }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        while (true) { now = java.time.ZonedDateTime.now(); kotlinx.coroutines.delay(200) }
+    }
+    androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().padding(12.dp), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+        androidx.compose.material3.Text(now.format(java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss")), style = MaterialTheme.typography.displaySmall)
+        androidx.compose.material3.Text("Giờ địa phương · ${now.dayOfMonth} thg ${now.monthValue} · GMT${now.offset}")
     }
 }

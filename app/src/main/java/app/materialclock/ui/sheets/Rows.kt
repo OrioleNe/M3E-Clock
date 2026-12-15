@@ -76,7 +76,7 @@ fun <T> ChoiceRow(
     if (open) {
         AlertDialog(
             onDismissRequest = { open = false },
-            confirmButton = { TextButton(onClick = { open = false }) { Text("Cancel") } },
+            confirmButton = { TextButton(onClick = { open = false }) { Text("Hủy") } },
             title = { Text(title) },
             text = {
                 Column(Modifier.selectableGroup()) {

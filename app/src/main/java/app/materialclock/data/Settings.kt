@@ -27,7 +27,7 @@ data class AlarmSettings(
 
 data class WorldClockSettings(
     val showSeconds: Boolean = false,
-    val hourFormat: HourFormat = HourFormat.SYSTEM,
+    val hourFormat: HourFormat = HourFormat.H24,
 )
 
 data class TimerSettings(

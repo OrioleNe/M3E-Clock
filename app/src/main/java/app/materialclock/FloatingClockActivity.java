@@ -63,7 +63,18 @@ public class FloatingClockActivity extends Activity {
                 mPaint.setColor(0xFF555555);
                 canvas.drawRect(w * 0.1f, y, w * 0.9f, y + unit * 0.04f, mPaint);
                 mPaint.setColor(0xFFA8C7FA);
-                canvas.drawRect(w * 0.1f, y, w * (0.1f + 0.8f * progress), y + unit * 0.04f, mPaint);
+                final android.graphics.Path wave = new android.graphics.Path();
+                final float end = w * (0.1f + 0.8f * progress);
+                for (float x = w * 0.1f; x <= end; x += 3) {
+                    final float wy = y + unit * 0.02f + unit * 0.03f
+                            * (float) Math.sin(x / (unit * 0.045f) - ms * Math.PI / 250);
+                    if (x == w * 0.1f) wave.moveTo(x, wy); else wave.lineTo(x, wy);
+                }
+                mPaint.setStyle(Paint.Style.STROKE);
+                mPaint.setStrokeWidth(unit * 0.035f);
+                mPaint.setStrokeCap(Paint.Cap.ROUND);
+                canvas.drawPath(wave, mPaint);
+                mPaint.setStyle(Paint.Style.FILL);
                 mPaint.setTextSize(unit * 0.15f);
                 for (int i = 0; i < 4; i++) {
                     mPaint.setColor(progress >= (i + 1) / 4f ? 0xFFA8C7FA : 0xFF888888);

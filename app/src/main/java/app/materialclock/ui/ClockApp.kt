@@ -1,5 +1,9 @@
 package app.materialclock.ui
 
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.outlined.PictureInPictureAlt
+import androidx.compose.material.icons.outlined.Settings
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -75,13 +79,13 @@ private val DOCK_CLEARANCE = 20.dp
  * of every list tucked a little too far under the dock. There is nothing to notice and nothing to
  * fail; it just quietly looks wrong.
  */
-private val DOCK_RESERVE = DOCK_HEIGHT + DOCK_CLEARANCE + 12.dp
+private val DOCK_RESERVE = DOCK_HEIGHT + DOCK_CLEARANCE + 84.dp
 
 enum class Tab(val label: String, val icon: ImageVector, val key: String) {
-    ALARMS("Alarms", Icons.Outlined.Alarm, Notifications.TAB_ALARMS),
-    WORLD("World Clock", Icons.Outlined.Public, "world"),
-    TIMERS("Timers", Icons.Outlined.HourglassEmpty, Notifications.TAB_TIMERS),
-    STOPWATCH("Stopwatch", Icons.Outlined.Timer, Notifications.TAB_STOPWATCH),
+    ALARMS("Báo thức", Icons.Outlined.Alarm, Notifications.TAB_ALARMS),
+    WORLD("Giờ thế giới", Icons.Outlined.Public, "world"),
+    TIMERS("Hẹn giờ", Icons.Outlined.HourglassEmpty, Notifications.TAB_TIMERS),
+    STOPWATCH("Bấm giờ", Icons.Outlined.Timer, Notifications.TAB_STOPWATCH),
 }
 
 /**
@@ -94,7 +98,7 @@ enum class Tab(val label: String, val icon: ImageVector, val key: String) {
  *
  * ## Where the settings are
  *
- * In the title. Tapping "Alarms" opens the alarm settings, tapping "World Clock" opens that tab's,
+ * In the title. Tapping "Báo thức" opens the alarm settings, tapping "Giờ thế giới" opens that tab's,
  * and so on; Stopwatch has none and is inert. There is no gear and no ripple. See
  * [app.materialclock.ui.sheets.AlarmSettingsSheet] for why an unmarked affordance is the right
  * trade for preferences you set twice a year.
@@ -140,9 +144,44 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                     },
                     actions = {
                         val context = androidx.compose.ui.platform.LocalContext.current
-                        androidx.compose.material3.FilledTonalButton(onClick = {
-                            context.startActivity(android.content.Intent(context, app.materialclock.FloatingClockActivity::class.java))
-                        }) { Text("Đồng hồ nổi") }
+                        var menu by remember { mutableStateOf(false) }
+                        var converter by remember { mutableStateOf(false) }
+                        var editor by remember { mutableStateOf(false) }
+                        fun item(label: String, icon: androidx.compose.ui.graphics.vector.ImageVector, run: () -> Unit): @androidx.compose.runtime.Composable () -> Unit = {
+                            androidx.compose.material3.DropdownMenuItem(
+                                text = { Text(label) },
+                                leadingIcon = { androidx.compose.material3.Icon(icon, contentDescription = null) },
+                                onClick = { menu = false; run() },
+                            )
+                        }
+                        androidx.compose.material3.IconButton(onClick = { menu = true }) {
+                            androidx.compose.material3.Icon(Icons.Outlined.MoreVert, contentDescription = "Thêm")
+                        }
+                        androidx.compose.material3.DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                            item("Đồng hồ nổi", Icons.Outlined.PictureInPictureAlt) {
+                                context.startActivity(android.content.Intent(context, app.materialclock.FloatingClockActivity::class.java))
+                            }()
+                            if (tab == Tab.WORLD) item("Chuyển đổi múi giờ", Icons.Outlined.Public) { converter = true }()
+                            if (tab == Tab.ALARMS || tab == Tab.WORLD) item("Sửa và xếp", Icons.Outlined.Edit) { editor = true }()
+                            item("Cài đặt", Icons.Outlined.Settings) { showSettings = true }()
+                        }
+                        if (editor && tab == Tab.ALARMS) {
+                            val alarms by vm.alarms.collectAsStateWithLifecycle()
+                            ListEditor("Sửa báo thức", alarms.map { "${it.time}  ${it.label}" to it.time.toSecondOfDay() }, { editor = false }) { order ->
+                                vm.editAlarms(order.map { alarms[it].id })
+                            }
+                        }
+                        if (editor && tab == Tab.WORLD) {
+                            val list by vm.cities.collectAsStateWithLifecycle()
+                            val now = java.time.Instant.now()
+                            ListEditor("Sửa thành phố", list.map { it.city to it.zone.rules.getOffset(now).totalSeconds }, { editor = false }) { order ->
+                                vm.editCities(order.map { list[it] })
+                            }
+                        }
+                        if (converter) {
+                            val cities by vm.cities.collectAsStateWithLifecycle()
+                            ZoneConverter(cities) { converter = false }
+                        }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = Color.Transparent,
@@ -260,7 +299,7 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                 // Timers and Stopwatch have nothing to add: you create those with the controls on
                 // the screen itself. The button therefore leaves rather than sitting there inert.
                 showAdd = tab == Tab.ALARMS || tab == Tab.WORLD,
-                addLabel = if (tab == Tab.WORLD) "Add city" else "Add alarm",
+                addLabel = if (tab == Tab.WORLD) "Thêm thành phố" else "Thêm báo thức",
                 onAdd = { if (tab == Tab.WORLD) addingCity = true else editing = vm.blankAlarm() },
                 modifier = Modifier
                     .align(Alignment.BottomCenter)

@@ -184,7 +184,7 @@ private fun StopwatchControls(
 
     val startStop: @Composable (Boolean) -> Unit = { compact ->
         WidePill(
-            text = if (running) "Stop" else "Start",
+            text = if (running) "Dừng" else "Bắt đầu",
             icon = if (running) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
             onClick = onToggle,
             container = if (running) {
@@ -223,11 +223,11 @@ private fun StopwatchControls(
         }.first().measure(Constraints()).width
 
         // …but never narrower than the label needs. The two figures are within a few dp of each
-        // other today; if a translation ever made "Start" the longer of the two, clipping the word
+        // other today; if a translation ever made "Bắt đầu" the longer of the two, clipping the word
         // would be the worse failure.
         val natural = subcompose("probe") {
             WidePill(
-                text = "Start",
+                text = "Bắt đầu",
                 icon = Icons.Rounded.PlayArrow,
                 onClick = {},
                 height = ROW_HEIGHT,
@@ -251,12 +251,12 @@ private fun StopwatchControls(
         val single = if (split < 1f) {
             subcompose("single") {
                 Box(Modifier.graphicsLayer { alpha = 1f - split }) {
-                    // Always the *idle* button, never "Stop". `running` has already flipped by the
+                    // Always the *idle* button, never "Dừng". `running` has already flipped by the
                     // time this frame draws, and relabelling the pill at the instant of the tap
                     // makes the thing that grows a different button from the one that was pressed.
                     // The new labels belong to the split, which is what the split is for.
                     WidePill(
-                        text = "Start",
+                        text = "Bắt đầu",
                         icon = Icons.Rounded.PlayArrow,
                         onClick = onToggle,
                         container = MaterialTheme.colorScheme.primaryContainer,
@@ -277,11 +277,11 @@ private fun StopwatchControls(
                 Box(Modifier.graphicsLayer { alpha = split }) {
                     Row(horizontalArrangement = Arrangement.spacedBy(GAP * split)) {
                         Box(Modifier.weight(1f)) {
-                            WidePill(text = "Lap", onClick = onLap, height = ROW_HEIGHT, compact = true)
+                            WidePill(text = "Đếm", onClick = onLap, height = ROW_HEIGHT, compact = true)
                         }
                         Box(Modifier.weight(1f)) {
                             WidePill(
-                                text = "Reset",
+                                text = "Đặt lại",
                                 onClick = onReset,
                                 outlined = true,
                                 content = MaterialTheme.colorScheme.onSurface,

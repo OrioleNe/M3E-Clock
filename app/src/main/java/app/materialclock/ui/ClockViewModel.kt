@@ -152,6 +152,18 @@ class ClockViewModel(app: Application) : AndroidViewModel(app) {
 
     /* ── World clock ────────────────────────────────────────────────────────────────────────── */
 
+    fun editAlarms(order: List<Long>) = viewModelScope.launch {
+        alarms.value.map { it.id }.filter { it !in order }.forEach { deleteAlarm(it).join() }
+        val current = alarms.value.associateBy { it.id }
+        store.putAlarms(order.mapNotNull { current[it] })
+    }
+
+    fun editCities(list: List<WorldCity>) = viewModelScope.launch { store.putCities(list) }
+
+    fun setTimerSeconds(s: Int) {
+        timerDigits = if (s <= 0) "" else "%d%02d%02d".format(s / 3600, s % 3600 / 60, s % 60).trimStart('0')
+    }
+
     fun addCity(city: WorldCity) = viewModelScope.launch {
         val current = store.cities.first()
         if (current.none { it.zone == city.zone }) store.putCities(current + city)
@@ -183,6 +195,9 @@ class ClockViewModel(app: Application) : AndroidViewModel(app) {
         if (timerDigits.length >= 6) return
         if (timerDigits.isEmpty() && c == '0') return
         timerDigits += c
+        // Tối đa 99:59:59
+        val t = timerDigits.padStart(6, '0').chunked(2).map { it.toInt() }
+        if (t[0] * 3600 + t[1] * 60 + t[2] > 359999) timerDigits = "995959"
     }
 
     fun backspace() {
@@ -194,7 +209,7 @@ class ClockViewModel(app: Application) : AndroidViewModel(app) {
         timerDigits = if (minutes <= 0) "" else "%d%02d00".format(minutes / 60, minutes % 60).trimStart('0')
     }
 
-    fun startTimer(label: String = "Timer") = viewModelScope.launch {
+    fun startTimer(label: String = "Hẹn giờ") = viewModelScope.launch {
         val total = draftDuration
         if (total.isZero) return@launch
         val t = ClockTimer(

@@ -161,7 +161,7 @@ class ClockStore(private val context: Context) {
         val KEY_SNOOZE = intPreferencesKey("snooze")
         val KEY_WEEK_START = stringPreferencesKey("weekStart")
         val KEY_SECONDS = booleanPreferencesKey("showSeconds")
-        val KEY_HOUR_FORMAT = stringPreferencesKey("hourFormat")
+        val KEY_HOUR_FORMAT = stringPreferencesKey("hourFormat24")
         val KEY_TIMER_SOUND = stringPreferencesKey("timerSound")
         val KEY_TIMER_VIBRATE = booleanPreferencesKey("timerVibrate")
         val KEY_DYNAMIC = booleanPreferencesKey("dynamicColor")
@@ -193,7 +193,7 @@ private fun Preferences.toSettings() = ClockSettings(
     ),
     world = WorldClockSettings(
         showSeconds = this[booleanPreferencesKey("showSeconds")] ?: false,
-        hourFormat = enumOr(this[stringPreferencesKey("hourFormat")], HourFormat.SYSTEM),
+        hourFormat = enumOr(this[stringPreferencesKey("hourFormat24")], HourFormat.H24),
     ),
     timers = TimerSettings(
         soundUri = this[stringPreferencesKey("timerSound")],
@@ -212,7 +212,7 @@ private fun androidx.datastore.preferences.core.MutablePreferences.writeSettings
     this[intPreferencesKey("snooze")] = s.alarms.snoozeMinutes
     this[stringPreferencesKey("weekStart")] = s.alarms.weekStart.name
     this[booleanPreferencesKey("showSeconds")] = s.world.showSeconds
-    this[stringPreferencesKey("hourFormat")] = s.world.hourFormat.name
+    this[stringPreferencesKey("hourFormat24")] = s.world.hourFormat.name
     s.timers.soundUri
         ?.let { this[stringPreferencesKey("timerSound")] = it }
         ?: remove(stringPreferencesKey("timerSound"))

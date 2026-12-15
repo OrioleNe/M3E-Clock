@@ -107,7 +107,7 @@ fun AlarmEditSheet(
         initialMinute = initial.time.minute,
         // The system's own 12/24 preference, not the app's world-clock one: that setting belongs to
         // another tab, and a picker disagreeing with every other picker on the phone is a bug.
-        is24Hour = android.text.format.DateFormat.is24HourFormat(context),
+        is24Hour = true,
     )
 
     /** Every exit but Cancel runs this. */
@@ -268,7 +268,7 @@ fun AlarmEditSheet(
                     contentPadding = PaddingValues(horizontal = 12.dp),
                     modifier = Modifier.weight(1.2f).height(ROW_H),
                 ) {
-                    Text("Cancel", style = MaterialTheme.typography.labelLargeEmphasized)
+                    Text("Hủy", style = MaterialTheme.typography.labelLargeEmphasized)
                 }
                 Button(
                     onClick = { commitAndClose() },
@@ -277,7 +277,7 @@ fun AlarmEditSheet(
                 ) {
                     Icon(Icons.Rounded.Check, contentDescription = null, Modifier.size(20.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text("Save", style = MaterialTheme.typography.labelLargeEmphasized)
+                    Text("Lưu", style = MaterialTheme.typography.labelLargeEmphasized)
                 }
             }
         }

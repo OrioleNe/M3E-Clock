@@ -68,7 +68,7 @@ fun AboutRows() {
     open?.let { page ->
         AlertDialog(
             onDismissRequest = { open = null },
-            confirmButton = { TextButton(onClick = { open = null }) { Text("Close") } },
+            confirmButton = { TextButton(onClick = { open = null }) { Text("Đóng") } },
             title = { Text(page.title) },
             text = {
                 Column(

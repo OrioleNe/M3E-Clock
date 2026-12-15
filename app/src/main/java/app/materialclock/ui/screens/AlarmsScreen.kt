@@ -135,6 +135,13 @@ fun AlarmsScreen(
     // The setting reaches all the way into the tile, not only into the editor. An app that starts
     // the week on Monday in the picker and on Sunday in the grid is worse than one with no setting.
     val order = remember(weekStart) { weekStart.order(systemFirstDay()) }
+    if (alarms.isEmpty()) {
+        androidx.compose.foundation.layout.Box(
+            modifier.fillMaxSize().padding(contentPadding),
+            contentAlignment = androidx.compose.ui.Alignment.Center,
+        ) { androidx.compose.material3.Text("Hiện tại bạn không có báo thức nào.") }
+        return
+    }
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         modifier = modifier.fillMaxSize(),
