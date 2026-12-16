@@ -106,7 +106,7 @@ fun Winder(
             .fillMaxWidth()
             .height(height)
             .semantics {
-                contentDescription = "Winder"
+                contentDescription = "Thanh vuốt"
                 progressBarRangeInfo = ProgressBarRangeInfo(
                     current = value.toFloat(),
                     range = range.first.toFloat()..range.last.toFloat(),

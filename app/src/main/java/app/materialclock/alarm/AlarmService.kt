@@ -207,14 +207,14 @@ class AlarmService : Service() {
         private fun timerNotification(context: Context) =
             NotificationCompat.Builder(context, Notifications.CHANNEL_ALARM)
                 .setSmallIcon(R.drawable.ic_stat_timer)
-                .setContentTitle("Timer")
+                .setContentTitle("Hẹn giờ")
                 .setContentText("Hết giờ")
                 .setCategory(NotificationCompat.CATEGORY_ALARM)
                 .setPriority(NotificationCompat.PRIORITY_MAX)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 .setOngoing(true)
                 .setContentIntent(Notifications.openApp(context, Notifications.TAB_TIMERS))
-                .addAction(0, "Stop", Notifications.broadcast(context, ClockActionReceiver.ACTION_TIMER_CANCEL, 24))
+                .addAction(0, "Dừng", Notifications.broadcast(context, ClockActionReceiver.ACTION_TIMER_CANCEL, 24))
                 .build()
     }
 }

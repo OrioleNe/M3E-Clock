@@ -107,14 +107,14 @@ private fun WidgetRows() {
     val context = LocalContext.current
     if (WidgetEntryPoints.canPin(context)) {
         NavigateRow(
-            title = "Add a clock widget",
-            subtitle = "Long-press it on the home screen to change its look",
+            title = "Thêm tiện ích đồng hồ",
+            subtitle = "Nhấn giữ nó trên màn hình chính để đổi kiểu dáng",
             onClick = { WidgetEntryPoints.requestPin(context) },
         )
     } else {
         NavigateRow(
-            title = "Clock widget",
-            subtitle = "Add one from your home screen's widget picker",
+            title = "Tiện ích đồng hồ",
+            subtitle = "Thêm từ danh sách tiện ích trên màn hình chính",
             onClick = {},
         )
     }
@@ -143,7 +143,7 @@ private fun FullScreenIntentRow() {
     if (nm?.canUseFullScreenIntent() != false) return
     NavigateRow(
         title = "Báo thức toàn màn hình",
-        subtitle = "Not allowed, so a ringing alarm will show as a banner instead",
+        subtitle = "Chưa được phép, nên báo thức đang reo sẽ chỉ hiện dạng thông báo",
         onClick = {
             runCatching {
                 context.startActivity(
@@ -188,7 +188,7 @@ private fun PaletteRow(
     ) {
         if (wallpaper != null) {
             item(key = "wallpaper") {
-                Swatch("Wallpaper", wallpaper, dynamic, onDynamic)
+                Swatch("Hình nền", wallpaper, dynamic, onDynamic)
             }
         }
         items(Palette.entries, key = { it.name }) { palette ->
@@ -272,7 +272,7 @@ fun AppearanceSettingsSection(
             )
             SwitchRow(
                 title = "Đen tuyền",
-                subtitle = "True black surfaces in dark mode, for OLED screens",
+                subtitle = "Nền đen tuyền ở chế độ tối, dành cho màn OLED",
                 checked = settings.theme.amoledBlack,
                 onChange = { v -> onChange { it.copy(theme = it.theme.copy(amoledBlack = v)) } },
             )
@@ -290,7 +290,7 @@ fun AppearanceSettingsSection(
                 },
             )
 
-            SectionLabel("Widgets")
+            SectionLabel("Tiện ích")
             WidgetRows()
 
             AboutRows()
@@ -349,11 +349,11 @@ fun TimerSettingsSection(
             NavigateRow(
                 title = "Âm thanh hẹn giờ",
                 subtitle = when (val u = settings.timers.soundUri) {
-                    null -> "Default alarm sound"
-                    SILENT -> "Silent"
+                    null -> "Âm báo thức mặc định"
+                    SILENT -> "Im lặng"
                     else -> runCatching {
                         RingtoneManager.getRingtone(context, Uri.parse(u))?.getTitle(context)
-                    }.getOrNull() ?: "Default alarm sound"
+                    }.getOrNull() ?: "Âm báo thức mặc định"
                 },
                 onClick = {
                     picker.launch(
@@ -377,8 +377,8 @@ fun TimerSettingsSection(
 /** 0 is never, 1 is singular. Both of these read wrong the moment they are not special-cased. */
 private fun minutesLabel(minutes: Int): String = when (minutes) {
     0 -> "Không bao giờ"
-    1 -> "1 minute"
-    else -> "$minutes minutes"
+    1 -> "1 phút"
+    else -> "$minutes phút"
 }
 
 /** Một bảng cài đặt chung cho cả bốn tab. */

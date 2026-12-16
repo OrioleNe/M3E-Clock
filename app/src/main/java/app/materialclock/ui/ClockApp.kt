@@ -60,11 +60,8 @@ import app.materialclock.ui.screens.StopwatchScreen
 import app.materialclock.ui.screens.TimersScreen
 import app.materialclock.ui.screens.WorldClockScreen
 import app.materialclock.ui.sheets.AddCitySheet
+import app.materialclock.ui.sheets.AllSettingsSheet
 import app.materialclock.ui.sheets.AlarmEditSheet
-import app.materialclock.ui.sheets.AlarmSettingsSheet
-import app.materialclock.ui.sheets.StopwatchSettingsSheet
-import app.materialclock.ui.sheets.TimerSettingsSheet
-import app.materialclock.ui.sheets.WorldSettingsSheet
 import app.materialclock.ui.theme.ClockTheme
 
 /** Breathing room between the dock and the navigation bar. */
@@ -141,7 +138,7 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                                 interactionSource = interaction,
                                 indication = null,
     
-                                onClickLabel = "Open ${tab.label.lowercase()} settings",
+                                onClickLabel = "Mở cài đặt",
                             ) { showSettings = true },
                         )
                     },
@@ -162,7 +159,7 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                         }
                         androidx.compose.material3.DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp)) {
                             item("Đồng hồ nổi", Icons.Outlined.PictureInPictureAlt) {
-                                context.startActivity(android.content.Intent(context, app.materialclock.FloatingClockActivity::class.java).putExtra("mode", when (tab) { Tab.TIMERS -> "timer"; Tab.STOPWATCH -> "stopwatch"; else -> "clock" }))
+                                generateSequence(context) { (it as? android.content.ContextWrapper)?.baseContext }.filterIsInstance<app.materialclock.MainActivity>().firstOrNull()?.enterFloating()
                             }()
                             if (tab == Tab.WORLD) item("Chuyển đổi múi giờ", Icons.Outlined.Public) { converter = true }()
                             if (tab == Tab.ALARMS || tab == Tab.WORLD) item("Sửa và xếp", Icons.Outlined.Edit) { editor = true }()
@@ -245,8 +242,8 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                                 vm.removeCity(city.zone)
                                 scope.launch {
                                     val r = snackbar.showSnackbar(
-                                        message = "Removed ${city.city}",
-                                        actionLabel = "Undo",
+                                        message = "Đã xóa ${city.city}",
+                                        actionLabel = "Hoàn tác",
                                         // Short, explicitly. With an action label the default is
                                         // Indefinite, which leaves a bar you have to dismiss by
                                         // hand sitting over the list after every swipe, and the

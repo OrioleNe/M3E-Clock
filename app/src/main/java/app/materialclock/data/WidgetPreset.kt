@@ -15,13 +15,13 @@ enum class WidgetPreset(val label: String, val config: WidgetConfig) {
 
     /** The default: a filled circle, four numerals, dots between them. */
     CLASSIC(
-        "Classic",
+        "Cổ điển",
         WidgetConfig(),
     ),
 
     /** No container at all: a hairline ring, two needles, and a disc for the seconds. */
     BARE(
-        "Bare",
+        "Trơn",
         WidgetConfig(
             faceFill = FaceFill.NONE,
             outline = OutlineStyle.THIN,
@@ -36,7 +36,7 @@ enum class WidgetPreset(val label: String, val config: WidgetConfig) {
 
     /** Twelve Roman numerals turned with the outline, the way a dial has always set them. */
     ROMAN(
-        "Roman",
+        "La Mã",
         WidgetConfig(
             shape = FaceShape.SQUIRCLE,
             hourHand = HandStyle.TAPER,
@@ -55,7 +55,7 @@ enum class WidgetPreset(val label: String, val config: WidgetConfig) {
 
     /** Sixty ticks and arrowheads: no numerals, and none needed. */
     RAILWAY(
-        "Railway",
+        "Đường sắt",
         WidgetConfig(
             shape = FaceShape.ROUNDED_SQUARE,
             hourHand = HandStyle.ARROW,
@@ -69,7 +69,7 @@ enum class WidgetPreset(val label: String, val config: WidgetConfig) {
 
     /** The expressive one: a flower outline, open rings for the hours, leaf hands. */
     BLOOM(
-        "Bloom",
+        "Nở hoa",
         WidgetConfig(
             shape = FaceShape.FLOWER,
             hourHand = HandStyle.LEAF,

@@ -168,7 +168,7 @@ private fun Ringing(
             onClick = onSnooze,
             outlined = true,
             content = MaterialTheme.colorScheme.onSurface,
-            height = 72.dp,
+            height = 56.dp,  // nút cỡ trung của M3 (56dp); "Tắt" ở trên dùng cỡ lớn 96dp
             modifier = Modifier.fillMaxWidth(),
         )
     }

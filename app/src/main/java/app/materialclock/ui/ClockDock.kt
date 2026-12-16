@@ -86,10 +86,10 @@ fun ClockDock(
 
     // Nút + nằm riêng phía trên thanh tab để không bị ép hẹp
     Column(
-        modifier = modifier.fillMaxWidth().padding(horizontal = 12.dp),
+        modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp),  // ContainerExternalPadding 16dp
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(Modifier.fillMaxWidth().height(72.dp), contentAlignment = Alignment.CenterEnd) {
+        Box(Modifier.fillMaxWidth().height(FAB_SIZE), contentAlignment = Alignment.CenterEnd) {
             PlusButton(visible = showAdd, label = addLabel, onClick = onAdd)
         }
         Spacer(Modifier.height(16.dp))
@@ -267,10 +267,10 @@ private fun PlusButton(visible: Boolean, label: String, onClick: () -> Unit) {
  *
  * The FAB matches the pill's height so the two read as one row rather than as two sizes.
  */
-val DOCK_HEIGHT = 72.dp
-private val ITEM_HEIGHT = 56.dp
+val DOCK_HEIGHT = 64.dp          // M3 FloatingToolbar.ContainerHeight
+private val ITEM_HEIGHT = 48.dp
 private val ICON_SIZE = 25.dp
 
-private val FAB_SIZE = DOCK_HEIGHT
-private val FAB_CORNER = 24.dp
+private val FAB_SIZE = 80.dp          // M3 FAB trung: 80dp
+private val FAB_CORNER = 28.dp
 private val FAB_GAP = 10.dp

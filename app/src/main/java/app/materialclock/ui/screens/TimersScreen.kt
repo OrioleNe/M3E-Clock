@@ -161,7 +161,7 @@ private fun DraftReadout(hh: String, mm: String, ss: String) {
     Row(
         verticalAlignment = Alignment.Bottom,
         modifier = Modifier.clearAndSetSemantics {
-            contentDescription = "$hh hours, $mm minutes, $ss seconds"
+            contentDescription = "$hh giờ, $mm phút, $ss giây"
         },
     ) {
         if (firstReal > 0) {

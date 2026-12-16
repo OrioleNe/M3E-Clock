@@ -48,15 +48,15 @@ data class ThemeSettings(
     val amoledBlack: Boolean = false,
 )
 
-enum class DarkMode(val label: String) { SYSTEM("System"), LIGHT("Light"), DARK("Dark") }
+enum class DarkMode(val label: String) { SYSTEM("Theo máy"), LIGHT("Sáng"), DARK("Tối") }
 
-enum class HourFormat(val label: String) { SYSTEM("System default"), H12("12-hour"), H24("24-hour") }
+enum class HourFormat(val label: String) { SYSTEM("Theo máy"), H12("12-hour"), H24("24-hour") }
 
 enum class WeekStart(val label: String, val day: DayOfWeek?) {
-    SYSTEM("System default", null),
-    SATURDAY("Saturday", DayOfWeek.SATURDAY),
-    SUNDAY("Sunday", DayOfWeek.SUNDAY),
-    MONDAY("Monday", DayOfWeek.MONDAY),
+    SYSTEM("Theo máy", null),
+    SATURDAY("Thứ bảy", DayOfWeek.SATURDAY),
+    SUNDAY("Chủ nhật", DayOfWeek.SUNDAY),
+    MONDAY("Thứ hai", DayOfWeek.MONDAY),
 }
 
 /**

@@ -170,15 +170,15 @@ class ClockStore(private val context: Context) {
         val KEY_AMOLED = booleanPreferencesKey("amoled")
 
         val SEED_ALARMS = listOf(
-            Alarm(1, LocalTime.of(6, 40), "Gym", setOf(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY)),
-            Alarm(2, LocalTime.of(7, 15), "Work", Alarm.WEEKDAYS),
-            Alarm(3, LocalTime.of(8, 0), "Standup", setOf(DayOfWeek.TUESDAY, DayOfWeek.THURSDAY), enabled = false),
+            Alarm(1, LocalTime.of(6, 40), "Tập gym", setOf(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY)),
+            Alarm(2, LocalTime.of(7, 15), "Công việc", Alarm.WEEKDAYS),
+            Alarm(3, LocalTime.of(8, 0), "Họp nhanh", setOf(DayOfWeek.TUESDAY, DayOfWeek.THURSDAY), enabled = false),
         )
 
         val SEED_CITIES = listOf(
-            WorldCity(ZoneId.of("America/Los_Angeles"), "San Francisco", "United States"),
-            WorldCity(ZoneId.of("Europe/London"), "London", "United Kingdom"),
-            WorldCity(ZoneId.of("Asia/Tokyo"), "Tokyo", "Japan"),
+            WorldCity(ZoneId.of("America/Los_Angeles"), "San Francisco", "Hoa Kỳ"),
+            WorldCity(ZoneId.of("Europe/London"), "London", "Vương quốc Anh"),
+            WorldCity(ZoneId.of("Asia/Tokyo"), "Tokyo", "Nhật Bản"),
         )
     }
 }

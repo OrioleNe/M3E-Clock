@@ -97,8 +97,8 @@ fun PillDial(
             .fillMaxWidth()
             .aspectRatio(PILL_ASPECT)
             .semantics {
-                contentDescription = "Pick the $label. Currently " +
-                    if (minutes) "${state.minute} minutes" else "${state.hour} o'clock"
+                contentDescription = "Chọn $label. Hiện tại " +
+                    if (minutes) "${state.minute} phút" else "${state.hour} giờ"
             }
             .pointerInput(minutes, rings) {
                 detectTapGestures { p -> apply(state, p, size.width.toFloat(), size.height.toFloat(), rings, minutes, onHourPicked) }

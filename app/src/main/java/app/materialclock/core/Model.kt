@@ -50,12 +50,12 @@ data class Alarm(
             .firstOrNull { it.isAfter(now) && it.dayOfWeek in days }
     }
 
-    /** The words the app prints: "Every day" / "Weekdays" / "Mon, Wed, Fri" / "Tomorrow". */
+    /** The words the app prints: "Mỗi ngày" / "Ngày thường" / "Mon, Wed, Fri" / "Tomorrow". */
     fun repeatLabel(now: LocalDate = LocalDate.now()): String = when {
-        isOneShot -> "Once"
-        days.size == 7 -> "Every day"
-        days == WEEKDAYS -> "Weekdays"
-        days == WEEKENDS -> "Weekends"
+        isOneShot -> "Một lần"
+        days.size == 7 -> "Mỗi ngày"
+        days == WEEKDAYS -> "Ngày thường"
+        days == WEEKENDS -> "Cuối tuần"
         else -> DayOfWeek.entries.filter { it in days }.joinToString(", ") {
             it.name.lowercase().replaceFirstChar(Char::uppercase).take(3)
         }
@@ -77,10 +77,10 @@ fun humanUntil(from: ZonedDateTime, to: ZonedDateTime): String {
     val hours = d.toHours() % 24
     val mins = d.toMinutes() % 60
     return when {
-        days > 0 -> "${days} d ${hours} h"
-        hours > 0 -> "${hours} h ${mins} min"
-        mins > 0 -> "${mins} min"
-        else -> "less than a minute"
+        days > 0 -> "${days} ngày ${hours} giờ"
+        hours > 0 -> "${hours} giờ ${mins} phút"
+        mins > 0 -> "${mins} phút"
+        else -> "dưới một phút"
     }
 }
 
@@ -113,7 +113,7 @@ data class WorldCity(
             half > 0.2 -> "¼"
             else -> ""
         }
-        return "$sign$whole$frac h"
+        return "$sign$whole$frac giờ"
     }
 
     /** Whether it is currently night there. Used to invert the row, as the concept does. */

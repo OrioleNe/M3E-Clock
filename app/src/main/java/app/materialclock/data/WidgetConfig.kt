@@ -59,45 +59,45 @@ data class WidgetConfig(
  * from [PILL], which is built from `RoundedPolygon.pill`.
  */
 enum class FaceShape(val label: String, val parametric: Boolean = false) {
-    CIRCLE("Circle", true),
-    ROUNDED_SQUARE("Rounded square", true),
-    SQUARE_SHARP("Square", true),
-    PILL("Pill", true),
+    CIRCLE("Tròn", true),
+    ROUNDED_SQUARE("Vuông bo góc", true),
+    SQUARE_SHARP("Vuông", true),
+    PILL("Viên thuốc", true),
 
-    ARCH("Arch"),
-    ARROW("Arrow"),
-    BOOM("Boom"),
-    BUN("Bun"),
-    BURST("Burst"),
-    CLAM_SHELL("Clamshell"),
-    CLOVER_4("Clover, 4 leaf"),
-    CLOVER_8("Clover, 8 leaf"),
-    COOKIE_4("Cookie, 4 sided"),
-    COOKIE_6("Cookie, 6 sided"),
-    COOKIE_7("Cookie, 7 sided"),
-    COOKIE_9("Cookie, 9 sided"),
-    COOKIE_12("Cookie, 12 sided"),
-    DIAMOND("Diamond"),
-    FAN("Fan"),
-    FLOWER("Flower"),
-    GEM("Gem"),
-    GHOSTISH("Ghost"),
-    HEART("Heart"),
-    MATERIAL_PILL("Tilted capsule"),
-    OVAL("Oval"),
-    PENTAGON("Pentagon"),
-    PIXEL_CIRCLE("Pixel circle"),
-    PIXEL_TRIANGLE("Pixel triangle"),
-    PUFFY("Puffy"),
-    PUFFY_DIAMOND("Puffy diamond"),
-    SEMI_CIRCLE("Semicircle"),
-    SLANTED("Slanted"),
-    SOFT_BOOM("Soft boom"),
-    SOFT_BURST("Soft burst"),
-    SQUIRCLE("Squircle"),
-    SUNNY("Sunny"),
-    TRIANGLE("Triangle"),
-    VERY_SUNNY("Very sunny"),
+    ARCH("Vòm"),
+    ARROW("Mũi tên"),
+    BOOM("Nổ"),
+    BUN("Bánh bao"),
+    BURST("Tia"),
+    CLAM_SHELL("Vỏ sò"),
+    CLOVER_4("Cỏ 4 lá"),
+    CLOVER_8("Cỏ 8 lá"),
+    COOKIE_4("Bánh quy 4 cạnh"),
+    COOKIE_6("Bánh quy 6 cạnh"),
+    COOKIE_7("Bánh quy 7 cạnh"),
+    COOKIE_9("Bánh quy 9 cạnh"),
+    COOKIE_12("Bánh quy 12 cạnh"),
+    DIAMOND("Kim cương"),
+    FAN("Quạt"),
+    FLOWER("Hoa"),
+    GEM("Đá quý"),
+    GHOSTISH("Bóng ma"),
+    HEART("Tim"),
+    MATERIAL_PILL("Viên nghiêng"),
+    OVAL("Bầu dục"),
+    PENTAGON("Ngũ giác"),
+    PIXEL_CIRCLE("Tròn điểm ảnh"),
+    PIXEL_TRIANGLE("Tam giác điểm ảnh"),
+    PUFFY("Phồng"),
+    PUFFY_DIAMOND("Kim cương phồng"),
+    SEMI_CIRCLE("Bán nguyệt"),
+    SLANTED("Nghiêng"),
+    SOFT_BOOM("Nổ mềm"),
+    SOFT_BURST("Tia mềm"),
+    SQUIRCLE("Vuông bo"),
+    SUNNY("Mặt trời"),
+    TRIANGLE("Tam giác"),
+    VERY_SUNNY("Nắng gắt"),
 }
 
 /**
@@ -109,9 +109,9 @@ enum class FaceShape(val label: String, val parametric: Boolean = false) {
  * box" is geometrically impossible. The stretched impression of one is [FaceShape.MATERIAL_PILL].
  */
 enum class PillOrientation(val label: String) {
-    HORIZONTAL("Across"),
-    VERTICAL("Down"),
-    DIAGONAL("Diagonal"),
+    HORIZONTAL("Ngang"),
+    VERTICAL("Dọc"),
+    DIAGONAL("Chéo"),
 }
 
 /**
@@ -120,9 +120,9 @@ enum class PillOrientation(val label: String) {
  */
 enum class FitMode(val label: String) {
     /** Independent x and y scale onto the exact ink bounds. Always fills; distorts by sx/sy. */
-    STRETCH("Stretch"),
+    STRETCH("Kéo giãn"),
     /** One scale for both axes, centred. Corners stay circular; leaves a gap on one axis. */
-    UNIFORM("Uniform"),
+    UNIFORM("Đều"),
 }
 
 /**
@@ -134,15 +134,15 @@ enum class FitMode(val label: String) {
  */
 enum class FaceFill(val label: String) {
     NONE("Không"),
-    CONTAINER("Filled"),
+    CONTAINER("Đặc"),
 }
 
 /** Stroke width as a fraction of the face's minimum radius. */
 enum class OutlineStyle(val label: String, val widthR: Float) {
     NONE("Không", 0f),
-    HAIRLINE("Hairline", 0.008f),
-    THIN("Thin", 0.016f),
-    THICK("Thick", 0.032f),
+    HAIRLINE("Rất mảnh", 0.008f),
+    THIN("Mảnh", 0.016f),
+    THICK("Dày", 0.032f),
 }
 
 /**
@@ -154,22 +154,22 @@ enum class OutlineStyle(val label: String, val widthR: Float) {
  * the host's 1 Hz tick, which is the behaviour wanted.
  */
 enum class HandStyle(val label: String) {
-    OFF("Off"),
-    BATON("Baton"),
-    TAPER("Tapered"),
-    NEEDLE("Needle"),
-    OUTLINE("Outlined"),
-    DIAMOND("Diamond"),
+    OFF("Tắt"),
+    BATON("Gậy"),
+    TAPER("Thon"),
+    NEEDLE("Kim"),
+    OUTLINE("Viền"),
+    DIAMOND("Kim cương"),
     /** A hairline with a disc near the tip: the counterpoise seconds hand of a chronograph. */
-    BALL("Ball"),
+    BALL("Bi"),
     /** Disc at the very tip, no overhang: the Braun/Rams seconds hand. */
-    DOT("Dot"),
+    DOT("Chấm"),
     /** A stick that stops short, with an open ring at the end. */
-    RING("Ring"),
+    RING("Vòng"),
     /** Pointed leaf, widest near the middle (the dress-watch hand). */
-    LEAF("Leaf"),
+    LEAF("Lá"),
     /** Straight stick with a triangular arrowhead. */
-    ARROW("Arrow"),
+    ARROW("Mũi tên"),
 }
 
 enum class NumeralSystem(val label: String) {
@@ -182,8 +182,8 @@ enum class NumeralSystem(val label: String) {
 }
 
 enum class IndexSet(val label: String, val hours: Set<Int>) {
-    ALL_TWELVE("All", (1..12).toSet()),
-    QUARTERS("Quarters", setOf(12, 3, 6, 9)),
+    ALL_TWELVE("Tất cả", (1..12).toSet()),
+    QUARTERS("Phần tư", setOf(12, 3, 6, 9)),
     TWELVE_ONLY("12", setOf(12)),
     NONE("Không", emptySet()),
 }
@@ -198,30 +198,30 @@ enum class IndexSet(val label: String, val hours: Set<Int>) {
 enum class MinorIndex(val label: String) {
     NONE("Không"),
     /** Small filled discs. */
-    DOTS("Dots"),
+    DOTS("Chấm"),
     /** Open circles. The same rhythm, a lighter dial. */
-    RINGS("Rings"),
-    TICKS("Ticks"),
-    TICKS_60("60 ticks"),
+    RINGS("Vòng"),
+    TICKS("Vạch"),
+    TICKS_60("60 vạch"),
 }
 
 /** Cap height as a fraction of the face's minimum radius. */
 enum class NumeralSize(val label: String, val capR: Float) {
-    SMALL("Small", 0.10f),
-    MEDIUM("Medium", 0.15f),
-    LARGE("Large", 0.22f),
+    SMALL("Nhỏ", 0.10f),
+    MEDIUM("Vừa", 0.15f),
+    LARGE("Lớn", 0.22f),
 }
 
 enum class NumeralLayout(val label: String) {
     /** A true circle inside the shape, glyphs upright. Reads as a watch whatever the outline. */
-    CIRCLE_UPRIGHT("Circle"),
+    CIRCLE_UPRIGHT("Tròn"),
     /** Riding the outline at a constant distance from it, glyphs still upright. */
-    SHAPE_UPRIGHT("Shape"),
+    SHAPE_UPRIGHT("Hình dạng"),
     /**
      * Riding the outline and turned with it, flipped through the lower half so nothing is upside
      * down, which is the traditional Roman treatment.
      */
-    SHAPE_ROTATED("Turned"),
+    SHAPE_ROTATED("Xoay"),
 }
 
 /**
@@ -232,35 +232,35 @@ enum class NumeralLayout(val label: String) {
  * subset carries `wght` only), so that control is hidden when those numerals are selected.
  */
 enum class NumeralWidth(val label: String, val axis: Float) {
-    CONDENSED("Tall", 25f),
-    NARROW("Narrow", 65f),
-    NORMAL("Normal", 100f),
-    WIDE("Wide", 125f),
-    EXTRA_WIDE("Widest", 151f),
+    CONDENSED("Cao", 25f),
+    NARROW("Hẹp", 65f),
+    NORMAL("Thường", 100f),
+    WIDE("Rộng", 125f),
+    EXTRA_WIDE("Rất rộng", 151f),
 }
 
 /** The `wght` axis. The one axis both bundled fonts share. */
 enum class NumeralWeight(val label: String, val axis: Int) {
-    THIN("Thin", 150),
-    LIGHT("Light", 300),
-    MEDIUM("Medium", 500),
-    BOLD("Bold", 700),
-    BLACK("Black", 900),
+    THIN("Mảnh", 150),
+    LIGHT("Sáng", 300),
+    MEDIUM("Vừa", 500),
+    BOLD("Đậm", 700),
+    BLACK("Rất đậm", 900),
 }
 
 /** The `ROND` axis, 0–100: how far the terminals round off toward a geometric sans. */
 enum class NumeralRound(val label: String, val axis: Float) {
-    NONE("Sharp", 0f),
-    SOFT("Soft", 50f),
-    FULL("Round", 100f),
+    NONE("Sắc", 0f),
+    SOFT("Mềm", 50f),
+    FULL("Tròn", 100f),
 }
 
 enum class DateMode(val label: String) {
     NONE("Không"),
     /** Just the day, the way a real watch aperture shows it: "7", never "07". */
-    DAY("Day"),
-    DAY_WEEKDAY("Weekday"),
-    FULL("Full"),
+    DAY("Ngày"),
+    DAY_WEEKDAY("Thứ"),
+    FULL("Đầy đủ"),
 }
 
 /** Ignored for [DateMode.FULL], which is always centred below the pin. */
@@ -273,7 +273,7 @@ enum class DatePosition(val label: String) {
 
 enum class ColourSource(val label: String) {
     /** Follows the app's own theme, live: change the palette in Settings and the widget follows. */
-    FOLLOW_APP("App"),
-    DYNAMIC("Wallpaper"),
-    PALETTE("Palette"),
+    FOLLOW_APP("Ứng dụng"),
+    DYNAMIC("Hình nền"),
+    PALETTE("Bảng màu"),
 }

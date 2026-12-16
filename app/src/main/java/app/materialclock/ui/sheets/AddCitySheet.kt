@@ -78,7 +78,7 @@ fun AddCitySheet(
         // Fixed rather than capped: this sheet is a search field over six hundred rows, so it
         // wants to be as tall as it is allowed to be every time, not to grow as you type.
         Column(Modifier.height(LocalConfiguration.current.screenHeightDp.dp * SHEET_MAX_FRACTION)) {
-            SheetTitle("Add a city")
+            SheetTitle("Thêm thành phố")
             OutlinedTextField(
                 value = query,
                 onValueChange = { query = it },

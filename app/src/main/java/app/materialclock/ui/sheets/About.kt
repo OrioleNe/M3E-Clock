@@ -41,24 +41,24 @@ import app.materialclock.BuildConfig
 fun AboutRows() {
     var open by remember { mutableStateOf<AboutPage?>(null) }
 
-    SectionLabel("About")
+    SectionLabel("Giới thiệu")
     NavigateRow(
         title = "Quyền riêng tư",
-        subtitle = "No accounts, no telemetry, no network",
+        subtitle = "Không tài khoản, không theo dõi, không mạng",
         onClick = { open = AboutPage.PRIVACY },
     )
     NavigateRow(
         title = "Quyền",
-        subtitle = "What each one is for",
+        subtitle = "Mỗi quyền dùng để làm gì",
         onClick = { open = AboutPage.PERMISSIONS },
     )
     NavigateRow(
         title = "Giấy phép",
-        subtitle = "Fonts and libraries",
+        subtitle = "Phông chữ và thư viện",
         onClick = { open = AboutPage.LICENCES },
     )
     Text(
-        "Clock ${BuildConfig.VERSION_NAME}",
+        "Đồng hồ ${BuildConfig.VERSION_NAME}",
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,
@@ -89,66 +89,39 @@ private enum class AboutPage(val title: String, val body: List<String>) {
     PRIVACY(
         "Quyền riêng tư",
         listOf(
-            "This app collects nothing, sends nothing and stores nothing outside your device. " +
-                "There is no account, no analytics, no crash reporting and no advertising ID.",
-            "It cannot reach the network at all. The app does not hold the INTERNET permission, " +
-                "neither in its own manifest nor through any library it is built on, so Android " +
-                "refuses any connection it might try to open. This is enforced by the operating " +
-                "system, not by the app's good behaviour, and you can check it yourself: the full " +
-                "permission list is on the Permissions page and in the app's entry in Settings.",
-            "Your alarms, timers, world clocks and preferences live in one file in the app's own " +
-                "private storage. Nothing else on the device can read it. Uninstalling the app " +
-                "deletes it.",
-            "Android's own backup may copy that file to your Google account if you have device " +
-                "backup switched on. That is a setting you control, in Settings › Google › Backup, " +
-                "and it is the only way any of this data leaves the phone.",
-            "Alarm sounds are played from the ringtones already on your device. Choosing one " +
-                "records which sound you picked, nothing more.",
+            "Ứng dụng này không thu thập gì, không gửi gì và không lưu gì ra ngoài thiết bị của bạn.",
+            "Không có tài khoản, không phân tích, không báo cáo lỗi và không mã định danh quảng cáo.",
+            "Ứng dụng không thể truy cập mạng. Nó không có quyền INTERNET, cả trong khai báo riêng lẫn trong các thư viện đi kèm, nên Android sẽ chặn mọi kết nối. Việc này do hệ điều hành bảo đảm, không phụ thuộc vào ứng dụng, và bạn có thể tự kiểm tra trong danh sách quyền.",
+            "Báo thức, hẹn giờ, giờ thế giới và các tùy chọn nằm trong một tệp ở vùng lưu trữ riêng của ứng dụng. Không ứng dụng nào khác đọc được. Gỡ ứng dụng là xóa tệp này.",
+            "Tính năng sao lưu của Android có thể chép tệp đó lên tài khoản Google của bạn nếu bạn bật sao lưu thiết bị. Bạn kiểm soát việc này trong Cài đặt › Google › Sao lưu, và đó là cách duy nhất dữ liệu rời khỏi điện thoại.",
+            "Âm báo thức được phát từ nhạc chuông có sẵn trên máy. Việc chọn một âm chỉ ghi lại bạn đã chọn âm nào, không gì thêm.",
         ),
     ),
 
     PERMISSIONS(
         "Quyền",
         listOf(
-            "Alarms & reminders (USE_EXACT_ALARM) lets the app ring at the minute you set. " +
-                "Inexact alarms are batched by the system and can drift by many minutes, which " +
-                "is not an alarm.",
-            "Notifications (POST_NOTIFICATIONS) covers the ringing alarm, and the live timer and " +
-                "stopwatch you can control from the shade.",
-            "Full-screen notifications (USE_FULL_SCREEN_INTENT) let a ringing alarm take over a " +
-                "locked screen instead of arriving as a banner you have to find.",
-            "Run at startup (RECEIVE_BOOT_COMPLETED) is needed because alarms are held by the " +
-                "system and are lost on reboot, so the app re-arms them when the phone starts. " +
-                "It does nothing else at boot and does not stay running.",
-            "Foreground service (FOREGROUND_SERVICE, …_MEDIA_PLAYBACK) runs only while an alarm " +
-                "is actually ringing, so the audio is not killed mid-ring. Timers and the " +
-                "stopwatch use no service at all; their notifications tick by themselves.",
-            "Vibrate (VIBRATE) is for alarms and timers set to vibrate.",
-            "Keep awake (WAKE_LOCK) holds the screen on while an alarm rings.",
-            "There is no INTERNET permission, no location, no contacts, no storage and no " +
-                "microphone.",
+            "Báo thức và lời nhắc (USE_EXACT_ALARM): để app reo đúng phút bạn đặt. Báo thức không chính xác bị hệ thống gộp lại và có thể lệch nhiều phút, như vậy không còn là báo thức.",
+            "Thông báo (POST_NOTIFICATIONS): cho báo thức đang reo, và cho hẹn giờ, bấm giờ bạn điều khiển được từ thanh thông báo.",
+            "Thông báo toàn màn hình (USE_FULL_SCREEN_INTENT): để báo thức đang reo chiếm màn hình khóa thay vì chỉ là một biểu ngữ khó thấy.",
+            "Chạy khi khởi động (RECEIVE_BOOT_COMPLETED): vì báo thức do hệ thống giữ và mất khi khởi động lại, nên app đặt lại chúng khi máy bật. Lúc đó nó không làm gì khác và không chạy nền.",
+            "Dịch vụ nền (FOREGROUND_SERVICE, …_MEDIA_PLAYBACK): chỉ chạy khi báo thức thật sự đang reo, để âm thanh không bị tắt giữa chừng. Hẹn giờ và bấm giờ không dùng dịch vụ nào, thông báo của chúng tự cập nhật.",
+            "Rung (VIBRATE): cho báo thức và hẹn giờ đặt chế độ rung.",
+            "Giữ màn hình sáng (WAKE_LOCK): giữ màn hình bật khi báo thức reo.",
+            "Ứng dụng không có quyền INTERNET, vị trí, danh bạ, lưu trữ hay micro.",
         ),
     ),
 
-    // The OFL asks that the copyright notice and the licence travel *with the font software*, and
-    // an APK carrying two font binaries is a distribution of it. So the notices are here in the app
-    // and not only in the repository's THIRD-PARTY-NOTICES.md.
     LICENCES(
         "Giấy phép",
         listOf(
-            "This app's own code is MIT licensed. The bundled fonts are not; they are under the " +
-                "SIL Open Font License 1.1, reproduced in full at openfontlicense.org.",
-            "Google Sans Flex. Copyright 2015 Google LLC. SIL Open Font License 1.1. Modified: " +
-                "the per-script subsets Google serves are merged into one variable font, because " +
-                "Android cannot load woff2. Outlines and all six axes are unchanged.",
-            "Noto Sans Arabic. Copyright 2022 The Noto Project Authors. SIL Open Font License " +
-                "1.1. Modified: a ten-glyph subset (U+0660–0669) for the widget's Eastern Arabic " +
-                "numerals, because Google Sans Flex has no Arabic coverage.",
-            "Jetpack Compose, AndroidX, Material Symbols and androidx.graphics.shapes are under " +
-                "the Apache License 2.0, copyright The Android Open Source Project and Google LLC.",
-            "Google, Google Sans, Material, Android and Pixel are trademarks of Google LLC. This " +
-                "app is not affiliated with, sponsored by or endorsed by Google. It is an " +
-                "independent recreation of a published Material 3 Expressive concept design.",
+            "Ứng dụng này phát hành theo GPL-3.0 vì có chứa mã chuyển thể từ Tomato (nsh07, GPL-3.0): kiểu hàng cài đặt dạng phân đoạn. Phần gốc từ dự án material-clock (Rayane Bouafia) theo giấy phép MIT. Toàn văn nằm trong các tệp LICENSE đi kèm mã nguồn.",
+            "Các phông chữ đi kèm không theo giấy phép này mà theo SIL Open Font License 1.1, toàn văn tại openfontlicense.org.",
+            "Google Sans Flex. Bản quyền 2015 Google LLC. SIL Open Font License 1.1. Có chỉnh sửa: các bộ ký tự theo từng hệ chữ mà Google cung cấp được gộp thành một phông biến thiên vì Android không nạp được woff2. Nét chữ và cả sáu trục giữ nguyên.",
+            "Noto Sans Arabic. Bản quyền 2022 The Noto Project Authors. SIL Open Font License 1.1. Có chỉnh sửa: bộ mười ký tự (U+0660–0669) cho chữ số Ả Rập phương Đông của tiện ích, vì Google Sans Flex không có chữ Ả Rập.",
+            "Jetpack Compose, AndroidX, Material Symbols và androidx.graphics.shapes theo giấy phép Apache 2.0, bản quyền The Android Open Source Project và Google LLC.",
+            "Google, Google Sans, Material, Android và Pixel là nhãn hiệu của Google LLC. Ứng dụng này không liên kết, không được tài trợ và không được Google bảo chứng. Đây là bản tái hiện độc lập của một thiết kế Material 3 Expressive đã công bố.",
         ),
     ),
+
 }

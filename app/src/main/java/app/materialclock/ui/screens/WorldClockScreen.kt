@@ -293,7 +293,7 @@ private fun CityRow(
                     // A swipe is a gesture, and a gesture is invisible to a screen reader. The same
                     // action has to exist as a verb it can announce and perform.
                     customActions = listOf(
-                        CustomAccessibilityAction("Remove ${city.city}") { onRemove(); true }
+                        CustomAccessibilityAction("Xóa ${city.city}") { onRemove(); true }
                     )
                 },
         ) {

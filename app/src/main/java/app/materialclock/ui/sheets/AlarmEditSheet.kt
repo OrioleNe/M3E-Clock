@@ -137,7 +137,7 @@ fun AlarmEditSheet(
                 @Suppress("DEPRECATION")
                 result.data?.getParcelableExtra(RingtoneManager.EXTRA_RINGTONE_PICKED_URI)
             }
-            // A null pick is "Silent", which is a legitimate choice and must be distinguishable
+            // A null pick is "Im lặng", which is a legitimate choice and must be distinguishable
             // from "unset". Storing the literal string keeps that difference in one nullable field.
             soundUri = picked?.toString() ?: SILENT
         }
@@ -204,7 +204,7 @@ fun AlarmEditSheet(
                         ringtonePicker.launch(
                             Intent(RingtoneManager.ACTION_RINGTONE_PICKER)
                                 .putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_ALARM)
-                                .putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, "Alarm sound")
+                                .putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, "Âm báo thức")
                                 .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true)
                                 .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, true)
                                 .putExtra(
@@ -235,7 +235,7 @@ fun AlarmEditSheet(
                 ) {
                     Icon(
                         Icons.Outlined.Vibration,
-                        contentDescription = if (vibrate) "Vibrate on" else "Vibrate off",
+                        contentDescription = if (vibrate) "Rung: bật" else "Rung: tắt",
                     )
                 }
             }
@@ -423,11 +423,11 @@ private fun ringtoneName(uri: String?): String {
     val context = LocalContext.current
     return remember(uri) {
         when {
-            uri == null -> "Default sound"
-            uri == SILENT -> "Silent"
+            uri == null -> "Âm mặc định"
+            uri == SILENT -> "Im lặng"
             else -> runCatching {
                 RingtoneManager.getRingtone(context, Uri.parse(uri))?.getTitle(context)
-            }.getOrNull() ?: "Default sound"
+            }.getOrNull() ?: "Âm mặc định"
         }
     }
 }

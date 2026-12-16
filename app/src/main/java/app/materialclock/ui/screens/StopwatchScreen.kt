@@ -81,8 +81,8 @@ fun StopwatchScreen(
             capHeight = READOUT_CAP,
             color = MaterialTheme.colorScheme.primary,
             leading = Icons.Rounded.Timer,
-            label = "Stopwatch, $a minutes $b seconds $c hundredths" +
-                if (stopwatch.running) ", running" else ", stopped",
+            label = "Bấm giờ, $a phút $b giây $c phần trăm giây" +
+                if (stopwatch.running) ", đang chạy" else ", đã dừng",
             modifier = Modifier.padding(horizontal = 20.dp),
         )
 

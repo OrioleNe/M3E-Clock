@@ -53,7 +53,7 @@ object Notifications {
         // No sound on the channel: the ringer plays its own looping audio, and a channel sound
         // would fire a second, one-shot copy over the top of it.
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_ALARM, "Alarms", NotificationManager.IMPORTANCE_HIGH).apply {
+            NotificationChannel(CHANNEL_ALARM, "Báo thức", NotificationManager.IMPORTANCE_HIGH).apply {
                 description = "Báo thức đang reo"
                 setSound(null, null)
                 enableVibration(false)
@@ -62,7 +62,7 @@ object Notifications {
             }
         )
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_TIMER, "Timers", NotificationManager.IMPORTANCE_LOW).apply {
+            NotificationChannel(CHANNEL_TIMER, "Hẹn giờ", NotificationManager.IMPORTANCE_LOW).apply {
                 description = "Hẹn giờ đang chạy"
                 setSound(null, null)
             }
@@ -81,7 +81,7 @@ object Notifications {
         val running = timer.state == TimerState.RUNNING
         val b = NotificationCompat.Builder(context, CHANNEL_TIMER)
             .setSmallIcon(R.drawable.ic_stat_timer)
-            .setContentTitle(timer.label.ifBlank { "Timer" })
+            .setContentTitle(timer.label.ifBlank { "Hẹn giờ" })
             .setOngoing(true)
             .setSilent(true)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
@@ -89,11 +89,11 @@ object Notifications {
             .setContentIntent(openApp(context, TAB_TIMERS))
             .addAction(
                 0,
-                if (running) "Pause" else "Resume",
+                if (running) "Tạm dừng" else "Tiếp tục",
                 broadcast(context, ClockActionReceiver.ACTION_TIMER_TOGGLE, 20),
             )
             .addAction(0, "+1 phút", broadcast(context, ClockActionReceiver.ACTION_TIMER_ADD, 21))
-            .addAction(0, "Cancel", broadcast(context, ClockActionReceiver.ACTION_TIMER_CANCEL, 22))
+            .addAction(0, "Hủy", broadcast(context, ClockActionReceiver.ACTION_TIMER_CANCEL, 22))
 
         if (running) {
             // The platform ticks this. `when` is the moment it reaches zero.
@@ -104,7 +104,7 @@ object Notifications {
         } else {
             b.setUsesChronometer(false)
                 .setShowWhen(false)
-                .setContentText("Paused · ${timer.pausedRemaining.clockFormat()}")
+                .setContentText("Tạm dừng · ${timer.pausedRemaining.clockFormat()}")
         }
         post(context, ID_TIMER, b.build())
     }
@@ -125,12 +125,12 @@ object Notifications {
             .setContentIntent(openApp(context, TAB_STOPWATCH))
             .addAction(
                 0,
-                if (sw.running) "Stop" else "Start",
+                if (sw.running) "Dừng" else "Bắt đầu",
                 broadcast(context, ClockActionReceiver.ACTION_SW_TOGGLE, 30),
             )
             .addAction(
                 0,
-                if (sw.running) "Lap" else "Reset",
+                if (sw.running) "Đếm" else "Đặt lại",
                 broadcast(
                     context,
                     if (sw.running) ClockActionReceiver.ACTION_SW_LAP else ClockActionReceiver.ACTION_SW_RESET,
