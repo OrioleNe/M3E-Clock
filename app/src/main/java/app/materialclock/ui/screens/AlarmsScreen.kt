@@ -381,7 +381,7 @@ private fun AlarmTile(
             // beside a time it reads out digit by digit, and seven unlabelled day letters.
             .clearAndSetSemantics {
                 contentDescription = buildString {
-                    append("%d:%02d %s".format(hour12, alarm.time.minute, meridiem))
+                    append("%02d:%02d".format(alarm.time.hour, alarm.time.minute))
                     if (alarm.label.isNotBlank()) append(", ${alarm.label}")
                     append(", ${alarm.repeatLabel()}")
                     append(if (armed) ", on" else ", off")
@@ -428,7 +428,7 @@ private fun AlarmTile(
                         horizontalArrangement = Arrangement.Center,
                     ) {
                         Numerals(
-                            text = "%02d".format(hour12),
+                            text = "%02d".format(alarm.time.hour),
                             capHeight = hourCap,
                             color = ink,
                             width = ClockFace.CONDENSED,
@@ -449,14 +449,7 @@ private fun AlarmTile(
                                 tracking = ClockFace.CONDENSED_TRACKING,
                             )
                             Spacer(Modifier.height(hourCap * MERIDIEM_GAP_FRACTION))
-                            CapText(
-                                text = meridiem,
-                                capHeight = hourCap * MERIDIEM_FRACTION,
-                                color = ink,
-                                width = meridiemFit.width,
-                                tracking = ClockFace.CONDENSED_TRACKING,
-                                modifier = Modifier.offset(x = meridiemFit.offsetX),
-                            )
+                            Spacer(Modifier.height(hourCap * MERIDIEM_FRACTION))  // giờ 24: bỏ AM/PM, giữ chỗ để thẻ không đổi kích thước
                         }
                     }
 

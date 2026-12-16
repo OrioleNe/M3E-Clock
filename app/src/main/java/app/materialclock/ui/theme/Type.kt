@@ -78,60 +78,75 @@ private fun googleSansFlex(opticalSize: Float): FontFamily = familyCache.getOrPu
 }
 
 /** Builds one style with its optical size locked to its point size, per the spec's tokens. */
-private fun style(
-    size: Int,
-    lineHeight: Int,
-    weight: Int,
-    tracking: Double = 0.0,
-): TextStyle = TextStyle(
-    fontFamily = googleSansFlex(size.toFloat()),
-    fontWeight = FontWeight(weight),
-    fontSize = size.sp,
-    lineHeight = lineHeight.sp,
-    letterSpacing = tracking.sp,
-)
+// Ba kiểu chữ chuẩn của app (Google Sans Flex, opsz tự động theo cỡ chữ).
+private class Axes(val wght: Int, val wdth: Float, val rond: Float, val slnt: Float)
 
-private val REGULAR = 400
-private val MEDIUM = 500
-private val BOLD = 700
+private val HEADING1 = Axes(wght = 1000, wdth = 151f, rond = 100f, slnt = 0f)   // 28
+private val HEADING2 = Axes(wght = 400, wdth = 100f, rond = 0f, slnt = 0f)      // 22
+private val HEADING3 = Axes(wght = 300, wdth = 100f, rond = 100f, slnt = 0f)  // 18 (không nghiêng)
+
+private val axesCache = HashMap<String, FontFamily>()
+
+private fun style(size: Int, lineHeight: Int, axes: Axes, extraWeight: Int = 0, tracking: Double = 0.0): TextStyle {
+    val wght = (axes.wght + extraWeight).coerceIn(1, 1000)
+    val key = "$size/$wght/${axes.wdth}/${axes.rond}/${axes.slnt}"
+    val family = axesCache.getOrPut(key) {
+        FontFamily(
+            Font(
+                resId = R.font.google_sans_flex,
+                weight = FontWeight(wght),
+                variationSettings = FontVariation.Settings(
+                    FontVariation.weight(wght),
+                    FontVariation.Setting("opsz", size.toFloat().coerceIn(1f, 144f)),
+                    FontVariation.Setting("wdth", axes.wdth),
+                    FontVariation.Setting("ROND", axes.rond),
+                    FontVariation.Setting("slnt", axes.slnt),
+                ),
+            ),
+        )
+    }
+    return TextStyle(
+        fontFamily = family,
+        fontWeight = FontWeight(wght),
+        fontSize = size.sp,
+        lineHeight = lineHeight.sp,
+        letterSpacing = tracking.sp,
+    )
+}
 
 fun clockTypography(): Typography = Typography().copy(
-    // Display / Headline / Title-Large, which are the spec's "Google Sans" roles.
-    displayLarge = style(57, 64, REGULAR),
-    displayMedium = style(45, 52, REGULAR),
-    displaySmall = style(36, 44, REGULAR),
-    headlineLarge = style(32, 40, REGULAR),
-    headlineMedium = style(28, 36, REGULAR),
-    headlineSmall = style(24, 32, REGULAR),
-    titleLarge = style(22, 28, REGULAR),
+    // Heading 1: 28, rộng 151, đậm 1000, tròn 100
+    displayLarge = style(28, 36, HEADING1),
+    displayMedium = style(28, 36, HEADING1),
+    displaySmall = style(28, 36, HEADING1),
+    headlineLarge = style(28, 36, HEADING1),
+    headlineMedium = style(28, 36, HEADING1),
+    headlineSmall = style(28, 36, HEADING1),
+    // Heading 2: 22, rộng 100, đậm 400
+    titleLarge = style(22, 28, HEADING2),
+    titleMedium = style(16, 24, HEADING2, 100),
+    titleSmall = style(14, 20, HEADING2, 100),
+    labelLarge = style(14, 20, HEADING2, 100),
+    labelMedium = style(12, 16, HEADING2, 100, 0.1),
+    labelSmall = style(11, 16, HEADING2, 100, 0.1),
+    // Heading 3: 18, nghiêng -10, đậm 300, tròn 100
+    bodyLarge = style(18, 24, HEADING3),
+    bodyMedium = style(16, 22, HEADING3),
+    bodySmall = style(14, 20, HEADING3, tracking = 0.1),
 
-    // Title-Medium and below: the spec's "Google Sans Text" roles, reproduced via opsz.
-    titleMedium = style(16, 24, MEDIUM),
-    titleSmall = style(14, 20, MEDIUM),
-    bodyLarge = style(16, 24, REGULAR),
-    bodyMedium = style(14, 20, REGULAR),
-    bodySmall = style(12, 16, REGULAR, tracking = 0.1),
-    labelLarge = style(14, 20, MEDIUM),
-    labelMedium = style(12, 16, MEDIUM, tracking = 0.1),
-    labelSmall = style(11, 16, MEDIUM, tracking = 0.1),
-
-    // [M3E-NEW] The emphasized scale is an expressive addition of 15 parallel styles whose job is
-    // to create weight contrast without changing the layout, since size and line height are
-    // unchanged. Reach for these to mark the one thing on a screen that matters most.
-    displayLargeEmphasized = style(57, 64, MEDIUM),
-    displayMediumEmphasized = style(45, 52, MEDIUM),
-    displaySmallEmphasized = style(36, 44, MEDIUM),
-    headlineLargeEmphasized = style(32, 40, MEDIUM),
-    headlineMediumEmphasized = style(28, 36, MEDIUM),
-    headlineSmallEmphasized = style(24, 32, MEDIUM),
-    titleLargeEmphasized = style(22, 28, MEDIUM),
-    titleMediumEmphasized = style(16, 24, BOLD),
-    titleSmallEmphasized = style(14, 20, BOLD),
-    bodyLargeEmphasized = style(16, 24, MEDIUM),
-    bodyMediumEmphasized = style(14, 20, MEDIUM),
-    bodySmallEmphasized = style(12, 16, MEDIUM, tracking = 0.1),
-    labelLargeEmphasized = style(14, 20, BOLD),
-    labelMediumEmphasized = style(12, 16, BOLD, tracking = 0.1),
-    labelSmallEmphasized = style(11, 16, BOLD, tracking = 0.1),
+    displayLargeEmphasized = style(28, 36, HEADING1),
+    displayMediumEmphasized = style(28, 36, HEADING1),
+    displaySmallEmphasized = style(28, 36, HEADING1),
+    headlineLargeEmphasized = style(28, 36, HEADING1),
+    headlineMediumEmphasized = style(28, 36, HEADING1),
+    headlineSmallEmphasized = style(28, 36, HEADING1),
+    titleLargeEmphasized = style(22, 28, HEADING2, 300),
+    titleMediumEmphasized = style(16, 24, HEADING2, 300),
+    titleSmallEmphasized = style(14, 20, HEADING2, 300),
+    bodyLargeEmphasized = style(18, 24, HEADING3, 200),
+    bodyMediumEmphasized = style(16, 22, HEADING3, 200),
+    bodySmallEmphasized = style(14, 20, HEADING3, 200, 0.1),
+    labelLargeEmphasized = style(14, 20, HEADING2, 300),
+    labelMediumEmphasized = style(12, 16, HEADING2, 300, 0.1),
+    labelSmallEmphasized = style(11, 16, HEADING2, 300, 0.1),
 )
-
