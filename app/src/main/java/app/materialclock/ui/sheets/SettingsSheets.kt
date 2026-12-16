@@ -57,16 +57,11 @@ import app.materialclock.widget.WidgetEntryPoints
  */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
-fun AlarmSettingsSheet(
+fun AlarmSettingsSection(
     settings: ClockSettings,
     onChange: ((ClockSettings) -> ClockSettings) -> Unit,
-    onDismiss: () -> Unit,
 ) {
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-    ) {
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
+        Column(Modifier.padding(bottom = 16.dp)) {
             SheetTitle("Cài đặt báo thức")
 
             ChoiceRow(
@@ -96,7 +91,7 @@ fun AlarmSettingsSheet(
             )
 
         }
-    }
+    
 }
 
 /**
@@ -262,17 +257,12 @@ private fun Swatch(
  */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
-fun StopwatchSettingsSheet(
+fun AppearanceSettingsSection(
     settings: ClockSettings,
     onChange: ((ClockSettings) -> ClockSettings) -> Unit,
-    onDismiss: () -> Unit,
 ) {
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-    ) {
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
-            SheetTitle("Appearance")
+        Column(Modifier.padding(bottom = 16.dp)) {
+            SheetTitle("Giao diện")
             ChoiceRow(
                 title = "Giao diện",
                 value = settings.theme.darkMode,
@@ -306,24 +296,19 @@ fun StopwatchSettingsSheet(
             AboutRows()
             Spacer(Modifier.height(8.dp))
         }
-    }
+    
 }
 
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
-fun WorldSettingsSheet(
+fun WorldSettingsSection(
     settings: ClockSettings,
     onChange: ((ClockSettings) -> ClockSettings) -> Unit,
-    onDismiss: () -> Unit,
 ) {
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-    ) {
-        Column(Modifier.padding(bottom = 32.dp)) {
+        Column(Modifier.padding(bottom = 16.dp)) {
             SheetTitle("Cài đặt giờ thế giới")
             SwitchRow(
-                title = "Display time with seconds",
+                title = "Hiện giờ có giây",
                 checked = settings.world.showSeconds,
                 onChange = { v -> onChange { it.copy(world = it.world.copy(showSeconds = v)) } },
             )
@@ -335,15 +320,14 @@ fun WorldSettingsSheet(
                 onSelect = { v -> onChange { it.copy(world = it.world.copy(hourFormat = v)) } },
             )
         }
-    }
+    
 }
 
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
-fun TimerSettingsSheet(
+fun TimerSettingsSection(
     settings: ClockSettings,
     onChange: ((ClockSettings) -> ClockSettings) -> Unit,
-    onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
     val picker = rememberLauncherForActivityResult(
@@ -360,11 +344,7 @@ fun TimerSettingsSheet(
         }
     }
 
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-    ) {
-        Column(Modifier.padding(bottom = 32.dp)) {
+        Column(Modifier.padding(bottom = 16.dp)) {
             SheetTitle("Cài đặt hẹn giờ")
             NavigateRow(
                 title = "Âm thanh hẹn giờ",
@@ -391,7 +371,7 @@ fun TimerSettingsSheet(
                 onChange = { v -> onChange { it.copy(timers = it.timers.copy(vibrate = v)) } },
             )
         }
-    }
+    
 }
 
 /** 0 is never, 1 is singular. Both of these read wrong the moment they are not special-cased. */
@@ -399,4 +379,25 @@ private fun minutesLabel(minutes: Int): String = when (minutes) {
     0 -> "Không bao giờ"
     1 -> "1 minute"
     else -> "$minutes minutes"
+}
+
+/** Một bảng cài đặt chung cho cả bốn tab. */
+@Composable
+fun AllSettingsSheet(
+    settings: ClockSettings,
+    onChange: ((ClockSettings) -> ClockSettings) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+    ) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
+            SheetTitle("Cài đặt")
+            AppearanceSettingsSection(settings, onChange)
+            AlarmSettingsSection(settings, onChange)
+            WorldSettingsSection(settings, onChange)
+            TimerSettingsSection(settings, onChange)
+        }
+    }
 }

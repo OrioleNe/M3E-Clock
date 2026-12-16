@@ -160,7 +160,7 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                         androidx.compose.material3.IconButton(onClick = { menu = true }) {
                             androidx.compose.material3.Icon(Icons.Outlined.MoreVert, contentDescription = "Thêm")
                         }
-                        androidx.compose.material3.DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                        androidx.compose.material3.DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp)) {
                             item("Đồng hồ nổi", Icons.Outlined.PictureInPictureAlt) {
                                 context.startActivity(android.content.Intent(context, app.materialclock.FloatingClockActivity::class.java).putExtra("mode", when (tab) { Tab.TIMERS -> "timer"; Tab.STOPWATCH -> "stopwatch"; else -> "clock" }))
                             }()
@@ -334,13 +334,7 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
         }
 
         if (showSettings) {
-            when (tab) {
-                Tab.ALARMS -> AlarmSettingsSheet(settings, vm::updateSettings) { showSettings = false }
-                Tab.WORLD -> WorldSettingsSheet(settings, vm::updateSettings) { showSettings = false }
-                Tab.TIMERS -> TimerSettingsSheet(settings, vm::updateSettings) { showSettings = false }
-                Tab.STOPWATCH ->
-                    StopwatchSettingsSheet(settings, vm::updateSettings) { showSettings = false }
-            }
+            AllSettingsSheet(settings, vm::updateSettings) { showSettings = false }
         }
     }
 }

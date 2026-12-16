@@ -164,7 +164,7 @@ private fun Ringing(
         )
         Spacer(Modifier.height(12.dp))
         WidePill(
-            text = "Snooze $snoozeMinutes min",
+            text = "Báo lại $snoozeMinutes phút",
             onClick = onSnooze,
             outlined = true,
             content = MaterialTheme.colorScheme.onSurface,

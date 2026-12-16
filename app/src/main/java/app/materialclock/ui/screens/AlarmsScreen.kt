@@ -1,5 +1,6 @@
 package app.materialclock.ui.screens
 
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -326,6 +327,7 @@ private fun rememberMeridiemFit(
 /** Any size would do; widths are linear in the cap, so this only sets the measurement's precision. */
 private const val REFERENCE_CAP_DP = 120f
 
+/** Thẻ báo thức: hình chữ nhật to, giờ lớn, phút nhỏ nâng lên, dấu chấm ở giữa, thứ và công tắc ở dưới. */
 @Composable
 private fun AlarmTile(
     alarm: Alarm,
@@ -340,207 +342,68 @@ private fun AlarmTile(
     val ink =
         if (armed) MaterialTheme.colorScheme.onTertiaryContainer
         else MaterialTheme.colorScheme.onSurfaceVariant
-    val weight = if (armed) ClockFace.WEIGHT_ON else ClockFace.WEIGHT_OFF
-
-    val hour12 = (alarm.time.hour % 12).takeIf { it != 0 } ?: 12
-    val meridiem = if (alarm.time.hour < 12) "AM" else "PM"
-    val minutesText = "%02d".format(alarm.time.minute)
-
-    BoxWithConstraints(Modifier.fillMaxWidth()) {
-    val tileWidth = maxWidth
-    val inset = CONTENT_INSET_DP.dp
-    // Sized to fill the tile's **width**, which is the only dimension the grid fixes. `06:40` and
-    // `11:22` are one width now that the figures are tabular, so this is one answer for the grid.
-    val fit = fittedTime(meridiem = meridiem, tileWidth = tileWidth, target = inset)
-    val hourCap = fit.cap
-    val meridiemFit = rememberMeridiemFit(meridiem, minutesText, hourCap, weight)
-    val timeToDays = hourCap * MERIDIEM_GAP_FRACTION - SWITCH_TOUCH_INSET_DP.dp
-
-    // **The height follows the content**, rather than the content being fitted into a fixed 184x250.
-    //
-    // That aspect came off the render, and it was right for the render's numerals, which had a cap
-    // 0.62 of the tile. Ours is smaller: tabular figures are wider than the proportional ones the
-    // render used, and the side inset went from 5 dp to 18, so solving for the width leaves a cap
-    // of about 133 where 155 was assumed. A tile still 250 dp tall then has ~34 dp of surplus
-    // height, and there is nowhere good to put it. Centring pools it at both ends (35 dp top and
-    // bottom against 18 at the sides), while pinning the ends pools it in the middle (a 47 dp hole
-    // between the time and the day row). Deriving the height instead means there is no surplus to
-    // place: the inset is the same 18 dp on all four sides and the gap is back to the ~7 dp the
-    // render specifies.
-    //
-    // Falls out at about 184x216, and the cap lands at 0.64 of the height. That is near enough
-    // the render's 0.62 that the tile still reads as the same design.
-    val tileHeight = inset * 2 + hourCap + timeToDays + SWITCH_ROW_VISIBLE_DP.dp
+    val hourSize = 88.sp
+    val hourHeight = with(LocalDensity.current) { hourSize.toDp() }
+    val digits = MaterialTheme.typography.displayLarge
 
     Surface(
         color = container,
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(28.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .height(tileHeight)
             .clickable(onClick = onEdit)
-            // One announcement for the whole tile. Otherwise a screen reader finds a bare Switch
-            // beside a time it reads out digit by digit, and seven unlabelled day letters.
             .clearAndSetSemantics {
                 contentDescription = buildString {
                     append("%02d:%02d".format(alarm.time.hour, alarm.time.minute))
                     if (alarm.label.isNotBlank()) append(", ${alarm.label}")
                     append(", ${alarm.repeatLabel()}")
-                    append(if (armed) ", on" else ", off")
-                    append(", double tap to edit")
+                    append(if (armed) ", đang bật" else ", đang tắt")
+                    append(", nhấn hai lần để sửa")
                 }
             },
     ) {
-            // The time and the repeat row are **pinned**, not centred, and the gap between them
-            // takes up the slack.
-            //
-            // The render measured two insets and they are the same number: numeral ink 18.1 dp down
-            // a 250 dp tile and the switch's visible track 18.2 dp up from the bottom. Both are
-            // [CONTENT_INSET_DP]. Even padding all round is the design rather than a preference,
-            // and centring the pair cannot produce it. Their combined height is about 34 dp short
-            // of what an even inset needs, and centring splits that surplus between the two ends:
-            // measured, 36 dp of air above and 35 below against 19 at the sides, close to double.
-            // Pinning both ends puts all 34 dp in the one place with nothing to compare it
-            // against.
-            //
-            // The bottom inset is short by [SWITCH_TOUCH_INSET_DP] on purpose: `Switch` hangs 8 dp
-            // of invisible touch target below its 32 dp track, so the row's *box* has to stop that
-            // much higher for the track you can see to land on the line.
-            Box(Modifier.fillMaxSize()) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(top = inset, bottom = inset - SWITCH_TOUCH_INSET_DP.dp),
-                    verticalArrangement = Arrangement.spacedBy(timeToDays),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Row(
-                        // Centred on the **advance box**, plus one grid-wide ink trim.
-                        //
-                        // The distinction is the whole fix. A *per-tile* ink shift, which is what
-                        // this used to do, makes a tile's own two margins equal at the price of
-                        // moving the block by a different amount on every tile, which is the
-                        // inconsistency you see when two tiles sit side by side. These paddings
-                        // come out of a solve against `"00"`, not against this tile, so they are
-                        // the same everywhere.
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(start = fit.padStart, end = fit.padEnd),
-                        verticalAlignment = Alignment.Top,
-                        horizontalArrangement = Arrangement.Center,
-                    ) {
-                        Numerals(
-                            text = "%02d".format(alarm.time.hour),
-                            capHeight = hourCap,
-                            color = ink,
-                            width = ClockFace.CONDENSED,
-                            weight = weight,
-                            tracking = ClockFace.CONDENSED_TRACKING,
-                        )
-                        Box(Modifier.width(hourCap * GAP_FRACTION).height(hourCap), contentAlignment = Alignment.BottomCenter) {
-                            Box(Modifier.size(hourCap * 0.1f).background(ink, androidx.compose.foundation.shape.CircleShape))
-                        }
-                        // Minutes over meridiem, centred on each other. Those two plus the gap sum
-                        // to the hour's cap, so the meridiem lands on the hour's baseline, which is
-                        // what the render does.
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Numerals(
-                                text = minutesText,
-                                capHeight = hourCap * MINUTE_CAP_FRACTION,
-                                color = ink,
-                                width = ClockFace.CONDENSED,
-                                weight = weight,
-                                tracking = ClockFace.CONDENSED_TRACKING,
-                            )
-                            Spacer(Modifier.height(hourCap * MERIDIEM_GAP_FRACTION))
-                            Spacer(Modifier.height(hourCap * MERIDIEM_FRACTION))  // giờ 24: bỏ AM/PM, giữ chỗ để thẻ không đổi kích thước
-                        }
-                    }
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = inset),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        DayLetters(alarm, order, ink)
-                        Switch(
-                            checked = armed,
-                            onCheckedChange = { onToggle() },
-                            colors = SwitchDefaults.colors(
-                                checkedThumbColor = container,
-                                checkedTrackColor = ink,
-                                checkedBorderColor = Color.Transparent,
-                                uncheckedThumbColor = ink,
-                                uncheckedTrackColor = Color.Transparent,
-                                uncheckedBorderColor = ink,
-                            ),
-                        )
-                    }
+        Column(Modifier.padding(horizontal = 24.dp, vertical = 18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.Top) {
+                Text("%02d".format(alarm.time.hour), style = digits.copy(fontSize = hourSize, lineHeight = hourSize), color = ink)
+                Box(Modifier.width(22.dp).height(hourHeight), contentAlignment = Alignment.BottomCenter) {
+                    Box(Modifier.padding(bottom = 14.dp).size(10.dp).background(ink, androidx.compose.foundation.shape.CircleShape))
                 }
+                Text("%02d".format(alarm.time.minute), style = digits.copy(fontSize = hourSize * 0.5f, lineHeight = hourSize * 0.5f), color = ink)
+            }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
+                DayLabels(alarm, order, ink, Modifier.weight(1f))
+                Switch(
+                    checked = armed,
+                    onCheckedChange = { onToggle() },
+                    colors = SwitchDefaults.colors(
+                        checkedThumbColor = container,
+                        checkedTrackColor = ink,
+                        checkedBorderColor = Color.Transparent,
+                        uncheckedThumbColor = ink,
+                        uncheckedTrackColor = Color.Transparent,
+                        uncheckedBorderColor = ink,
+                    ),
+                )
             }
         }
     }
 }
 
-/**
- * The repeat days, on the switch's own line.
- *
- * ## One text run, so the spacing is the font's
- *
- * Two earlier attempts gave each letter its own fixed-width box: first every box the same, then
- * each box sized to its own advance. Both are the same mistake in different clothes. A box
- * boundary is a wall the shaper cannot see across, so the side bearings the type designer drew get
- * overridden by an invented cell width and no kerning pair can apply. Equal boxes put 6.9 dp beside
- * `F` and 2.3 dp beside `T`; advance-sized boxes still left slack around every inactive letter,
- * because a light glyph is narrower than the bold cell it was centred in.
- *
- * So all seven are **one** [AnnotatedString], each letter a span carrying its own weight and
- * colour. The text engine then spaces them exactly as the font says to, which is the only
- * definition of "even" that the eye agrees with.
- *
- * ## And the block still cannot change width
- *
- * The switch sits beside this and must land in the same place on every tile, so the run is squeezed
- * to [DAY_BLOCK_DP] by a scale *derived* from its own measured width rather than tuned. A tile with
- * more bold letters squeezes a fraction harder (about 1.5 % between the extremes, some 0.2 dp on
- * a letter), and the block, and so the switch, does not move at all.
- *
- * [DAY_TRACKING_DP] is inside that squeeze, so tightening it hands the space straight to the
- * letters: block width fixed, tracking down, glyphs wider.
- */
+/** Các thứ lặp lại bằng tiếng Việt: T2 T3 T4 T5 T6 T7 CN. Ngày đang bật đậm, ngày tắt mờ. */
 @Composable
-private fun DayLetters(alarm: Alarm, order: List<DayOfWeek>, ink: Color) {
-    val measurer = rememberTextMeasurer()
-    val density = LocalDensity.current
-    val bold = ClockFace.capitals(DAY_CAP_DP.dp, ClockFace.CONDENSED, weight = DAY_WEIGHT_ON)
-    val light = ClockFace.capitals(DAY_CAP_DP.dp, ClockFace.CONDENSED, weight = DAY_WEIGHT_OFF)
-
-    val text = remember(alarm.days, alarm.isOneShot, order, ink, bold, light) {
+private fun DayLabels(alarm: Alarm, order: List<DayOfWeek>, ink: Color, modifier: Modifier) {
+    val text = remember(alarm.days, alarm.isOneShot, order, ink) {
         buildAnnotatedString {
-            order.forEach { day ->
+            order.forEachIndexed { i, day ->
                 val on = !alarm.isOneShot && day in alarm.days
-                withStyle(
-                    SpanStyle(
-                        // Weight is the state here too, matching the numerals above.
-                        fontFamily = (if (on) bold else light).fontFamily,
-                        color = if (on) ink else ink.copy(alpha = 0.30f),
-                    )
-                ) {
-                    append(day.name.take(1))
+                if (i > 0) append("  ")
+                withStyle(SpanStyle(fontWeight = if (on) FontWeight.Bold else FontWeight.Normal, color = if (on) ink else ink.copy(alpha = 0.4f))) {
+                    append(if (day == DayOfWeek.SUNDAY) "CN" else "T${day.value + 1}")
                 }
             }
         }
     }
-
-    // Tracking in em, so it rides the type size the way the rest of the face's tracking does.
-    val style = bold.copy(
-        letterSpacing = with(density) { (DAY_TRACKING_DP.dp / bold.fontSize.toDp()).em },
-    )
-    val scaleX = with(density) {
-        DAY_BLOCK_DP.dp.toPx() / measurer.measure(text, style).size.width
-    }
-
-    StretchedCaps(text = text, style = style, capHeight = DAY_CAP_DP.dp, scaleX = scaleX)
+    Text(text, modifier = modifier, style = MaterialTheme.typography.titleMedium, maxLines = 1)
 }
 
 /** Weight is the state, the same way it is on the numerals above. Not a second colour ramp. */

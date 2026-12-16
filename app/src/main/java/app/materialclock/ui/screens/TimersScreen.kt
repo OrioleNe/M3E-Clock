@@ -313,7 +313,7 @@ private fun RunningTimer(
                 amplitude = { if (running) 1f else 0f },
                 // The one thing on the screen that moves. A countdown that is visibly running is
                 // the entire point of the state, and a still ring made it look paused.
-                waveSpeed = 0.dp,  // sóng đứng yên, vòng chỉ thu ngắn dần theo thời gian còn lại (không xoay)
+                waveSpeed = if (running) 28.dp else 0.dp,
             )
             Numerals(
                 text = text,

@@ -123,6 +123,7 @@ fun ClockDock(
             // a wall of coral tiles has nothing separating it from what it floats above.
             expandedShadowElevation = 6.dp,
             collapsedShadowElevation = 6.dp,
+            shape = RoundedCornerShape(50),
             modifier = Modifier.selectableGroup().height(DOCK_HEIGHT),
         ) {
             destinations.forEach { d ->
@@ -159,7 +160,7 @@ private fun DockItem(tab: Tab, selected: Boolean, dark: Boolean, onClick: () -> 
     Row(
         modifier = Modifier
             .height(ITEM_HEIGHT)
-            .clip(RoundedCornerShape(24.dp))
+            .clip(RoundedCornerShape(50))
             .background(container)
             // Role.Tab and the selected state are supplied here because the component supplies
             // neither. Without these three lines the whole pattern is inaccessible.
