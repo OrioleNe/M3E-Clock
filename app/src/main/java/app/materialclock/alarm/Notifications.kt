@@ -54,7 +54,7 @@ object Notifications {
         // would fire a second, one-shot copy over the top of it.
         nm.createNotificationChannel(
             NotificationChannel(CHANNEL_ALARM, "Alarms", NotificationManager.IMPORTANCE_HIGH).apply {
-                description = "A ringing alarm"
+                description = "Báo thức đang reo"
                 setSound(null, null)
                 enableVibration(false)
                 lockscreenVisibility = android.app.Notification.VISIBILITY_PUBLIC
@@ -63,13 +63,13 @@ object Notifications {
         )
         nm.createNotificationChannel(
             NotificationChannel(CHANNEL_TIMER, "Timers", NotificationManager.IMPORTANCE_LOW).apply {
-                description = "A running timer"
+                description = "Hẹn giờ đang chạy"
                 setSound(null, null)
             }
         )
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_STOPWATCH, "Stopwatch", NotificationManager.IMPORTANCE_LOW).apply {
-                description = "A running stopwatch"
+            NotificationChannel(CHANNEL_STOPWATCH, "Bấm giờ", NotificationManager.IMPORTANCE_LOW).apply {
+                description = "Bấm giờ đang chạy"
                 setSound(null, null)
             }
         )
@@ -92,7 +92,7 @@ object Notifications {
                 if (running) "Pause" else "Resume",
                 broadcast(context, ClockActionReceiver.ACTION_TIMER_TOGGLE, 20),
             )
-            .addAction(0, "+1 min", broadcast(context, ClockActionReceiver.ACTION_TIMER_ADD, 21))
+            .addAction(0, "+1 phút", broadcast(context, ClockActionReceiver.ACTION_TIMER_ADD, 21))
             .addAction(0, "Cancel", broadcast(context, ClockActionReceiver.ACTION_TIMER_CANCEL, 22))
 
         if (running) {
@@ -118,7 +118,7 @@ object Notifications {
     fun showStopwatch(context: Context, sw: Stopwatch) {
         val b = NotificationCompat.Builder(context, CHANNEL_STOPWATCH)
             .setSmallIcon(R.drawable.ic_stat_stopwatch)
-            .setContentTitle("Stopwatch")
+            .setContentTitle("Bấm giờ")
             .setOngoing(true)
             .setSilent(true)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)

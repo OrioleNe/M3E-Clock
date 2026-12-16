@@ -67,12 +67,12 @@ fun AlarmSettingsSheet(
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
     ) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
-            SheetTitle("Alarm settings")
+            SheetTitle("Cài đặt báo thức")
 
             ChoiceRow(
-                title = "Silence after",
+                title = "Im lặng sau",
                 value = settings.alarms.silenceAfterMinutes,
-                // 0 is "Never" (it rings until it is dismissed). Worth offering and worth putting
+                // 0 is "Không bao giờ" (it rings until it is dismissed). Worth offering and worth putting
                 // last rather than first: it is the answer for someone the default fails, not the
                 // one to fall into by scrolling.
                 options = listOf(1, 5, 10, 15, 20, 25, 30, 0),
@@ -80,7 +80,7 @@ fun AlarmSettingsSheet(
                 onSelect = { v -> onChange { it.copy(alarms = it.alarms.copy(silenceAfterMinutes = v)) } },
             )
             ChoiceRow(
-                title = "Snooze length",
+                title = "Thời lượng báo lại",
                 value = settings.alarms.snoozeMinutes,
                 options = listOf(1, 5, 10, 15, 20, 30),
                 label = ::minutesLabel,
@@ -88,7 +88,7 @@ fun AlarmSettingsSheet(
             )
             FullScreenIntentRow()
             ChoiceRow(
-                title = "Start week on",
+                title = "Tuần bắt đầu vào",
                 value = settings.alarms.weekStart,
                 options = WeekStart.entries,
                 label = { it.label },
@@ -147,7 +147,7 @@ private fun FullScreenIntentRow() {
     // comes back, and a cached value would still say "not allowed" on their return.
     if (nm?.canUseFullScreenIntent() != false) return
     NavigateRow(
-        title = "Full-screen alarms",
+        title = "Báo thức toàn màn hình",
         subtitle = "Not allowed, so a ringing alarm will show as a banner instead",
         onClick = {
             runCatching {
@@ -281,7 +281,7 @@ fun StopwatchSettingsSheet(
                 onSelect = { v -> onChange { it.copy(theme = it.theme.copy(darkMode = v)) } },
             )
             SwitchRow(
-                title = "Pure black",
+                title = "Đen tuyền",
                 subtitle = "True black surfaces in dark mode, for OLED screens",
                 checked = settings.theme.amoledBlack,
                 onChange = { v -> onChange { it.copy(theme = it.theme.copy(amoledBlack = v)) } },
@@ -321,14 +321,14 @@ fun WorldSettingsSheet(
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
     ) {
         Column(Modifier.padding(bottom = 32.dp)) {
-            SheetTitle("World clock settings")
+            SheetTitle("Cài đặt giờ thế giới")
             SwitchRow(
                 title = "Display time with seconds",
                 checked = settings.world.showSeconds,
                 onChange = { v -> onChange { it.copy(world = it.world.copy(showSeconds = v)) } },
             )
             ChoiceRow(
-                title = "Time format",
+                title = "Định dạng giờ",
                 value = settings.world.hourFormat,
                 options = HourFormat.entries,
                 label = { it.label },
@@ -365,9 +365,9 @@ fun TimerSettingsSheet(
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
     ) {
         Column(Modifier.padding(bottom = 32.dp)) {
-            SheetTitle("Timer settings")
+            SheetTitle("Cài đặt hẹn giờ")
             NavigateRow(
-                title = "Timer sound",
+                title = "Âm thanh hẹn giờ",
                 subtitle = when (val u = settings.timers.soundUri) {
                     null -> "Default alarm sound"
                     SILENT -> "Silent"
@@ -379,14 +379,14 @@ fun TimerSettingsSheet(
                     picker.launch(
                         Intent(RingtoneManager.ACTION_RINGTONE_PICKER)
                             .putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_ALARM)
-                            .putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, "Timer sound")
+                            .putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, "Âm thanh hẹn giờ")
                             .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true)
                             .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, true)
                     )
                 },
             )
             SwitchRow(
-                title = "Timer vibrate",
+                title = "Hẹn giờ rung",
                 checked = settings.timers.vibrate,
                 onChange = { v -> onChange { it.copy(timers = it.timers.copy(vibrate = v)) } },
             )
@@ -396,7 +396,7 @@ fun TimerSettingsSheet(
 
 /** 0 is never, 1 is singular. Both of these read wrong the moment they are not special-cased. */
 private fun minutesLabel(minutes: Int): String = when (minutes) {
-    0 -> "Never"
+    0 -> "Không bao giờ"
     1 -> "1 minute"
     else -> "$minutes minutes"
 }

@@ -84,7 +84,7 @@ fun AddCitySheet(
                 onValueChange = { query = it },
                 singleLine = true,
                 leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
-                placeholder = { Text("Search cities or countries") },
+                placeholder = { Text("Tìm thành phố hoặc quốc gia") },
                 // Fully rounded. The default text-field shape is the small extra-small corner,
                 // which next to a pill-shaped sheet and pill-shaped rows looks like a leftover.
                 shape = CircleShape,

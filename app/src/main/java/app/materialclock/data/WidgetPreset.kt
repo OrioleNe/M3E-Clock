@@ -1,7 +1,7 @@
 package app.materialclock.data
 
 /**
- * The five starting points the widget editor opens on, plus "Custom" as the sixth tile.
+ * The five starting points the widget editor opens on, plus "Tùy chỉnh" as the sixth tile.
  *
  * A preset is a whole [WidgetConfig], not a hint; picking one replaces every field. That is what
  * makes the grid honest: the tile is rendered by the same code that will draw the widget, so what

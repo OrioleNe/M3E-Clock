@@ -82,6 +82,8 @@ private fun googleSansFlex(opticalSize: Float): FontFamily = familyCache.getOrPu
 private class Axes(val wght: Int, val wdth: Float, val rond: Float, val slnt: Float)
 
 private val HEADING1 = Axes(wght = 1000, wdth = 151f, rond = 100f, slnt = 0f)   // 28
+// Heading 1 thu hẹp: dùng cho chữ nằm trong ô nhỏ, vẫn đậm và tròn nhưng không bị cắt chữ.
+private val HEADING1_COMPACT = Axes(wght = 700, wdth = 100f, rond = 100f, slnt = 0f)
 private val HEADING2 = Axes(wght = 400, wdth = 100f, rond = 0f, slnt = 0f)      // 22
 private val HEADING3 = Axes(wght = 300, wdth = 100f, rond = 100f, slnt = 0f)  // 18 (không nghiêng)
 
@@ -116,11 +118,11 @@ private fun style(size: Int, lineHeight: Int, axes: Axes, extraWeight: Int = 0, 
 
 fun clockTypography(): Typography = Typography().copy(
     // Heading 1: 28, rộng 151, đậm 1000, tròn 100
-    displayLarge = style(28, 36, HEADING1),
-    displayMedium = style(28, 36, HEADING1),
-    displaySmall = style(28, 36, HEADING1),
-    headlineLarge = style(28, 36, HEADING1),
-    headlineMedium = style(28, 36, HEADING1),
+    displayLarge = style(26, 32, HEADING1_COMPACT),
+    displayMedium = style(26, 32, HEADING1_COMPACT),
+    displaySmall = style(26, 32, HEADING1_COMPACT),
+    headlineLarge = style(26, 32, HEADING1_COMPACT),
+    headlineMedium = style(26, 32, HEADING1_COMPACT),
     headlineSmall = style(28, 36, HEADING1),
     // Heading 2: 22, rộng 100, đậm 400
     titleLarge = style(22, 28, HEADING2),
@@ -134,11 +136,11 @@ fun clockTypography(): Typography = Typography().copy(
     bodyMedium = style(16, 22, HEADING3),
     bodySmall = style(14, 20, HEADING3, tracking = 0.1),
 
-    displayLargeEmphasized = style(28, 36, HEADING1),
-    displayMediumEmphasized = style(28, 36, HEADING1),
-    displaySmallEmphasized = style(28, 36, HEADING1),
-    headlineLargeEmphasized = style(28, 36, HEADING1),
-    headlineMediumEmphasized = style(28, 36, HEADING1),
+    displayLargeEmphasized = style(26, 32, HEADING1_COMPACT),
+    displayMediumEmphasized = style(26, 32, HEADING1_COMPACT),
+    displaySmallEmphasized = style(26, 32, HEADING1_COMPACT),
+    headlineLargeEmphasized = style(26, 32, HEADING1_COMPACT),
+    headlineMediumEmphasized = style(26, 32, HEADING1_COMPACT),
     headlineSmallEmphasized = style(28, 36, HEADING1),
     titleLargeEmphasized = style(22, 28, HEADING2, 300),
     titleMediumEmphasized = style(16, 24, HEADING2, 300),

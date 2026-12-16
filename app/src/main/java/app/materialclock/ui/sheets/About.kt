@@ -43,17 +43,17 @@ fun AboutRows() {
 
     SectionLabel("About")
     NavigateRow(
-        title = "Privacy",
+        title = "Quyền riêng tư",
         subtitle = "No accounts, no telemetry, no network",
         onClick = { open = AboutPage.PRIVACY },
     )
     NavigateRow(
-        title = "Permissions",
+        title = "Quyền",
         subtitle = "What each one is for",
         onClick = { open = AboutPage.PERMISSIONS },
     )
     NavigateRow(
-        title = "Licences",
+        title = "Giấy phép",
         subtitle = "Fonts and libraries",
         onClick = { open = AboutPage.LICENCES },
     )
@@ -87,7 +87,7 @@ fun AboutRows() {
 private enum class AboutPage(val title: String, val body: List<String>) {
 
     PRIVACY(
-        "Privacy",
+        "Quyền riêng tư",
         listOf(
             "This app collects nothing, sends nothing and stores nothing outside your device. " +
                 "There is no account, no analytics, no crash reporting and no advertising ID.",
@@ -108,7 +108,7 @@ private enum class AboutPage(val title: String, val body: List<String>) {
     ),
 
     PERMISSIONS(
-        "Permissions",
+        "Quyền",
         listOf(
             "Alarms & reminders (USE_EXACT_ALARM) lets the app ring at the minute you set. " +
                 "Inexact alarms are batched by the system and can drift by many minutes, which " +
@@ -134,7 +134,7 @@ private enum class AboutPage(val title: String, val body: List<String>) {
     // an APK carrying two font binaries is a distribution of it. So the notices are here in the app
     // and not only in the repository's THIRD-PARTY-NOTICES.md.
     LICENCES(
-        "Licences",
+        "Giấy phép",
         listOf(
             "This app's own code is MIT licensed. The bundled fonts are not; they are under the " +
                 "SIL Open Font License 1.1, reproduced in full at openfontlicense.org.",

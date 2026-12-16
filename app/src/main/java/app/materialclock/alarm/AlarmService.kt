@@ -79,14 +79,14 @@ class AlarmService : Service() {
             val store = ClockStore(this@AlarmService)
             val alarm = store.alarmsNow().firstOrNull { it.id == id }
             val settings = store.settingsNow()
-            val label = alarm?.label?.ifBlank { null } ?: "Alarm"
+            val label = alarm?.label?.ifBlank { null } ?: "Báo thức"
 
             foreground(ringingNotification(this@AlarmService, id, label))
             play(alarm?.soundUri?.let(Uri::parse) ?: defaultAlarmUri())
             if (alarm?.vibrate != false) vibrate(ALARM_PATTERN)
 
             silenceJob = launch {
-                // 0 is "Never". Multiplying it out would `delay(0)` and stop the service on the
+                // 0 is "Không bao giờ". Multiplying it out would `delay(0)` and stop the service on the
                 // next dispatch, so the alarm would silence itself the instant it started ringing.
                 val minutes = settings.alarms.silenceAfterMinutes
                 if (minutes <= 0) return@launch
@@ -189,7 +189,7 @@ class AlarmService : Service() {
             NotificationCompat.Builder(context, Notifications.CHANNEL_ALARM)
                 .setSmallIcon(R.drawable.ic_stat_alarm)
                 .setContentTitle(label)
-                .setContentText("Alarm")
+                .setContentText("Báo thức")
                 .setCategory(NotificationCompat.CATEGORY_ALARM)
                 .setPriority(NotificationCompat.PRIORITY_MAX)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
@@ -200,15 +200,15 @@ class AlarmService : Service() {
                 // is not held. That is still usable, since both actions are on the notification.
                 .setFullScreenIntent(AlarmRingActivity.intent(context, id, label), true)
                 .setContentIntent(AlarmRingActivity.intent(context, id, label))
-                .addAction(0, "Snooze", Notifications.broadcast(context, ClockActionReceiver.ACTION_SNOOZE, 10, id))
-                .addAction(0, "Dismiss", Notifications.broadcast(context, ClockActionReceiver.ACTION_DISMISS, 11, id))
+                .addAction(0, "Báo lại", Notifications.broadcast(context, ClockActionReceiver.ACTION_SNOOZE, 10, id))
+                .addAction(0, "Tắt", Notifications.broadcast(context, ClockActionReceiver.ACTION_DISMISS, 11, id))
                 .build()
 
         private fun timerNotification(context: Context) =
             NotificationCompat.Builder(context, Notifications.CHANNEL_ALARM)
                 .setSmallIcon(R.drawable.ic_stat_timer)
                 .setContentTitle("Timer")
-                .setContentText("Time's up")
+                .setContentText("Hết giờ")
                 .setCategory(NotificationCompat.CATEGORY_ALARM)
                 .setPriority(NotificationCompat.PRIORITY_MAX)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)

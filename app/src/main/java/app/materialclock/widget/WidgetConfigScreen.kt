@@ -193,7 +193,7 @@ fun WidgetConfigScreen(
                 OptionGroup("Numerals", config.numerals, NumeralSystem.entries, { it.label }) {
                     config = config.copy(numerals = it)
                 }
-                // Everything below only describes numerals, so with "None" chosen it would be a
+                // Everything below only describes numerals, so with "Không" chosen it would be a
                 // stack of controls that visibly do nothing. None means none, including here.
                 if (config.numerals != NumeralSystem.NONE) {
                     OptionGroup("Which hours", config.indexSet, IndexSet.entries, { it.label }) {
@@ -271,13 +271,13 @@ fun WidgetConfigScreen(
                     onClick = { if (custom) custom = false else onCancel() },
                     modifier = Modifier.weight(1f).height(56.dp),
                 ) {
-                    Text(if (custom) "Back" else "Cancel")
+                    Text(if (custom) "Quay lại" else "Cancel")
                 }
                 Button(
                     onClick = { onSave(config) },
                     modifier = Modifier.weight(1.6f).height(56.dp),
                 ) {
-                    Text(if (isNew) "Add widget" else "Save")
+                    Text(if (isNew) "Thêm tiện ích" else "Save")
                 }
             }
         }
@@ -369,7 +369,7 @@ private fun PresetTile(
 private fun CustomTile(selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     TileFrame(
         selected = selected,
-        label = "Custom",
+        label = "Tùy chỉnh",
         modifier = modifier,
         // A different container from the five, because it is a different kind of thing: the others
         // set the widget, this one opens a screen.
@@ -462,7 +462,7 @@ private fun Preview(config: WidgetConfig, settings: ClockSettings, modifier: Mod
     ) {
         Image(
             bitmap = bitmap.asImageBitmap(),
-            contentDescription = "Preview",
+            contentDescription = "Xem trước",
             contentScale = ContentScale.Fit,
             modifier = Modifier.fillMaxSize(),
         )
@@ -598,7 +598,7 @@ private fun PaletteCarousel(value: Palette, onSelect: (Palette) -> Unit) {
 /**
  * The hour marks, drawn by the renderer that will draw them for real.
  *
- * "None" is a word, not a picture, because the honest thumbnail for it is an empty cell, and an
+ * "Không" is a word, not a picture, because the honest thumbnail for it is an empty cell, and an
  * empty cell in a strip of drawn options reads as a failed render rather than as a choice.
  */
 @Composable
@@ -624,7 +624,7 @@ private fun IndexCarousel(
             MaterialTheme.colorScheme.onSurfaceVariant
         }
         if (option == MinorIndex.NONE) {
-            Text("None", style = MaterialTheme.typography.labelLarge, color = onCell)
+            Text("Không", style = MaterialTheme.typography.labelLarge, color = onCell)
         } else {
             val ink = onCell.toArgb()
             val bitmap = remember(option, settings, config.colour, config.palette, ink, density) {

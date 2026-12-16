@@ -79,7 +79,7 @@ private val DOCK_CLEARANCE = 20.dp
  * of every list tucked a little too far under the dock. There is nothing to notice and nothing to
  * fail; it just quietly looks wrong.
  */
-private val DOCK_RESERVE = DOCK_HEIGHT + DOCK_CLEARANCE + 84.dp
+private val DOCK_RESERVE = DOCK_HEIGHT + DOCK_CLEARANCE + 100.dp
 
 enum class Tab(val label: String, val icon: ImageVector, val key: String) {
     ALARMS("Báo thức", Icons.Outlined.Alarm, Notifications.TAB_ALARMS),
@@ -105,6 +105,7 @@ enum class Tab(val label: String, val icon: ImageVector, val key: String) {
  */
 @Composable
 fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
+    // ghi lại tab đang mở ở cuối hàm Compose qua SideEffect bên dưới
     val settings by vm.settings.collectAsStateWithLifecycle()
 
     ClockTheme(settings.theme) {
@@ -121,6 +122,8 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
             val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
             LaunchedEffect(Unit) { ask.launch(Manifest.permission.POST_NOTIFICATIONS) }
         }
+
+        androidx.compose.runtime.SideEffect { app.materialclock.CurrentTab.name = tab.name }
 
         Scaffold(
             modifier = Modifier.fillMaxSize(),
@@ -159,7 +162,7 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                         }
                         androidx.compose.material3.DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                             item("Đồng hồ nổi", Icons.Outlined.PictureInPictureAlt) {
-                                context.startActivity(android.content.Intent(context, app.materialclock.FloatingClockActivity::class.java))
+                                context.startActivity(android.content.Intent(context, app.materialclock.FloatingClockActivity::class.java).putExtra("mode", when (tab) { Tab.TIMERS -> "timer"; Tab.STOPWATCH -> "stopwatch"; else -> "clock" }))
                             }()
                             if (tab == Tab.WORLD) item("Chuyển đổi múi giờ", Icons.Outlined.Public) { converter = true }()
                             if (tab == Tab.ALARMS || tab == Tab.WORLD) item("Sửa và xếp", Icons.Outlined.Edit) { editor = true }()

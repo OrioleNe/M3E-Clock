@@ -1,5 +1,7 @@
 package app.materialclock.ui.screens
 
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -143,7 +145,7 @@ fun AlarmsScreen(
         return
     }
     LazyVerticalGrid(
-        columns = GridCells.Fixed(2),
+        columns = GridCells.Fixed(1),
         modifier = modifier.fillMaxSize(),
         contentPadding = contentPadding,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -435,7 +437,9 @@ private fun AlarmTile(
                             weight = weight,
                             tracking = ClockFace.CONDENSED_TRACKING,
                         )
-                        Spacer(Modifier.width(hourCap * GAP_FRACTION))
+                        Box(Modifier.width(hourCap * GAP_FRACTION).height(hourCap), contentAlignment = Alignment.BottomCenter) {
+                            Box(Modifier.size(hourCap * 0.1f).background(ink, androidx.compose.foundation.shape.CircleShape))
+                        }
                         // Minutes over meridiem, centred on each other. Those two plus the gap sum
                         // to the hour's cap, so the meridiem lands on the hour's baseline, which is
                         // what the render does.

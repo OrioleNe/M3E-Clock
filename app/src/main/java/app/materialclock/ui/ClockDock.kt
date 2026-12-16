@@ -1,5 +1,6 @@
 package app.materialclock.ui
 
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Box
 import androidx.compose.animation.AnimatedVisibility
@@ -91,6 +92,7 @@ fun ClockDock(
         Box(Modifier.fillMaxWidth().height(72.dp), contentAlignment = Alignment.CenterEnd) {
             PlusButton(visible = showAdd, label = addLabel, onClick = onAdd)
         }
+        Spacer(Modifier.height(16.dp))
         // [M3E-NEW] HorizontalFloatingToolbar. Material ships **two** colour sets for it and they
         // are not interchangeable between the two modes:
         //

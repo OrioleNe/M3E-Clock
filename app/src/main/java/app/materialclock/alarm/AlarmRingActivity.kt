@@ -136,7 +136,7 @@ private fun Ringing(
         verticalArrangement = Arrangement.Center,
     ) {
         Text(
-            label.ifBlank { "Alarm" },
+            label.ifBlank { "Báo thức" },
             style = MaterialTheme.typography.headlineMediumEmphasized,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -155,7 +155,7 @@ private fun Ringing(
         )
         Spacer(Modifier.height(56.dp))
         WidePill(
-            text = "Dismiss",
+            text = "Tắt",
             onClick = onDismiss,
             container = MaterialTheme.colorScheme.tertiaryContainer,
             content = MaterialTheme.colorScheme.onTertiaryContainer,

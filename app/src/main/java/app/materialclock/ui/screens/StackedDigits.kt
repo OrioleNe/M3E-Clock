@@ -226,7 +226,8 @@ fun WidePill(
                 style = if (compact) {
                     MaterialTheme.typography.titleLargeEmphasized
                 } else {
-                    MaterialTheme.typography.headlineSmall
+                    // Heading 1 gốc quá rộng cho nút, nên dùng bản thu hẹp để không bị cắt chữ
+                    MaterialTheme.typography.headlineMedium
                 },
                 maxLines = 1,
             )

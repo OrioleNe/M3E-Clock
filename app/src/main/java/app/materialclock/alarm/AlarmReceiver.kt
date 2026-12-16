@@ -82,7 +82,7 @@ class AlarmReceiver : BroadcastReceiver() {
         // Clear the timer, don't leave it at zero. A finished countdown is not a paused one, and a
         // stored timer at 00:00 makes the app open on a dead ring instead of the keypad.
         store.putTimer(null)
-        // Only the ringer's own notification. An earlier version also posted a separate "Time's up"
+        // Only the ringer's own notification. An earlier version also posted a separate "Hết giờ"
         // and the shade showed the same sentence twice, one dismissible and one not.
         Notifications.hideTimer(context)
         ContextCompat.startForegroundService(

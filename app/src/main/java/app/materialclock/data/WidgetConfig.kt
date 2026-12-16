@@ -133,13 +133,13 @@ enum class FitMode(val label: String) {
  * third button that changed nothing. An outlined face is `NONE` plus a stroke.
  */
 enum class FaceFill(val label: String) {
-    NONE("None"),
+    NONE("Không"),
     CONTAINER("Filled"),
 }
 
 /** Stroke width as a fraction of the face's minimum radius. */
 enum class OutlineStyle(val label: String, val widthR: Float) {
-    NONE("None", 0f),
+    NONE("Không", 0f),
     HAIRLINE("Hairline", 0.008f),
     THIN("Thin", 0.016f),
     THICK("Thick", 0.032f),
@@ -178,14 +178,14 @@ enum class NumeralSystem(val label: String) {
     ROMAN("I II III"),
     /** U+0660–0669, from the bundled Noto Sans Arabic subset. */
     EASTERN_ARABIC("١ ٢ ٣"),
-    NONE("None"),
+    NONE("Không"),
 }
 
 enum class IndexSet(val label: String, val hours: Set<Int>) {
     ALL_TWELVE("All", (1..12).toSet()),
     QUARTERS("Quarters", setOf(12, 3, 6, 9)),
     TWELVE_ONLY("12", setOf(12)),
-    NONE("None", emptySet()),
+    NONE("Không", emptySet()),
 }
 
 /**
@@ -193,10 +193,10 @@ enum class IndexSet(val label: String, val hours: Set<Int>) {
  *
  * [NONE] means **nothing at all**, not "the default" and not "dots". It is a separate control from
  * the numerals on purpose, so a dial can have four numerals and eight dots, or twelve dots and no
- * numerals; but every "None" in this editor now leaves the dial genuinely bare.
+ * numerals; but every "Không" in this editor now leaves the dial genuinely bare.
  */
 enum class MinorIndex(val label: String) {
-    NONE("None"),
+    NONE("Không"),
     /** Small filled discs. */
     DOTS("Dots"),
     /** Open circles. The same rhythm, a lighter dial. */
@@ -256,7 +256,7 @@ enum class NumeralRound(val label: String, val axis: Float) {
 }
 
 enum class DateMode(val label: String) {
-    NONE("None"),
+    NONE("Không"),
     /** Just the day, the way a real watch aperture shows it: "7", never "07". */
     DAY("Day"),
     DAY_WEEKDAY("Weekday"),

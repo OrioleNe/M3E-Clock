@@ -1,5 +1,19 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package app.materialclock.ui.sheets
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.SegmentedListItem
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -26,13 +40,30 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 
-/**
- * The three row shapes every settings sheet in the app is built from.
- *
- * They all sit on [ListItem] with a transparent container, so they inherit the spec's own leading/
- * trailing slots, minimum heights and text styles rather than reimplementing them. The sheets then
- * differ only in content, and a change to list metrics reaches all of them at once.
+/*
+ * Kiểu hàng cài đặt (SegmentedListItem, nhóm nút nối liền, công tắc có dấu tích) được chuyển
+ * thể từ Tomato (https://github.com/nsh07/tomato), Copyright (C) nsh07, giấy phép GPL-3.0.
+ * Toàn bộ ứng dụng này vì vậy phát hành theo GPL-3.0 (xem LICENSE-GPL-3.0.txt).
  */
+@Composable
+private fun rowColors() = ListItemDefaults.segmentedColors(
+    containerColor = MaterialTheme.colorScheme.surfaceBright,
+    disabledContainerColor = MaterialTheme.colorScheme.surfaceBright,
+)
+
+@Composable
+private fun rowShapes() = ListItemDefaults.segmentedShapes(
+    0, 1,
+    ListItemDefaults.shapes(
+        shape = MaterialTheme.shapes.large,
+        pressedShape = MaterialTheme.shapes.extraLargeIncreased,
+        focusedShape = MaterialTheme.shapes.large,
+        hoveredShape = MaterialTheme.shapes.extraLarge,
+    ),
+)
+
+private val rowModifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp)
+
 @Composable
 fun SwitchRow(
     title: String,
@@ -40,23 +71,32 @@ fun SwitchRow(
     checked: Boolean,
     onChange: (Boolean) -> Unit,
 ) {
-    ListItem(
-        headlineContent = { Text(title) },
+    SegmentedListItem(
+        onClick = { onChange(!checked) },
+        content = { Text(title) },
         supportingContent = subtitle?.let { { Text(it) } },
-        trailingContent = { Switch(checked = checked, onCheckedChange = onChange) },
-        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-        // One tap target for the whole row. `Role.Switch` is what tells a screen reader the row is
-        // the control, rather than announcing an unlabelled switch beside some text.
-        modifier = Modifier.clickable(role = Role.Switch) { onChange(!checked) },
+        trailingContent = {
+            Switch(
+                checked = checked,
+                onCheckedChange = onChange,
+                thumbContent = {
+                    Icon(
+                        if (checked) Icons.Filled.Check else Icons.Filled.Close,
+                        contentDescription = null,
+                        modifier = Modifier.size(SwitchDefaults.IconSize),
+                    )
+                },
+            )
+        },
+        colors = rowColors(),
+        shapes = rowShapes(),
+        modifier = rowModifier,
     )
 }
 
 /**
- * A single-choice row: shows the current value, opens a radio dialog to change it.
- *
- * A dialog rather than an inline expander, because these live inside a bottom sheet and nesting a
- * scrolling menu inside a draggable sheet fights the sheet's own gesture. The spec's own guidance
- * for a short, mutually exclusive set is exactly this.
+ * Hàng chọn một giá trị. Từ 4 lựa chọn trở xuống thì hiện nhóm nút nối liền ngay trong hàng,
+ * nhiều hơn thì mở hộp thoại.
  */
 @Composable
 fun <T> ChoiceRow(
@@ -66,12 +106,43 @@ fun <T> ChoiceRow(
     label: (T) -> String,
     onSelect: (T) -> Unit,
 ) {
+    if (options.size <= 4) {
+        SegmentedListItem(
+            onClick = {},
+            content = { Text(title) },
+            supportingContent = {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+                    modifier = Modifier.padding(top = 8.dp),
+                ) {
+                    options.forEachIndexed { i, option ->
+                        ToggleButton(
+                            checked = option == value,
+                            onCheckedChange = { onSelect(option) },
+                            modifier = Modifier.weight(1f).semantics { role = Role.RadioButton },
+                            shapes = when (i) {
+                                0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                                options.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                                else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                            },
+                        ) { Text(label(option), maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                    }
+                }
+            },
+            colors = rowColors(),
+            shapes = rowShapes(),
+            modifier = rowModifier,
+        )
+        return
+    }
     var open by remember { mutableStateOf(false) }
-    ListItem(
-        headlineContent = { Text(title) },
+    SegmentedListItem(
+        onClick = { open = true },
+        content = { Text(title) },
         supportingContent = { Text(label(value)) },
-        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-        modifier = Modifier.clickable { open = true },
+        colors = rowColors(),
+        shapes = rowShapes(),
+        modifier = rowModifier,
     )
     if (open) {
         AlertDialog(
@@ -82,22 +153,12 @@ fun <T> ChoiceRow(
                 Column(Modifier.selectableGroup()) {
                     options.forEach { option ->
                         Row(
-                            Modifier
-                                .fillMaxWidth()
-                                .selectable(
-                                    selected = option == value,
-                                    role = Role.RadioButton,
-                                    onClick = {
-                                        onSelect(option)
-                                        open = false
-                                    },
-                                )
+                            Modifier.fillMaxWidth()
+                                .selectable(selected = option == value, role = Role.RadioButton, onClick = { onSelect(option); open = false })
                                 .padding(vertical = 10.dp),
                             verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
-                            // null onClick: the Row owns the click, and a second target inside it
-                            // would give a screen reader two ways to pick the same option.
                             RadioButton(selected = option == value, onClick = null)
                             Text(label(option), style = MaterialTheme.typography.bodyLarge)
                         }
@@ -108,14 +169,16 @@ fun <T> ChoiceRow(
     }
 }
 
-/** A row that opens something else (a system picker, a sub-sheet). */
+/** Hàng mở ra thứ khác (hộp chọn của hệ thống, trang con). */
 @Composable
 fun NavigateRow(title: String, subtitle: String?, onClick: () -> Unit) {
-    ListItem(
-        headlineContent = { Text(title) },
+    SegmentedListItem(
+        onClick = onClick,
+        content = { Text(title) },
         supportingContent = subtitle?.let { { Text(it, maxLines = 1) } },
-        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-        modifier = Modifier.clickable(onClick = onClick),
+        colors = rowColors(),
+        shapes = rowShapes(),
+        modifier = rowModifier,
     )
 }
 

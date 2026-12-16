@@ -11,6 +11,12 @@ import app.materialclock.alarm.Notifications
 import app.materialclock.ui.ClockApp
 
 class MainActivity : ComponentActivity() {
+    override fun onUserLeaveHint() {
+        super.onUserLeaveHint()
+        val mode = when (CurrentTab.name) { "WORLD" -> "clock"; "TIMERS" -> "timer"; "STOPWATCH" -> "stopwatch"; else -> null }
+        if (mode != null) startActivity(android.content.Intent(this, FloatingClockActivity::class.java).putExtra("mode", mode))
+    }
+
 
     /**
      * Which tab to open on.
