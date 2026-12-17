@@ -164,7 +164,7 @@ class ClockStore(private val context: Context) {
         val KEY_HOUR_FORMAT = stringPreferencesKey("hourFormat24")
         val KEY_TIMER_SOUND = stringPreferencesKey("timerSound")
         val KEY_TIMER_VIBRATE = booleanPreferencesKey("timerVibrate")
-        val KEY_DYNAMIC = booleanPreferencesKey("dynamicColor")
+        val KEY_DYNAMIC = booleanPreferencesKey("dynamicColor2")
         val KEY_PALETTE = stringPreferencesKey("palette")
         val KEY_DARK = stringPreferencesKey("darkMode")
         val KEY_AMOLED = booleanPreferencesKey("amoled")
@@ -200,7 +200,7 @@ private fun Preferences.toSettings() = ClockSettings(
         vibrate = this[booleanPreferencesKey("timerVibrate")] ?: true,
     ),
     theme = ThemeSettings(
-        dynamicColor = this[booleanPreferencesKey("dynamicColor")] ?: true,
+        dynamicColor = this[booleanPreferencesKey("dynamicColor2")] ?: true,
         palette = enumOr(this[stringPreferencesKey("palette")], Palette.CONCEPT),
         darkMode = enumOr(this[stringPreferencesKey("darkMode")], DarkMode.SYSTEM),
         amoledBlack = this[booleanPreferencesKey("amoled")] ?: false,
@@ -217,7 +217,7 @@ private fun androidx.datastore.preferences.core.MutablePreferences.writeSettings
         ?.let { this[stringPreferencesKey("timerSound")] = it }
         ?: remove(stringPreferencesKey("timerSound"))
     this[booleanPreferencesKey("timerVibrate")] = s.timers.vibrate
-    this[booleanPreferencesKey("dynamicColor")] = s.theme.dynamicColor
+    this[booleanPreferencesKey("dynamicColor2")] = s.theme.dynamicColor
     this[stringPreferencesKey("palette")] = s.theme.palette.name
     this[stringPreferencesKey("darkMode")] = s.theme.darkMode.name
     this[booleanPreferencesKey("amoled")] = s.theme.amoledBlack
