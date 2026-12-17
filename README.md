@@ -25,7 +25,3 @@ Google, Google Sans, Material, Android and Pixel are trademarks of Google LLC. T
 affiliated with, sponsored by or endorsed by Google. It is an independent recreation of a published
 Material 3 Expressive concept design. The concept renders it was measured against are Google's
 copyright and are not included here.
-
-
-## Giấy phép
-Mã nguồn theo giấy phép MIT (xem LICENSE). Phần gốc từ material-clock theo MIT, phông Google Sans Flex theo OFL.
