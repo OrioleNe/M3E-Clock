@@ -12,8 +12,8 @@ android {
         applicationId = "com.ori.deskclock"
         minSdk = 26
         targetSdk = 36
-        versionCode = 25
-        versionName = "0.1.0"
+        versionCode = 27
+        versionName = "17.0"
     }
 
     /**
@@ -55,7 +55,6 @@ android {
             )
         }
         debug {
-            versionNameSuffix = "-debug"
         }
     }
 

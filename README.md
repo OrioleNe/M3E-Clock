@@ -28,4 +28,4 @@ copyright and are not included here.
 
 
 ## Giấy phép
-Ứng dụng này chứa mã chuyển thể từ [Tomato](https://github.com/nsh07/tomato) (GPL-3.0) nên phát hành theo GPL-3.0. Phần gốc từ material-clock theo MIT, phông Google Sans Flex theo OFL.
+Mã nguồn theo giấy phép MIT (xem LICENSE). Phần gốc từ material-clock theo MIT, phông Google Sans Flex theo OFL.

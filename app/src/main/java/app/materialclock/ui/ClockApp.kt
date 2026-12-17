@@ -1,5 +1,8 @@
 package app.materialclock.ui
 
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideInHorizontally
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.PictureInPictureAlt
@@ -211,7 +214,13 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
           Box(Modifier.fillMaxSize()) {
             AnimatedContent(
                 targetState = tab,
-                transitionSpec = { fadeIn() togetherWith fadeOut() },
+                transitionSpec = {
+                    // Trượt ngang như lật ảnh: sang tab bên phải thì nội dung mới vào từ phải
+                    val dir = if (targetState.ordinal > initialState.ordinal) 1 else -1
+                    val move = spring<androidx.compose.ui.unit.IntOffset>(dampingRatio = 0.85f, stiffness = 380f)
+                    (slideInHorizontally(move) { it * dir } + fadeIn(spring(stiffness = 380f))) togetherWith
+                        (slideOutHorizontally(move) { -it * dir / 3 } + fadeOut(spring(stiffness = 380f)))
+                },
                 label = "tab",
             ) { current ->
                 when (current) {

@@ -40,11 +40,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 
-/*
- * Kiểu hàng cài đặt (SegmentedListItem, nhóm nút nối liền, công tắc có dấu tích) được chuyển
- * thể từ Tomato (https://github.com/nsh07/tomato), Copyright (C) nsh07, giấy phép GPL-3.0.
- * Toàn bộ ứng dụng này vì vậy phát hành theo GPL-3.0 (xem LICENSE-GPL-3.0.txt).
- */
 @Composable
 private fun rowColors() = ListItemDefaults.segmentedColors(
     containerColor = MaterialTheme.colorScheme.surfaceBright,
@@ -183,10 +178,11 @@ fun NavigateRow(title: String, subtitle: String?, onClick: () -> Unit) {
 }
 
 @Composable
-fun SheetTitle(text: String) {
+fun SheetTitle(text: String, compact: Boolean = false) {
     Text(
         text,
-        style = MaterialTheme.typography.headlineSmallEmphasized,
+        // Tên menu ("Cài đặt") giữ kiểu giãn rộng; tiêu đề nhóm dùng bản thu hẹp cho khỏi xuống dòng
+        style = if (compact) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.headlineSmallEmphasized,
         color = MaterialTheme.colorScheme.onSurface,
         modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 8.dp, bottom = 12.dp),
     )

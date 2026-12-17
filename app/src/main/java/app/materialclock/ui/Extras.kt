@@ -1,5 +1,15 @@
 package app.materialclock.ui
 
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.material.icons.filled.DragHandle
+import androidx.compose.material.icons.Icons
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.background
 import android.content.Context
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
@@ -29,12 +39,37 @@ fun ListEditor(title: String, rows: List<Pair<String, Int>>, onClose: () -> Unit
                     TextButton(onClick = { chosen = if (chosen.size == order.size) emptySet() else order.toSet() }) { Text("Tất cả") }
                     TextButton(onClick = { order = order.sortedBy { rows[it].second } }) { Text("Xếp theo giờ") }
                 }
-                order.forEachIndexed { at, i ->
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Checkbox(i in chosen, { on -> chosen = if (on) chosen + i else chosen - i })
-                        Text(rows[i].first, Modifier.weight(1f))
-                        TextButton(onClick = { move(at, -1) }) { Text("↑") }
-                        TextButton(onClick = { move(at, 1) }) { Text("↓") }
+                val rowPx = with(androidx.compose.ui.platform.LocalDensity.current) { 56.dp.toPx() }
+                order.forEach { i ->
+                    key(i) {
+                        var held by remember { mutableStateOf(false) }
+                        Row(
+                            Modifier.fillMaxWidth().height(56.dp)
+                                .background(if (held) MaterialTheme.colorScheme.surfaceContainerHighest else androidx.compose.ui.graphics.Color.Transparent),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Checkbox(i in chosen, { on -> chosen = if (on) chosen + i else chosen - i })
+                            Text(rows[i].first, Modifier.weight(1f))
+                            // Giữ biểu tượng 3 gạch rồi kéo lên xuống để đổi thứ tự
+                            Icon(
+                                Icons.Filled.DragHandle,
+                                contentDescription = "Giữ và kéo để đổi thứ tự",
+                                modifier = Modifier.padding(12.dp).size(28.dp).pointerInput(Unit) {
+                                    var acc = 0f
+                                    detectDragGesturesAfterLongPress(
+                                        onDragStart = { acc = 0f; held = true },
+                                        onDragEnd = { held = false },
+                                        onDragCancel = { held = false },
+                                    ) { change, drag ->
+                                        change.consume()
+                                        acc += drag.y
+                                        val at = order.indexOf(i)
+                                        if (acc > rowPx / 2 && at < order.lastIndex) { move(at, 1); acc -= rowPx }
+                                        else if (acc < -rowPx / 2 && at > 0) { move(at, -1); acc += rowPx }
+                                    }
+                                },
+                            )
+                        }
                     }
                 }
                 TextButton(enabled = chosen.isNotEmpty(), onClick = { order = order - chosen; chosen = emptySet() }) { Text("Xóa mục đã chọn") }

@@ -1,6 +1,11 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-  <path android:fillColor="#FFFFFF" android:pathData="M54,24a30,30 0,1 0,0.1 0z"/>
-  <path android:strokeColor="#16213E" android:strokeWidth="5" android:strokeLineCap="round" android:pathData="M54,54L41,44.6"/>
-  <path android:strokeColor="#16213E" android:strokeWidth="3.5" android:strokeLineCap="round" android:pathData="M54,54L75.9,46.9"/>
-  <path android:fillColor="#FF5252" android:pathData="M54,50a4,4 0,1 0,0.1 0z"/>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Kim giờ: dày, tối; chỉ 22:12 -->
+    <path android:strokeColor="#1B2150" android:strokeWidth="14" android:strokeLineCap="round" android:pathData="M54,54L37.8,42.2" />
+    <!-- Kim phút: sáng -->
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="9" android:strokeLineCap="round" android:pathData="M54,54L80.6,45.3" />
+    <!-- Khớp giữa màu hồng -->
+    <path android:fillColor="#FFB8E6" android:pathData="M54,54m-6,0a6,6 0,1 0,12 0a6,6 0,1 0,-12 0" />
+    <!-- Chấm nhỏ phía dưới -->
+    <path android:fillColor="#FFD1EA" android:pathData="M54,83m-4,0a4,4 0,1 0,8 0a4,4 0,1 0,-8 0" />
 </vector>

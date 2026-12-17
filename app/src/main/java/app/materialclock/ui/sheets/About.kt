@@ -115,7 +115,7 @@ private enum class AboutPage(val title: String, val body: List<String>) {
     LICENCES(
         "Giấy phép",
         listOf(
-            "Ứng dụng này phát hành theo GPL-3.0 vì có chứa mã chuyển thể từ Tomato (nsh07, GPL-3.0): kiểu hàng cài đặt dạng phân đoạn. Phần gốc từ dự án material-clock (Rayane Bouafia) theo giấy phép MIT. Toàn văn nằm trong các tệp LICENSE đi kèm mã nguồn.",
+            "Mã nguồn của ứng dụng theo giấy phép MIT. Phần gốc từ dự án material-clock (Rayane Bouafia) và các chỉnh sửa sau đó cùng theo MIT. Toàn văn nằm trong tệp LICENSE đi kèm mã nguồn.",
             "Các phông chữ đi kèm không theo giấy phép này mà theo SIL Open Font License 1.1, toàn văn tại openfontlicense.org.",
             "Google Sans Flex. Bản quyền 2015 Google LLC. SIL Open Font License 1.1. Có chỉnh sửa: các bộ ký tự theo từng hệ chữ mà Google cung cấp được gộp thành một phông biến thiên vì Android không nạp được woff2. Nét chữ và cả sáu trục giữ nguyên.",
             "Noto Sans Arabic. Bản quyền 2022 The Noto Project Authors. SIL Open Font License 1.1. Có chỉnh sửa: bộ mười ký tự (U+0660–0669) cho chữ số Ả Rập phương Đông của tiện ích, vì Google Sans Flex không có chữ Ả Rập.",

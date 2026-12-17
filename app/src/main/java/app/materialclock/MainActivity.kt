@@ -27,16 +27,11 @@ class MainActivity : ComponentActivity() {
     private var pip by mutableStateOf(false)
     private var lastAuto: Boolean? = null
 
-    private fun floatMode() = when (CurrentTab.name) {
-        "WORLD" -> "clock"; "TIMERS" -> "timer"; "STOPWATCH" -> "stopwatch"; else -> null
-    }
-
-    /** Chỉ thu nhỏ khi có gì để hiện: đồng hồ luôn có; hẹn giờ và bấm giờ phải đang chạy. */
-    private fun canFloat() = when (floatMode()) {
-        "clock" -> true
-        "timer" -> FloatState.timer?.state == TimerState.RUNNING
-        "stopwatch" -> FloatState.stopwatch.running
-        else -> false
+    /** Tab hẹn giờ hoặc bấm giờ, nếu cái đó đang chạy thì bấm Home sẽ tự thu nhỏ. */
+    private fun autoMode(): String? = when (CurrentTab.name) {
+        "TIMERS" -> if (FloatState.timer?.state == TimerState.RUNNING) "timer" else null
+        "STOPWATCH" -> if (FloatState.stopwatch.running) "stopwatch" else null
+        else -> null   // Báo thức và Giờ thế giới: bấm Home không hiện gì
     }
 
     private fun pipParams(auto: Boolean): PictureInPictureParams =
@@ -44,21 +39,40 @@ class MainActivity : ComponentActivity() {
             if (Build.VERSION.SDK_INT >= 31) it.setAutoEnterEnabled(auto)
         }.build()
 
-    private fun refreshPip() {
-        FloatState.mode = floatMode() ?: "clock"
-        val ok = canFloat()
-        if (ok != lastAuto) { lastAuto = ok; setPictureInPictureParams(pipParams(ok)) }
+    /** Đặt lại cờ tự thu nhỏ; gọi liên tục và mỗi khi app hiện lại để không bị sót. */
+    private fun refreshPip(force: Boolean = false) {
+        val mode = autoMode()
+        FloatState.mode = mode ?: floatModeForButton()
+        val ok = mode != null
+        if (force || ok != lastAuto) { lastAuto = ok; setPictureInPictureParams(pipParams(ok)) }
     }
 
-    /** Từ menu ⋮ ở màn hình chính của app. */
-    fun enterFloating() {
-        if (canFloat()) enterPictureInPictureMode(pipParams(true))
-        else Toast.makeText(this, "Hẹn giờ hoặc bấm giờ chưa chạy", Toast.LENGTH_SHORT).show()
+    private fun floatModeForButton(): String = when (CurrentTab.name) {
+        "TIMERS" -> "timer"; "STOPWATCH" -> "stopwatch"; else -> "clock"
     }
+
+    /** Từ menu ⋮: Báo thức và Giờ thế giới hiện đồng hồ có mili giây; hẹn giờ, bấm giờ phải đang chạy. */
+    fun enterFloating() {
+        val mode = floatModeForButton()
+        val ok = when (mode) {
+            "timer" -> FloatState.timer?.state == TimerState.RUNNING
+            "stopwatch" -> FloatState.stopwatch.running
+            else -> true
+        }
+        if (!ok) { Toast.makeText(this, "Hẹn giờ hoặc bấm giờ chưa chạy", Toast.LENGTH_SHORT).show(); return }
+        FloatState.mode = mode
+        enterPictureInPictureMode(pipParams(false))
+    }
+
+    override fun onResume() { super.onResume(); refreshPip(force = true) }
 
     override fun onUserLeaveHint() {
         super.onUserLeaveHint()
-        if (Build.VERSION.SDK_INT < 31 && canFloat()) enterPictureInPictureMode(pipParams(true))
+        // Android 12+ tự vào nhờ cờ auto-enter; máy cũ và trường hợp cờ chưa kịp áp dụng thì vào bằng tay
+        if (autoMode() != null && !isInPictureInPictureMode) {
+            refreshPip(force = true)
+            enterPictureInPictureMode(pipParams(true))
+        }
     }
 
     override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean, newConfig: Configuration) {

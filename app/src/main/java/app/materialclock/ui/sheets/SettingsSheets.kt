@@ -62,7 +62,7 @@ fun AlarmSettingsSection(
     onChange: ((ClockSettings) -> ClockSettings) -> Unit,
 ) {
         Column(Modifier.padding(bottom = 16.dp)) {
-            SheetTitle("Cài đặt báo thức")
+            SheetTitle("Cài đặt báo thức", compact = true)
 
             ChoiceRow(
                 title = "Im lặng sau",
@@ -262,9 +262,9 @@ fun AppearanceSettingsSection(
     onChange: ((ClockSettings) -> ClockSettings) -> Unit,
 ) {
         Column(Modifier.padding(bottom = 16.dp)) {
-            SheetTitle("Giao diện")
+            SheetTitle("Giao diện", compact = true)
             ChoiceRow(
-                title = "Giao diện",
+                title = "Chế độ",
                 value = settings.theme.darkMode,
                 options = DarkMode.entries,
                 label = { it.label },
@@ -293,8 +293,6 @@ fun AppearanceSettingsSection(
             SectionLabel("Tiện ích")
             WidgetRows()
 
-            AboutRows()
-            Spacer(Modifier.height(8.dp))
         }
     
 }
@@ -306,7 +304,7 @@ fun WorldSettingsSection(
     onChange: ((ClockSettings) -> ClockSettings) -> Unit,
 ) {
         Column(Modifier.padding(bottom = 16.dp)) {
-            SheetTitle("Cài đặt giờ thế giới")
+            SheetTitle("Cài đặt giờ thế giới", compact = true)
             SwitchRow(
                 title = "Hiện giờ có giây",
                 checked = settings.world.showSeconds,
@@ -345,7 +343,7 @@ fun TimerSettingsSection(
     }
 
         Column(Modifier.padding(bottom = 16.dp)) {
-            SheetTitle("Cài đặt hẹn giờ")
+            SheetTitle("Cài đặt hẹn giờ", compact = true)
             NavigateRow(
                 title = "Âm thanh hẹn giờ",
                 subtitle = when (val u = settings.timers.soundUri) {
@@ -398,6 +396,7 @@ fun AllSettingsSheet(
             AlarmSettingsSection(settings, onChange)
             WorldSettingsSection(settings, onChange)
             TimerSettingsSection(settings, onChange)
+            AboutRows()   // Giới thiệu và dòng phiên bản nằm cuối cùng
         }
     }
 }
