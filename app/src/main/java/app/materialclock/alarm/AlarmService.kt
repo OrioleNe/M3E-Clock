@@ -59,6 +59,7 @@ class AlarmService : Service() {
     private var vibrator: Vibrator? = null
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private var silenceJob: Job? = null
+    private var rampJob: Job? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -82,7 +83,10 @@ class AlarmService : Service() {
             val label = alarm?.label?.ifBlank { null } ?: "Báo thức"
 
             foreground(ringingNotification(this@AlarmService, id, label))
-            play(alarm?.soundUri?.let(Uri::parse) ?: defaultAlarmUri())
+            play(
+                alarm?.soundUri?.let(Uri::parse) ?: defaultAlarmUri(),
+                settings.alarms.volumeRampSeconds,
+            )
             if (alarm?.vibrate != false) vibrate(ALARM_PATTERN)
 
             silenceJob = launch {
@@ -100,7 +104,10 @@ class AlarmService : Service() {
         scope.launch {
             val settings = ClockStore(this@AlarmService).settingsNow()
             foreground(timerNotification(this@AlarmService))
-            play(settings.timers.soundUri?.let(Uri::parse) ?: defaultAlarmUri())
+            play(
+                settings.timers.soundUri?.let(Uri::parse) ?: defaultAlarmUri(),
+                settings.timers.volumeRampSeconds,
+            )
             if (settings.timers.vibrate) vibrate(TIMER_PATTERN)
             silenceJob = launch {
                 val minutes = settings.alarms.silenceAfterMinutes
@@ -119,7 +126,14 @@ class AlarmService : Service() {
         }
     }
 
-    private fun play(uri: Uri) {
+    private fun play(uri: Uri, rampSeconds: Int) {
+        rampJob?.cancel()
+        player?.let {
+            runCatching { it.stop() }
+            it.release()
+        }
+        player = null
+        val rampDuration = if (rampSeconds <= 0) 0 else rampSeconds.coerceIn(5, 60)
         runCatching {
             player = MediaPlayer().apply {
                 setAudioAttributes(
@@ -130,6 +144,7 @@ class AlarmService : Service() {
                 )
                 setDataSource(this@AlarmService, uri)
                 isLooping = true
+                if (rampDuration > 0) setVolume(0f, 0f)
                 prepare()
                 start()
             }
@@ -138,7 +153,23 @@ class AlarmService : Service() {
             // is not an acceptable alarm, so fall back rather than let the exception kill it.
             runCatching {
                 player = MediaPlayer.create(this, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM))
-                    ?.apply { isLooping = true; start() }
+                    ?.apply {
+                        isLooping = true
+                        if (rampDuration > 0) setVolume(0f, 0f)
+                        start()
+                    }
+            }
+        }
+        val activePlayer = player
+        if (activePlayer != null && rampDuration > 0) {
+            val steps = rampDuration * 10
+            rampJob = scope.launch {
+                for (step in 1..steps) {
+                    if (player !== activePlayer) return@launch
+                    val volume = step.toFloat() / steps
+                    activePlayer.setVolume(volume, volume)
+                    delay(100)
+                }
             }
         }
     }
@@ -160,6 +191,7 @@ class AlarmService : Service() {
 
     override fun onDestroy() {
         silenceJob?.cancel()
+        rampJob?.cancel()
         runCatching { player?.stop() }
         player?.release()
         player = null

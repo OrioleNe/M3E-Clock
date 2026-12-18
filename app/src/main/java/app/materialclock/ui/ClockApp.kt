@@ -40,6 +40,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -56,8 +57,11 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.core.content.ContextCompat
 import app.materialclock.alarm.Notifications
 import app.materialclock.core.Alarm
+import app.materialclock.core.CityNames
+import app.materialclock.core.WorldCity
 import app.materialclock.ui.screens.AlarmsScreen
 import app.materialclock.ui.screens.StopwatchScreen
 import app.materialclock.ui.screens.TimersScreen
@@ -66,6 +70,7 @@ import app.materialclock.ui.sheets.AddCitySheet
 import app.materialclock.ui.sheets.AllSettingsSheet
 import app.materialclock.ui.sheets.AlarmEditSheet
 import app.materialclock.ui.theme.ClockTheme
+import java.time.ZoneId
 
 /** Breathing room between the dock and the navigation bar. */
 private val DOCK_CLEARANCE = 20.dp
@@ -98,15 +103,40 @@ enum class Tab(val label: String, val icon: ImageVector, val key: String) {
  *
  * ## Where the settings are
  *
- * In the title. Tapping "Báo thức" opens the alarm settings, tapping "Giờ thế giới" opens that tab's,
- * and so on; Stopwatch has none and is inert. There is no gear and no ripple. See
- * [app.materialclock.ui.sheets.AlarmSettingsSheet] for why an unmarked affordance is the right
- * trade for preferences you set twice a year.
+ * The title and overflow menu open the same app-wide settings sheet, where preferences are grouped
+ * by feature rather than duplicated between tabs.
  */
 @Composable
 fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
     // ghi lại tab đang mở ở cuối hàm Compose qua SideEffect bên dưới
     val settings by vm.settings.collectAsStateWithLifecycle()
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var deviceZone by remember { mutableStateOf(ZoneId.systemDefault()) }
+    DisposableEffect(context) {
+        val receiver = object : android.content.BroadcastReceiver() {
+            override fun onReceive(context: android.content.Context?, intent: android.content.Intent?) {
+                if (intent?.action == android.content.Intent.ACTION_TIMEZONE_CHANGED) {
+                    deviceZone = ZoneId.systemDefault()
+                }
+            }
+        }
+        ContextCompat.registerReceiver(
+            context,
+            receiver,
+            android.content.IntentFilter(android.content.Intent.ACTION_TIMEZONE_CHANGED),
+            ContextCompat.RECEIVER_NOT_EXPORTED,
+        )
+        onDispose { context.unregisterReceiver(receiver) }
+    }
+    val homeZone = remember(settings.world.homeTimeZoneId, deviceZone) {
+        settings.world.homeTimeZoneId?.let { runCatching { ZoneId.of(it) }.getOrNull() } ?: deviceZone
+    }
+    LaunchedEffect(settings.world.autoHomeClock, homeZone, deviceZone) {
+        if (settings.world.autoHomeClock && homeZone != deviceZone) {
+            val (city, region) = CityNames.lookup(homeZone.id)
+            vm.addCity(WorldCity(homeZone, city, region))
+        }
+    }
 
     ClockTheme(settings.theme) {
         var tab by rememberSaveable { mutableStateOf(startTab?.let { k -> Tab.entries.firstOrNull { it.key == k } } ?: Tab.ALARMS) }
@@ -240,7 +270,7 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                         val now by rememberWallTicker()
                         WorldClockScreen(
                             cities = cities,
-                            home = vm.homeZone,
+                            home = homeZone,
                             nowUtcMillis = now,
                             settings = settings.world,
                             // Swiping a city away is instant and undoable, rather than instant and

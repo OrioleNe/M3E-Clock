@@ -161,10 +161,16 @@ class ClockStore(private val context: Context) {
         val KEY_SILENCE = intPreferencesKey("silenceAfter")
         val KEY_SNOOZE = intPreferencesKey("snooze")
         val KEY_WEEK_START = stringPreferencesKey("weekStart")
+        val KEY_DISMISS_MODE = stringPreferencesKey("dismissMode")
+        val KEY_VOLUME_BUTTON_ACTION = stringPreferencesKey("volumeButtonAction")
+        val KEY_ALARM_VOLUME_RAMP = intPreferencesKey("alarmVolumeRamp")
         val KEY_SECONDS = booleanPreferencesKey("showSeconds")
         val KEY_HOUR_FORMAT = stringPreferencesKey("hourFormat24")
+        val KEY_AUTO_HOME_CLOCK = booleanPreferencesKey("autoHomeClock")
+        val KEY_HOME_TIME_ZONE = stringPreferencesKey("homeTimeZone")
         val KEY_TIMER_SOUND = stringPreferencesKey("timerSound")
         val KEY_TIMER_VIBRATE = booleanPreferencesKey("timerVibrate")
+        val KEY_TIMER_VOLUME_RAMP = intPreferencesKey("timerVolumeRamp")
         val KEY_DYNAMIC = booleanPreferencesKey("dynamicColor2")
         val KEY_PALETTE = stringPreferencesKey("palette")
         val KEY_DARK = stringPreferencesKey("darkMode")
@@ -188,17 +194,27 @@ class ClockStore(private val context: Context) {
 
 private fun Preferences.toSettings() = ClockSettings(
     alarms = AlarmSettings(
-        silenceAfterMinutes = this[intPreferencesKey("silenceAfter")] ?: 10,
-        snoozeMinutes = this[intPreferencesKey("snooze")] ?: 10,
+        silenceAfterMinutes = silenceMinutes(this[intPreferencesKey("silenceAfter")]),
+        snoozeMinutes = (this[intPreferencesKey("snooze")] ?: 10).coerceIn(1, 30),
         weekStart = enumOr(this[stringPreferencesKey("weekStart")], WeekStart.SYSTEM),
+        dismissMode = enumOr(this[stringPreferencesKey("dismissMode")], DismissMode.TAP),
+        volumeButtonAction = enumOr(
+            this[stringPreferencesKey("volumeButtonAction")],
+            VolumeButtonAction.CONTROL_VOLUME,
+        ),
+        volumeRampSeconds = rampSeconds(this[intPreferencesKey("alarmVolumeRamp")]),
     ),
     world = WorldClockSettings(
         showSeconds = this[booleanPreferencesKey("showSeconds")] ?: false,
         hourFormat = enumOr(this[stringPreferencesKey("hourFormat24")], HourFormat.H24),
+        autoHomeClock = this[booleanPreferencesKey("autoHomeClock")] ?: true,
+        homeTimeZoneId = this[stringPreferencesKey("homeTimeZone")]
+            ?.takeIf { runCatching { ZoneId.of(it) }.isSuccess },
     ),
     timers = TimerSettings(
         soundUri = this[stringPreferencesKey("timerSound")],
         vibrate = this[booleanPreferencesKey("timerVibrate")] ?: true,
+        volumeRampSeconds = rampSeconds(this[intPreferencesKey("timerVolumeRamp")]),
     ),
     theme = ThemeSettings(
         dynamicColor = this[booleanPreferencesKey("dynamicColor2")] ?: true,
@@ -208,16 +224,34 @@ private fun Preferences.toSettings() = ClockSettings(
     ),
 )
 
+private fun silenceMinutes(value: Int?): Int = when (value) {
+    30 -> 25
+    else -> value?.takeIf { it in setOf(0, 1, 5, 10, 15, 20, 25) } ?: 10
+}
+
+private fun rampSeconds(value: Int?): Int {
+    if (value == null || value <= 0) return 0
+    return (((value.toLong() + 2) / 5) * 5).coerceIn(5, 60).toInt()
+}
+
 private fun androidx.datastore.preferences.core.MutablePreferences.writeSettings(s: ClockSettings) {
     this[intPreferencesKey("silenceAfter")] = s.alarms.silenceAfterMinutes
     this[intPreferencesKey("snooze")] = s.alarms.snoozeMinutes
     this[stringPreferencesKey("weekStart")] = s.alarms.weekStart.name
+    this[stringPreferencesKey("dismissMode")] = s.alarms.dismissMode.name
+    this[stringPreferencesKey("volumeButtonAction")] = s.alarms.volumeButtonAction.name
+    this[intPreferencesKey("alarmVolumeRamp")] = s.alarms.volumeRampSeconds
     this[booleanPreferencesKey("showSeconds")] = s.world.showSeconds
     this[stringPreferencesKey("hourFormat24")] = s.world.hourFormat.name
+    this[booleanPreferencesKey("autoHomeClock")] = s.world.autoHomeClock
+    s.world.homeTimeZoneId
+        ?.let { this[stringPreferencesKey("homeTimeZone")] = it }
+        ?: remove(stringPreferencesKey("homeTimeZone"))
     s.timers.soundUri
         ?.let { this[stringPreferencesKey("timerSound")] = it }
         ?: remove(stringPreferencesKey("timerSound"))
     this[booleanPreferencesKey("timerVibrate")] = s.timers.vibrate
+    this[intPreferencesKey("timerVolumeRamp")] = s.timers.volumeRampSeconds
     this[booleanPreferencesKey("dynamicColor2")] = s.theme.dynamicColor
     this[stringPreferencesKey("palette")] = s.theme.palette.name
     this[stringPreferencesKey("darkMode")] = s.theme.darkMode.name

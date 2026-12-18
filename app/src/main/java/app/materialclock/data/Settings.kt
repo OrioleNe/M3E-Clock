@@ -6,9 +6,8 @@ import java.time.DayOfWeek
 /**
  * Every preference the app has, in one tree.
  *
- * Grouped by the tab that owns them, because that is how they are reached: there is no settings
- * screen, only a settings sheet per tab, opened from that tab's own title. A flat bag would have
- * made it impossible to tell which sheet a new preference belongs on.
+ * Grouped by feature so the shared settings sheet can keep related preferences together without
+ * turning persistence into a flat bag of unrelated scalars.
  */
 data class ClockSettings(
     val alarms: AlarmSettings = AlarmSettings(),
@@ -23,17 +22,23 @@ data class AlarmSettings(
     val silenceAfterMinutes: Int = 10,
     val snoozeMinutes: Int = 10,
     val weekStart: WeekStart = WeekStart.SYSTEM,
+    val dismissMode: DismissMode = DismissMode.TAP,
+    val volumeButtonAction: VolumeButtonAction = VolumeButtonAction.CONTROL_VOLUME,
+    val volumeRampSeconds: Int = 0,
 )
 
 data class WorldClockSettings(
     val showSeconds: Boolean = false,
     val hourFormat: HourFormat = HourFormat.H24,
+    val autoHomeClock: Boolean = true,
+    val homeTimeZoneId: String? = null,
 )
 
 data class TimerSettings(
     /** A `content://` ringtone URI, or null for the system default alarm sound. */
     val soundUri: String? = null,
     val vibrate: Boolean = true,
+    val volumeRampSeconds: Int = 0,
 )
 
 data class ThemeSettings(
@@ -51,6 +56,15 @@ data class ThemeSettings(
 enum class DarkMode(val label: String) { SYSTEM("Theo máy"), LIGHT("Sáng"), DARK("Tối") }
 
 enum class HourFormat(val label: String) { SYSTEM("Theo máy"), H12("12 giờ"), H24("24 giờ") }
+
+enum class DismissMode(val label: String) { TAP("Nhấn"), SWIPE("Vuốt") }
+
+enum class VolumeButtonAction(val label: String) {
+    CONTROL_VOLUME("Điều khiển âm lượng"),
+    SNOOZE("Báo lại"),
+    DISMISS("Dừng"),
+    NOTHING("Không làm gì cả"),
+}
 
 enum class WeekStart(val label: String, val day: DayOfWeek?) {
     SYSTEM("Máy", null),

@@ -96,12 +96,21 @@ class ClockViewModel(app: Application) : AndroidViewModel(app) {
     val stopwatch: StateFlow<Stopwatch> =
         store.stopwatch.stateIn(viewModelScope, SharingStarted.Eagerly, Stopwatch())
 
-    val homeZone: ZoneId = ZoneId.systemDefault()
-
     init {
         // The first run has never scheduled anything, and a reinstall wipes AlarmManager. Doing it
         // on launch is cheap and covers both without a separate first-run flag.
         viewModelScope.launch {
+            val savedSettings = store.settings.first()
+            if (savedSettings.world.homeTimeZoneId == null) {
+                val initialHomeZone = ZoneId.systemDefault().id
+                store.update { current ->
+                    if (current.world.homeTimeZoneId == null) {
+                        current.copy(world = current.world.copy(homeTimeZoneId = initialHomeZone))
+                    } else {
+                        current
+                    }
+                }
+            }
             Notifications.ensureChannels(ctx)
             AlarmScheduler.scheduleAll(ctx, store.alarmsNow())
         }

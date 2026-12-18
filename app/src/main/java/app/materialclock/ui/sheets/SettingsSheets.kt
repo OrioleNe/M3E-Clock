@@ -1,10 +1,14 @@
 package app.materialclock.ui.sheets
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.media.AudioManager
 import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Build
+import android.provider.Settings as AndroidSettings
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -17,8 +21,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -29,31 +36,50 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.materialclock.data.ClockSettings
 import app.materialclock.data.DarkMode
+import app.materialclock.data.DismissMode
 import app.materialclock.data.HourFormat
+import app.materialclock.data.VolumeButtonAction
 import app.materialclock.data.WeekStart
+import app.materialclock.core.CityNames
 import app.materialclock.ui.theme.Palette
 import app.materialclock.widget.ClockWidgetProvider
 import app.materialclock.widget.WidgetEntryPoints
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import java.time.Instant
+import java.time.ZoneId
+import kotlin.math.abs
+import kotlin.math.roundToInt
 
 /**
- * One sheet per tab, opened from that tab's own title.
+ * One app-wide settings sheet, grouped by feature and opened from the app menu or title.
  *
- * There is no settings *screen* and no gear. The title is the affordance, deliberately unmarked,
- * because the four preferences a clock has are ones you set once and giving them a permanent icon
- * in the app bar would cost more attention every day than it saves twice a year. Long-press would
- * have been more discoverable but is already spoken for on the world-clock rows.
+ * Preferences stay out of the main screens; their shared sheet is only a tap away when needed.
  */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
@@ -65,21 +91,48 @@ fun AlarmSettingsSection(
             SheetTitle("Cài đặt báo thức", compact = true)
 
             ChoiceRow(
+                title = "Tắt chuông báo bằng một lần",
+                value = settings.alarms.dismissMode,
+                options = DismissMode.entries,
+                label = { it.label },
+                onSelect = { v -> onChange { it.copy(alarms = it.alarms.copy(dismissMode = v)) } },
+            )
+            ChoiceRow(
                 title = "Im lặng sau",
                 value = settings.alarms.silenceAfterMinutes,
                 // 0 is "Không bao giờ" (it rings until it is dismissed). Worth offering and worth putting
                 // last rather than first: it is the answer for someone the default fails, not the
                 // one to fall into by scrolling.
-                options = listOf(1, 5, 10, 15, 20, 25, 30, 0),
+                options = listOf(1, 5, 10, 15, 20, 25, 0),
                 label = ::minutesLabel,
                 onSelect = { v -> onChange { it.copy(alarms = it.alarms.copy(silenceAfterMinutes = v)) } },
             )
             ChoiceRow(
                 title = "Thời lượng báo lại",
                 value = settings.alarms.snoozeMinutes,
-                options = listOf(1, 5, 10, 15, 20, 30),
+                options = (1..30).toList(),
                 label = ::minutesLabel,
                 onSelect = { v -> onChange { it.copy(alarms = it.alarms.copy(snoozeMinutes = v)) } },
+            )
+            AlarmVolumeRow()
+            ChoiceRow(
+                title = "Tăng dần âm lượng",
+                value = settings.alarms.volumeRampSeconds,
+                options = rampOptions(),
+                label = ::secondsLabel,
+                onSelect = { v ->
+                    onChange { it.copy(alarms = it.alarms.copy(volumeRampSeconds = v)) }
+                },
+            )
+            ChoiceRow(
+                title = "Nút âm lượng khi chuông báo đang kêu",
+                value = settings.alarms.volumeButtonAction,
+                options = VolumeButtonAction.entries,
+                label = { it.label },
+                onSelect = { v ->
+                    onChange { it.copy(alarms = it.alarms.copy(volumeButtonAction = v)) }
+                },
+                forceDialog = true,
             )
             FullScreenIntentRow()
             ChoiceRow(
@@ -303,6 +356,7 @@ fun WorldSettingsSection(
     settings: ClockSettings,
     onChange: ((ClockSettings) -> ClockSettings) -> Unit,
 ) {
+        val context = LocalContext.current
         Column(Modifier.padding(bottom = 16.dp)) {
             SheetTitle("Cài đặt giờ thế giới", compact = true)
             SwitchRow(
@@ -316,6 +370,33 @@ fun WorldSettingsSection(
                 options = HourFormat.entries,
                 label = { it.label },
                 onSelect = { v -> onChange { it.copy(world = it.world.copy(hourFormat = v)) } },
+            )
+            SwitchRow(
+                title = "Đồng hồ chính tự động",
+                subtitle = "Khi bạn di chuyển đến một khu vực có giờ khác, ứng dụng sẽ thêm đồng hồ cho múi giờ chính",
+                checked = settings.world.autoHomeClock,
+                onChange = { v ->
+                    onChange {
+                        it.copy(
+                            world = it.world.copy(
+                                autoHomeClock = v,
+                                homeTimeZoneId = it.world.homeTimeZoneId ?: ZoneId.systemDefault().id,
+                            )
+                        )
+                    }
+                },
+            )
+            HomeTimeZoneRow(settings, onChange)
+            NavigateRow(
+                title = "Thay đổi ngày và giờ",
+                subtitle = null,
+                onClick = {
+                    try {
+                        context.startActivity(Intent(AndroidSettings.ACTION_DATE_SETTINGS))
+                    } catch (_: ActivityNotFoundException) {
+                        Toast.makeText(context, "Không thể mở cài đặt ngày và giờ", Toast.LENGTH_SHORT).show()
+                    }
+                },
             )
         }
     
@@ -363,6 +444,15 @@ fun TimerSettingsSection(
                     )
                 },
             )
+            ChoiceRow(
+                title = "Tăng dần âm lượng",
+                value = settings.timers.volumeRampSeconds,
+                options = rampOptions(),
+                label = ::secondsLabel,
+                onSelect = { v ->
+                    onChange { it.copy(timers = it.timers.copy(volumeRampSeconds = v)) }
+                },
+            )
             SwitchRow(
                 title = "Hẹn giờ rung",
                 checked = settings.timers.vibrate,
@@ -377,6 +467,142 @@ private fun minutesLabel(minutes: Int): String = when (minutes) {
     0 -> "Không bao giờ"
     1 -> "1 phút"
     else -> "$minutes phút"
+}
+
+private fun rampOptions() = listOf(0) + (5..60 step 5).toList()
+
+private fun secondsLabel(seconds: Int): String =
+    if (seconds == 0) "Không bao giờ" else "$seconds giây"
+
+@Composable
+private fun AlarmVolumeRow() {
+    val context = LocalContext.current
+    val audio = remember(context) { context.getSystemService(AudioManager::class.java) } ?: return
+    var maxVolume by remember(audio) {
+        mutableFloatStateOf(
+            audio.getStreamMaxVolume(AudioManager.STREAM_ALARM).toFloat().coerceAtLeast(1f)
+        )
+    }
+    var volume by remember(audio) {
+        mutableFloatStateOf(audio.getStreamVolume(AudioManager.STREAM_ALARM).toFloat())
+    }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(audio, lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                maxVolume =
+                    audio.getStreamMaxVolume(AudioManager.STREAM_ALARM).toFloat().coerceAtLeast(1f)
+                volume = audio.getStreamVolume(AudioManager.STREAM_ALARM).toFloat()
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+    Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp)) {
+        Text("Âm lượng chuông báo", style = MaterialTheme.typography.titleMedium)
+        Slider(
+            value = volume.coerceIn(0f, maxVolume),
+            onValueChange = { selected ->
+                val next = selected.roundToInt().coerceIn(0, maxVolume.roundToInt())
+                audio.setStreamVolume(AudioManager.STREAM_ALARM, next, 0)
+                volume = next.toFloat()
+            },
+            valueRange = 0f..maxVolume,
+            steps = (maxVolume.roundToInt() - 1).coerceAtLeast(0),
+        )
+    }
+}
+
+@Composable
+private fun HomeTimeZoneRow(
+    settings: ClockSettings,
+    onChange: ((ClockSettings) -> ClockSettings) -> Unit,
+) {
+    val currentZone = settings.world.homeTimeZoneId
+        ?.let { runCatching { ZoneId.of(it) }.getOrNull() }
+        ?: ZoneId.systemDefault()
+    var open by remember { mutableStateOf(false) }
+    var query by remember { mutableStateOf("") }
+    val zones = remember {
+        ZoneId.getAvailableZoneIds()
+            .filter { it.contains('/') && !it.startsWith("Etc/") && !it.startsWith("SystemV/") }
+            .map(ZoneId::of)
+            .sortedWith(
+                compareBy<ZoneId> { it.rules.getOffset(Instant.now()).totalSeconds }
+                    .thenBy { it.id }
+            )
+    }
+    val filteredZones = remember(query, zones) {
+        val needle = CityNames.fold(query.trim())
+        if (needle.isEmpty()) zones else zones.filter { zone ->
+            val name = CityNames.lookup(zone.id).first
+            CityNames.fold("${zone.id} $name").contains(needle)
+        }
+    }
+    NavigateRow(
+        title = "Múi giờ cho nhà riêng",
+        subtitle = homeZoneLabel(currentZone),
+        onClick = { query = ""; open = true },
+    )
+    if (open) {
+        AlertDialog(
+            onDismissRequest = { open = false },
+            title = { Text("Múi giờ cho nhà riêng") },
+            text = {
+                Column {
+                    OutlinedTextField(
+                        value = query,
+                        onValueChange = { query = it },
+                        label = { Text("Tìm thành phố hoặc múi giờ") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    if (filteredZones.isEmpty()) {
+                        Text(
+                            "Không tìm thấy múi giờ",
+                            modifier = Modifier.padding(vertical = 20.dp),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    } else {
+                        LazyColumn(Modifier.heightIn(max = 440.dp)) {
+                            items(filteredZones, key = { it.id }) { zone ->
+                                Row(
+                                    Modifier.fillMaxWidth()
+                                        .clickable {
+                                            onChange {
+                                                it.copy(world = it.world.copy(homeTimeZoneId = zone.id))
+                                            }
+                                            open = false
+                                        }
+                                        .padding(vertical = 8.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    RadioButton(selected = zone == currentZone, onClick = null)
+                                    Spacer(Modifier.width(8.dp))
+                                    Text(
+                                        homeZoneLabel(zone),
+                                        maxLines = 2,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { open = false }) { Text("Hủy") }
+            },
+        )
+    }
+}
+
+private fun homeZoneLabel(zone: ZoneId): String {
+    val total = zone.rules.getOffset(Instant.now()).totalSeconds
+    val sign = if (total < 0) "−" else "+"
+    val hours = abs(total) / 3600
+    val minutes = abs(total) % 3600 / 60
+    return "(GMT$sign%02d:%02d) %s".format(hours, minutes, CityNames.lookup(zone.id).first)
 }
 
 /** Một bảng cài đặt chung cho cả bốn tab. */

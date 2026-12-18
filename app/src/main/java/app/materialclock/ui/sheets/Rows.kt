@@ -19,9 +19,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -100,8 +103,9 @@ fun <T> ChoiceRow(
     options: List<T>,
     label: (T) -> String,
     onSelect: (T) -> Unit,
+    forceDialog: Boolean = false,
 ) {
-    if (options.size <= 4) {
+    if (options.size <= 4 && !forceDialog) {
         SegmentedListItem(
             onClick = {},
             content = { Text(title) },
@@ -145,7 +149,11 @@ fun <T> ChoiceRow(
             confirmButton = { TextButton(onClick = { open = false }) { Text("Hủy") } },
             title = { Text(title) },
             text = {
-                Column(Modifier.selectableGroup()) {
+                Column(
+                    Modifier.selectableGroup()
+                        .heightIn(max = 400.dp)
+                        .verticalScroll(rememberScrollState())
+                ) {
                     options.forEach { option ->
                         Row(
                             Modifier.fillMaxWidth()

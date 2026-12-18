@@ -4,8 +4,10 @@ import android.app.KeyguardManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.media.AudioManager
 import android.os.Build
 import android.os.Bundle
+import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
@@ -17,8 +19,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxState
+import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -30,6 +37,8 @@ import app.materialclock.ui.screens.WidePill
 import app.materialclock.ui.theme.ClockTheme
 import app.materialclock.ui.theme.Numerals
 import app.materialclock.data.ClockSettings
+import app.materialclock.data.DismissMode
+import app.materialclock.data.VolumeButtonAction
 import kotlinx.coroutines.flow.map
 import java.time.LocalTime
 
@@ -52,9 +61,11 @@ import java.time.LocalTime
  * has had since they had a bell on top.
  */
 class AlarmRingActivity : ComponentActivity() {
+    private var volumeButtonAction = VolumeButtonAction.CONTROL_VOLUME
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        setVolumeControlStream(AudioManager.STREAM_ALARM)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
             setShowWhenLocked(true)
             setTurnScreenOn(true)
@@ -80,11 +91,13 @@ class AlarmRingActivity : ComponentActivity() {
             val settings by store.settings
                 .map { it }
                 .collectAsStateWithLifecycle(initialValue = ClockSettings())
+            SideEffect { volumeButtonAction = settings.alarms.volumeButtonAction }
             ClockTheme(settings.theme) {
                 Surface(color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxSize()) {
                     Ringing(
                         label = label,
                         snoozeMinutes = settings.alarms.snoozeMinutes,
+                        dismissMode = settings.alarms.dismissMode,
                         onSnooze = {
                             sendBroadcast(action(ClockActionReceiver.ACTION_SNOOZE, id))
                             finish()
@@ -97,6 +110,39 @@ class AlarmRingActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
+        if (keyCode != KeyEvent.KEYCODE_VOLUME_UP && keyCode != KeyEvent.KEYCODE_VOLUME_DOWN) {
+            return super.onKeyDown(keyCode, event)
+        }
+        when (volumeButtonAction) {
+            VolumeButtonAction.CONTROL_VOLUME -> return super.onKeyDown(keyCode, event)
+            VolumeButtonAction.NOTHING -> return true
+            VolumeButtonAction.SNOOZE -> {
+                if (event.repeatCount == 0) {
+                    sendBroadcast(action(ClockActionReceiver.ACTION_SNOOZE, intent.getLongExtra(AlarmReceiver.EXTRA_ID, -1L)))
+                    finish()
+                }
+            }
+            VolumeButtonAction.DISMISS -> {
+                if (event.repeatCount == 0) {
+                    sendBroadcast(action(ClockActionReceiver.ACTION_DISMISS, intent.getLongExtra(AlarmReceiver.EXTRA_ID, -1L)))
+                    finish()
+                }
+            }
+        }
+        return true
+    }
+
+    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
+        if (
+            (keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) &&
+            volumeButtonAction != VolumeButtonAction.CONTROL_VOLUME
+        ) {
+            return true
+        }
+        return super.onKeyUp(keyCode, event)
     }
 
     private fun action(name: String, id: Long) =
@@ -125,6 +171,7 @@ class AlarmRingActivity : ComponentActivity() {
 private fun Ringing(
     label: String,
     snoozeMinutes: Int,
+    dismissMode: DismissMode,
     onSnooze: () -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -154,22 +201,71 @@ private fun Ringing(
             tracking = app.materialclock.ui.theme.ClockFace.CONDENSED_TRACKING,
         )
         Spacer(Modifier.height(56.dp))
-        WidePill(
+        AlarmActionPill(
             text = "Tắt",
             onClick = onDismiss,
+            dismissMode = dismissMode,
             container = MaterialTheme.colorScheme.tertiaryContainer,
             content = MaterialTheme.colorScheme.onTertiaryContainer,
             height = 96.dp,
             modifier = Modifier.fillMaxWidth(),
         )
         Spacer(Modifier.height(12.dp))
-        WidePill(
+        AlarmActionPill(
             text = "Báo lại $snoozeMinutes phút",
             onClick = onSnooze,
+            dismissMode = dismissMode,
             outlined = true,
             content = MaterialTheme.colorScheme.onSurface,
             height = 56.dp,  // nút cỡ trung của M3 (56dp); "Tắt" ở trên dùng cỡ lớn 96dp
             modifier = Modifier.fillMaxWidth(),
         )
+    }
+}
+
+@androidx.compose.runtime.Composable
+private fun AlarmActionPill(
+    text: String,
+    onClick: () -> Unit,
+    dismissMode: DismissMode,
+    modifier: Modifier = Modifier,
+    container: androidx.compose.ui.graphics.Color = MaterialTheme.colorScheme.primaryContainer,
+    content: androidx.compose.ui.graphics.Color = MaterialTheme.colorScheme.onPrimaryContainer,
+    outlined: Boolean = false,
+    height: androidx.compose.ui.unit.Dp,
+) {
+    if (dismissMode == DismissMode.TAP) {
+        WidePill(
+            text = text,
+            onClick = onClick,
+            modifier = modifier,
+            container = container,
+            content = content,
+            outlined = outlined,
+            height = height,
+        )
+    } else {
+        val state = remember {
+            SwipeToDismissBoxState(
+                initialValue = SwipeToDismissBoxValue.Settled,
+                positionalThreshold = { distance -> distance * 0.5f },
+            )
+        }
+        SwipeToDismissBox(
+            state = state,
+            onDismiss = onClick,
+            enableDismissFromStartToEnd = true,
+            enableDismissFromEndToStart = true,
+            modifier = modifier,
+        ) {
+            WidePill(
+                text = text,
+                onClick = {},
+                container = container,
+                content = content,
+                outlined = outlined,
+                height = height,
+            )
+        }
     }
 }
