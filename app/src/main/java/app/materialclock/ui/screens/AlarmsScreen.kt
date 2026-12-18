@@ -178,14 +178,15 @@ private fun AlarmTile(
             }
         }
 
-        private fun DayOfWeek.shortNameResource(): Int = when (this) {
-            DayOfWeek.MONDAY -> app.materialclock.R.string.day_mon
-            DayOfWeek.TUESDAY -> app.materialclock.R.string.day_tue
-            DayOfWeek.WEDNESDAY -> app.materialclock.R.string.day_wed
-            DayOfWeek.THURSDAY -> app.materialclock.R.string.day_thu
-            DayOfWeek.FRIDAY -> app.materialclock.R.string.day_fri
-            DayOfWeek.SATURDAY -> app.materialclock.R.string.day_sat
-            DayOfWeek.SUNDAY -> app.materialclock.R.string.day_sun
-        }
     }
+}
+
+private fun DayOfWeek.shortNameResource(): Int = when (this) {
+    DayOfWeek.MONDAY -> app.materialclock.R.string.day_mon
+    DayOfWeek.TUESDAY -> app.materialclock.R.string.day_tue
+    DayOfWeek.WEDNESDAY -> app.materialclock.R.string.day_wed
+    DayOfWeek.THURSDAY -> app.materialclock.R.string.day_thu
+    DayOfWeek.FRIDAY -> app.materialclock.R.string.day_fri
+    DayOfWeek.SATURDAY -> app.materialclock.R.string.day_sat
+    DayOfWeek.SUNDAY -> app.materialclock.R.string.day_sun
 }

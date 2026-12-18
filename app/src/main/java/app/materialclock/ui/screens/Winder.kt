@@ -93,6 +93,7 @@ fun Winder(
     val ridge = MaterialTheme.colorScheme.onSurfaceVariant
     val track = MaterialTheme.colorScheme.surfaceContainerHighest
     val onChange by rememberUpdatedState(onValueChange)
+    val controlDescription = stringResource(app.materialclock.R.string.timer_winder_accessibility)
 
     var pos by remember { mutableFloatStateOf(value.toFloat()) }
     // What this control last reported. An incoming `value` equal to it is our own echo.
@@ -107,7 +108,7 @@ fun Winder(
             .fillMaxWidth()
             .height(height)
             .semantics {
-                contentDescription = stringResource(app.materialclock.R.string.timer_winder_accessibility)
+                contentDescription = controlDescription
                 progressBarRangeInfo = ProgressBarRangeInfo(
                     current = value.toFloat(),
                     range = range.first.toFloat()..range.last.toFloat(),

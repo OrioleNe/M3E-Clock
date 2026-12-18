@@ -159,15 +159,16 @@ private fun DraftReadout(hh: String, mm: String, ss: String) {
     val text = "$hh:$mm:$ss"
     val firstReal = text.indexOfFirst { it in '1'..'9' }.let { if (it < 0) text.length - 1 else it }
     val cap = 56.dp
+    val durationDescription = stringResource(
+        app.materialclock.R.string.time_duration_accessibility,
+        hh,
+        mm,
+        ss,
+    )
     Row(
         verticalAlignment = Alignment.Bottom,
         modifier = Modifier.clearAndSetSemantics {
-            contentDescription = stringResource(
-                app.materialclock.R.string.time_duration_accessibility,
-                hh,
-                mm,
-                ss,
-            )
+            contentDescription = durationDescription
         },
     ) {
         if (firstReal > 0) {
