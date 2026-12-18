@@ -1,49 +1,83 @@
 package app.materialclock.core
 
+import android.icu.text.TimeZoneNames
 import java.text.Normalizer
+import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 
 /**
- * Tên thành phố và quốc gia bằng tiếng Việt cho các múi giờ IANA.
+ * Tên thành phố và quốc gia cho các múi giờ IANA.
  *
- * Bảng dựng sẵn thay vì dựa vào ngôn ngữ của máy, vì tzdb chỉ có tên tiếng Anh. Dòng có dạng
- * `Múi_giờ=Tên|MãQuốcGia`; dấu `~` nghĩa là giữ nguyên tên gốc (Paris, Berlin, Tokyo…).
- * Múi giờ không có trong bảng sẽ rơi về tên gốc và tên châu lục đã dịch.
+ * Bảng dựng sẵn tên Việt hóa; tên quốc gia ở các ngôn ngữ khác dùng dữ liệu locale của Android.
+ * Dòng có dạng `Múi_giờ=Tên|MãQuốcGia`; dấu `~` giữ tên gốc (Paris, Berlin, Tokyo…).
  */
 object CityNames {
+
+    private val localizedZoneNames = ConcurrentHashMap<Locale, TimeZoneNames>()
+    private val knownCityNames = ConcurrentHashMap<String, Set<String>>()
+    private val supportedLocales = listOf(
+        "en", "vi", "es", "pt-BR", "fr", "id", "zh-CN", "hi", "ar", "ru", "ja", "ko",
+        "de", "it", "nl", "tr", "el", "ro", "sv", "ta", "fil", "am", "fa", "ur", "bn",
+    ).map(Locale::forLanguageTag)
 
     private val countries: Map<String, String> = COUNTRIES.split(';').associate {
         val (k, v) = it.split('=', limit = 2); k to v
     }
 
-    private val zones: Map<String, Pair<String, String>> = ZONES.lineSequence()
+    private data class ZoneName(val vietnameseCity: String, val countryCode: String)
+
+    private val zones: Map<String, ZoneName> = ZONES.lineSequence()
         .filter { it.isNotBlank() }
         .associate { line ->
             val (id, rest) = line.split('=', limit = 2)
             val name = rest.substringBeforeLast('|')
             val cc = rest.substringAfterLast('|')
-            id to ((if (name == "~") englishName(id) else name) to (countries[cc] ?: cc))
+            id to ZoneName(if (name == "~") englishName(id) else name, cc)
         }
 
     /** Tên gốc tiếng Anh: `America/New_York` → "New York". */
     fun englishName(id: String): String = id.substringAfterLast('/').replace('_', ' ')
 
-    private fun continent(id: String): String = when (id.substringBefore('/')) {
-        "Africa" -> "Châu Phi"
-        "America" -> "Châu Mỹ"
-        "Antarctica" -> "Nam Cực"
-        "Arctic" -> "Bắc Cực"
-        "Asia" -> "Châu Á"
-        "Atlantic" -> "Đại Tây Dương"
-        "Australia" -> "Úc"
-        "Europe" -> "Châu Âu"
-        "Indian" -> "Ấn Độ Dương"
-        "Pacific" -> "Thái Bình Dương"
+    private fun continent(id: String, locale: Locale): String = when (id.substringBefore('/')) {
+        "Africa" -> if (locale.language == "vi") "Châu Phi" else "Africa"
+        "America" -> if (locale.language == "vi") "Châu Mỹ" else "America"
+        "Antarctica" -> if (locale.language == "vi") "Nam Cực" else "Antarctica"
+        "Arctic" -> if (locale.language == "vi") "Bắc Cực" else "Arctic"
+        "Asia" -> if (locale.language == "vi") "Châu Á" else "Asia"
+        "Atlantic" -> if (locale.language == "vi") "Đại Tây Dương" else "Atlantic"
+        "Australia" -> if (locale.language == "vi") "Úc" else "Australia"
+        "Europe" -> if (locale.language == "vi") "Châu Âu" else "Europe"
+        "Indian" -> if (locale.language == "vi") "Ấn Độ Dương" else "Indian Ocean"
+        "Pacific" -> if (locale.language == "vi") "Thái Bình Dương" else "Pacific"
         else -> id.substringBefore('/').replace('_', ' ')
     }
 
-    /** (thành phố, quốc gia) bằng tiếng Việt cho [id]; luôn trả về giá trị dùng được. */
-    fun lookup(id: String): Pair<String, String> =
-        zones[id] ?: (englishName(id) to continent(id))
+    /** Returns the city and country names appropriate for the device locale. */
+    fun lookup(id: String, locale: Locale = Locale.getDefault()): Pair<String, String> {
+        val city = localizedCityName(id, locale)
+        val entry = zones[id] ?: return city to continent(id, locale)
+        if (locale.language == "vi") {
+            return entry.vietnameseCity to (countries[entry.countryCode] ?: entry.countryCode)
+        }
+        val country = Locale("", entry.countryCode).getDisplayCountry(locale)
+        return city to country.ifBlank { entry.countryCode }
+    }
+
+    /** Whether a saved city name is still the app-provided name and can be localized again. */
+    fun isDefaultName(id: String, city: String): Boolean = city in
+        knownCityNames.computeIfAbsent(id) {
+            buildSet {
+                add(englishName(id))
+                zones[id]?.vietnameseCity?.let(::add)
+                supportedLocales.forEach { locale -> add(localizedCityName(id, locale)) }
+            }
+        }
+
+    private fun localizedCityName(id: String, locale: Locale): String =
+        localizedZoneNames.computeIfAbsent(locale) { TimeZoneNames.getInstance(it) }
+            .getExemplarLocationName(id)
+            ?.takeIf(String::isNotBlank)
+            ?: englishName(id)
 
     /** Bỏ dấu, hạ chữ thường, đ → d: để gõ "ha noi" vẫn tìm ra "Hà Nội". */
     fun fold(s: String): String =

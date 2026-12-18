@@ -27,6 +27,7 @@ import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlin.math.PI
@@ -106,7 +107,7 @@ fun Winder(
             .fillMaxWidth()
             .height(height)
             .semantics {
-                contentDescription = "Thanh vuốt"
+                contentDescription = stringResource(app.materialclock.R.string.timer_winder_accessibility)
                 progressBarRangeInfo = ProgressBarRangeInfo(
                     current = value.toFloat(),
                     range = range.first.toFloat()..range.last.toFloat(),

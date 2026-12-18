@@ -32,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.SubcomposeLayout
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.util.lerp
 import androidx.compose.ui.unit.dp
@@ -81,8 +82,13 @@ fun StopwatchScreen(
             capHeight = READOUT_CAP,
             color = MaterialTheme.colorScheme.primary,
             leading = Icons.Rounded.Timer,
-            label = "Bấm giờ, $a phút $b giây $c phần trăm giây" +
-                if (stopwatch.running) ", đang chạy" else ", đã dừng",
+            label = stringResource(
+                app.materialclock.R.string.stopwatch_duration_accessibility,
+                a,
+                b,
+                c,
+                stringResource(if (stopwatch.running) app.materialclock.R.string.running else app.materialclock.R.string.stopped),
+            ),
             modifier = Modifier.padding(horizontal = 20.dp),
         )
 
@@ -184,7 +190,7 @@ private fun StopwatchControls(
 
     val startStop: @Composable (Boolean) -> Unit = { compact ->
         WidePill(
-            text = if (running) "Dừng" else "Bắt đầu",
+            text = stringResource(if (running) app.materialclock.R.string.stopwatch_stop else app.materialclock.R.string.stopwatch_start),
             icon = if (running) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
             onClick = onToggle,
             container = if (running) {
@@ -277,11 +283,11 @@ private fun StopwatchControls(
                 Box(Modifier.graphicsLayer { alpha = split }) {
                     Row(horizontalArrangement = Arrangement.spacedBy(GAP * split)) {
                         Box(Modifier.weight(1f)) {
-                            WidePill(text = "Đếm", onClick = onLap, height = ROW_HEIGHT, compact = true)
+                            WidePill(text = stringResource(app.materialclock.R.string.stopwatch_lap), onClick = onLap, height = ROW_HEIGHT, compact = true)
                         }
                         Box(Modifier.weight(1f)) {
                             WidePill(
-                                text = "Đặt lại",
+                                text = stringResource(app.materialclock.R.string.stopwatch_reset),
                                 onClick = onReset,
                                 outlined = true,
                                 content = MaterialTheme.colorScheme.onSurface,

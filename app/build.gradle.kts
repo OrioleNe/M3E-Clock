@@ -12,7 +12,7 @@ android {
         applicationId = "com.ori.deskclock"
         minSdk = 26
         targetSdk = 36
-        versionCode = 31
+        versionCode = 32
         versionName = "17.0"
     }
 
@@ -66,10 +66,6 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
-    }
-
-    androidResources {
-        localeFilters += listOf("en")
     }
 
     // No accounts, no telemetry, no ad IDs. The dependency manifest stays out of the APK too.

@@ -43,7 +43,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
@@ -206,7 +208,7 @@ private fun Ringing(
         verticalArrangement = Arrangement.Center,
     ) {
         Text(
-            label.ifBlank { "Báo thức" },
+            label.ifBlank { stringResource(app.materialclock.R.string.alarm_title) },
             style = MaterialTheme.typography.headlineMediumEmphasized,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -225,7 +227,7 @@ private fun Ringing(
             SwipeAlarmControl(onSnooze = onSnooze, onDismiss = onDismiss)
         } else {
             WidePill(
-                text = "Tắt",
+                text = stringResource(app.materialclock.R.string.dismiss),
                 onClick = onDismiss,
                 container = MaterialTheme.colorScheme.tertiaryContainer,
                 content = MaterialTheme.colorScheme.onTertiaryContainer,
@@ -234,7 +236,7 @@ private fun Ringing(
             )
             Spacer(Modifier.height(12.dp))
             WidePill(
-                text = "Báo lại $snoozeMinutes phút",
+                text = stringResource(app.materialclock.R.string.snooze_minutes, snoozeMinutes),
                 onClick = onSnooze,
                 outlined = true,
                 content = MaterialTheme.colorScheme.onSurface,
@@ -250,6 +252,7 @@ private fun SwipeAlarmControl(
     onSnooze: () -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val context = LocalContext.current
     val offset = remember { Animatable(0f) }
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
@@ -277,13 +280,13 @@ private fun SwipeAlarmControl(
                     .clickable(onClick = onSnooze)
                     .semantics {
                         customActions = listOf(
-                            CustomAccessibilityAction("Báo lại") { onSnooze(); true }
+                            CustomAccessibilityAction(context.getString(app.materialclock.R.string.snooze)) { onSnooze(); true }
                         )
                     },
                 contentAlignment = Alignment.CenterStart,
             ) {
                 Text(
-                    "Báo lại",
+                    stringResource(app.materialclock.R.string.snooze),
                     color = labelColor,
                     fontSize = 16.sp,
                     maxLines = 1,
@@ -295,12 +298,12 @@ private fun SwipeAlarmControl(
                     .clickable(onClick = onDismiss)
                     .semantics {
                         customActions = listOf(
-                            CustomAccessibilityAction("Dừng") { onDismiss(); true }
+                            CustomAccessibilityAction(context.getString(app.materialclock.R.string.dismiss)) { onDismiss(); true }
                         )
                     },
                 contentAlignment = Alignment.CenterEnd,
             ) {
-                Text("Dừng", color = labelColor, fontSize = 16.sp, maxLines = 1)
+                Text(stringResource(app.materialclock.R.string.dismiss), color = labelColor, fontSize = 16.sp, maxLines = 1)
             }
         }
 
@@ -336,15 +339,15 @@ private fun SwipeAlarmControl(
                 }
                 .semantics {
                     customActions = listOf(
-                        CustomAccessibilityAction("Báo lại") { onSnooze(); true },
-                        CustomAccessibilityAction("Dừng") { onDismiss(); true },
+                        CustomAccessibilityAction(context.getString(app.materialclock.R.string.snooze)) { onSnooze(); true },
+                        CustomAccessibilityAction(context.getString(app.materialclock.R.string.dismiss)) { onDismiss(); true },
                     )
                 },
         ) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Icon(
                     imageVector = Icons.Outlined.Alarm,
-                    contentDescription = "Kéo sang trái để báo lại hoặc sang phải để dừng",
+                    contentDescription = stringResource(app.materialclock.R.string.drag_alarm),
                     modifier = Modifier.size(30.dp),
                 )
             }

@@ -35,6 +35,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -127,7 +128,7 @@ private fun SetTimer(
         )
         Spacer(Modifier.height(10.dp))
         WidePill(
-            text = "Bắt đầu",
+            text = stringResource(app.materialclock.R.string.timer_start),
             icon = Icons.Rounded.PlayArrow,
             onClick = onStart,
             height = 76.dp,
@@ -161,7 +162,12 @@ private fun DraftReadout(hh: String, mm: String, ss: String) {
     Row(
         verticalAlignment = Alignment.Bottom,
         modifier = Modifier.clearAndSetSemantics {
-            contentDescription = "$hh giờ, $mm phút, $ss giây"
+            contentDescription = stringResource(
+                app.materialclock.R.string.time_duration_accessibility,
+                hh,
+                mm,
+                ss,
+            )
         },
     ) {
         if (firstReal > 0) {
@@ -329,7 +335,7 @@ private fun RunningTimer(
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Box(Modifier.weight(1f)) {
                 WidePill(
-                    text = if (running) "Tạm dừng" else "Tiếp tục",
+                    text = stringResource(if (running) app.materialclock.R.string.timer_pause else app.materialclock.R.string.timer_resume),
                     icon = if (running) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
                     onClick = onPauseResume,
                     height = 78.dp,
@@ -337,7 +343,7 @@ private fun RunningTimer(
             }
             Box(Modifier.weight(1f)) {
                 WidePill(
-                    text = "+10s",
+                    text = stringResource(app.materialclock.R.string.timer_add_ten_seconds),
                     icon = Icons.Rounded.Add,
                     onClick = onAddTen,
                     height = 78.dp,
@@ -348,7 +354,7 @@ private fun RunningTimer(
         }
         Spacer(Modifier.height(8.dp))
         WidePill(
-            text = "Hủy",
+            text = stringResource(app.materialclock.R.string.timer_cancel),
             icon = Icons.Rounded.Close,
             onClick = onCancel,
             outlined = true,

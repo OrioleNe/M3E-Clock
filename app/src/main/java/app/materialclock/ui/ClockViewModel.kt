@@ -128,6 +128,17 @@ class ClockViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { store.update(block) }
     }
 
+    suspend fun createBackup(): String = store.createBackup()
+
+    suspend fun restoreBackup(encoded: String) {
+        val previousIds = store.alarmsNow().map { it.id }.toSet()
+        store.restoreBackup(encoded)
+        val restoredAlarms = store.alarmsNow()
+        val restoredIds = restoredAlarms.map { it.id }.toSet()
+        (previousIds - restoredIds).forEach { AlarmScheduler.cancel(ctx, it) }
+        AlarmScheduler.scheduleAll(ctx, restoredAlarms)
+    }
+
     /* ── Alarms ─────────────────────────────────────────────────────────────────────────────── */
 
     fun toggleAlarm(id: Long) = viewModelScope.launch {
@@ -218,12 +229,12 @@ class ClockViewModel(app: Application) : AndroidViewModel(app) {
         timerDigits = if (minutes <= 0) "" else "%d%02d00".format(minutes / 60, minutes % 60).trimStart('0')
     }
 
-    fun startTimer(label: String = "Hẹn giờ") = viewModelScope.launch {
+    fun startTimer(label: String? = null) = viewModelScope.launch {
         val total = draftDuration
         if (total.isZero) return@launch
         val t = ClockTimer(
             id = store.nextId(),
-            label = label,
+            label = label ?: ctx.getString(app.materialclock.R.string.timer_title),
             total = total,
             state = TimerState.RUNNING,
             deadlineElapsedMillis = SystemClock.elapsedRealtime() + total.toMillis(),

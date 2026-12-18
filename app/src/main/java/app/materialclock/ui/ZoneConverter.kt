@@ -6,6 +6,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.materialclock.core.WorldCity
 import java.time.LocalDate
@@ -25,7 +26,7 @@ fun ZoneConverter(cities: List<WorldCity>, onClose: () -> Unit) {
         val base = ZonedDateTime.of(LocalDate.now(), LocalTime.of(state.hour, state.minute), ZoneId.systemDefault())
         AlertDialog(
             onDismissRequest = onClose,
-            title = { Text("Chuyển đổi múi giờ") },
+            title = { Text(stringResource(app.materialclock.R.string.convert_timezone)) },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     TimeInput(state)
@@ -38,8 +39,8 @@ fun ZoneConverter(cities: List<WorldCity>, onClose: () -> Unit) {
                     }
                 }
             },
-            confirmButton = { TextButton(onClick = onClose) { Text("Đóng") } },
-            dismissButton = { TextButton(onClick = { round++ }) { Text("Đặt lại") } },
+            confirmButton = { TextButton(onClick = onClose) { Text(stringResource(app.materialclock.R.string.close)) } },
+            dismissButton = { TextButton(onClick = { round++ }) { Text(stringResource(app.materialclock.R.string.reset)) } },
         )
     }
 }

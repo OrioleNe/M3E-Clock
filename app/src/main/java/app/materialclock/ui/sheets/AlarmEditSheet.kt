@@ -50,6 +50,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -183,7 +184,7 @@ fun AlarmEditSheet(
             OutlinedTextField(
                 value = label,
                 onValueChange = { label = it },
-                label = { Text("Tên") },
+                label = { Text(stringResource(app.materialclock.R.string.alarm_label)) },
                 singleLine = true,
                 shape = MaterialTheme.shapes.large,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = EDGE),
@@ -204,7 +205,7 @@ fun AlarmEditSheet(
                         ringtonePicker.launch(
                             Intent(RingtoneManager.ACTION_RINGTONE_PICKER)
                                 .putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_ALARM)
-                                .putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, "Âm báo thức")
+                                .putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, context.getString(app.materialclock.R.string.alarm_sound))
                                 .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true)
                                 .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, true)
                                 .putExtra(
@@ -235,7 +236,10 @@ fun AlarmEditSheet(
                 ) {
                     Icon(
                         Icons.Outlined.Vibration,
-                        contentDescription = if (vibrate) "Rung: bật" else "Rung: tắt",
+                        contentDescription = stringResource(
+                            if (vibrate) app.materialclock.R.string.vibration_enabled
+                            else app.materialclock.R.string.vibration_disabled,
+                        ),
                     )
                 }
             }
@@ -268,7 +272,7 @@ fun AlarmEditSheet(
                     contentPadding = PaddingValues(horizontal = 12.dp),
                     modifier = Modifier.weight(1.2f).height(ROW_H),
                 ) {
-                    Text("Hủy", style = MaterialTheme.typography.labelLargeEmphasized)
+                    Text(stringResource(app.materialclock.R.string.cancel), style = MaterialTheme.typography.labelLargeEmphasized)
                 }
                 Button(
                     onClick = { commitAndClose() },
@@ -277,7 +281,7 @@ fun AlarmEditSheet(
                 ) {
                     Icon(Icons.Rounded.Check, contentDescription = null, Modifier.size(20.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text("Lưu", style = MaterialTheme.typography.labelLargeEmphasized)
+                    Text(stringResource(app.materialclock.R.string.save), style = MaterialTheme.typography.labelLargeEmphasized)
                 }
             }
         }
@@ -421,13 +425,15 @@ const val SHEET_MAX_FRACTION = 0.88f
 @Composable
 private fun ringtoneName(uri: String?): String {
     val context = LocalContext.current
+    val defaultSound = context.getString(app.materialclock.R.string.default_alarm_sound)
+    val silent = context.getString(app.materialclock.R.string.silent)
     return remember(uri) {
         when {
-            uri == null -> "Âm mặc định"
-            uri == SILENT -> "Im lặng"
+            uri == null -> defaultSound
+            uri == SILENT -> silent
             else -> runCatching {
                 RingtoneManager.getRingtone(context, Uri.parse(uri))?.getTitle(context)
-            }.getOrNull() ?: "Âm mặc định"
+            }.getOrNull() ?: defaultSound
         }
     }
 }

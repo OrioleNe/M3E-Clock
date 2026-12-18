@@ -32,6 +32,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalFontFamilyResolver
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -75,7 +77,7 @@ fun AlarmsScreen(
             contentAlignment = androidx.compose.ui.Alignment.Center,
         ) {
             androidx.compose.material3.Text(
-                "Hiện tại bạn không có báo thức nào.",
+                stringResource(app.materialclock.R.string.alarm_empty),
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Center,
             )
@@ -114,17 +116,22 @@ private fun AlarmTile(
     val ink =
         if (armed) MaterialTheme.colorScheme.onPrimaryContainer
         else MaterialTheme.colorScheme.onSurfaceVariant
+    val context = LocalContext.current
 
     val schedule = remember(alarm.days, alarm.isOneShot, alarm.time, armed, order) {
         when {
-            !armed -> "Chưa lên lịch"
+            !armed -> context.getString(app.materialclock.R.string.alarm_not_scheduled)
             alarm.isOneShot ->
-                if (alarm.time.isAfter(java.time.LocalTime.now())) "Hôm nay" else "Ngày mai"
-            alarm.days.size == 7 -> "Hằng ngày"
-            alarm.days == Alarm.WEEKDAYS -> "Ngày thường"
-            alarm.days == Alarm.WEEKENDS -> "Cuối tuần"
+                if (alarm.time.isAfter(java.time.LocalTime.now())) {
+                    context.getString(app.materialclock.R.string.today)
+                } else {
+                    context.getString(app.materialclock.R.string.tomorrow)
+                }
+            alarm.days.size == 7 -> context.getString(app.materialclock.R.string.daily)
+            alarm.days == Alarm.WEEKDAYS -> context.getString(app.materialclock.R.string.weekdays)
+            alarm.days == Alarm.WEEKENDS -> context.getString(app.materialclock.R.string.weekends)
             else -> order.filter { it in alarm.days }
-                .joinToString(" ") { if (it == DayOfWeek.SUNDAY) "CN" else "T.${it.value + 1}" }
+                .joinToString(" ") { context.getString(it.shortNameResource()) }
         }
     }
     val header = if (alarm.label.isBlank()) schedule else "${alarm.label} · $schedule"
@@ -137,7 +144,13 @@ private fun AlarmTile(
             .fillMaxWidth()
             .clickable(onClick = onEdit)
             .clearAndSetSemantics {
-                contentDescription = "$timeText, $header" + (if (armed) ", đang bật" else ", đang tắt") + ", nhấn hai lần để sửa"
+                contentDescription = context.getString(
+                    app.materialclock.R.string.alarm_card_accessibility,
+                    timeText,
+                    header,
+                    context.getString(if (armed) app.materialclock.R.string.alarm_active else app.materialclock.R.string.alarm_inactive),
+                    context.getString(app.materialclock.R.string.alarm_edit_accessibility),
+                )
             },
     ) {
         Column(Modifier.padding(horizontal = 24.dp, vertical = 24.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
@@ -163,6 +176,16 @@ private fun AlarmTile(
                     ),
                 )
             }
+        }
+
+        private fun DayOfWeek.shortNameResource(): Int = when (this) {
+            DayOfWeek.MONDAY -> app.materialclock.R.string.day_mon
+            DayOfWeek.TUESDAY -> app.materialclock.R.string.day_tue
+            DayOfWeek.WEDNESDAY -> app.materialclock.R.string.day_wed
+            DayOfWeek.THURSDAY -> app.materialclock.R.string.day_thu
+            DayOfWeek.FRIDAY -> app.materialclock.R.string.day_fri
+            DayOfWeek.SATURDAY -> app.materialclock.R.string.day_sat
+            DayOfWeek.SUNDAY -> app.materialclock.R.string.day_sun
         }
     }
 }

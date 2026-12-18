@@ -64,6 +64,43 @@ class ClockStore(private val context: Context) {
     suspend fun alarmsNow(): List<Alarm> = alarms.first()
     suspend fun timerNow(): ClockTimer? = timer.first()
 
+    suspend fun createBackup(): String {
+        val snapshot = context.prefs.data.first()
+        val savedAlarms = snapshot[KEY_ALARMS]?.let(::parseAlarms) ?: SEED_ALARMS
+        val savedCities = snapshot[KEY_CITIES]?.let(::parseCities) ?: SEED_CITIES
+        return JSONObject()
+            .put("format", BACKUP_FORMAT)
+            .put("version", BACKUP_VERSION)
+            .put("createdAt", System.currentTimeMillis())
+            .put("alarms", JSONArray(encodeAlarms(savedAlarms)))
+            .put("cities", JSONArray(encodeCities(savedCities)))
+            .put("settings", snapshot.toSettings().toBackupJson())
+            .toString(2)
+    }
+
+    /**
+     * Validate the complete file before the single atomic preferences write. Running timer and
+     * stopwatch state is intentionally not portable: both use elapsed-realtime values.
+     */
+    suspend fun restoreBackup(encoded: String) {
+        require(encoded.length <= MAX_BACKUP_LENGTH) { "Tệp sao lưu quá lớn" }
+        val root = JSONObject(encoded)
+        require(root.getString("format") == BACKUP_FORMAT) { "Tệp này không phải bản sao lưu Đồng hồ" }
+        require(root.getInt("version") == BACKUP_VERSION) { "Phiên bản tệp sao lưu không được hỗ trợ" }
+
+        val restoredAlarms = parseBackupAlarms(root.getJSONArray("alarms"))
+        val restoredCities = parseBackupCities(root.getJSONArray("cities"))
+        val restoredSettings = root.getJSONObject("settings").toClockSettings()
+        val nextId = restoredAlarms.maxOfOrNull { it.id + 1 }?.coerceAtLeast(100L) ?: 100L
+
+        context.prefs.edit { prefs ->
+            prefs[KEY_ALARMS] = encodeAlarms(restoredAlarms)
+            prefs[KEY_CITIES] = encodeCities(restoredCities)
+            prefs.writeSettings(restoredSettings)
+            prefs[KEY_NEXT_ID] = maxOf(prefs[KEY_NEXT_ID] ?: 100L, nextId)
+        }
+    }
+
     suspend fun putAlarms(list: List<Alarm>) {
         context.prefs.edit { it[KEY_ALARMS] = encodeAlarms(list) }
     }
@@ -149,6 +186,9 @@ class ClockStore(private val context: Context) {
     }
 
     private companion object {
+        const val BACKUP_FORMAT = "com.ori.deskclock.backup"
+        const val BACKUP_VERSION = 1
+        const val MAX_BACKUP_LENGTH = 1_048_576
         const val WIDGET_PREFIX = "widget:"
         fun widgetKey(id: Int) = stringPreferencesKey("$WIDGET_PREFIX$id")
 
@@ -183,9 +223,18 @@ class ClockStore(private val context: Context) {
         )
 
         val SEED_CITIES = listOf(
-            WorldCity(ZoneId.of("America/Los_Angeles"), "San Francisco", "Hoa Kỳ"),
-            WorldCity(ZoneId.of("Europe/London"), "Luân Đôn", "Vương quốc Anh"),
-            WorldCity(ZoneId.of("Asia/Tokyo"), "Tokyo", "Nhật Bản"),
+            ZoneId.of("America/Los_Angeles").let { zone ->
+                val (city, region) = CityNames.lookup(zone.id)
+                WorldCity(zone, city, region)
+            },
+            ZoneId.of("Europe/London").let { zone ->
+                val (city, region) = CityNames.lookup(zone.id)
+                WorldCity(zone, city, region)
+            },
+            ZoneId.of("Asia/Tokyo").let { zone ->
+                val (city, region) = CityNames.lookup(zone.id)
+                WorldCity(zone, city, region)
+            },
         )
     }
 }
@@ -256,6 +305,140 @@ private fun androidx.datastore.preferences.core.MutablePreferences.writeSettings
     this[stringPreferencesKey("palette")] = s.theme.palette.name
     this[stringPreferencesKey("darkMode")] = s.theme.darkMode.name
     this[booleanPreferencesKey("amoled")] = s.theme.amoledBlack
+}
+
+private fun ClockSettings.toBackupJson() = JSONObject()
+    .put(
+        "alarms",
+        JSONObject()
+            .put("silenceAfterMinutes", alarms.silenceAfterMinutes)
+            .put("snoozeMinutes", alarms.snoozeMinutes)
+            .put("weekStart", alarms.weekStart.name)
+            .put("dismissMode", alarms.dismissMode.name)
+            .put("volumeButtonAction", alarms.volumeButtonAction.name)
+            .put("volumeRampSeconds", alarms.volumeRampSeconds),
+    )
+    .put(
+        "world",
+        JSONObject()
+            .put("showSeconds", world.showSeconds)
+            .put("hourFormat", world.hourFormat.name)
+            .put("autoHomeClock", world.autoHomeClock)
+            .put("homeTimeZoneId", world.homeTimeZoneId ?: JSONObject.NULL),
+    )
+    .put(
+        "timers",
+        JSONObject()
+            .put("soundUri", timers.soundUri ?: JSONObject.NULL)
+            .put("vibrate", timers.vibrate)
+            .put("volumeRampSeconds", timers.volumeRampSeconds),
+    )
+    .put(
+        "theme",
+        JSONObject()
+            .put("dynamicColor", theme.dynamicColor)
+            .put("palette", theme.palette.name)
+            .put("darkMode", theme.darkMode.name)
+            .put("amoledBlack", theme.amoledBlack),
+    )
+
+private fun JSONObject.toClockSettings(): ClockSettings {
+    val alarmJson = getJSONObject("alarms")
+    val silenceAfter = alarmJson.getInt("silenceAfterMinutes")
+    val snooze = alarmJson.getInt("snoozeMinutes")
+    val alarmRamp = alarmJson.getInt("volumeRampSeconds")
+    require(silenceAfter in setOf(0, 1, 5, 10, 15, 20, 25)) { "Thời gian im lặng không hợp lệ" }
+    require(snooze in 1..30) { "Thời lượng báo lại không hợp lệ" }
+    require(alarmRamp in 0..60 && (alarmRamp == 0 || alarmRamp % 5 == 0)) { "Tăng âm lượng báo thức không hợp lệ" }
+
+    val worldJson = getJSONObject("world")
+    val homeZoneId = worldJson.optionalBackupString("homeTimeZoneId")
+    homeZoneId?.let { ZoneId.of(it) }
+
+    val timerJson = getJSONObject("timers")
+    val timerRamp = timerJson.getInt("volumeRampSeconds")
+    require(timerRamp in 0..60 && (timerRamp == 0 || timerRamp % 5 == 0)) { "Tăng âm lượng hẹn giờ không hợp lệ" }
+
+    val themeJson = getJSONObject("theme")
+    return ClockSettings(
+        alarms = AlarmSettings(
+            silenceAfterMinutes = silenceAfter,
+            snoozeMinutes = snooze,
+            weekStart = alarmJson.backupEnum("weekStart"),
+            dismissMode = alarmJson.backupEnum("dismissMode"),
+            volumeButtonAction = alarmJson.backupEnum("volumeButtonAction"),
+            volumeRampSeconds = alarmRamp,
+        ),
+        world = WorldClockSettings(
+            showSeconds = worldJson.getBoolean("showSeconds"),
+            hourFormat = worldJson.backupEnum("hourFormat"),
+            autoHomeClock = worldJson.getBoolean("autoHomeClock"),
+            homeTimeZoneId = homeZoneId,
+        ),
+        timers = TimerSettings(
+            soundUri = timerJson.optionalBackupString("soundUri"),
+            vibrate = timerJson.getBoolean("vibrate"),
+            volumeRampSeconds = timerRamp,
+        ),
+        theme = ThemeSettings(
+            dynamicColor = themeJson.getBoolean("dynamicColor"),
+            palette = themeJson.backupEnum("palette"),
+            darkMode = themeJson.backupEnum("darkMode"),
+            amoledBlack = themeJson.getBoolean("amoledBlack"),
+        ),
+    )
+}
+
+private inline fun <reified E : Enum<E>> JSONObject.backupEnum(name: String): E =
+    runCatching { enumValueOf<E>(getString(name)) }
+        .getOrElse { throw IllegalArgumentException("Giá trị $name trong tệp sao lưu không hợp lệ", it) }
+
+private fun JSONObject.optionalBackupString(name: String): String? =
+    when (val value = opt(name)) {
+        null, JSONObject.NULL -> null
+        is String -> value
+        else -> throw IllegalArgumentException("Giá trị $name trong tệp sao lưu không hợp lệ")
+    }
+
+private fun parseBackupAlarms(array: JSONArray): List<Alarm> {
+    require(array.length() <= 1000) { "Tệp sao lưu có quá nhiều báo thức" }
+    val alarms = (0 until array.length()).map { index ->
+        val item = array.getJSONObject(index)
+        val id = item.getLong("id")
+        val timeSeconds = item.getLong("time")
+        require(id in 1..Int.MAX_VALUE.toLong()) { "Mã báo thức không hợp lệ" }
+        require(timeSeconds in 0..86_399) { "Giờ báo thức không hợp lệ" }
+        val daysJson = item.getJSONArray("days")
+        val days = (0 until daysJson.length()).map { DayOfWeek.of(daysJson.getInt(it)) }.toSet()
+        require(days.size == daysJson.length()) { "Ngày lặp báo thức bị trùng" }
+        val sound = item.optionalBackupString("sound")
+        val snoozed = item.optLong("snoozed").takeIf { it > 0L }
+        Alarm(
+            id = id,
+            time = LocalTime.ofSecondOfDay(timeSeconds),
+            label = item.getString("label").also { require(it.length <= 256) { "Tên báo thức quá dài" } },
+            days = days,
+            enabled = item.getBoolean("enabled"),
+            vibrate = item.getBoolean("vibrate"),
+            soundUri = sound,
+            snoozedUntilMillis = snoozed,
+        )
+    }
+    require(alarms.map { it.id }.distinct().size == alarms.size) { "Mã báo thức bị trùng" }
+    return alarms
+}
+
+private fun parseBackupCities(array: JSONArray): List<WorldCity> {
+    require(array.length() <= 1000) { "Tệp sao lưu có quá nhiều thành phố" }
+    val cities = (0 until array.length()).map { index ->
+        val item = array.getJSONObject(index)
+        val zone = ZoneId.of(item.getString("zone"))
+        val city = item.getString("city").also { require(it.length <= 128) { "Tên thành phố quá dài" } }
+        val region = item.getString("region").also { require(it.length <= 128) { "Tên khu vực quá dài" } }
+        WorldCity(zone, city, region)
+    }
+    require(cities.map { it.zone }.distinct().size == cities.size) { "Múi giờ thành phố bị trùng" }
+    return cities
 }
 
 /** Falls back rather than throwing: a preference file written by a newer build must not crash. */
@@ -374,10 +557,13 @@ private fun parseCities(s: String): List<WorldCity> = runCatching {
             val id = o.getString("zone")
             val city = o.getString("city")
             val region = o.getString("region")
-            // Tên đã lưu từ bản cũ còn là tiếng Anh thì đổi sang tiếng Việt; tên người dùng đã sửa thì giữ.
-            val vi = CityNames.lookup(id)
-            val untouched = city == CityNames.englishName(id)
-            WorldCity(ZoneId.of(id), if (untouched) vi.first else city, if (untouched) vi.second else region)
+            val localized = CityNames.lookup(id)
+            val isDefaultName = CityNames.isDefaultName(id, city)
+            WorldCity(
+                ZoneId.of(id),
+                if (isDefaultName) localized.first else city,
+                if (isDefaultName) localized.second else region,
+            )
         }.getOrNull()
     }
 }.getOrDefault(emptyList())

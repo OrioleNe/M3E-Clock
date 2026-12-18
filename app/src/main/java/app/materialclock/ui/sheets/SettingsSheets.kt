@@ -55,6 +55,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -88,47 +90,47 @@ fun AlarmSettingsSection(
     onChange: ((ClockSettings) -> ClockSettings) -> Unit,
 ) {
         Column(Modifier.padding(bottom = 16.dp)) {
-            SheetTitle("Cài đặt báo thức", compact = true)
+            SheetTitle(stringResource(app.materialclock.R.string.section_alarm_settings), compact = true)
 
             ChoiceRow(
-                title = "Tắt chuông báo bằng một lần",
+                title = stringResource(app.materialclock.R.string.dismiss_mode),
                 value = settings.alarms.dismissMode,
                 options = DismissMode.entries,
-                label = { it.label },
+                label = { stringResource(it.labelRes) },
                 onSelect = { v -> onChange { it.copy(alarms = it.alarms.copy(dismissMode = v)) } },
             )
             ChoiceRow(
-                title = "Im lặng sau",
+                title = stringResource(app.materialclock.R.string.silence_after),
                 value = settings.alarms.silenceAfterMinutes,
                 // 0 is "Không bao giờ" (it rings until it is dismissed). Worth offering and worth putting
                 // last rather than first: it is the answer for someone the default fails, not the
                 // one to fall into by scrolling.
                 options = listOf(1, 5, 10, 15, 20, 25, 0),
-                label = ::minutesLabel,
+                label = { minutesLabel(it) },
                 onSelect = { v -> onChange { it.copy(alarms = it.alarms.copy(silenceAfterMinutes = v)) } },
             )
             ChoiceRow(
-                title = "Thời lượng báo lại",
+                title = stringResource(app.materialclock.R.string.snooze_duration),
                 value = settings.alarms.snoozeMinutes,
                 options = (1..30).toList(),
-                label = ::minutesLabel,
+                label = { minutesLabel(it) },
                 onSelect = { v -> onChange { it.copy(alarms = it.alarms.copy(snoozeMinutes = v)) } },
             )
             AlarmVolumeRow()
             ChoiceRow(
-                title = "Tăng dần âm lượng",
+                title = stringResource(app.materialclock.R.string.volume_ramp),
                 value = settings.alarms.volumeRampSeconds,
                 options = rampOptions(),
-                label = ::secondsLabel,
+                label = { secondsLabel(it) },
                 onSelect = { v ->
                     onChange { it.copy(alarms = it.alarms.copy(volumeRampSeconds = v)) }
                 },
             )
             ChoiceRow(
-                title = "Nút âm lượng khi chuông báo đang kêu",
+                title = stringResource(app.materialclock.R.string.alarm_volume_buttons),
                 value = settings.alarms.volumeButtonAction,
                 options = VolumeButtonAction.entries,
-                label = { it.label },
+                label = { stringResource(it.labelRes) },
                 onSelect = { v ->
                     onChange { it.copy(alarms = it.alarms.copy(volumeButtonAction = v)) }
                 },
@@ -136,10 +138,10 @@ fun AlarmSettingsSection(
             )
             FullScreenIntentRow()
             ChoiceRow(
-                title = "Tuần bắt đầu vào",
+                title = stringResource(app.materialclock.R.string.week_starts),
                 value = settings.alarms.weekStart,
                 options = WeekStart.entries,
-                label = { it.label },
+                label = { stringResource(it.labelRes) },
                 onSelect = { v -> onChange { it.copy(alarms = it.alarms.copy(weekStart = v)) } },
             )
 
@@ -160,14 +162,14 @@ private fun WidgetRows() {
     val context = LocalContext.current
     if (WidgetEntryPoints.canPin(context)) {
         NavigateRow(
-            title = "Thêm tiện ích đồng hồ",
-            subtitle = "Nhấn giữ nó trên màn hình chính để đổi kiểu dáng",
+            title = stringResource(app.materialclock.R.string.add_clock_widget),
+            subtitle = stringResource(app.materialclock.R.string.widget_long_press_hint),
             onClick = { WidgetEntryPoints.requestPin(context) },
         )
     } else {
         NavigateRow(
-            title = "Tiện ích đồng hồ",
-            subtitle = "Thêm từ danh sách tiện ích trên màn hình chính",
+            title = stringResource(app.materialclock.R.string.clock_widget),
+            subtitle = stringResource(app.materialclock.R.string.widget_add_from_launcher_hint),
             onClick = {},
         )
     }
@@ -195,8 +197,8 @@ private fun FullScreenIntentRow() {
     // comes back, and a cached value would still say "not allowed" on their return.
     if (nm?.canUseFullScreenIntent() != false) return
     NavigateRow(
-        title = "Báo thức toàn màn hình",
-        subtitle = "Chưa được phép, nên báo thức đang reo sẽ chỉ hiện dạng thông báo",
+        title = stringResource(app.materialclock.R.string.full_screen_alarm),
+        subtitle = stringResource(app.materialclock.R.string.full_screen_alarm_hint),
         onClick = {
             runCatching {
                 context.startActivity(
@@ -241,7 +243,7 @@ private fun PaletteRow(
     ) {
         if (wallpaper != null) {
             item(key = "wallpaper") {
-                Swatch("Hình nền", wallpaper, dynamic, onDynamic)
+                Swatch(stringResource(app.materialclock.R.string.wallpaper), wallpaper, dynamic, onDynamic)
             }
         }
         items(Palette.entries, key = { it.name }) { palette ->
@@ -313,19 +315,21 @@ private fun Swatch(
 fun AppearanceSettingsSection(
     settings: ClockSettings,
     onChange: ((ClockSettings) -> ClockSettings) -> Unit,
+    onBackupExportRequested: () -> Unit,
+    onBackupRestoreRequested: () -> Unit,
 ) {
         Column(Modifier.padding(bottom = 16.dp)) {
-            SheetTitle("Giao diện", compact = true)
+            SheetTitle(stringResource(app.materialclock.R.string.section_appearance), compact = true)
             ChoiceRow(
-                title = "Chế độ",
+                title = stringResource(app.materialclock.R.string.theme_mode),
                 value = settings.theme.darkMode,
                 options = DarkMode.entries,
-                label = { it.label },
+                label = { stringResource(it.labelRes) },
                 onSelect = { v -> onChange { it.copy(theme = it.theme.copy(darkMode = v)) } },
             )
             SwitchRow(
-                title = "Đen tuyền",
-                subtitle = "Nền đen tuyền ở chế độ tối, dành cho màn OLED",
+                title = stringResource(app.materialclock.R.string.amoled_black),
+                subtitle = stringResource(app.materialclock.R.string.amoled_black_hint),
                 checked = settings.theme.amoledBlack,
                 onChange = { v -> onChange { it.copy(theme = it.theme.copy(amoledBlack = v)) } },
             )
@@ -343,11 +347,46 @@ fun AppearanceSettingsSection(
                 },
             )
 
-            SectionLabel("Tiện ích")
+            SectionLabel(stringResource(app.materialclock.R.string.section_widgets))
             WidgetRows()
+            BackupRows(onBackupExportRequested, onBackupRestoreRequested)
 
         }
     
+}
+
+@Composable
+private fun BackupRows(
+    onExportRequested: () -> Unit,
+    onRestoreRequested: () -> Unit,
+) {
+    var confirmRestore by remember { mutableStateOf(false) }
+    NavigateRow(
+        title = stringResource(app.materialclock.R.string.backup_data),
+        subtitle = stringResource(app.materialclock.R.string.backup_data_hint),
+        onClick = onExportRequested,
+    )
+    NavigateRow(
+        title = stringResource(app.materialclock.R.string.restore_data),
+        subtitle = stringResource(app.materialclock.R.string.restore_data_hint),
+        onClick = { confirmRestore = true },
+    )
+    if (confirmRestore) {
+        AlertDialog(
+            onDismissRequest = { confirmRestore = false },
+            title = { Text(stringResource(app.materialclock.R.string.restore_confirm_title)) },
+            text = { Text(stringResource(app.materialclock.R.string.restore_confirm_message)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmRestore = false
+                    onRestoreRequested()
+                }) { Text(stringResource(app.materialclock.R.string.choose_file)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmRestore = false }) { Text(stringResource(app.materialclock.R.string.cancel)) }
+            },
+        )
+    }
 }
 
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
@@ -358,22 +397,22 @@ fun WorldSettingsSection(
 ) {
         val context = LocalContext.current
         Column(Modifier.padding(bottom = 16.dp)) {
-            SheetTitle("Cài đặt giờ thế giới", compact = true)
+            SheetTitle(stringResource(app.materialclock.R.string.section_world_settings), compact = true)
             SwitchRow(
-                title = "Hiện giờ có giây",
+                title = stringResource(app.materialclock.R.string.show_seconds),
                 checked = settings.world.showSeconds,
                 onChange = { v -> onChange { it.copy(world = it.world.copy(showSeconds = v)) } },
             )
             ChoiceRow(
-                title = "Định dạng giờ",
+                title = stringResource(app.materialclock.R.string.time_format),
                 value = settings.world.hourFormat,
                 options = HourFormat.entries,
-                label = { it.label },
+                label = { stringResource(it.labelRes) },
                 onSelect = { v -> onChange { it.copy(world = it.world.copy(hourFormat = v)) } },
             )
             SwitchRow(
-                title = "Đồng hồ chính tự động",
-                subtitle = "Khi bạn di chuyển đến một khu vực có giờ khác, ứng dụng sẽ thêm đồng hồ cho múi giờ chính",
+                title = stringResource(app.materialclock.R.string.auto_home_clock),
+                subtitle = stringResource(app.materialclock.R.string.auto_home_clock_hint),
                 checked = settings.world.autoHomeClock,
                 onChange = { v ->
                     onChange {
@@ -388,13 +427,13 @@ fun WorldSettingsSection(
             )
             HomeTimeZoneRow(settings, onChange)
             NavigateRow(
-                title = "Thay đổi ngày và giờ",
+                title = stringResource(app.materialclock.R.string.change_date_time),
                 subtitle = null,
                 onClick = {
                     try {
                         context.startActivity(Intent(AndroidSettings.ACTION_DATE_SETTINGS))
                     } catch (_: ActivityNotFoundException) {
-                        Toast.makeText(context, "Không thể mở cài đặt ngày và giờ", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, context.getString(app.materialclock.R.string.date_settings_error), Toast.LENGTH_SHORT).show()
                     }
                 },
             )
@@ -424,37 +463,37 @@ fun TimerSettingsSection(
     }
 
         Column(Modifier.padding(bottom = 16.dp)) {
-            SheetTitle("Cài đặt hẹn giờ", compact = true)
+            SheetTitle(stringResource(app.materialclock.R.string.section_timer_settings), compact = true)
             NavigateRow(
-                title = "Âm thanh hẹn giờ",
+                title = stringResource(app.materialclock.R.string.timer_sound),
                 subtitle = when (val u = settings.timers.soundUri) {
-                    null -> "Âm báo thức mặc định"
-                    SILENT -> "Im lặng"
+                    null -> stringResource(app.materialclock.R.string.default_alarm_sound)
+                    SILENT -> stringResource(app.materialclock.R.string.silent)
                     else -> runCatching {
                         RingtoneManager.getRingtone(context, Uri.parse(u))?.getTitle(context)
-                    }.getOrNull() ?: "Âm báo thức mặc định"
+                    }.getOrNull() ?: stringResource(app.materialclock.R.string.default_alarm_sound)
                 },
                 onClick = {
                     picker.launch(
                         Intent(RingtoneManager.ACTION_RINGTONE_PICKER)
                             .putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_ALARM)
-                            .putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, "Âm thanh hẹn giờ")
+                            .putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, context.getString(app.materialclock.R.string.timer_sound))
                             .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true)
                             .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, true)
                     )
                 },
             )
             ChoiceRow(
-                title = "Tăng dần âm lượng",
+                title = stringResource(app.materialclock.R.string.volume_ramp),
                 value = settings.timers.volumeRampSeconds,
                 options = rampOptions(),
-                label = ::secondsLabel,
+                label = { secondsLabel(it) },
                 onSelect = { v ->
                     onChange { it.copy(timers = it.timers.copy(volumeRampSeconds = v)) }
                 },
             )
             SwitchRow(
-                title = "Hẹn giờ rung",
+                title = stringResource(app.materialclock.R.string.timer_vibrate),
                 checked = settings.timers.vibrate,
                 onChange = { v -> onChange { it.copy(timers = it.timers.copy(vibrate = v)) } },
             )
@@ -463,16 +502,18 @@ fun TimerSettingsSection(
 }
 
 /** 0 is never, 1 is singular. Both of these read wrong the moment they are not special-cased. */
+@Composable
 private fun minutesLabel(minutes: Int): String = when (minutes) {
-    0 -> "Không bao giờ"
-    1 -> "1 phút"
-    else -> "$minutes phút"
+    0 -> stringResource(app.materialclock.R.string.never)
+    else -> pluralStringResource(app.materialclock.R.plurals.minutes_count, minutes, minutes)
 }
 
 private fun rampOptions() = listOf(0) + (5..60 step 5).toList()
 
+@Composable
 private fun secondsLabel(seconds: Int): String =
-    if (seconds == 0) "Không bao giờ" else "$seconds giây"
+    if (seconds == 0) stringResource(app.materialclock.R.string.never)
+    else pluralStringResource(app.materialclock.R.plurals.seconds_count, seconds, seconds)
 
 @Composable
 private fun AlarmVolumeRow() {
@@ -499,7 +540,7 @@ private fun AlarmVolumeRow() {
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
     Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp)) {
-        Text("Âm lượng chuông báo", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(app.materialclock.R.string.alarm_volume), style = MaterialTheme.typography.titleMedium)
         Slider(
             value = volume.coerceIn(0f, maxVolume),
             onValueChange = { selected ->
@@ -540,26 +581,26 @@ private fun HomeTimeZoneRow(
         }
     }
     NavigateRow(
-        title = "Múi giờ cho nhà riêng",
+        title = stringResource(app.materialclock.R.string.home_timezone),
         subtitle = homeZoneLabel(currentZone),
         onClick = { query = ""; open = true },
     )
     if (open) {
         AlertDialog(
             onDismissRequest = { open = false },
-            title = { Text("Múi giờ cho nhà riêng") },
+            title = { Text(stringResource(app.materialclock.R.string.home_timezone)) },
             text = {
                 Column {
                     OutlinedTextField(
                         value = query,
                         onValueChange = { query = it },
-                        label = { Text("Tìm thành phố hoặc múi giờ") },
+                        label = { Text(stringResource(app.materialclock.R.string.find_timezone)) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
                     if (filteredZones.isEmpty()) {
                         Text(
-                            "Không tìm thấy múi giờ",
+                            stringResource(app.materialclock.R.string.timezone_not_found),
                             modifier = Modifier.padding(vertical = 20.dp),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -591,7 +632,7 @@ private fun HomeTimeZoneRow(
                 }
             },
             confirmButton = {
-                TextButton(onClick = { open = false }) { Text("Hủy") }
+                TextButton(onClick = { open = false }) { Text(stringResource(app.materialclock.R.string.cancel)) }
             },
         )
     }
@@ -610,6 +651,8 @@ private fun homeZoneLabel(zone: ZoneId): String {
 fun AllSettingsSheet(
     settings: ClockSettings,
     onChange: ((ClockSettings) -> ClockSettings) -> Unit,
+    onBackupExportRequested: () -> Unit,
+    onBackupRestoreRequested: () -> Unit,
     onDismiss: () -> Unit,
 ) {
     ModalBottomSheet(
@@ -617,8 +660,13 @@ fun AllSettingsSheet(
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
     ) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
-            SheetTitle("Cài đặt")
-            AppearanceSettingsSection(settings, onChange)
+            SheetTitle(stringResource(app.materialclock.R.string.settings))
+            AppearanceSettingsSection(
+                settings = settings,
+                onChange = onChange,
+                onBackupExportRequested = onBackupExportRequested,
+                onBackupRestoreRequested = onBackupRestoreRequested,
+            )
             AlarmSettingsSection(settings, onChange)
             WorldSettingsSection(settings, onChange)
             TimerSettingsSection(settings, onChange)

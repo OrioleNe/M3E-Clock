@@ -11,6 +11,9 @@ import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import android.net.Uri
+import java.io.ByteArrayOutputStream
+import java.io.IOException
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -54,7 +57,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.core.content.ContextCompat
@@ -86,11 +92,11 @@ private val DOCK_CLEARANCE = 20.dp
  */
 private val DOCK_RESERVE = DOCK_HEIGHT + DOCK_CLEARANCE + 100.dp
 
-enum class Tab(val label: String, val icon: ImageVector, val key: String) {
-    ALARMS("Báo thức", Icons.Outlined.Alarm, Notifications.TAB_ALARMS),
-    WORLD("Giờ thế giới", Icons.Outlined.Public, "world"),
-    TIMERS("Hẹn giờ", Icons.Outlined.HourglassEmpty, Notifications.TAB_TIMERS),
-    STOPWATCH("Bấm giờ", Icons.Outlined.Timer, Notifications.TAB_STOPWATCH),
+enum class Tab(val labelRes: Int, val icon: ImageVector, val key: String) {
+    ALARMS(app.materialclock.R.string.tab_alarms, Icons.Outlined.Alarm, Notifications.TAB_ALARMS),
+    WORLD(app.materialclock.R.string.tab_world, Icons.Outlined.Public, "world"),
+    TIMERS(app.materialclock.R.string.tab_timer, Icons.Outlined.HourglassEmpty, Notifications.TAB_TIMERS),
+    STOPWATCH(app.materialclock.R.string.tab_stopwatch, Icons.Outlined.Timer, Notifications.TAB_STOPWATCH),
 }
 
 /**
@@ -145,6 +151,52 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
         var addingCity by remember { mutableStateOf(false) }
         val snackbar = remember { SnackbarHostState() }
         val scope = rememberCoroutineScope()
+        val createBackup = rememberLauncherForActivityResult(
+            ActivityResultContracts.CreateDocument("application/json"),
+        ) { uri ->
+            if (uri != null) scope.launch {
+                try {
+                    val content = vm.createBackup()
+                    withContext(Dispatchers.IO) {
+                        val output = context.contentResolver.openOutputStream(uri)
+                            ?: throw IOException()
+                        output.bufferedWriter(Charsets.UTF_8).use { it.write(content) }
+                    }
+                    snackbar.showSnackbar(context.getString(app.materialclock.R.string.backup_created))
+                } catch (error: IOException) {
+                    snackbar.showSnackbar(context.getString(app.materialclock.R.string.backup_write_error))
+                } catch (error: SecurityException) {
+                    snackbar.showSnackbar(context.getString(app.materialclock.R.string.backup_write_denied))
+                } catch (error: IllegalArgumentException) {
+                    snackbar.showSnackbar(context.getString(app.materialclock.R.string.backup_location_invalid))
+                } catch (error: IllegalStateException) {
+                    snackbar.showSnackbar(context.getString(app.materialclock.R.string.backup_data_error))
+                }
+            }
+        }
+        val openBackup = rememberLauncherForActivityResult(
+            ActivityResultContracts.OpenDocument(),
+        ) { uri ->
+            if (uri != null) scope.launch {
+                try {
+                    val content = withContext(Dispatchers.IO) { readBackup(context, uri) }
+                    vm.restoreBackup(content)
+                    snackbar.showSnackbar(context.getString(app.materialclock.R.string.backup_restored))
+                } catch (error: IOException) {
+                    snackbar.showSnackbar(context.getString(app.materialclock.R.string.backup_read_error))
+                } catch (error: SecurityException) {
+                    snackbar.showSnackbar(context.getString(app.materialclock.R.string.backup_read_denied))
+                } catch (error: org.json.JSONException) {
+                    snackbar.showSnackbar(context.getString(app.materialclock.R.string.backup_invalid))
+                } catch (error: IllegalArgumentException) {
+                    snackbar.showSnackbar(context.getString(app.materialclock.R.string.backup_invalid))
+                } catch (error: java.time.DateTimeException) {
+                    snackbar.showSnackbar(context.getString(app.materialclock.R.string.backup_timezone_invalid))
+                } catch (error: IllegalStateException) {
+                    snackbar.showSnackbar(context.getString(app.materialclock.R.string.backup_data_error))
+                }
+            }
+        }
 
         // Asked once, on first composition. Denying it costs the notifications and nothing else.
         // The alarm still rings, because the ringer is a foreground service and audio, not a post.
@@ -164,14 +216,14 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                     title = {
                         val interaction = remember { MutableInteractionSource() }
                         Text(
-                            tab.label,
+                            stringResource(tab.labelRes),
                             style = MaterialTheme.typography.headlineSmall,
                             // No indication: the point is that it does not announce itself.
                             modifier = Modifier.clickable(
                                 interactionSource = interaction,
                                 indication = null,
     
-                                onClickLabel = "Mở cài đặt",
+                                onClickLabel = stringResource(app.materialclock.R.string.action_open_settings),
                             ) { showSettings = true },
                         )
                     },
@@ -188,26 +240,26 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                             )
                         }
                         androidx.compose.material3.IconButton(onClick = { menu = true }) {
-                            androidx.compose.material3.Icon(Icons.Outlined.MoreVert, contentDescription = "Thêm")
+                            androidx.compose.material3.Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(app.materialclock.R.string.action_more))
                         }
                         androidx.compose.material3.DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp)) {
-                            item("Đồng hồ nổi", Icons.Outlined.PictureInPictureAlt) {
+                            item(context.getString(app.materialclock.R.string.menu_float_clock), Icons.Outlined.PictureInPictureAlt) {
                                 generateSequence(context) { (it as? android.content.ContextWrapper)?.baseContext }.filterIsInstance<app.materialclock.MainActivity>().firstOrNull()?.enterFloating()
                             }()
-                            if (tab == Tab.WORLD) item("Chuyển đổi múi giờ", Icons.Outlined.Public) { converter = true }()
-                            if (tab == Tab.ALARMS || tab == Tab.WORLD) item("Sửa và xếp", Icons.Outlined.Edit) { editor = true }()
-                            item("Cài đặt", Icons.Outlined.Settings) { showSettings = true }()
+                            if (tab == Tab.WORLD) item(context.getString(app.materialclock.R.string.menu_convert_timezone), Icons.Outlined.Public) { converter = true }()
+                            if (tab == Tab.ALARMS || tab == Tab.WORLD) item(context.getString(app.materialclock.R.string.menu_edit_sort), Icons.Outlined.Edit) { editor = true }()
+                            item(context.getString(app.materialclock.R.string.menu_settings), Icons.Outlined.Settings) { showSettings = true }()
                         }
                         if (editor && tab == Tab.ALARMS) {
                             val alarms by vm.alarms.collectAsStateWithLifecycle()
-                            ListEditor("Sửa báo thức", alarms.map { "${it.time}  ${it.label}" to it.time.toSecondOfDay() }, { editor = false }) { order ->
+                            ListEditor(context.getString(app.materialclock.R.string.edit_alarms), alarms.map { "${it.time}  ${it.label}" to it.time.toSecondOfDay() }, { editor = false }) { order ->
                                 vm.editAlarms(order.map { alarms[it].id })
                             }
                         }
                         if (editor && tab == Tab.WORLD) {
                             val list by vm.cities.collectAsStateWithLifecycle()
                             val now = java.time.Instant.now()
-                            ListEditor("Sửa thành phố", list.map { it.city to it.zone.rules.getOffset(now).totalSeconds }, { editor = false }) { order ->
+                            ListEditor(context.getString(app.materialclock.R.string.edit_cities), list.map { it.city to it.zone.rules.getOffset(now).totalSeconds }, { editor = false }) { order ->
                                 vm.editCities(order.map { list[it] })
                             }
                         }
@@ -281,8 +333,8 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                                 vm.removeCity(city.zone)
                                 scope.launch {
                                     val r = snackbar.showSnackbar(
-                                        message = "Đã xóa ${city.city}",
-                                        actionLabel = "Hoàn tác",
+                                        message = context.getString(app.materialclock.R.string.city_deleted, city.city),
+                                        actionLabel = context.getString(app.materialclock.R.string.undo),
                                         // Short, explicitly. With an action label the default is
                                         // Indefinite, which leaves a bar you have to dismiss by
                                         // hand sitting over the list after every swipe, and the
@@ -338,7 +390,7 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                 // Timers and Stopwatch have nothing to add: you create those with the controls on
                 // the screen itself. The button therefore leaves rather than sitting there inert.
                 showAdd = tab == Tab.ALARMS || tab == Tab.WORLD,
-                addLabel = if (tab == Tab.WORLD) "Thêm thành phố" else "Thêm báo thức",
+                addLabel = stringResource(if (tab == Tab.WORLD) app.materialclock.R.string.action_add_city else app.materialclock.R.string.action_add_alarm),
                 onAdd = { if (tab == Tab.WORLD) addingCity = true else editing = vm.blankAlarm() },
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
@@ -370,7 +422,33 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
         }
 
         if (showSettings) {
-            AllSettingsSheet(settings, vm::updateSettings) { showSettings = false }
+            AllSettingsSheet(
+                settings = settings,
+                onChange = vm::updateSettings,
+                onBackupExportRequested = { createBackup.launch("DongHo-backup.json") },
+                onBackupRestoreRequested = {
+                    openBackup.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
+                },
+                onDismiss = { showSettings = false },
+            )
         }
     }
+}
+
+private fun readBackup(context: android.content.Context, uri: Uri): String {
+    val input = context.contentResolver.openInputStream(uri)
+        ?: throw IOException()
+    val output = ByteArrayOutputStream()
+    input.use { stream ->
+        val buffer = ByteArray(8192)
+        var total = 0
+        while (true) {
+            val count = stream.read(buffer)
+            if (count < 0) break
+            total += count
+            if (total > 1_048_576) throw IOException(context.getString(app.materialclock.R.string.backup_too_large))
+            output.write(buffer, 0, count)
+        }
+    }
+    return output.toString(Charsets.UTF_8.name())
 }

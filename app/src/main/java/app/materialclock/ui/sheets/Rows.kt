@@ -39,6 +39,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -101,7 +102,7 @@ fun <T> ChoiceRow(
     title: String,
     value: T,
     options: List<T>,
-    label: (T) -> String,
+    label: @Composable (T) -> String,
     onSelect: (T) -> Unit,
     forceDialog: Boolean = false,
 ) {
@@ -146,7 +147,7 @@ fun <T> ChoiceRow(
     if (open) {
         AlertDialog(
             onDismissRequest = { open = false },
-            confirmButton = { TextButton(onClick = { open = false }) { Text("Hủy") } },
+            confirmButton = { TextButton(onClick = { open = false }) { Text(stringResource(app.materialclock.R.string.cancel)) } },
             title = { Text(title) },
             text = {
                 Column(

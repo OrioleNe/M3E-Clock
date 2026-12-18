@@ -80,7 +80,7 @@ class AlarmService : Service() {
             val store = ClockStore(this@AlarmService)
             val alarm = store.alarmsNow().firstOrNull { it.id == id }
             val settings = store.settingsNow()
-            val label = alarm?.label?.ifBlank { null } ?: "Báo thức"
+            val label = alarm?.label?.ifBlank { null } ?: getString(R.string.alarm_title)
 
             foreground(ringingNotification(this@AlarmService, id, label))
             play(
@@ -221,7 +221,7 @@ class AlarmService : Service() {
             NotificationCompat.Builder(context, Notifications.CHANNEL_ALARM)
                 .setSmallIcon(R.drawable.ic_stat_alarm)
                 .setContentTitle(label)
-                .setContentText("Báo thức")
+                .setContentText(context.getString(R.string.alarm_title))
                 .setCategory(NotificationCompat.CATEGORY_ALARM)
                 .setPriority(NotificationCompat.PRIORITY_MAX)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
@@ -232,21 +232,21 @@ class AlarmService : Service() {
                 // is not held. That is still usable, since both actions are on the notification.
                 .setFullScreenIntent(AlarmRingActivity.intent(context, id, label), true)
                 .setContentIntent(AlarmRingActivity.intent(context, id, label))
-                .addAction(0, "Báo lại", Notifications.broadcast(context, ClockActionReceiver.ACTION_SNOOZE, 10, id))
-                .addAction(0, "Tắt", Notifications.broadcast(context, ClockActionReceiver.ACTION_DISMISS, 11, id))
+                .addAction(0, context.getString(R.string.snooze), Notifications.broadcast(context, ClockActionReceiver.ACTION_SNOOZE, 10, id))
+                .addAction(0, context.getString(R.string.dismiss), Notifications.broadcast(context, ClockActionReceiver.ACTION_DISMISS, 11, id))
                 .build()
 
         private fun timerNotification(context: Context) =
             NotificationCompat.Builder(context, Notifications.CHANNEL_ALARM)
                 .setSmallIcon(R.drawable.ic_stat_timer)
-                .setContentTitle("Hẹn giờ")
-                .setContentText("Hết giờ")
+                .setContentTitle(context.getString(R.string.timer_title))
+                .setContentText(context.getString(R.string.timer_finished))
                 .setCategory(NotificationCompat.CATEGORY_ALARM)
                 .setPriority(NotificationCompat.PRIORITY_MAX)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 .setOngoing(true)
                 .setContentIntent(Notifications.openApp(context, Notifications.TAB_TIMERS))
-                .addAction(0, "Dừng", Notifications.broadcast(context, ClockActionReceiver.ACTION_TIMER_CANCEL, 24))
+                .addAction(0, context.getString(R.string.stopwatch_stop), Notifications.broadcast(context, ClockActionReceiver.ACTION_TIMER_CANCEL, 24))
                 .build()
     }
 }

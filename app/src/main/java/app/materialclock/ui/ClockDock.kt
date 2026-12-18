@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
+import androidx.compose.ui.res.stringResource
 import kotlin.math.roundToInt
 
 /**
@@ -174,7 +175,7 @@ private fun DockItem(tab: Tab, selected: Boolean, dark: Boolean, onClick: () -> 
             imageVector = tab.icon,
             // The label below is the accessible name when it is shown; when it is not, the icon
             // has to carry it.
-            contentDescription = if (selected) null else tab.label,
+            contentDescription = if (selected) null else stringResource(tab.labelRes),
             tint = content,
             modifier = Modifier.size(ICON_SIZE),
         )
@@ -184,7 +185,7 @@ private fun DockItem(tab: Tab, selected: Boolean, dark: Boolean, onClick: () -> 
             exit = fadeOut() + shrinkHorizontally(clip = false),
         ) {
             Text(
-                text = tab.label,
+                text = stringResource(tab.labelRes),
                 style = MaterialTheme.typography.labelLargeEmphasized,
                 color = content,
                 maxLines = 1,

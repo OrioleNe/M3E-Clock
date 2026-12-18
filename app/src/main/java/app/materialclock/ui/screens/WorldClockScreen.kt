@@ -37,6 +37,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import app.materialclock.data.HourFormat
 import app.materialclock.data.WorldClockSettings
 import androidx.compose.ui.Alignment
@@ -230,6 +231,7 @@ private fun CityRow(
     onRemove: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val context = LocalContext.current
     val local = city.timeAt(nowUtcMillis)
     val night = city.isNight(nowUtcMillis)
     val clock = buildString {
@@ -294,7 +296,9 @@ private fun CityRow(
                     // A swipe is a gesture, and a gesture is invisible to a screen reader. The same
                     // action has to exist as a verb it can announce and perform.
                     customActions = listOf(
-                        CustomAccessibilityAction("Xóa ${city.city}") { onRemove(); true }
+                        CustomAccessibilityAction(
+                            context.getString(app.materialclock.R.string.remove_city_accessibility, city.city),
+                        ) { onRemove(); true }
                     )
                 },
         ) {
@@ -374,8 +378,11 @@ private fun LocalTimeReadout() {
             modifier = Modifier.fillMaxWidth(),
             textAlign = TextAlign.Center,
         )
+        val locale = java.util.Locale.getDefault()
+        val date = now.format(java.time.format.DateTimeFormatter.ofPattern("EEE, MMM d", locale))
+        val offset = now.offset.id.takeUnless { it == "Z" } ?: "+00:00"
         androidx.compose.material3.Text(
-            "Giờ địa phương · ${now.dayOfMonth} thg ${now.monthValue} · GMT${now.offset}",
+            stringResource(app.materialclock.R.string.world_local_caption, date, offset),
             modifier = Modifier.fillMaxWidth(),
             textAlign = TextAlign.Center,
         )

@@ -1,5 +1,6 @@
 package app.materialclock.data
 
+import app.materialclock.R
 import app.materialclock.ui.theme.Palette
 import java.time.DayOfWeek
 
@@ -53,24 +54,28 @@ data class ThemeSettings(
     val amoledBlack: Boolean = false,
 )
 
-enum class DarkMode(val label: String) { SYSTEM("Theo máy"), LIGHT("Sáng"), DARK("Tối") }
-
-enum class HourFormat(val label: String) { SYSTEM("Theo máy"), H12("12 giờ"), H24("24 giờ") }
-
-enum class DismissMode(val label: String) { TAP("Nhấn"), SWIPE("Vuốt") }
-
-enum class VolumeButtonAction(val label: String) {
-    CONTROL_VOLUME("Điều khiển âm lượng"),
-    SNOOZE("Báo lại"),
-    DISMISS("Dừng"),
-    NOTHING("Không làm gì cả"),
+enum class DarkMode(val labelRes: Int) {
+    SYSTEM(R.string.mode_system), LIGHT(R.string.mode_light), DARK(R.string.mode_dark),
 }
 
-enum class WeekStart(val label: String, val day: DayOfWeek?) {
-    SYSTEM("Máy", null),
-    SATURDAY("T7", DayOfWeek.SATURDAY),
-    SUNDAY("CN", DayOfWeek.SUNDAY),
-    MONDAY("T2", DayOfWeek.MONDAY),
+enum class HourFormat(val labelRes: Int) {
+    SYSTEM(R.string.system), H12(R.string.hour_format_12), H24(R.string.hour_format_24),
+}
+
+enum class DismissMode(val labelRes: Int) { TAP(R.string.tap), SWIPE(R.string.swipe) }
+
+enum class VolumeButtonAction(val labelRes: Int) {
+    CONTROL_VOLUME(R.string.volume_control),
+    SNOOZE(R.string.snooze),
+    DISMISS(R.string.dismiss),
+    NOTHING(R.string.do_nothing),
+}
+
+enum class WeekStart(val labelRes: Int, val day: DayOfWeek?) {
+    SYSTEM(R.string.system, null),
+    SATURDAY(R.string.day_sat, DayOfWeek.SATURDAY),
+    SUNDAY(R.string.day_sun, DayOfWeek.SUNDAY),
+    MONDAY(R.string.day_mon, DayOfWeek.MONDAY),
 }
 
 /**

@@ -53,8 +53,8 @@ object Notifications {
         // No sound on the channel: the ringer plays its own looping audio, and a channel sound
         // would fire a second, one-shot copy over the top of it.
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_ALARM, "Báo thức", NotificationManager.IMPORTANCE_HIGH).apply {
-                description = "Báo thức đang reo"
+            NotificationChannel(CHANNEL_ALARM, context.getString(R.string.alarm_title), NotificationManager.IMPORTANCE_HIGH).apply {
+                description = context.getString(R.string.alarm_ringing)
                 setSound(null, null)
                 enableVibration(false)
                 lockscreenVisibility = android.app.Notification.VISIBILITY_PUBLIC
@@ -62,14 +62,14 @@ object Notifications {
             }
         )
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_TIMER, "Hẹn giờ", NotificationManager.IMPORTANCE_LOW).apply {
-                description = "Hẹn giờ đang chạy"
+            NotificationChannel(CHANNEL_TIMER, context.getString(R.string.timer_title), NotificationManager.IMPORTANCE_LOW).apply {
+                description = context.getString(R.string.timer_running)
                 setSound(null, null)
             }
         )
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_STOPWATCH, "Bấm giờ", NotificationManager.IMPORTANCE_LOW).apply {
-                description = "Bấm giờ đang chạy"
+            NotificationChannel(CHANNEL_STOPWATCH, context.getString(R.string.tab_stopwatch), NotificationManager.IMPORTANCE_LOW).apply {
+                description = context.getString(R.string.stopwatch_running)
                 setSound(null, null)
             }
         )
@@ -81,7 +81,7 @@ object Notifications {
         val running = timer.state == TimerState.RUNNING
         val b = NotificationCompat.Builder(context, CHANNEL_TIMER)
             .setSmallIcon(R.drawable.ic_stat_timer)
-            .setContentTitle(timer.label.ifBlank { "Hẹn giờ" })
+            .setContentTitle(timer.label.ifBlank { context.getString(R.string.timer_title) })
             .setOngoing(true)
             .setSilent(true)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
@@ -89,11 +89,11 @@ object Notifications {
             .setContentIntent(openApp(context, TAB_TIMERS))
             .addAction(
                 0,
-                if (running) "Tạm dừng" else "Tiếp tục",
+                if (running) context.getString(R.string.timer_pause) else context.getString(R.string.timer_resume),
                 broadcast(context, ClockActionReceiver.ACTION_TIMER_TOGGLE, 20),
             )
-            .addAction(0, "+1 phút", broadcast(context, ClockActionReceiver.ACTION_TIMER_ADD, 21))
-            .addAction(0, "Hủy", broadcast(context, ClockActionReceiver.ACTION_TIMER_CANCEL, 22))
+            .addAction(0, context.getString(R.string.timer_add_minute), broadcast(context, ClockActionReceiver.ACTION_TIMER_ADD, 21))
+            .addAction(0, context.getString(R.string.timer_cancel), broadcast(context, ClockActionReceiver.ACTION_TIMER_CANCEL, 22))
 
         if (running) {
             // The platform ticks this. `when` is the moment it reaches zero.
@@ -104,7 +104,7 @@ object Notifications {
         } else {
             b.setUsesChronometer(false)
                 .setShowWhen(false)
-                .setContentText("Tạm dừng · ${timer.pausedRemaining.clockFormat()}")
+                .setContentText(context.getString(R.string.timer_paused_state, timer.pausedRemaining.clockFormat()))
         }
         post(context, ID_TIMER, b.build())
     }
@@ -118,19 +118,19 @@ object Notifications {
     fun showStopwatch(context: Context, sw: Stopwatch) {
         val b = NotificationCompat.Builder(context, CHANNEL_STOPWATCH)
             .setSmallIcon(R.drawable.ic_stat_stopwatch)
-            .setContentTitle("Bấm giờ")
+            .setContentTitle(context.getString(R.string.tab_stopwatch))
             .setOngoing(true)
             .setSilent(true)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setContentIntent(openApp(context, TAB_STOPWATCH))
             .addAction(
                 0,
-                if (sw.running) "Dừng" else "Bắt đầu",
+                if (sw.running) context.getString(R.string.stopwatch_stop) else context.getString(R.string.stopwatch_start),
                 broadcast(context, ClockActionReceiver.ACTION_SW_TOGGLE, 30),
             )
             .addAction(
                 0,
-                if (sw.running) "Đếm" else "Đặt lại",
+                if (sw.running) context.getString(R.string.stopwatch_lap) else context.getString(R.string.stopwatch_reset),
                 broadcast(
                     context,
                     if (sw.running) ClockActionReceiver.ACTION_SW_LAP else ClockActionReceiver.ACTION_SW_RESET,

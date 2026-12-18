@@ -25,6 +25,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.ImeAction
@@ -85,13 +86,13 @@ fun AddCitySheet(
         // Fixed rather than capped: this sheet is a search field over six hundred rows, so it
         // wants to be as tall as it is allowed to be every time, not to grow as you type.
         Column(Modifier.height(LocalConfiguration.current.screenHeightDp.dp * SHEET_MAX_FRACTION)) {
-            SheetTitle("Thêm thành phố")
+            SheetTitle(stringResource(app.materialclock.R.string.add_city_title))
             OutlinedTextField(
                 value = query,
                 onValueChange = { query = it },
                 singleLine = true,
                 leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
-                placeholder = { Text("Tìm thành phố hoặc quốc gia") },
+                placeholder = { Text(stringResource(app.materialclock.R.string.search_city_country)) },
                 // Fully rounded. The default text-field shape is the small extra-small corner,
                 // which next to a pill-shaped sheet and pill-shaped rows looks like a leftover.
                 shape = CircleShape,
