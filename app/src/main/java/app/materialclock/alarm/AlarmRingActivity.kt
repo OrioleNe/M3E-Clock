@@ -213,10 +213,7 @@ private fun Ringing(
         Spacer(Modifier.height(28.dp))
         // The same ultra-condensed face the grid uses, at the size a room-across glance needs.
         Numerals(
-            text = "%02d:%02d".format(
-                (time.hour % 12).takeIf { it != 0 } ?: 12,
-                time.minute,
-            ),
+            text = "%02d:%02d".format(time.hour, time.minute),
             capHeight = 132.dp,
             color = MaterialTheme.colorScheme.primary,
             width = app.materialclock.ui.theme.ClockFace.CONDENSED,

@@ -37,6 +37,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -72,7 +73,13 @@ fun AlarmsScreen(
         androidx.compose.foundation.layout.Box(
             modifier.fillMaxSize().padding(contentPadding),
             contentAlignment = androidx.compose.ui.Alignment.Center,
-        ) { androidx.compose.material3.Text("Hiện tại bạn không có báo thức nào.") }
+        ) {
+            androidx.compose.material3.Text(
+                "Hiện tại bạn không có báo thức nào.",
+                modifier = Modifier.fillMaxWidth(),
+                textAlign = TextAlign.Center,
+            )
+        }
         return
     }
     LazyVerticalGrid(
