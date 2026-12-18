@@ -8,7 +8,6 @@ import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.background
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.animateItemPlacement
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
@@ -73,7 +72,7 @@ fun ListEditor(title: String, rows: List<Pair<String, Int>>, onClose: () -> Unit
                             Modifier
                                 .fillMaxWidth()
                                 .height(56.dp)
-                                .animateItemPlacement()
+                                .animateItem()
                                 .zIndex(if (dragging) 1f else 0f)
                                 .graphicsLayer {
                                     translationY = if (dragging) dragOffset else 0f
