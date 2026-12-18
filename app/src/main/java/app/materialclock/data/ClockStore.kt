@@ -19,6 +19,7 @@ import app.materialclock.ui.theme.Palette
 import java.time.DayOfWeek
 import java.time.Duration
 import java.time.LocalTime
+import app.materialclock.core.CityNames
 import java.time.ZoneId
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -177,7 +178,7 @@ class ClockStore(private val context: Context) {
 
         val SEED_CITIES = listOf(
             WorldCity(ZoneId.of("America/Los_Angeles"), "San Francisco", "Hoa Kỳ"),
-            WorldCity(ZoneId.of("Europe/London"), "London", "Vương quốc Anh"),
+            WorldCity(ZoneId.of("Europe/London"), "Luân Đôn", "Vương quốc Anh"),
             WorldCity(ZoneId.of("Asia/Tokyo"), "Tokyo", "Nhật Bản"),
         )
     }
@@ -335,8 +336,15 @@ private fun parseCities(s: String): List<WorldCity> = runCatching {
     (0 until arr.length()).mapNotNull { i ->
         val o = arr.getJSONObject(i)
         // A zone id can vanish between tzdb releases; drop the row rather than the whole list.
-        runCatching { WorldCity(ZoneId.of(o.getString("zone")), o.getString("city"), o.getString("region")) }
-            .getOrNull()
+        runCatching {
+            val id = o.getString("zone")
+            val city = o.getString("city")
+            val region = o.getString("region")
+            // Tên đã lưu từ bản cũ còn là tiếng Anh thì đổi sang tiếng Việt; tên người dùng đã sửa thì giữ.
+            val vi = CityNames.lookup(id)
+            val untouched = city == CityNames.englishName(id)
+            WorldCity(ZoneId.of(id), if (untouched) vi.first else city, if (untouched) vi.second else region)
+        }.getOrNull()
     }
 }.getOrDefault(emptyList())
 

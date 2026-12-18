@@ -31,6 +31,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import app.materialclock.core.WorldCity
 import java.time.Instant
+import app.materialclock.core.CityNames
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
@@ -59,15 +60,21 @@ fun AddCitySheet(
     val taken = remember(existing) { existing.map { it.zone.id }.toSet() }
 
     val all = remember {
+        val collator = java.text.Collator.getInstance(Locale("vi"))
         ZoneId.getAvailableZoneIds()
             .filter { "/" in it && !it.startsWith("Etc/") && !it.startsWith("SystemV/") }
-            .map { id -> prettify(id) }
-            .sortedBy { it.city.lowercase() }
+            .map { id ->
+                val c = prettify(id)
+                // Khóa tìm kiếm gồm cả tên Việt lẫn tên gốc, không dấu: gõ "london" hay "luan don" đều ra.
+                c to CityNames.fold("${c.city} ${c.region} ${CityNames.englishName(id)}")
+            }
+            .sortedWith { a, b -> collator.compare(a.first.city, b.first.city) }
     }
     val results = remember(query, taken) {
-        val q = query.trim().lowercase()
-        all.filter { it.zone.id !in taken }
-            .filter { q.isEmpty() || it.city.lowercase().contains(q) || it.region.lowercase().contains(q) }
+        val q = CityNames.fold(query.trim())
+        all.filter { it.first.zone.id !in taken }
+            .filter { q.isEmpty() || it.second.contains(q) }
+            .map { it.first }
             .take(200)
     }
 
@@ -119,16 +126,8 @@ private fun localTime(zone: ZoneId, nowUtcMillis: Long): String =
     ZonedDateTime.ofInstant(Instant.ofEpochMilli(nowUtcMillis), zone)
         .format(DateTimeFormatter.ofPattern("HH:mm", Locale.getDefault()))
 
-/**
- * `Europe/Paris` → city "Paris", region "Europe". Three-segment ids keep the middle as the region,
- * which is the useful half: `America/Argentina/Buenos_Aires` is in Argentina, not in America.
- */
+/** `Europe/Paris` → thành phố "Paris", quốc gia "Pháp"; tên lấy từ [CityNames]. */
 internal fun prettify(id: String): WorldCity {
-    val parts = id.split("/")
-    val city = parts.last().replace('_', ' ')
-    val region = when (parts.size) {
-        3 -> parts[1].replace('_', ' ')
-        else -> parts.first().replace('_', ' ')
-    }
+    val (city, region) = CityNames.lookup(id)
     return WorldCity(ZoneId.of(id), city, region)
 }
