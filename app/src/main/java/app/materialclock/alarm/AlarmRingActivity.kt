@@ -253,7 +253,15 @@ private fun AlarmActionPill(
         }
         SwipeToDismissBox(
             state = state,
-            onDismiss = onClick,
+            backgroundContent = {
+                androidx.compose.material3.Surface(
+                    color = container,
+                    modifier = Modifier.fillMaxSize(),
+                ) {}
+            },
+            onDismiss = { value ->
+                if (value != SwipeToDismissBoxValue.Settled) onClick()
+            },
             enableDismissFromStartToEnd = true,
             enableDismissFromEndToStart = true,
             modifier = modifier,
