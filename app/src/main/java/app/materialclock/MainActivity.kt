@@ -68,10 +68,12 @@ class MainActivity : ComponentActivity() {
 
     override fun onUserLeaveHint() {
         super.onUserLeaveHint()
-        // Android 12+ tự vào nhờ cờ auto-enter; máy cũ và trường hợp cờ chưa kịp áp dụng thì vào bằng tay
-        if (autoMode() != null && !isInPictureInPictureMode) {
-            refreshPip(force = true)
-            enterPictureInPictureMode(pipParams(true))
+        val mode = autoMode() ?: return
+        refreshPip(force = true)
+        // Android 12+ enters automatically from the params; explicit entry is for older versions.
+        if (Build.VERSION.SDK_INT < 31 && !isInPictureInPictureMode) {
+            FloatState.mode = mode
+            enterPictureInPictureMode(pipParams(false))
         }
     }
 
