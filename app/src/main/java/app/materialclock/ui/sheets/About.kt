@@ -58,7 +58,7 @@ fun AboutRows() {
         onClick = { open = AboutPage.LICENCES },
     )
     Text(
-        "Đồng hồ ${BuildConfig.VERSION_NAME}",
+        "Phiên bản ${BuildConfig.VERSION_NAME}",
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,
