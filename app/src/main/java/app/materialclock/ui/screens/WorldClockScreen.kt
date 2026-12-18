@@ -52,6 +52,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -367,7 +368,16 @@ private fun LocalTimeReadout() {
         while (true) { now = java.time.ZonedDateTime.now(); kotlinx.coroutines.delay(200) }
     }
     androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().padding(12.dp), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
-        androidx.compose.material3.Text(now.format(java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss")), style = MaterialTheme.typography.displaySmall)
-        androidx.compose.material3.Text("Giờ địa phương · ${now.dayOfMonth} thg ${now.monthValue} · GMT${now.offset}")
+        androidx.compose.material3.Text(
+            now.format(java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss")),
+            style = MaterialTheme.typography.displaySmall,
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = TextAlign.Center,
+        )
+        androidx.compose.material3.Text(
+            "Giờ địa phương · ${now.dayOfMonth} thg ${now.monthValue} · GMT${now.offset}",
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = TextAlign.Center,
+        )
     }
 }
