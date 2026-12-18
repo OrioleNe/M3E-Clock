@@ -10,25 +10,46 @@ import android.os.Bundle
 import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Alarm
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.SwipeToDismissBox
-import androidx.compose.material3.SwipeToDismissBoxState
-import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.content.getSystemService
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.materialclock.data.ClockStore
@@ -40,7 +61,9 @@ import app.materialclock.data.ClockSettings
 import app.materialclock.data.DismissMode
 import app.materialclock.data.VolumeButtonAction
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import java.time.LocalTime
+import kotlin.math.roundToInt
 
 /**
  * The screen a ringing alarm puts in front of you.
@@ -201,78 +224,131 @@ private fun Ringing(
             tracking = app.materialclock.ui.theme.ClockFace.CONDENSED_TRACKING,
         )
         Spacer(Modifier.height(56.dp))
-        AlarmActionPill(
-            text = "Tắt",
-            onClick = onDismiss,
-            dismissMode = dismissMode,
-            container = MaterialTheme.colorScheme.tertiaryContainer,
-            content = MaterialTheme.colorScheme.onTertiaryContainer,
-            height = 96.dp,
-            modifier = Modifier.fillMaxWidth(),
-        )
-        Spacer(Modifier.height(12.dp))
-        AlarmActionPill(
-            text = "Báo lại $snoozeMinutes phút",
-            onClick = onSnooze,
-            dismissMode = dismissMode,
-            outlined = true,
-            content = MaterialTheme.colorScheme.onSurface,
-            height = 56.dp,  // nút cỡ trung của M3 (56dp); "Tắt" ở trên dùng cỡ lớn 96dp
-            modifier = Modifier.fillMaxWidth(),
-        )
+        if (dismissMode == DismissMode.SWIPE) {
+            SwipeAlarmControl(onSnooze = onSnooze, onDismiss = onDismiss)
+        } else {
+            WidePill(
+                text = "Tắt",
+                onClick = onDismiss,
+                container = MaterialTheme.colorScheme.tertiaryContainer,
+                content = MaterialTheme.colorScheme.onTertiaryContainer,
+                height = 96.dp,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Spacer(Modifier.height(12.dp))
+            WidePill(
+                text = "Báo lại $snoozeMinutes phút",
+                onClick = onSnooze,
+                outlined = true,
+                content = MaterialTheme.colorScheme.onSurface,
+                height = 56.dp,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
     }
 }
 
 @androidx.compose.runtime.Composable
-private fun AlarmActionPill(
-    text: String,
-    onClick: () -> Unit,
-    dismissMode: DismissMode,
-    modifier: Modifier = Modifier,
-    container: androidx.compose.ui.graphics.Color = MaterialTheme.colorScheme.primaryContainer,
-    content: androidx.compose.ui.graphics.Color = MaterialTheme.colorScheme.onPrimaryContainer,
-    outlined: Boolean = false,
-    height: androidx.compose.ui.unit.Dp,
+private fun SwipeAlarmControl(
+    onSnooze: () -> Unit,
+    onDismiss: () -> Unit,
 ) {
-    if (dismissMode == DismissMode.TAP) {
-        WidePill(
-            text = text,
-            onClick = onClick,
-            modifier = modifier,
-            container = container,
-            content = content,
-            outlined = outlined,
-            height = height,
-        )
-    } else {
-        val state = remember {
-            SwipeToDismissBoxState(
-                initialValue = SwipeToDismissBoxValue.Settled,
-                positionalThreshold = { distance -> distance * 0.5f },
-            )
-        }
-        SwipeToDismissBox(
-            state = state,
-            backgroundContent = {
-                androidx.compose.material3.Surface(
-                    color = container,
-                    modifier = Modifier.fillMaxSize(),
-                ) {}
-            },
-            onDismiss = { value ->
-                if (value != SwipeToDismissBoxValue.Settled) onClick()
-            },
-            enableDismissFromStartToEnd = true,
-            enableDismissFromEndToStart = true,
-            modifier = modifier,
+    val offset = remember { Animatable(0f) }
+    val scope = rememberCoroutineScope()
+    val density = LocalDensity.current
+    val trackColor = MaterialTheme.colorScheme.secondaryContainer
+    val labelColor = MaterialTheme.colorScheme.onSecondaryContainer
+    val thumbColor = MaterialTheme.colorScheme.primary
+
+    androidx.compose.foundation.layout.BoxWithConstraints(
+        modifier = Modifier.fillMaxWidth().height(80.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        val travel = with(density) { (maxWidth - 96.dp).toPx() / 2f - 8.dp.toPx() }
+            .coerceAtLeast(0f)
+
+        Row(
+            modifier = Modifier
+                .fillMaxSize()
+                .clip(CircleShape)
+                .background(trackColor)
+                .padding(horizontal = 24.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            WidePill(
-                text = text,
-                onClick = {},
-                container = container,
-                content = content,
-                outlined = outlined,
-                height = height,
+            Box(
+                modifier = Modifier.weight(1f).fillMaxSize()
+                    .clickable(onClick = onSnooze)
+                    .semantics {
+                        customActions = listOf(
+                            CustomAccessibilityAction("Báo lại") { onSnooze(); true }
+                        )
+                    },
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                Text(
+                    "Báo lại",
+                    color = labelColor,
+                    fontSize = 16.sp,
+                    maxLines = 1,
+                )
+            }
+            Spacer(Modifier.width(96.dp))
+            Box(
+                modifier = Modifier.weight(1f).fillMaxSize()
+                    .clickable(onClick = onDismiss)
+                    .semantics {
+                        customActions = listOf(
+                            CustomAccessibilityAction("Dừng") { onDismiss(); true }
+                        )
+                    },
+                contentAlignment = Alignment.CenterEnd,
+            ) {
+                Text("Dừng", color = labelColor, fontSize = 16.sp, maxLines = 1)
+            }
+        }
+
+        Surface(
+            color = thumbColor,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
+            shape = RoundedCornerShape(40.dp),
+            modifier = Modifier
+                .align(Alignment.Center)
+                .offset { IntOffset(offset.value.roundToInt(), 0) }
+                .size(width = 88.dp, height = 64.dp)
+                .pointerInput(travel) {
+                    detectDragGestures(
+                        onDrag = { change, dragAmount ->
+                            change.consume()
+                            scope.launch {
+                                offset.snapTo((offset.value + dragAmount.x).coerceIn(-travel, travel))
+                            }
+                        },
+                        onDragEnd = {
+                            scope.launch {
+                                when {
+                                    offset.value <= -travel * 0.65f -> onSnooze()
+                                    offset.value >= travel * 0.65f -> onDismiss()
+                                    else -> offset.animateTo(0f, spring())
+                                }
+                            }
+                        },
+                        onDragCancel = {
+                            scope.launch { offset.animateTo(0f, spring()) }
+                        },
+                    )
+                }
+                .semantics {
+                    customActions = listOf(
+                        CustomAccessibilityAction("Báo lại") { onSnooze(); true },
+                        CustomAccessibilityAction("Dừng") { onDismiss(); true },
+                    )
+                },
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Alarm,
+                contentDescription = "Kéo sang trái để báo lại hoặc sang phải để dừng",
+                modifier = Modifier.size(30.dp),
             )
         }
     }
