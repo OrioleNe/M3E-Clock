@@ -343,13 +343,14 @@ private fun SwipeAlarmControl(
                         CustomAccessibilityAction("Dừng") { onDismiss(); true },
                     )
                 },
-            contentAlignment = Alignment.Center,
         ) {
-            Icon(
-                imageVector = Icons.Outlined.Alarm,
-                contentDescription = "Kéo sang trái để báo lại hoặc sang phải để dừng",
-                modifier = Modifier.size(30.dp),
-            )
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Icon(
+                    imageVector = Icons.Outlined.Alarm,
+                    contentDescription = "Kéo sang trái để báo lại hoặc sang phải để dừng",
+                    modifier = Modifier.size(30.dp),
+                )
+            }
         }
     }
 }
