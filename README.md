@@ -14,7 +14,7 @@ and no stopwatch, so two of these are extrapolated.
 
 ## Translations
 
-The app is translated by volunteers on Crowdin: **<https://crowdin.com/project/REPLACE-WITH-PROJECT-SLUG>**.
+The app is translated by volunteers on Crowdin: **<https://crowdin.com/project/m3e-clock>**.
 Pick your language, translate the strings that are still in English, and a pull request with your
 work is opened automatically. You do not need to touch the code or know Git.
 

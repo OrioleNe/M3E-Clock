@@ -301,4 +301,6 @@
     <string name="shape_cookie_9">Bánh quy 9 cạnh</string>
     <string name="shape_cookie_12">Bánh quy 12 cạnh</string>
     <string name="minor_ticks_60">60 vạch</string>
+    <string name="about_translate_title">Không có ngôn ngữ mà bạn muốn</string>
+    <string name="about_translate_hint">Truy cập trang Crowdin của ứng dụng để giúp chúng mình phát triển nhiều ngôn ngữ khác</string>
 </resources>

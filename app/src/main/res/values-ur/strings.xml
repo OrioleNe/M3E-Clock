@@ -292,4 +292,6 @@
     <string name="shape_cookie_9">9 کناروں والی کوکی</string>
     <string name="shape_cookie_12">12 کناروں والی کوکی</string>
     <string name="minor_ticks_60">60 نشان</string>
+    <string name="about_translate_title">آپ کی زبان نہیں ملی؟</string>
+    <string name="about_translate_hint">ایپ کا Crowdin صفحہ کھولیں اور مزید زبانیں شامل کرنے میں ہماری مدد کریں</string>
 </resources>

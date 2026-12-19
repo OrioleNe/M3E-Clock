@@ -292,4 +292,6 @@
     <string name="shape_cookie_9">Biscoito de 9 lados</string>
     <string name="shape_cookie_12">Biscoito de 12 lados</string>
     <string name="minor_ticks_60">60 marcas</string>
+    <string name="about_translate_title">Não encontrou seu idioma?</string>
+    <string name="about_translate_hint">Acesse a página do app no Crowdin e ajude a adicionar mais idiomas</string>
 </resources>

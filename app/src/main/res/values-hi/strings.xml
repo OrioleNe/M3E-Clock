@@ -292,4 +292,6 @@
     <string name="shape_cookie_9">9 किनारों वाली कुकी</string>
     <string name="shape_cookie_12">12 किनारों वाली कुकी</string>
     <string name="minor_ticks_60">60 निशान</string>
+    <string name="about_translate_title">आपकी भाषा नहीं मिली?</string>
+    <string name="about_translate_hint">ऐप का Crowdin पेज खोलें और और भाषाएँ जोड़ने में हमारी मदद करें</string>
 </resources>

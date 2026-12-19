@@ -348,4 +348,7 @@
     <string name="datepos_three" translatable="false">3</string>
     <string name="datepos_four_thirty" translatable="false">4:30</string>
     <string name="datepos_six" translatable="false">6</string>
+    <!-- About screen: a link that opens the app's Crowdin page in the browser so people can add a language. -->
+    <string name="about_translate_title">Don\'t see your language?</string>
+    <string name="about_translate_hint">Visit the app\'s Crowdin page and help us add more languages</string>
 </resources>

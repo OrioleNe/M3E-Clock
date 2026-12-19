@@ -292,4 +292,6 @@
     <string name="shape_cookie_9">كعكة بـ 9 حواف</string>
     <string name="shape_cookie_12">كعكة بـ 12 حواف</string>
     <string name="minor_ticks_60">60 علامة</string>
+    <string name="about_translate_title">لا ترى لغتك؟</string>
+    <string name="about_translate_hint">زر صفحة التطبيق على Crowdin وساعدنا في إضافة المزيد من اللغات</string>
 </resources>

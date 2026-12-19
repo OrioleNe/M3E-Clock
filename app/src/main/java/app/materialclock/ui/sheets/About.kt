@@ -1,6 +1,10 @@
 package app.materialclock.ui.sheets
 
 import app.materialclock.R
+import androidx.compose.ui.platform.LocalContext
+import android.net.Uri
+import android.content.Intent
+import android.content.ActivityNotFoundException
 import androidx.compose.ui.res.stringResource
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
@@ -40,9 +44,13 @@ import app.materialclock.BuildConfig
  *  - The bundled fonts are named with their licences, because two of them are redistributed
  *    binaries and that carries obligations.
  */
+/** Where people can add or fix a translation. Opened in the browser. */
+private const val CROWDIN_URL = "https://crowdin.com/project/m3e-clock"
+
 @Composable
 fun AboutRows() {
     var open by remember { mutableStateOf<AboutPage?>(null) }
+    val context = LocalContext.current
 
     SectionLabel(stringResource(R.string.about_title))
     NavigateRow(
@@ -59,6 +67,17 @@ fun AboutRows() {
         title = stringResource(R.string.about_licences),
         subtitle = stringResource(R.string.about_licences_hint),
         onClick = { open = AboutPage.LICENCES },
+    )
+    NavigateRow(
+        title = stringResource(R.string.about_translate_title),
+        subtitle = stringResource(R.string.about_translate_hint),
+        onClick = {
+            // The browser does the networking; the app itself never holds the INTERNET permission.
+            try {
+                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(CROWDIN_URL)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            } catch (_: ActivityNotFoundException) {
+            }
+        },
     )
     Text(
         stringResource(R.string.about_version, BuildConfig.VERSION_NAME),

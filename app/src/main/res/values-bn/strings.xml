@@ -292,4 +292,6 @@
     <string name="shape_cookie_9">9-পাশের কুকি</string>
     <string name="shape_cookie_12">12-পাশের কুকি</string>
     <string name="minor_ticks_60">60টি দাগ</string>
+    <string name="about_translate_title">আপনার ভাষা খুঁজে পাচ্ছেন না?</string>
+    <string name="about_translate_hint">অ্যাপের Crowdin পেজে গিয়ে আরও ভাষা যোগ করতে আমাদের সাহায্য করুন</string>
 </resources>
