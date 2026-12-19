@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Wekkers</string>
+    <string name="tab_world">Klok</string>
+    <string name="tab_timer">Timer</string>
+    <string name="tab_stopwatch">Stopwatch</string>
+    <string name="menu_settings">Instellingen</string>
+    <string name="settings">Instellingen</string>
+    <string name="action_add_alarm">Wekker toevoegen</string>
+    <string name="alarm_title">Wekker</string>
+    <string name="timer_title">Timer</string>
+    <string name="daily">Elke dag</string>
+    <string name="timer_start">Starten</string>
+    <string name="timer_pause">Pauzeren</string>
+    <string name="timer_resume">Hervatten</string>
+    <string name="timer_cancel">Annuleren</string>
+    <string name="timer_finished">De tijd is om</string>
+    <string name="stopwatch_start">Starten</string>
+    <string name="stopwatch_stop">Stoppen</string>
+    <string name="stopwatch_lap">Ronde</string>
+    <string name="stopwatch_reset">Resetten</string>
+    <string name="snooze">Snoozen</string>
+    <string name="dismiss">Uitzetten</string>
+    <string name="cancel">Annuleren</string>
+    <string name="reset">Resetten</string>
+    <string name="delete">Verwijderen</string>
+    <string name="sort_by_time">Sorteren op tijd</string>
+    <string name="silence_after">Stil na</string>
+    <string name="snooze_duration">Snoozeduur</string>
+    <string name="volume_ramp">Volume geleidelijk verhogen</string>
+    <string name="week_starts">Week starten op</string>
+    <string name="never">Nooit</string>
+    <string name="alarm_volume">Alarmvolume</string>
+    <string name="silent">Stil</string>
+    <string name="show_seconds">Tijd met seconden weergeven</string>
+    <string name="change_date_time">Datum en tijd wijzigen</string>
+    <string name="auto_home_clock">Automatische klok voor thuis</string>
+    <string name="auto_home_clock_hint">Voeg een klok voor thuis toe wanneer je in een andere tijdzone reist.</string>
+    <string name="home_timezone">Eigen tijdzone</string>
+    <string name="timer_sound">Timergeluid</string>
+    <string name="default_alarm_sound">Standaard alarmgeluid</string>
+    <string name="timer_vibrate">Trillen voor timer</string>
+    <string name="alarm_sound">Alarmgeluid</string>
+    <string name="alarm_label">Label</string>
+    <string name="drag_alarm">Veeg naar links om te snoozen of naar rechts om te sluiten</string>
+    <string name="alarm_empty">Geen wekkers</string>
+    <string name="section_alarm_settings">Wekkers</string>
+    <string name="section_timer_settings">Timers</string>
+    <string name="section_world_settings">Klok</string>
+</resources>

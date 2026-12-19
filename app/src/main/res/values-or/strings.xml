@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">ଆଲାର୍ମ</string>
+    <string name="tab_world">ଘଣ୍ଟା</string>
+    <string name="tab_timer">ଟାଇମର୍</string>
+    <string name="tab_stopwatch">ଷ୍ଟପୱାଚ୍</string>
+    <string name="menu_settings">ସେଟିଙ୍ଗ</string>
+    <string name="settings">ସେଟିଙ୍ଗ</string>
+    <string name="action_add_alarm">ଆଲାର୍ମ ଯୋଡ଼ନ୍ତୁ</string>
+    <string name="alarm_title">ଆଲାର୍ମ</string>
+    <string name="timer_title">ଟାଇମର୍</string>
+    <string name="daily">ପ୍ରତିଦିନ</string>
+    <string name="timer_start">ଆରମ୍ଭ କରନ୍ତୁ</string>
+    <string name="timer_pause">ପଜ୍‍ କରନ୍ତୁ</string>
+    <string name="timer_resume">ପୁଣି ଚାଲୁ କରନ୍ତୁ</string>
+    <string name="timer_cancel">କ୍ୟାନ୍ସଲ୍‍ କରନ୍ତୁ</string>
+    <string name="timer_finished">ସମୟ ସମାପ୍ତ</string>
+    <string name="stopwatch_start">ଆରମ୍ଭ କରନ୍ତୁ</string>
+    <string name="stopwatch_stop">ବନ୍ଦ କରନ୍ତୁ</string>
+    <string name="stopwatch_lap">ଲାପ୍</string>
+    <string name="stopwatch_reset">ରିସେଟ୍‌ କରନ୍ତୁ</string>
+    <string name="snooze">ସ୍ନୁଜ୍</string>
+    <string name="dismiss">ଖାରଜ କରନ୍ତୁ</string>
+    <string name="cancel">କ୍ୟାନ୍ସଲ୍‍ କରନ୍ତୁ</string>
+    <string name="reset">ରିସେଟ୍‌ କରନ୍ତୁ</string>
+    <string name="delete">ଡିଲିଟ୍ କରନ୍ତୁ</string>
+    <string name="sort_by_time">ସମୟ ଅନୁସାରେ ସଜାନ୍ତୁ</string>
+    <string name="silence_after">ଏହାପରେ ନିରବ କରନ୍ତୁ</string>
+    <string name="snooze_duration">ସ୍ନୁଜ୍ ଦୀର୍ଘତା</string>
+    <string name="volume_ramp">ଧୀରେ ଧୀରେ ଭଲ୍ୟୁମ୍ ବଢ଼ିବ</string>
+    <string name="week_starts">ଏଥିରେ ସପ୍ତାହ ଆରମ୍ଭ କରନ୍ତୁ</string>
+    <string name="never">ଆଦୌ ନୁହେଁ</string>
+    <string name="alarm_volume">ଆଲାର୍ମ ଭଲ୍ୟୁମ୍</string>
+    <string name="silent">ନୀରବ</string>
+    <string name="show_seconds">ସେକେଣ୍ଡ ସହିତ ଡିସ୍‌ପ୍ଲେ ସମୟ</string>
+    <string name="change_date_time">ତାରିଖ ଓ ସମୟ ବଦଳାନ୍ତୁ</string>
+    <string name="auto_home_clock">ସ୍ୱଚାଳିତ ଭାବେ ଦେଶର ଘଣ୍ଟା ଦେଖାନ୍ତୁ</string>
+    <string name="auto_home_clock_hint">ଭିନ୍ନ ସମୟ ଥିବା ଅଞ୍ଚଳରେ ଯାତ୍ରା କରୁଥିବା ସମୟରେ, ନିଜ ଦେଶ ପାଇଁ ଗୋଟିଏ ଘଣ୍ଟା ଯୋଡ଼ନ୍ତୁ</string>
+    <string name="home_timezone">ହୋମ୍ ଟାଇମ୍ କ୍ଷେତ୍ର</string>
+    <string name="timer_sound">ଟାଇମର୍ ଶବ୍ଦ</string>
+    <string name="default_alarm_sound">ଡିଫଲ୍ଟ ଆଲାର୍ମ ଧ୍ୱନୀ</string>
+    <string name="timer_vibrate">ଟାଇମର୍ କମ୍ପନ</string>
+    <string name="alarm_sound">ଆଲାର୍ମ ଶବ୍ଦ</string>
+    <string name="alarm_label">ଲେବଲ୍</string>
+    <string name="drag_alarm">ସ୍ନୁଜ୍ ପାଇଁ ବାମକୁ କିମ୍ୱା ଖାରଜ କରିବା ପାଇଁ ଡାହାଣକୁ ସ୍ୱାଇପ୍ କରନ୍ତୁ</string>
+    <string name="alarm_empty">କୌଣସି ଆଲାର୍ମ ନାହିଁ</string>
+    <string name="section_alarm_settings">ଆଲାର୍ମ</string>
+    <string name="section_timer_settings">ଟାଇମର୍‌</string>
+    <string name="section_world_settings">ଘଣ୍ଟା</string>
+</resources>

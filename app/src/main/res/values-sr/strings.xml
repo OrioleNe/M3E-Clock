@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Аларми</string>
+    <string name="tab_world">Сат</string>
+    <string name="tab_timer">Тајмер</string>
+    <string name="tab_stopwatch">Штоперица</string>
+    <string name="menu_settings">Подешавања</string>
+    <string name="settings">Подешавања</string>
+    <string name="action_add_alarm">Додај аларм</string>
+    <string name="alarm_title">Аларм</string>
+    <string name="timer_title">Тајмер</string>
+    <string name="daily">Сваког дана</string>
+    <string name="timer_start">Започни</string>
+    <string name="timer_pause">Паузирај</string>
+    <string name="timer_resume">Настави</string>
+    <string name="timer_cancel">Откажи</string>
+    <string name="timer_finished">Време је истекло</string>
+    <string name="stopwatch_start">Покрени</string>
+    <string name="stopwatch_stop">Заустави</string>
+    <string name="stopwatch_lap">Круг</string>
+    <string name="stopwatch_reset">Ресетуј</string>
+    <string name="snooze">Одложи</string>
+    <string name="dismiss">Одбаци</string>
+    <string name="cancel">Откажи</string>
+    <string name="reset">Ресетуј</string>
+    <string name="delete">Избриши</string>
+    <string name="sort_by_time">Сортирај према времену</string>
+    <string name="silence_after">Утишај после</string>
+    <string name="snooze_duration">Дужина одлагања</string>
+    <string name="volume_ramp">Постепено појачавај звук</string>
+    <string name="week_starts">Недеља почиње у</string>
+    <string name="never">Никада</string>
+    <string name="alarm_volume">Јачина звука аларма</string>
+    <string name="silent">Без звука</string>
+    <string name="show_seconds">Приказуј време са секундама</string>
+    <string name="change_date_time">Промени датум и време</string>
+    <string name="auto_home_clock">Аутоматски сат са временом код куће</string>
+    <string name="auto_home_clock_hint">Кад путујем у другој временској зони, додај сат са временом код куће</string>
+    <string name="home_timezone">Матична временска зона</string>
+    <string name="timer_sound">Звук тајмера</string>
+    <string name="default_alarm_sound">Подразумевани звук аларма</string>
+    <string name="timer_vibrate">Вибрација тајмера</string>
+    <string name="alarm_sound">Звук аларма</string>
+    <string name="alarm_label">Ознака</string>
+    <string name="drag_alarm">Превуците налево да бисте одложили или надесно да бисте одбацили</string>
+    <string name="alarm_empty">Без аларма</string>
+    <string name="section_alarm_settings">Аларми</string>
+    <string name="section_timer_settings">Тајмери</string>
+    <string name="section_world_settings">Сат</string>
+</resources>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">การปลุก</string>
+    <string name="tab_world">นาฬิกา</string>
+    <string name="tab_timer">ตัวจับเวลา</string>
+    <string name="tab_stopwatch">นาฬิกาจับเวลา</string>
+    <string name="menu_settings">การตั้งค่า</string>
+    <string name="settings">การตั้งค่า</string>
+    <string name="action_add_alarm">เพิ่มการปลุก</string>
+    <string name="alarm_title">ปลุก</string>
+    <string name="timer_title">ตัวจับเวลา</string>
+    <string name="daily">ทุกวัน</string>
+    <string name="timer_start">เริ่ม</string>
+    <string name="timer_pause">หยุดชั่วคราว</string>
+    <string name="timer_resume">ดำเนินการต่อ</string>
+    <string name="timer_cancel">ยกเลิก</string>
+    <string name="timer_finished">หมดเวลา</string>
+    <string name="stopwatch_start">เริ่มต้น</string>
+    <string name="stopwatch_stop">หยุด</string>
+    <string name="stopwatch_lap">รอบ</string>
+    <string name="stopwatch_reset">รีเซ็ต</string>
+    <string name="snooze">ปิดเสียงเตือนชั่วคราว</string>
+    <string name="dismiss">ปิด</string>
+    <string name="cancel">ยกเลิก</string>
+    <string name="reset">รีเซ็ต</string>
+    <string name="delete">ลบ</string>
+    <string name="sort_by_time">จัดเรียงตามเวลา</string>
+    <string name="silence_after">ปิดเสียงหลังจาก</string>
+    <string name="snooze_duration">ระยะเวลาปิดเสียงเตือนชั่วคราว</string>
+    <string name="volume_ramp">ค่อยๆ เพิ่มระดับเสียง</string>
+    <string name="week_starts">เริ่มต้นสัปดาห์ใน</string>
+    <string name="never">ไม่ใช้</string>
+    <string name="alarm_volume">ระดับเสียงปลุก</string>
+    <string name="silent">เงียบ</string>
+    <string name="show_seconds">แสดงเวลาพร้อมวินาที</string>
+    <string name="change_date_time">เปลี่ยนแปลงวันที่และเวลา</string>
+    <string name="auto_home_clock">นาฬิกาแสดงเวลาที่บ้านอัตโนมัติ</string>
+    <string name="auto_home_clock_hint">เมื่อเดินทางไปในที่ที่เวลาต่างออกไป ให้เพิ่มนาฬิกาแสดงเวลาที่บ้าน</string>
+    <string name="home_timezone">เขตเวลาท้องถิ่น</string>
+    <string name="timer_sound">เสียงตัวตั้งเวลา</string>
+    <string name="default_alarm_sound">เสียงปลุกเริ่มต้น</string>
+    <string name="timer_vibrate">ตัวจับเวลาสั่น</string>
+    <string name="alarm_sound">เสียงปลุก</string>
+    <string name="alarm_label">ป้ายกำกับ</string>
+    <string name="drag_alarm">เลื่อนไปทางซ้ายเพื่อปิดเสียงเตือนชั่วคราวหรือไปทางขวาเพื่อปิด</string>
+    <string name="alarm_empty">ไม่มีการเตือน</string>
+    <string name="section_alarm_settings">การปลุก</string>
+    <string name="section_timer_settings">ตัวจับเวลา</string>
+    <string name="section_world_settings">นาฬิกา</string>
+</resources>

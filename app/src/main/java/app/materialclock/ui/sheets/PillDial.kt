@@ -1,5 +1,6 @@
 package app.materialclock.ui.sheets
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -91,14 +92,17 @@ fun PillDial(
         ClockFace.numerals(capHeight = 11.dp, width = 105f, weight = 500, tabular = false)
     }
 
-    val label = if (minutes) "minutes" else "hour"
+    val description = if (minutes) {
+        stringResource(app.materialclock.R.string.pill_dial_minutes, state.minute)
+    } else {
+        stringResource(app.materialclock.R.string.pill_dial_hours, state.hour)
+    }
     Canvas(
         modifier = modifier
             .fillMaxWidth()
             .aspectRatio(PILL_ASPECT)
             .semantics {
-                contentDescription = "Chọn $label. Hiện tại " +
-                    if (minutes) "${state.minute} phút" else "${state.hour} giờ"
+                contentDescription = description
             }
             .pointerInput(minutes, rings) {
                 detectTapGestures { p -> apply(state, p, size.width.toFloat(), size.height.toFloat(), rings, minutes, onHourPicked) }

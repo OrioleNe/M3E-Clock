@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Alarmak</string>
+    <string name="tab_world">Erlojua</string>
+    <string name="tab_timer">Tenporizadorea</string>
+    <string name="tab_stopwatch">Kronometroa</string>
+    <string name="menu_settings">Ezarpenak</string>
+    <string name="settings">Ezarpenak</string>
+    <string name="action_add_alarm">Gehitu alarma</string>
+    <string name="alarm_title">Alarma</string>
+    <string name="timer_title">Tenporizadorea</string>
+    <string name="daily">Egunero</string>
+    <string name="timer_start">Hasi</string>
+    <string name="timer_pause">Pausatu</string>
+    <string name="timer_resume">Berrekin</string>
+    <string name="timer_cancel">Utzi</string>
+    <string name="timer_finished">Denbora agortu da</string>
+    <string name="stopwatch_start">Hasi</string>
+    <string name="stopwatch_stop">Gelditu</string>
+    <string name="stopwatch_lap">Bitartea</string>
+    <string name="stopwatch_reset">Berrezarri</string>
+    <string name="snooze">Atzeratu</string>
+    <string name="dismiss">Baztertu</string>
+    <string name="cancel">Utzi</string>
+    <string name="reset">Berrezarri</string>
+    <string name="delete">Ezabatu</string>
+    <string name="sort_by_time">Ordenatu orduaren arabera</string>
+    <string name="silence_after">Gelditu tarte hau igaro ondoren</string>
+    <string name="snooze_duration">Atzerapenaren luzera</string>
+    <string name="volume_ramp">Igo bolumena apurka-apurka</string>
+    <string name="week_starts">Asteko lehen eguna</string>
+    <string name="never">Inoiz ez</string>
+    <string name="alarm_volume">Alarmaren bolumena</string>
+    <string name="silent">Isila</string>
+    <string name="show_seconds">Erakutsi segundoak erlojuan</string>
+    <string name="change_date_time">Aldatu data eta ordua</string>
+    <string name="auto_home_clock">Etxeko erloju automatikoa</string>
+    <string name="auto_home_clock_hint">Beste ordu-zona batean dagoen lurralde batera bidaiatzen duzunean, gehitu etxeko ordua duen erloju bat</string>
+    <string name="home_timezone">Etxeko ordu-zona</string>
+    <string name="timer_sound">Tenporizadorearen soinua</string>
+    <string name="default_alarm_sound">Alarmaren soinu lehenetsia</string>
+    <string name="timer_vibrate">Tenporizadorearen dardara</string>
+    <string name="alarm_sound">Alarmaren soinua</string>
+    <string name="alarm_label">Etiketa</string>
+    <string name="drag_alarm">Atzeratzeko, pasatu hatza ezkerrera. Baztertzeko, pasatu hatza eskuinera.</string>
+    <string name="alarm_empty">Alarmarik ez</string>
+    <string name="section_alarm_settings">Alarmak</string>
+    <string name="section_timer_settings">Tenporizadoreak</string>
+    <string name="section_world_settings">Erlojua</string>
+</resources>

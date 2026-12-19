@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Vekjarar</string>
+    <string name="tab_world">Klukka</string>
+    <string name="tab_timer">Teljari</string>
+    <string name="tab_stopwatch">Skeiðklukka</string>
+    <string name="menu_settings">Stillingar</string>
+    <string name="settings">Stillingar</string>
+    <string name="action_add_alarm">Bæta vekjara við</string>
+    <string name="alarm_title">Vekjari</string>
+    <string name="timer_title">Teljari</string>
+    <string name="daily">Alla daga</string>
+    <string name="timer_start">Byrja</string>
+    <string name="timer_pause">Gera hlé</string>
+    <string name="timer_resume">Halda áfram</string>
+    <string name="timer_cancel">Hætta við</string>
+    <string name="timer_finished">Tíminn er liðinn</string>
+    <string name="stopwatch_start">Byrja</string>
+    <string name="stopwatch_stop">Stöðva</string>
+    <string name="stopwatch_lap">Millitími</string>
+    <string name="stopwatch_reset">Endurstilla</string>
+    <string name="snooze">Blunda</string>
+    <string name="dismiss">Hunsa</string>
+    <string name="cancel">Hætta við</string>
+    <string name="reset">Endurstilla</string>
+    <string name="delete">Eyða</string>
+    <string name="sort_by_time">Raða eftir tíma</string>
+    <string name="silence_after">Slökkva á hljóði eftir</string>
+    <string name="snooze_duration">Lengd blunds</string>
+    <string name="volume_ramp">Auka hljóðstyrk smám saman</string>
+    <string name="week_starts">Vikan hefst á</string>
+    <string name="never">Aldrei</string>
+    <string name="alarm_volume">Hljóðstyrkur vekjara</string>
+    <string name="silent">Hljóðlaus</string>
+    <string name="show_seconds">Sýna tíma með sekúndum</string>
+    <string name="change_date_time">Breyta dag- og tímasetningu</string>
+    <string name="auto_home_clock">Sjálfvirk heimaklukka</string>
+    <string name="auto_home_clock_hint">Bæta við heimaklukku þegar ferðast er um svæði þar sem tíminn er annar</string>
+    <string name="home_timezone">Heimatímabelti</string>
+    <string name="timer_sound">Teljaratónn</string>
+    <string name="default_alarm_sound">Sjálfgefið hljóð í vekjara</string>
+    <string name="timer_vibrate">Teljari með titringi</string>
+    <string name="alarm_sound">Vekjaratónn</string>
+    <string name="alarm_label">Skýring</string>
+    <string name="drag_alarm">Strjúktu til vinstri til að blunda eða til hægri til að hunsa</string>
+    <string name="alarm_empty">Engir vekjarar</string>
+    <string name="section_alarm_settings">Vekjarar</string>
+    <string name="section_timer_settings">Teljarar</string>
+    <string name="section_world_settings">Klukka</string>
+</resources>

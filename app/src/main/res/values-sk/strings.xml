@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Budíky</string>
+    <string name="tab_world">Hodiny</string>
+    <string name="tab_timer">Časovač</string>
+    <string name="tab_stopwatch">Stopky</string>
+    <string name="menu_settings">Nastavenia</string>
+    <string name="settings">Nastavenia</string>
+    <string name="action_add_alarm">Pridať budík</string>
+    <string name="alarm_title">Budík</string>
+    <string name="timer_title">Časovač</string>
+    <string name="daily">každý deň</string>
+    <string name="timer_start">Spustiť</string>
+    <string name="timer_pause">Pozastaviť</string>
+    <string name="timer_resume">Pokračovať</string>
+    <string name="timer_cancel">Zrušiť</string>
+    <string name="timer_finished">Čas vypršal</string>
+    <string name="stopwatch_start">Spustiť</string>
+    <string name="stopwatch_stop">Zastaviť</string>
+    <string name="stopwatch_lap">Etapa</string>
+    <string name="stopwatch_reset">Resetovať</string>
+    <string name="snooze">Odložiť</string>
+    <string name="dismiss">Zavrieť</string>
+    <string name="cancel">Zrušiť</string>
+    <string name="reset">Resetovať</string>
+    <string name="delete">Odstrániť</string>
+    <string name="sort_by_time">Zoradiť podľa času</string>
+    <string name="silence_after">Stíšiť po uplynutí</string>
+    <string name="snooze_duration">Dĺžka odloženia zvonenia</string>
+    <string name="volume_ramp">Postupne zvyšovať hlasitosť</string>
+    <string name="week_starts">Prvý deň týždňa</string>
+    <string name="never">Nikdy</string>
+    <string name="alarm_volume">Hlasitosť budíkov</string>
+    <string name="silent">Tichý režim</string>
+    <string name="show_seconds">Zobraziť čas so sekundami</string>
+    <string name="change_date_time">Zmeniť dátum a čas</string>
+    <string name="auto_home_clock">Automatické domovské hodiny</string>
+    <string name="auto_home_clock_hint">Pri cestách v odlišnom časovom pásme pridať hodiny s domovským časom</string>
+    <string name="home_timezone">Domovské časové pásmo</string>
+    <string name="timer_sound">Zvuk časovača</string>
+    <string name="default_alarm_sound">Predvolený zvuk budíka</string>
+    <string name="timer_vibrate">Vibrovanie časovača</string>
+    <string name="alarm_sound">Zvuk budíka</string>
+    <string name="alarm_label">Štítok</string>
+    <string name="drag_alarm">Prejdením prstom doľava budík odložíte, prejdením prstom doprava ho zrušíte</string>
+    <string name="alarm_empty">Žiadne budíky</string>
+    <string name="section_alarm_settings">Budíky</string>
+    <string name="section_timer_settings">Časovače</string>
+    <string name="section_world_settings">Hodiny</string>
+</resources>

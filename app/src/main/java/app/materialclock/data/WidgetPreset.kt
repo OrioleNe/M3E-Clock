@@ -1,7 +1,10 @@
 package app.materialclock.data
 
+import androidx.annotation.StringRes
+import app.materialclock.R
+
 /**
- * The five starting points the widget editor opens on, plus "Tùy chỉnh" as the sixth tile.
+ * The five starting points the widget editor opens on, plus "Custom" as the sixth tile.
  *
  * A preset is a whole [WidgetConfig], not a hint; picking one replaces every field. That is what
  * makes the grid honest: the tile is rendered by the same code that will draw the widget, so what
@@ -11,17 +14,17 @@ package app.materialclock.data
  * cover four face shapes, all three numeral treatments plus none, all four mark styles plus none,
  * and six of the eleven hand styles. Anything a preset does not reach is one tap away in Custom.
  */
-enum class WidgetPreset(val label: String, val config: WidgetConfig) {
+enum class WidgetPreset(@StringRes override val labelRes: Int, val config: WidgetConfig) : Labeled {
 
     /** The default: a filled circle, four numerals, dots between them. */
     CLASSIC(
-        "Cổ điển",
+        R.string.preset_classic,
         WidgetConfig(),
     ),
 
     /** No container at all: a hairline ring, two needles, and a disc for the seconds. */
     BARE(
-        "Trơn",
+        R.string.preset_bare,
         WidgetConfig(
             faceFill = FaceFill.NONE,
             outline = OutlineStyle.THIN,
@@ -36,7 +39,7 @@ enum class WidgetPreset(val label: String, val config: WidgetConfig) {
 
     /** Twelve Roman numerals turned with the outline, the way a dial has always set them. */
     ROMAN(
-        "La Mã",
+        R.string.preset_roman,
         WidgetConfig(
             shape = FaceShape.SQUIRCLE,
             hourHand = HandStyle.TAPER,
@@ -55,7 +58,7 @@ enum class WidgetPreset(val label: String, val config: WidgetConfig) {
 
     /** Sixty ticks and arrowheads: no numerals, and none needed. */
     RAILWAY(
-        "Đường sắt",
+        R.string.preset_railway,
         WidgetConfig(
             shape = FaceShape.ROUNDED_SQUARE,
             hourHand = HandStyle.ARROW,
@@ -69,7 +72,7 @@ enum class WidgetPreset(val label: String, val config: WidgetConfig) {
 
     /** The expressive one: a flower outline, open rings for the hours, leaf hands. */
     BLOOM(
-        "Nở hoa",
+        R.string.preset_bloom,
         WidgetConfig(
             shape = FaceShape.FLOWER,
             hourHand = HandStyle.LEAF,

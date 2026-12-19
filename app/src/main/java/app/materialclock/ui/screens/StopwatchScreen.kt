@@ -233,7 +233,7 @@ private fun StopwatchControls(
         // would be the worse failure.
         val natural = subcompose("probe") {
             WidePill(
-                text = "Bắt đầu",
+                text = stringResource(app.materialclock.R.string.stopwatch_start),
                 icon = Icons.Rounded.PlayArrow,
                 onClick = {},
                 height = ROW_HEIGHT,
@@ -262,7 +262,7 @@ private fun StopwatchControls(
                     // makes the thing that grows a different button from the one that was pressed.
                     // The new labels belong to the split, which is what the split is for.
                     WidePill(
-                        text = "Bắt đầu",
+                        text = stringResource(app.materialclock.R.string.stopwatch_start),
                         icon = Icons.Rounded.PlayArrow,
                         onClick = onToggle,
                         container = MaterialTheme.colorScheme.primaryContainer,

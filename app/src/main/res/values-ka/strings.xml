@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">მაღვიძარები</string>
+    <string name="tab_world">საათი</string>
+    <string name="tab_timer">ტაიმერი</string>
+    <string name="tab_stopwatch">წამმზომი</string>
+    <string name="menu_settings">პარამეტრები</string>
+    <string name="settings">პარამეტრები</string>
+    <string name="action_add_alarm">მაღვიძარას დამატება</string>
+    <string name="alarm_title">მაღვიძარა</string>
+    <string name="timer_title">ტაიმერი</string>
+    <string name="daily">ყოველ დღე</string>
+    <string name="timer_start">დაწყება</string>
+    <string name="timer_pause">პაუზა</string>
+    <string name="timer_resume">გაგრძელება</string>
+    <string name="timer_cancel">გაუქმება</string>
+    <string name="timer_finished">დრო ამოიწურა</string>
+    <string name="stopwatch_start">დაწყება</string>
+    <string name="stopwatch_stop">შეჩერება</string>
+    <string name="stopwatch_lap">წრე</string>
+    <string name="stopwatch_reset">ჩამოყრა</string>
+    <string name="snooze">ჩაჩუმება</string>
+    <string name="dismiss">დახურვა</string>
+    <string name="cancel">გაუქმება</string>
+    <string name="reset">ჩამოყრა</string>
+    <string name="delete">წაშლა</string>
+    <string name="sort_by_time">სორტირება დროის მიხედვით</string>
+    <string name="silence_after">სიჩუმე გააქტიურდება:</string>
+    <string name="snooze_duration">ჩაჩუმების სიგრძე</string>
+    <string name="volume_ramp">ხმის თანდათანობით გაზრდა</string>
+    <string name="week_starts">კვირის დაწყების დღეა</string>
+    <string name="never">არასოდეს</string>
+    <string name="alarm_volume">მაღვიძარას ხმა</string>
+    <string name="silent">ჩუმი</string>
+    <string name="show_seconds">დროის წამებთან ერთად ჩვენება</string>
+    <string name="change_date_time">თარიღისა და დროის შეცვლა</string>
+    <string name="auto_home_clock">რომელი საათია სახლში</string>
+    <string name="auto_home_clock_hint">ისეთ არეალში მოგზაურობისას, სადაც დრო განსხვავებულია, დაამატეთ საათი სახლის დროს საჩვენებლად</string>
+    <string name="home_timezone">სახლის დროის სარტყელი</string>
+    <string name="timer_sound">ტაიმერის ხმა</string>
+    <string name="default_alarm_sound">მაღვიძარას ნაგულისხმევი ხმა</string>
+    <string name="timer_vibrate">ტაიმერის ვიბრაცია</string>
+    <string name="alarm_sound">მაღვიძარას ხმა</string>
+    <string name="alarm_label">ლეიბლი</string>
+    <string name="drag_alarm">გადაფურცლეთ მარცხნივ ჩასაჩუმებლად, ან მარჯვნივ გასაუქმებლად</string>
+    <string name="alarm_empty">მაღვიძარები არ არის</string>
+    <string name="section_alarm_settings">მაღვიძარები</string>
+    <string name="section_timer_settings">ტაიმერები</string>
+    <string name="section_world_settings">საათი</string>
+</resources>

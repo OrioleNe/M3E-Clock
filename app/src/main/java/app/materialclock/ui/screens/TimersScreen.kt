@@ -212,7 +212,7 @@ private fun Keypad(onDigit: (Char) -> Unit, onBackspace: () -> Unit) {
                 modifier = Modifier.weight(1f),
                 onClick = onBackspace,
                 container = Color.Transparent,
-                label = "Xóa",
+                label = stringResource(app.materialclock.R.string.delete),
             ) {
                 Icon(
                     Icons.AutoMirrored.Rounded.Backspace,

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Sveglie</string>
+    <string name="tab_world">Orologio</string>
+    <string name="tab_timer">Timer</string>
+    <string name="tab_stopwatch">Cronometro</string>
+    <string name="menu_settings">Impostazioni</string>
+    <string name="settings">Impostazioni</string>
+    <string name="action_add_alarm">Aggiungi sveglia</string>
+    <string name="alarm_title">Sveglia</string>
+    <string name="timer_title">Timer</string>
+    <string name="daily">Ogni giorno</string>
+    <string name="timer_start">Avvia</string>
+    <string name="timer_pause">Pausa</string>
+    <string name="timer_resume">Riprendi</string>
+    <string name="timer_cancel">Annulla</string>
+    <string name="timer_finished">Tempo scaduto</string>
+    <string name="stopwatch_start">Avvia</string>
+    <string name="stopwatch_stop">Interrompi</string>
+    <string name="stopwatch_lap">Giro</string>
+    <string name="stopwatch_reset">Reimposta</string>
+    <string name="snooze">Posticipa</string>
+    <string name="dismiss">Spegni</string>
+    <string name="cancel">Annulla</string>
+    <string name="reset">Azzera</string>
+    <string name="delete">Elimina</string>
+    <string name="sort_by_time">Ordina per ora</string>
+    <string name="silence_after">Disattiva suoneria dopo</string>
+    <string name="snooze_duration">Intervallo ripetizione sveglia</string>
+    <string name="volume_ramp">Aumenta gradualmente il volume</string>
+    <string name="week_starts">Inizia la settimana di</string>
+    <string name="never">Mai</string>
+    <string name="alarm_volume">Volume sveglia</string>
+    <string name="silent">Silenzioso</string>
+    <string name="show_seconds">Mostra secondi nell\'orologio</string>
+    <string name="change_date_time">Modifica data e ora</string>
+    <string name="auto_home_clock">Ora di casa automatica</string>
+    <string name="auto_home_clock_hint">Quando viaggi in una zona dove l\'ora è diversa, aggiungi il tuo fuso orario</string>
+    <string name="home_timezone">Fuso orario di casa</string>
+    <string name="timer_sound">Suono timer</string>
+    <string name="default_alarm_sound">Suono sveglia predefinito</string>
+    <string name="timer_vibrate">Vibrazione timer</string>
+    <string name="alarm_sound">Suono sveglia</string>
+    <string name="alarm_label">Etichetta</string>
+    <string name="drag_alarm">Fai scorrere a sinistra per posticiparla o a destra per chiuderla</string>
+    <string name="alarm_empty">Nessuna sveglia</string>
+    <string name="section_alarm_settings">Sveglie</string>
+    <string name="section_timer_settings">Timer</string>
+    <string name="section_world_settings">Orologio</string>
+</resources>

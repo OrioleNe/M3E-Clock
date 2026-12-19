@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">ማንቂያዎች</string>
+    <string name="tab_world">ሰዓት</string>
+    <string name="tab_timer">ሰዓት ቆጣሪ</string>
+    <string name="tab_stopwatch">የሩጫ ሰዓት</string>
+    <string name="menu_settings">ቅንብሮች</string>
+    <string name="settings">ቅንብሮች</string>
+    <string name="action_add_alarm">የማንቂያ ደውል አክል</string>
+    <string name="alarm_title">ማንቂያ</string>
+    <string name="timer_title">ሰዓት ቆጣሪ</string>
+    <string name="daily">በየቀኑ</string>
+    <string name="timer_start">ጀምር</string>
+    <string name="timer_pause">ለአፍታ አቁም</string>
+    <string name="timer_resume">ከቆመብት ቀጥል</string>
+    <string name="timer_cancel">ይቅር</string>
+    <string name="timer_finished">ጊዜው አብቅቷል</string>
+    <string name="stopwatch_start">ጀምር</string>
+    <string name="stopwatch_stop">አቁም</string>
+    <string name="stopwatch_lap">ዙር</string>
+    <string name="stopwatch_reset">ዳግም አስጀምር</string>
+    <string name="snooze">አሸልብ</string>
+    <string name="dismiss">አሰናብት</string>
+    <string name="cancel">ይቅር</string>
+    <string name="reset">ዳግም አስጀምር</string>
+    <string name="delete">ሰርዝ</string>
+    <string name="sort_by_time">በጊዜ ደርድር</string>
+    <string name="silence_after">ጸጥታ ከዚህ በኋላ፦</string>
+    <string name="snooze_duration">የአሸልብ ርዝመት</string>
+    <string name="volume_ramp">ቀስ በቀስ ድምጽ ጨምር</string>
+    <string name="week_starts">ሳምንት በዚህ ጀምር፦</string>
+    <string name="never">በጭራሽ</string>
+    <string name="alarm_volume">የማንቂያ ድምፅ መጠን</string>
+    <string name="silent">ፀጥ ያለ</string>
+    <string name="show_seconds">ሰዓት ከሰከንዶች ጋር አሳይ</string>
+    <string name="change_date_time">ቀን እና ሰዓት ለውጥ</string>
+    <string name="auto_home_clock">ራስ-ሰር የቤት ሰዓት</string>
+    <string name="auto_home_clock_hint">ጊዜው የተለየ በሆነበት አካባቢ ውስጥ በሚጓዙበት ጊዜ የቤት ሰዓት ያክሉ</string>
+    <string name="home_timezone">የቤት ሰዓት ሰቅ</string>
+    <string name="timer_sound">የሰዓት ቆጣሪ ድምጽ</string>
+    <string name="default_alarm_sound">ነባሪ የማንቂያ ድምጽ</string>
+    <string name="timer_vibrate">የጊዜ ቆጣሪ ንዝረት</string>
+    <string name="alarm_sound">የማንቂያ ድምጽ</string>
+    <string name="alarm_label">መለያ ስም</string>
+    <string name="drag_alarm">ለማሸለብ ወደ ቀኝ ወይም ለማሰናበት ወደ ግራ ጠረግ ያድርጉ</string>
+    <string name="alarm_empty">ማንቂያ የለም</string>
+    <string name="section_alarm_settings">ማንቂያዎች</string>
+    <string name="section_timer_settings">የሰዓት ቆጣሪዎች</string>
+    <string name="section_world_settings">ሰዓት</string>
+</resources>

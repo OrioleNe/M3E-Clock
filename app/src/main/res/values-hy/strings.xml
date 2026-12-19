@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Զարթուցիչներ</string>
+    <string name="tab_world">Ժամացույց</string>
+    <string name="tab_timer">Ժամաչափ</string>
+    <string name="tab_stopwatch">Վայրկենաչափ</string>
+    <string name="menu_settings">Կարգավորումներ</string>
+    <string name="settings">Կարգավորումներ</string>
+    <string name="action_add_alarm">Ավելացնել զարթուցիչ</string>
+    <string name="alarm_title">Զարթուցիչ</string>
+    <string name="timer_title">Ժամաչափ</string>
+    <string name="daily">Ամեն օր</string>
+    <string name="timer_start">Մեկնարկել</string>
+    <string name="timer_pause">Դադարեցնել</string>
+    <string name="timer_resume">Շարունակել</string>
+    <string name="timer_cancel">Չեղարկել</string>
+    <string name="timer_finished">Ժամանակը սպառվել է</string>
+    <string name="stopwatch_start">Մեկնարկել</string>
+    <string name="stopwatch_stop">Դադարեցնել</string>
+    <string name="stopwatch_lap">Շրջան</string>
+    <string name="stopwatch_reset">Վերակայել</string>
+    <string name="snooze">Հետաձգել</string>
+    <string name="dismiss">Անջատել</string>
+    <string name="cancel">Չեղարկել</string>
+    <string name="reset">Վերակայել</string>
+    <string name="delete">Ջնջել</string>
+    <string name="sort_by_time">Դասակարգել ըստ ժամանակի</string>
+    <string name="silence_after">Որքան ժամանակից անջատվի</string>
+    <string name="snooze_duration">Հետաձգման տևողությունը</string>
+    <string name="volume_ramp">Աստիճանաբար բարձրացնել ձայնը</string>
+    <string name="week_starts">Շաբաթվա առաջին օրը</string>
+    <string name="never">Երբեք</string>
+    <string name="alarm_volume">Զարթուցիչի ձայնը</string>
+    <string name="silent">Անձայն</string>
+    <string name="show_seconds">Ժամը ցուցադրել վայրկյաններով</string>
+    <string name="change_date_time">Ամսաթվի և ժամի փոփոխում</string>
+    <string name="auto_home_clock">Ավտոմատ տեղական ժամանակ</string>
+    <string name="auto_home_clock_hint">Ճամփորդության ժամանակ, երբ ժամային գոտիները տարբեր են, ցուցադրել տեղական ժամանակը</string>
+    <string name="home_timezone">Տեղական ժամային գոտի</string>
+    <string name="timer_sound">Ժամաչափի ձայնը</string>
+    <string name="default_alarm_sound">Զարթուցիչի կանխադրված ձայնը</string>
+    <string name="timer_vibrate">Ժամաչափի թրթռոց</string>
+    <string name="alarm_sound">Զարթուցիչի ազդանշան</string>
+    <string name="alarm_label">Պիտակ</string>
+    <string name="drag_alarm">Սահեցրեք ձախ՝ հետաձգելու համար։ Աջ՝ անջատելու համար։</string>
+    <string name="alarm_empty">Զարթուցիչներ չկան</string>
+    <string name="section_alarm_settings">Զարթուցիչներ</string>
+    <string name="section_timer_settings">Ժամաչափներ</string>
+    <string name="section_world_settings">Ժամացույց</string>
+</resources>

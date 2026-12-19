@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">알람</string>
+    <string name="tab_world">시계</string>
+    <string name="tab_timer">타이머</string>
+    <string name="tab_stopwatch">스톱워치</string>
+    <string name="menu_settings">설정</string>
+    <string name="settings">설정</string>
+    <string name="action_add_alarm">알람 추가</string>
+    <string name="alarm_title">알람</string>
+    <string name="timer_title">타이머</string>
+    <string name="daily">매일</string>
+    <string name="timer_start">시작</string>
+    <string name="timer_pause">일시중지</string>
+    <string name="timer_resume">다시 시작</string>
+    <string name="timer_cancel">취소</string>
+    <string name="timer_finished">시간이 다 되었습니다.</string>
+    <string name="stopwatch_start">시작</string>
+    <string name="stopwatch_stop">중지</string>
+    <string name="stopwatch_lap">랩 타임</string>
+    <string name="stopwatch_reset">초기화</string>
+    <string name="snooze">다시 울림</string>
+    <string name="dismiss">알람 해제</string>
+    <string name="cancel">취소</string>
+    <string name="reset">초기화</string>
+    <string name="delete">삭제</string>
+    <string name="sort_by_time">시간순 정렬</string>
+    <string name="silence_after">알람 해제 시간</string>
+    <string name="snooze_duration">다시 울림 간격</string>
+    <string name="volume_ramp">볼륨 점점 크게</string>
+    <string name="week_starts">1주일 시작일:</string>
+    <string name="never">사용 안함</string>
+    <string name="alarm_volume">알람 볼륨</string>
+    <string name="silent">무음</string>
+    <string name="show_seconds">초 단위로 시간 표시</string>
+    <string name="change_date_time">날짜 및 시간 변경</string>
+    <string name="auto_home_clock">자동 기본 시간대 시계</string>
+    <string name="auto_home_clock_hint">시차가 있는 지역을 여행할 때 기본 시간대 시계 추가</string>
+    <string name="home_timezone">기본 시간대</string>
+    <string name="timer_sound">타이머 소리</string>
+    <string name="default_alarm_sound">기본 알람 소리</string>
+    <string name="timer_vibrate">타이머 진동</string>
+    <string name="alarm_sound">알람 소리</string>
+    <string name="alarm_label">라벨</string>
+    <string name="drag_alarm">왼쪽으로 스와이프하여 일시 중지하거나 오른쪽으로 스와이프하여 해제</string>
+    <string name="alarm_empty">알람 없음</string>
+    <string name="section_alarm_settings">알람</string>
+    <string name="section_timer_settings">타이머</string>
+    <string name="section_world_settings">시계</string>
+</resources>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Äratused</string>
+    <string name="tab_world">Kell</string>
+    <string name="tab_timer">Taimer</string>
+    <string name="tab_stopwatch">Stopper</string>
+    <string name="menu_settings">Seaded</string>
+    <string name="settings">Seaded</string>
+    <string name="action_add_alarm">Lisa äratus</string>
+    <string name="alarm_title">Äratus</string>
+    <string name="timer_title">Taimer</string>
+    <string name="daily">Iga päev</string>
+    <string name="timer_start">Alusta</string>
+    <string name="timer_pause">Peata</string>
+    <string name="timer_resume">Jätka</string>
+    <string name="timer_cancel">Tühista</string>
+    <string name="timer_finished">Aeg on läbi</string>
+    <string name="stopwatch_start">Alusta</string>
+    <string name="stopwatch_stop">Peata</string>
+    <string name="stopwatch_lap">Ring</string>
+    <string name="stopwatch_reset">Lähtesta</string>
+    <string name="snooze">Lükka edasi</string>
+    <string name="dismiss">Loobu</string>
+    <string name="cancel">Tühista</string>
+    <string name="reset">Lähtesta</string>
+    <string name="delete">Kustuta</string>
+    <string name="sort_by_time">Sordi aja järgi</string>
+    <string name="silence_after">Vaikus aja möödumisel</string>
+    <string name="snooze_duration">Äratuse edasilükkamise pikkus</string>
+    <string name="volume_ramp">Helitugevuse järkjärguline suurendamine</string>
+    <string name="week_starts">Nädala algus:</string>
+    <string name="never">Mitte kunagi</string>
+    <string name="alarm_volume">Äratuse helitugevus</string>
+    <string name="silent">Hääletu</string>
+    <string name="show_seconds">Kuva aeg sekundites</string>
+    <string name="change_date_time">Kuupäeva ja kellaaja muutmine</string>
+    <string name="auto_home_clock">Automaatne kodu kell</string>
+    <string name="auto_home_clock_hint">Kui reisite teise ajavööndisse jäävas riigis, siis lisage kell kodu vööndiajaga</string>
+    <string name="home_timezone">Kodune ajavöönd</string>
+    <string name="timer_sound">Taimeri heli</string>
+    <string name="default_alarm_sound">Äratuse vaikeheli</string>
+    <string name="timer_vibrate">Taimeri vibratsioon</string>
+    <string name="alarm_sound">Alarmi heli</string>
+    <string name="alarm_label">Silt</string>
+    <string name="drag_alarm">Edasilükkamiseks pühkige vasakule ja loobumiseks paremale</string>
+    <string name="alarm_empty">Alarme pole</string>
+    <string name="section_alarm_settings">Äratused</string>
+    <string name="section_timer_settings">Taimerid</string>
+    <string name="section_world_settings">Kell</string>
+</resources>

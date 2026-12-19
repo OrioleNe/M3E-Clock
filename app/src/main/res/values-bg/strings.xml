@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Будилници</string>
+    <string name="tab_world">Часовник</string>
+    <string name="tab_timer">Таймер</string>
+    <string name="tab_stopwatch">Хронометър</string>
+    <string name="menu_settings">Настройки</string>
+    <string name="settings">Настройки</string>
+    <string name="action_add_alarm">Добавяне на будилник</string>
+    <string name="alarm_title">Будилник</string>
+    <string name="timer_title">Таймер</string>
+    <string name="daily">всеки ден</string>
+    <string name="timer_start">Старт</string>
+    <string name="timer_pause">Пауза</string>
+    <string name="timer_resume">Възобновяване</string>
+    <string name="timer_cancel">Отказ</string>
+    <string name="timer_finished">Времето изтече</string>
+    <string name="stopwatch_start">Старт</string>
+    <string name="stopwatch_stop">Спиране</string>
+    <string name="stopwatch_lap">Етап</string>
+    <string name="stopwatch_reset">Нулиране</string>
+    <string name="snooze">Отлагане</string>
+    <string name="dismiss">Отхвърляне</string>
+    <string name="cancel">Отказ</string>
+    <string name="reset">Нулиране</string>
+    <string name="delete">Изтриване</string>
+    <string name="sort_by_time">Сортиране по време</string>
+    <string name="silence_after">Заглушаване след</string>
+    <string name="snooze_duration">Продължителност на отлагането</string>
+    <string name="volume_ramp">Постепенно увеличаване на силата на звука</string>
+    <string name="week_starts">Седмицата започва от</string>
+    <string name="never">Никога</string>
+    <string name="alarm_volume">Сила на звука на будилника</string>
+    <string name="silent">Тих режим</string>
+    <string name="show_seconds">Показване на времето в секунди</string>
+    <string name="change_date_time">Промяна на датата и часа</string>
+    <string name="auto_home_clock">Часът у дома</string>
+    <string name="auto_home_clock_hint">При пътуване в район с различно часово време добавете часовник за времето у дома</string>
+    <string name="home_timezone">Часова зона у дома</string>
+    <string name="timer_sound">Звук на таймера</string>
+    <string name="default_alarm_sound">Стандартен звук за будилника</string>
+    <string name="timer_vibrate">Вибриране на таймера</string>
+    <string name="alarm_sound">Звук на будилника</string>
+    <string name="alarm_label">Етикет</string>
+    <string name="drag_alarm">Прекарайте пръст наляво, за да отложите, или надясно за отхвърляне</string>
+    <string name="alarm_empty">Няма будилници</string>
+    <string name="section_alarm_settings">Будилници</string>
+    <string name="section_timer_settings">Таймери</string>
+    <string name="section_world_settings">Часовник</string>
+</resources>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">هشدارها</string>
+    <string name="tab_world">ساعت</string>
+    <string name="tab_timer">تایمر</string>
+    <string name="tab_stopwatch">کرونومتر</string>
+    <string name="menu_settings">تنظیمات</string>
+    <string name="settings">تنظیمات</string>
+    <string name="action_add_alarm">افزودن زنگ ساعت</string>
+    <string name="alarm_title">هشدار</string>
+    <string name="timer_title">تایمر</string>
+    <string name="daily">هر روز</string>
+    <string name="timer_start">شروع</string>
+    <string name="timer_pause">مکث</string>
+    <string name="timer_resume">ازسرگیری</string>
+    <string name="timer_cancel">لغو</string>
+    <string name="timer_finished">وقت تمام است</string>
+    <string name="stopwatch_start">شروع</string>
+    <string name="stopwatch_stop">توقف</string>
+    <string name="stopwatch_lap">دور</string>
+    <string name="stopwatch_reset">بازنشانی</string>
+    <string name="snooze">تعویق</string>
+    <string name="dismiss">رد کردن</string>
+    <string name="cancel">لغو</string>
+    <string name="reset">بازنشانی</string>
+    <string name="delete">حذف</string>
+    <string name="sort_by_time">مرتب‌سازی براساس زمان</string>
+    <string name="silence_after">سکوت پس از</string>
+    <string name="snooze_duration">طول تعویق</string>
+    <string name="volume_ramp">افزایش تدریجی صدا</string>
+    <string name="week_starts">روز اول هفته</string>
+    <string name="never">هیچ‌وقت</string>
+    <string name="alarm_volume">میزان صدای هشدار</string>
+    <string name="silent">بی‌صدا</string>
+    <string name="show_seconds">نمایش زمان با ثانیه</string>
+    <string name="change_date_time">تغییر تاریخ و زمان</string>
+    <string name="auto_home_clock">ساعت خودکار برای مبدأ</string>
+    <string name="auto_home_clock_hint">هنگام سفر در منطقه‌ای که با منطقه شما اختلاف زمانی دارد، می‌توانید ساعتی برای محل زندگی‌تان اضافه کنید</string>
+    <string name="home_timezone">منطقهٔ زمانی مبدأ</string>
+    <string name="timer_sound">صدای تایمر</string>
+    <string name="default_alarm_sound">آهنگ زنگ پیش‌فرض</string>
+    <string name="timer_vibrate">لرزش تایمر</string>
+    <string name="alarm_sound">صدای هشدار</string>
+    <string name="alarm_label">برچسب</string>
+    <string name="drag_alarm">برای تعویق، انگشتتان را روی صفحه به چپ و برای رد کردن به راست بکشید</string>
+    <string name="alarm_empty">بدون هشدار</string>
+    <string name="section_alarm_settings">هشدارها</string>
+    <string name="section_timer_settings">تایمرها</string>
+    <string name="section_world_settings">ساعت</string>
+</resources>

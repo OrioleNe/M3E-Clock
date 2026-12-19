@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Mga Alarm</string>
+    <string name="tab_world">Orasan</string>
+    <string name="tab_timer">Timer</string>
+    <string name="tab_stopwatch">Stopwatch</string>
+    <string name="menu_settings">Mga Setting</string>
+    <string name="settings">Mga Setting</string>
+    <string name="action_add_alarm">Magdagdag ng alarm</string>
+    <string name="alarm_title">Alarm</string>
+    <string name="timer_title">Timer</string>
+    <string name="daily">Araw-araw</string>
+    <string name="timer_start">Magsimula</string>
+    <string name="timer_pause">I-pause</string>
+    <string name="timer_resume">Ituloy</string>
+    <string name="timer_cancel">Kanselahin</string>
+    <string name="timer_finished">Oras na</string>
+    <string name="stopwatch_start">Simulan</string>
+    <string name="stopwatch_stop">Ihinto</string>
+    <string name="stopwatch_lap">Lap</string>
+    <string name="stopwatch_reset">I-reset</string>
+    <string name="snooze">I-snooze</string>
+    <string name="dismiss">I-dismiss</string>
+    <string name="cancel">Kanselahin</string>
+    <string name="reset">I-reset</string>
+    <string name="delete">I-delete</string>
+    <string name="sort_by_time">Uriin ayon sa oras</string>
+    <string name="silence_after">Tahimik pagkatapos ng</string>
+    <string name="snooze_duration">Tagal ng pag-snooze</string>
+    <string name="volume_ramp">Dahan-dahang lakasan ang volume</string>
+    <string name="week_starts">Simulan ang linggo sa</string>
+    <string name="never">Hindi Kailanman</string>
+    <string name="alarm_volume">Lakas ng tunog ng alarm</string>
+    <string name="silent">Naka-silent</string>
+    <string name="show_seconds">Ipakita ang oras na may mga segundo</string>
+    <string name="change_date_time">Baguhin ang petsa at oras</string>
+    <string name="auto_home_clock">Awtomatikong orasan sa tahanan</string>
+    <string name="auto_home_clock_hint">Habang nasa isang lugar kung saan iba ang oras, magdagdag ng orasan para sa tahanan</string>
+    <string name="home_timezone">Time zone sa tahanan</string>
+    <string name="timer_sound">Tunog ng timer</string>
+    <string name="default_alarm_sound">Default na tunog ng alarm</string>
+    <string name="timer_vibrate">Pag-vibrate ng timer</string>
+    <string name="alarm_sound">Tunog ng alarm</string>
+    <string name="alarm_label">Label</string>
+    <string name="drag_alarm">Mag-swipe pakaliwa upang i-snooze o pakanan upang i-dismiss</string>
+    <string name="alarm_empty">Walang Mga Alarm</string>
+    <string name="section_alarm_settings">Mga Alarm</string>
+    <string name="section_timer_settings">Mga Timer</string>
+    <string name="section_world_settings">Orasan</string>
+</resources>

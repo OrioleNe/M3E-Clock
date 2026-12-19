@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Ébresztés</string>
+    <string name="tab_world">Óra</string>
+    <string name="tab_timer">Időzítő</string>
+    <string name="tab_stopwatch">Stopperóra</string>
+    <string name="menu_settings">Beállítások</string>
+    <string name="settings">Beállítások</string>
+    <string name="action_add_alarm">Ébresztés hozzáadása</string>
+    <string name="alarm_title">Ébresztő</string>
+    <string name="timer_title">Időzítő</string>
+    <string name="daily">Minden nap</string>
+    <string name="timer_start">Kezdés</string>
+    <string name="timer_pause">Szüneteltetés</string>
+    <string name="timer_resume">Folytatás</string>
+    <string name="timer_cancel">Mégse</string>
+    <string name="timer_finished">Az idő lejárt!</string>
+    <string name="stopwatch_start">Indítás</string>
+    <string name="stopwatch_stop">Leállítás</string>
+    <string name="stopwatch_lap">Kör</string>
+    <string name="stopwatch_reset">Nullázás</string>
+    <string name="snooze">Szundi</string>
+    <string name="dismiss">Elvetés</string>
+    <string name="cancel">Mégse</string>
+    <string name="reset">Visszaállítás</string>
+    <string name="delete">Törlés</string>
+    <string name="sort_by_time">Rendezés idő szerint</string>
+    <string name="silence_after">Elnémítás ennyi idő után:</string>
+    <string name="snooze_duration">Szundi időtartama</string>
+    <string name="volume_ramp">Hangerő fokozatos növelése</string>
+    <string name="week_starts">Hét kezdőnapja</string>
+    <string name="never">Soha</string>
+    <string name="alarm_volume">Ébresztés hangereje</string>
+    <string name="silent">Néma</string>
+    <string name="show_seconds">Az idő megjelenítése másodpercben</string>
+    <string name="change_date_time">Dátum és idő módosítása</string>
+    <string name="auto_home_clock">Automatikus otthoni óra</string>
+    <string name="auto_home_clock_hint">Amikor másik időzónába utazik, hozzáadhat egy órát az otthoni idővel</string>
+    <string name="home_timezone">Otthoni időzóna</string>
+    <string name="timer_sound">Időzítőhang</string>
+    <string name="default_alarm_sound">Alapértelmezett ébresztési hang</string>
+    <string name="timer_vibrate">Időzítő rezgése</string>
+    <string name="alarm_sound">Ébresztőhang</string>
+    <string name="alarm_label">Címke</string>
+    <string name="drag_alarm">A szundihoz csúsztassa gyorsan balra, az elvetéshez pedig jobbra</string>
+    <string name="alarm_empty">Nincs ébresztés</string>
+    <string name="section_alarm_settings">Ébresztés</string>
+    <string name="section_timer_settings">Időzítők</string>
+    <string name="section_world_settings">Óra</string>
+</resources>

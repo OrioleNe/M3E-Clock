@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">এলাৰ্মসমূহ</string>
+    <string name="tab_world">ঘড়ী</string>
+    <string name="tab_timer">টাইমাৰ</string>
+    <string name="tab_stopwatch">স্টপৱাচ্চ</string>
+    <string name="menu_settings">ছেটিংসমূহ</string>
+    <string name="settings">ছেটিংসমূহ</string>
+    <string name="action_add_alarm">এলাৰ্ম যোগ কৰক</string>
+    <string name="alarm_title">এলাৰ্ম</string>
+    <string name="timer_title">টাইমাৰ</string>
+    <string name="daily">সদায়</string>
+    <string name="timer_start">আৰম্ভ কৰক</string>
+    <string name="timer_pause">পজ কৰক</string>
+    <string name="timer_resume">পুনৰ আৰম্ভ কৰক</string>
+    <string name="timer_cancel">বাতিল কৰক</string>
+    <string name="timer_finished">সময় শেষ হ’ল</string>
+    <string name="stopwatch_start">আৰম্ভ কৰক</string>
+    <string name="stopwatch_stop">বন্ধ কৰক</string>
+    <string name="stopwatch_lap">লেপ</string>
+    <string name="stopwatch_reset">ৰিছেট কৰক</string>
+    <string name="snooze">স্নুজ কৰক</string>
+    <string name="dismiss">বাতিল কৰক</string>
+    <string name="cancel">বাতিল কৰক</string>
+    <string name="reset">ৰিছেট কৰক</string>
+    <string name="delete">মচক</string>
+    <string name="sort_by_time">সময় অনুসৰি সজাওক</string>
+    <string name="silence_after">এই সময়ৰ পিছত নীৰৱ কৰক</string>
+    <string name="snooze_duration">স্নুজৰ দৈৰ্ঘ্য়</string>
+    <string name="volume_ramp">লাহে লাহে ভলিউম বঢ়াওক</string>
+    <string name="week_starts">সপ্তাহ আৰম্ভ হোৱা দিন</string>
+    <string name="never">কেতিয়াও নহয়</string>
+    <string name="alarm_volume">এলাৰ্মৰ ভলিউম</string>
+    <string name="silent">নীৰৱ ম\'ড</string>
+    <string name="show_seconds">ছেকেণ্ডসহ সময় দেখুৱাওক</string>
+    <string name="change_date_time">তাৰিখ আৰু সময় সলনি কৰক</string>
+    <string name="auto_home_clock">স্ৱয়ংক্ৰিয়ভাৱে দেশৰ ঘড়ী দেখুৱাওক</string>
+    <string name="auto_home_clock_hint">ভিন্ন সময় থকা কোনো ক্ষেত্ৰত যাত্ৰা কৰাৰ সময় নিজৰ দেশৰ সময় দেখুওৱা ঘড়ী যোগ কৰক</string>
+    <string name="home_timezone">দেশৰ সময় ক্ষেত্ৰ</string>
+    <string name="timer_sound">টাইমাৰৰ ধ্বনি</string>
+    <string name="default_alarm_sound">এলাৰ্মৰ ডিফ\'ল্ট ধ্বনি</string>
+    <string name="timer_vibrate">টাইমাৰ কম্পন</string>
+    <string name="alarm_sound">এলাৰ্মৰ ধ্বনি</string>
+    <string name="alarm_label">লেবেল</string>
+    <string name="drag_alarm">স্নুজ কৰিবলৈ বাওঁফালে বা বাতিল কৰিবলৈ সোঁফালে ছুৱাইপ কৰক</string>
+    <string name="alarm_empty">কোনো এলাৰ্ম নাই</string>
+    <string name="section_alarm_settings">এলাৰ্মসমূহ</string>
+    <string name="section_timer_settings">টাইমাৰবোৰ</string>
+    <string name="section_world_settings">ঘড়ী</string>
+</resources>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Сэрүүлэг</string>
+    <string name="tab_world">Цаг</string>
+    <string name="tab_timer">Цаг хэмжигч</string>
+    <string name="tab_stopwatch">Секунд хэмжигч</string>
+    <string name="menu_settings">Тохиргоо</string>
+    <string name="settings">Тохиргоо</string>
+    <string name="action_add_alarm">Сэрүүлэг нэмэх</string>
+    <string name="alarm_title">Сэрүүлэг</string>
+    <string name="timer_title">Цаг хэмжигч</string>
+    <string name="daily">Өдөр бүр</string>
+    <string name="timer_start">Эхлэх</string>
+    <string name="timer_pause">Түр зогсоох</string>
+    <string name="timer_resume">Үргэлжлүүлэх</string>
+    <string name="timer_cancel">Цуцлах</string>
+    <string name="timer_finished">Цаг дууслаа</string>
+    <string name="stopwatch_start">Эхлэх</string>
+    <string name="stopwatch_stop">Зогсоох</string>
+    <string name="stopwatch_lap">Тойрог</string>
+    <string name="stopwatch_reset">Бүгдийг цэвэрлэх</string>
+    <string name="snooze">Түр хойшлуулах</string>
+    <string name="dismiss">Алгасах</string>
+    <string name="cancel">Цуцлах</string>
+    <string name="reset">Бүгдийг цэвэрлэх</string>
+    <string name="delete">Устгах</string>
+    <string name="sort_by_time">Цаг хугацаагаар эрэмбэлэх</string>
+    <string name="silence_after">Дуугүй болох</string>
+    <string name="snooze_duration">Хойшлуулах хугацаа</string>
+    <string name="volume_ramp">Хэмжээг аажмаар нэмэгдүүлэх</string>
+    <string name="week_starts">7 хоногийг эхлүүлэх өдөр</string>
+    <string name="never">Хэзээ ч үгүй</string>
+    <string name="alarm_volume">Сэрүүлгийн дууны түвшин</string>
+    <string name="silent">Дуугүй</string>
+    <string name="show_seconds">Цагийг секундээр харуулах</string>
+    <string name="change_date_time">Огноо, цагийг өөрчлөх</string>
+    <string name="auto_home_clock">Автомат гэрийн цаг</string>
+    <string name="auto_home_clock_hint">Цагийн ялгаатай бүсэд аялж явахдаа гэрийн цагийг нэмж оруулаарай</string>
+    <string name="home_timezone">Гэрийн цагийн бүс</string>
+    <string name="timer_sound">Цаг хэмжигчийн дуу</string>
+    <string name="default_alarm_sound">Сэрүүлгийн үндсэн дуу</string>
+    <string name="timer_vibrate">Цаг хэмжигчийн чичиргээ</string>
+    <string name="alarm_sound">Сэрүүлгийн дуу</string>
+    <string name="alarm_label">Шошго</string>
+    <string name="drag_alarm">Түр хойшлуулах болон хаахын тулд зүүн тийш нь шударна уу.</string>
+    <string name="alarm_empty">Сэрүүлэг байхгүй</string>
+    <string name="section_alarm_settings">Сэрүүлэг</string>
+    <string name="section_timer_settings">Цаг хэмжигч</string>
+    <string name="section_world_settings">Цаг</string>
+</resources>

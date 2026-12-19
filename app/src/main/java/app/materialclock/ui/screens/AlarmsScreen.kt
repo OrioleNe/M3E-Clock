@@ -123,15 +123,15 @@ private fun AlarmTile(
             !armed -> context.getString(app.materialclock.R.string.alarm_not_scheduled)
             alarm.isOneShot ->
                 if (alarm.time.isAfter(java.time.LocalTime.now())) {
-                    context.getString(app.materialclock.R.string.today)
+                    app.materialclock.core.LocaleText.relativeDay(context, tomorrow = false)
                 } else {
-                    context.getString(app.materialclock.R.string.tomorrow)
+                    app.materialclock.core.LocaleText.relativeDay(context, tomorrow = true)
                 }
             alarm.days.size == 7 -> context.getString(app.materialclock.R.string.daily)
             alarm.days == Alarm.WEEKDAYS -> context.getString(app.materialclock.R.string.weekdays)
             alarm.days == Alarm.WEEKENDS -> context.getString(app.materialclock.R.string.weekends)
             else -> order.filter { it in alarm.days }
-                .joinToString(" ") { context.getString(it.shortNameResource()) }
+                .joinToString(" ") { app.materialclock.core.LocaleText.shortWeekday(context, it) }
         }
     }
     val header = if (alarm.label.isBlank()) schedule else "${alarm.label} · $schedule"
@@ -179,14 +179,4 @@ private fun AlarmTile(
         }
 
     }
-}
-
-private fun DayOfWeek.shortNameResource(): Int = when (this) {
-    DayOfWeek.MONDAY -> app.materialclock.R.string.day_mon
-    DayOfWeek.TUESDAY -> app.materialclock.R.string.day_tue
-    DayOfWeek.WEDNESDAY -> app.materialclock.R.string.day_wed
-    DayOfWeek.THURSDAY -> app.materialclock.R.string.day_thu
-    DayOfWeek.FRIDAY -> app.materialclock.R.string.day_fri
-    DayOfWeek.SATURDAY -> app.materialclock.R.string.day_sat
-    DayOfWeek.SUNDAY -> app.materialclock.R.string.day_sun
 }

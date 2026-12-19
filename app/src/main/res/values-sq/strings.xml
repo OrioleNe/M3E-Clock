@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Alarmet</string>
+    <string name="tab_world">Ora</string>
+    <string name="tab_timer">Kohëmatësi</string>
+    <string name="tab_stopwatch">Kronometri</string>
+    <string name="menu_settings">Cilësimet</string>
+    <string name="settings">Cilësimet</string>
+    <string name="action_add_alarm">Shto alarm</string>
+    <string name="alarm_title">Alarmi</string>
+    <string name="timer_title">Kohëmatësi</string>
+    <string name="daily">Çdo ditë</string>
+    <string name="timer_start">Fillo</string>
+    <string name="timer_pause">Pauzë</string>
+    <string name="timer_resume">Rifillo</string>
+    <string name="timer_cancel">Anulo</string>
+    <string name="timer_finished">Koha mbaroi</string>
+    <string name="stopwatch_start">Fillo</string>
+    <string name="stopwatch_stop">Ndalo</string>
+    <string name="stopwatch_lap">Xhiro</string>
+    <string name="stopwatch_reset">Rivendos</string>
+    <string name="snooze">Dremit</string>
+    <string name="dismiss">Injoro</string>
+    <string name="cancel">Anulo</string>
+    <string name="reset">Rivendos</string>
+    <string name="delete">Fshi</string>
+    <string name="sort_by_time">Klasifiko sipas orës</string>
+    <string name="silence_after">Kalo në heshtje për</string>
+    <string name="snooze_duration">Kohëzgjatja e dremitjes</string>
+    <string name="volume_ramp">Rrit gradualisht volumin</string>
+    <string name="week_starts">Nise javën në ditën</string>
+    <string name="never">Asnjeherë</string>
+    <string name="alarm_volume">Volumi i alarmit</string>
+    <string name="silent">Në heshtje</string>
+    <string name="show_seconds">Shfaq orën me sekonda</string>
+    <string name="change_date_time">Ndërro datën dhe orën</string>
+    <string name="auto_home_clock">Ora automatike e ekranit bazë</string>
+    <string name="auto_home_clock_hint">Në rast se udhëton në zona ku ora ndryshon, shto në ekran edhe një orë tjetër - atë të vendit tënd ku jeton.</string>
+    <string name="home_timezone">Brezi orar i zonës ku ndodhesh</string>
+    <string name="timer_sound">Tingulli i kohëmatësit</string>
+    <string name="default_alarm_sound">Tingulli i parazgjedhur i alarmit sinjalizues</string>
+    <string name="timer_vibrate">Dridhjet e kohëmatësit</string>
+    <string name="alarm_sound">Tingulli i alarmit</string>
+    <string name="alarm_label">Emërtimi</string>
+    <string name="drag_alarm">Rrëshqit majtas për ta shtyrë, ose djathtas për ta hequr</string>
+    <string name="alarm_empty">Nuk ka alarme</string>
+    <string name="section_alarm_settings">Alarmet</string>
+    <string name="section_timer_settings">Kohëmatësit</string>
+    <string name="section_world_settings">Ora</string>
+</resources>

@@ -50,37 +50,12 @@ data class Alarm(
             .firstOrNull { it.isAfter(now) && it.dayOfWeek in days }
     }
 
-    /** The words the app prints: "Mỗi ngày" / "Ngày thường" / "Mon, Wed, Fri" / "Tomorrow". */
-    fun repeatLabel(now: LocalDate = LocalDate.now()): String = when {
-        isOneShot -> "Một lần"
-        days.size == 7 -> "Mỗi ngày"
-        days == WEEKDAYS -> "Ngày thường"
-        days == WEEKENDS -> "Cuối tuần"
-        else -> DayOfWeek.entries.filter { it in days }.joinToString(", ") {
-            it.name.lowercase().replaceFirstChar(Char::uppercase).take(3)
-        }
-    }
-
     companion object {
         val WEEKDAYS: Set<DayOfWeek> = setOf(
             DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.WEDNESDAY,
             DayOfWeek.THURSDAY, DayOfWeek.FRIDAY,
         )
         val WEEKENDS: Set<DayOfWeek> = setOf(DayOfWeek.SATURDAY, DayOfWeek.SUNDAY)
-    }
-}
-
-/** "in 17 h 54 min", deliberately coarse because a countdown to tomorrow does not need seconds. */
-fun humanUntil(from: ZonedDateTime, to: ZonedDateTime): String {
-    val d = Duration.between(from, to)
-    val days = d.toDays()
-    val hours = d.toHours() % 24
-    val mins = d.toMinutes() % 60
-    return when {
-        days > 0 -> "${days} ngày ${hours} giờ"
-        hours > 0 -> "${hours} giờ ${mins} phút"
-        mins > 0 -> "${mins} phút"
-        else -> "dưới một phút"
     }
 }
 
@@ -101,7 +76,8 @@ data class WorldCity(
         return (a - b) / 3600.0
     }
 
-    fun offsetLabel(home: ZoneId, nowUtcMillis: Long): String {
+    /** Signed offset without a unit ("+7", "−5½"); the call site adds the localized "h" from resources. */
+    fun offsetText(home: ZoneId, nowUtcMillis: Long): String {
         val h = offsetHours(home, nowUtcMillis)
         val sign = if (h >= 0) "+" else "−"
         val abs = kotlin.math.abs(h)
@@ -113,7 +89,7 @@ data class WorldCity(
             half > 0.2 -> "¼"
             else -> ""
         }
-        return "$sign$whole$frac giờ"
+        return "$sign$whole$frac"
     }
 
     /** Whether it is currently night there. Used to invert the row, as the concept does. */

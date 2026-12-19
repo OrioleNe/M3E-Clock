@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Penggera</string>
+    <string name="tab_world">Jam</string>
+    <string name="tab_timer">Pemasa</string>
+    <string name="tab_stopwatch">Jam randik</string>
+    <string name="menu_settings">Tetapan</string>
+    <string name="settings">Tetapan</string>
+    <string name="action_add_alarm">Tambah penggera</string>
+    <string name="alarm_title">Penggera</string>
+    <string name="timer_title">Pemasa</string>
+    <string name="daily">Setiap hari</string>
+    <string name="timer_start">Bermula</string>
+    <string name="timer_pause">Jeda</string>
+    <string name="timer_resume">Sambung semula</string>
+    <string name="timer_cancel">Batalkan</string>
+    <string name="timer_finished">Masa tamat</string>
+    <string name="stopwatch_start">Mula</string>
+    <string name="stopwatch_stop">Berhenti</string>
+    <string name="stopwatch_lap">Pusingan</string>
+    <string name="stopwatch_reset">Tetapkan semula</string>
+    <string name="snooze">Tunda</string>
+    <string name="dismiss">Tutup</string>
+    <string name="cancel">Batalkan</string>
+    <string name="reset">Tetapkan semula</string>
+    <string name="delete">Padam</string>
+    <string name="sort_by_time">Isih mengikut waktu</string>
+    <string name="silence_after">Senyap selepas</string>
+    <string name="snooze_duration">Tempoh tunda</string>
+    <string name="volume_ramp">Tinggikan kelantangan beransur-ansur</string>
+    <string name="week_starts">Mulakan minggu pada</string>
+    <string name="never">Jangan sekali-kali</string>
+    <string name="alarm_volume">Kelantangan penggera</string>
+    <string name="silent">Senyap</string>
+    <string name="show_seconds">Paparkan masa dengan saat</string>
+    <string name="change_date_time">Tukar tarikh &amp; masa</string>
+    <string name="auto_home_clock">Jam rumah automatik</string>
+    <string name="auto_home_clock_hint">Semasa dalam perjalanan di kawasan dengan waktu berbeza, tambahkan jam untuk rumah</string>
+    <string name="home_timezone">Zon waktu rumah</string>
+    <string name="timer_sound">Bunyi pemasa</string>
+    <string name="default_alarm_sound">Bunyi penggera lalai</string>
+    <string name="timer_vibrate">Getaran pemasa</string>
+    <string name="alarm_sound">Bunyi penggera</string>
+    <string name="alarm_label">Label</string>
+    <string name="drag_alarm">Leret ke kiri untuk menunda atau ke kanan untuk mengetepikan</string>
+    <string name="alarm_empty">Tiada Penggera</string>
+    <string name="section_alarm_settings">Penggera</string>
+    <string name="section_timer_settings">Pemasa</string>
+    <string name="section_world_settings">Jam</string>
+</resources>

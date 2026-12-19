@@ -1,5 +1,8 @@
 package app.materialclock.ui.sheets
 
+import app.materialclock.R
+import androidx.compose.ui.res.stringResource
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,24 +44,24 @@ import app.materialclock.BuildConfig
 fun AboutRows() {
     var open by remember { mutableStateOf<AboutPage?>(null) }
 
-    SectionLabel("Giới thiệu")
+    SectionLabel(stringResource(R.string.about_title))
     NavigateRow(
-        title = "Quyền riêng tư",
-        subtitle = "Không tài khoản, không theo dõi, không mạng",
+        title = stringResource(R.string.about_privacy),
+        subtitle = stringResource(R.string.no_internet),
         onClick = { open = AboutPage.PRIVACY },
     )
     NavigateRow(
-        title = "Quyền",
-        subtitle = "Mỗi quyền dùng để làm gì",
+        title = stringResource(R.string.about_permissions),
+        subtitle = stringResource(R.string.about_permissions_hint),
         onClick = { open = AboutPage.PERMISSIONS },
     )
     NavigateRow(
-        title = "Giấy phép",
-        subtitle = "Phông chữ và thư viện",
+        title = stringResource(R.string.about_licences),
+        subtitle = stringResource(R.string.about_licences_hint),
         onClick = { open = AboutPage.LICENCES },
     )
     Text(
-        "Phiên bản ${BuildConfig.VERSION_NAME}",
+        stringResource(R.string.about_version, BuildConfig.VERSION_NAME),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,
@@ -68,15 +71,15 @@ fun AboutRows() {
     open?.let { page ->
         AlertDialog(
             onDismissRequest = { open = null },
-            confirmButton = { TextButton(onClick = { open = null }) { Text("Đóng") } },
-            title = { Text(page.title) },
+            confirmButton = { TextButton(onClick = { open = null }) { Text(stringResource(R.string.close)) } },
+            title = { Text(stringResource(page.title)) },
             text = {
                 Column(
                     Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     page.body.forEach {
-                        Text(it, style = MaterialTheme.typography.bodyMedium)
+                        Text(stringResource(it), style = MaterialTheme.typography.bodyMedium)
                     }
                 }
             },
@@ -84,43 +87,43 @@ fun AboutRows() {
     }
 }
 
-private enum class AboutPage(val title: String, val body: List<String>) {
+private enum class AboutPage(@StringRes val title: Int, val body: List<Int>) {
 
     PRIVACY(
-        "Quyền riêng tư",
+        R.string.about_privacy,
         listOf(
-            "Ứng dụng này không thu thập gì, không gửi gì và không lưu gì ra ngoài thiết bị của bạn.",
-            "Không có tài khoản, không phân tích, không báo cáo lỗi và không mã định danh quảng cáo.",
-            "Ứng dụng không thể truy cập mạng. Nó không có quyền INTERNET, cả trong khai báo riêng lẫn trong các thư viện đi kèm, nên Android sẽ chặn mọi kết nối. Việc này do hệ điều hành bảo đảm, không phụ thuộc vào ứng dụng, và bạn có thể tự kiểm tra trong danh sách quyền.",
-            "Báo thức, hẹn giờ, giờ thế giới và các tùy chọn nằm trong một tệp ở vùng lưu trữ riêng của ứng dụng. Không ứng dụng nào khác đọc được. Gỡ ứng dụng là xóa tệp này.",
-            "Tính năng sao lưu của Android có thể chép tệp đó lên tài khoản Google của bạn nếu bạn bật sao lưu thiết bị. Bạn kiểm soát việc này trong Cài đặt › Google › Sao lưu, và đó là cách duy nhất dữ liệu rời khỏi điện thoại.",
-            "Âm báo thức được phát từ nhạc chuông có sẵn trên máy. Việc chọn một âm chỉ ghi lại bạn đã chọn âm nào, không gì thêm.",
+            R.string.about_privacy_1,
+            R.string.about_privacy_2,
+            R.string.about_privacy_3,
+            R.string.about_privacy_4,
+            R.string.about_privacy_5,
+            R.string.about_privacy_6,
         ),
     ),
 
     PERMISSIONS(
-        "Quyền",
+        R.string.about_permissions,
         listOf(
-            "Báo thức và lời nhắc (USE_EXACT_ALARM): để app reo đúng phút bạn đặt. Báo thức không chính xác bị hệ thống gộp lại và có thể lệch nhiều phút, như vậy không còn là báo thức.",
-            "Thông báo (POST_NOTIFICATIONS): cho báo thức đang reo, và cho hẹn giờ, bấm giờ bạn điều khiển được từ thanh thông báo.",
-            "Thông báo toàn màn hình (USE_FULL_SCREEN_INTENT): để báo thức đang reo chiếm màn hình khóa thay vì chỉ là một biểu ngữ khó thấy.",
-            "Chạy khi khởi động (RECEIVE_BOOT_COMPLETED): vì báo thức do hệ thống giữ và mất khi khởi động lại, nên app đặt lại chúng khi máy bật. Lúc đó nó không làm gì khác và không chạy nền.",
-            "Dịch vụ nền (FOREGROUND_SERVICE, …_MEDIA_PLAYBACK): chỉ chạy khi báo thức thật sự đang reo, để âm thanh không bị tắt giữa chừng. Hẹn giờ và bấm giờ không dùng dịch vụ nào, thông báo của chúng tự cập nhật.",
-            "Rung (VIBRATE): cho báo thức và hẹn giờ đặt chế độ rung.",
-            "Giữ màn hình sáng (WAKE_LOCK): giữ màn hình bật khi báo thức reo.",
-            "Ứng dụng không có quyền INTERNET, vị trí, danh bạ, lưu trữ hay micro.",
+            R.string.about_perm_1,
+            R.string.about_perm_2,
+            R.string.about_perm_3,
+            R.string.about_perm_4,
+            R.string.about_perm_5,
+            R.string.about_perm_6,
+            R.string.about_perm_7,
+            R.string.about_perm_8,
         ),
     ),
 
     LICENCES(
-        "Giấy phép",
+        R.string.about_licences,
         listOf(
-            "Mã nguồn của ứng dụng theo giấy phép MIT. Phần gốc từ dự án material-clock (Rayane Bouafia) và các chỉnh sửa sau đó cùng theo MIT. Toàn văn nằm trong tệp LICENSE đi kèm mã nguồn.",
-            "Các phông chữ đi kèm không theo giấy phép này mà theo SIL Open Font License 1.1, toàn văn tại openfontlicense.org.",
-            "Google Sans Flex. Bản quyền 2015 Google LLC. SIL Open Font License 1.1. Có chỉnh sửa: các bộ ký tự theo từng hệ chữ mà Google cung cấp được gộp thành một phông biến thiên vì Android không nạp được woff2. Nét chữ và cả sáu trục giữ nguyên.",
-            "Noto Sans Arabic. Bản quyền 2022 The Noto Project Authors. SIL Open Font License 1.1. Có chỉnh sửa: bộ mười ký tự (U+0660–0669) cho chữ số Ả Rập phương Đông của tiện ích, vì Google Sans Flex không có chữ Ả Rập.",
-            "Jetpack Compose, AndroidX, Material Symbols và androidx.graphics.shapes theo giấy phép Apache 2.0, bản quyền The Android Open Source Project và Google LLC.",
-            "Google, Google Sans, Material, Android và Pixel là nhãn hiệu của Google LLC. Ứng dụng này không liên kết, không được tài trợ và không được Google bảo chứng. Đây là bản tái hiện độc lập của một thiết kế Material 3 Expressive đã công bố.",
+            R.string.about_lic_1,
+            R.string.about_lic_2,
+            R.string.about_lic_3,
+            R.string.about_lic_4,
+            R.string.about_lic_5,
+            R.string.about_lic_6,
         ),
     ),
 

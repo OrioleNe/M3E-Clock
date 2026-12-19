@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">鬧鐘</string>
+    <string name="tab_world">時鐘</string>
+    <string name="tab_timer">計時器</string>
+    <string name="tab_stopwatch">秒錶</string>
+    <string name="menu_settings">設定</string>
+    <string name="settings">設定</string>
+    <string name="action_add_alarm">新增鬧鐘</string>
+    <string name="alarm_title">鬧鐘</string>
+    <string name="timer_title">計時器</string>
+    <string name="daily">每天</string>
+    <string name="timer_start">開始</string>
+    <string name="timer_pause">暫停</string>
+    <string name="timer_resume">恢復</string>
+    <string name="timer_cancel">取消</string>
+    <string name="timer_finished">時間已到</string>
+    <string name="stopwatch_start">開始</string>
+    <string name="stopwatch_stop">停止</string>
+    <string name="stopwatch_lap">單圈</string>
+    <string name="stopwatch_reset">重設</string>
+    <string name="snooze">延遲</string>
+    <string name="dismiss">關閉</string>
+    <string name="cancel">取消</string>
+    <string name="reset">重設</string>
+    <string name="delete">刪除</string>
+    <string name="sort_by_time">按時間排序</string>
+    <string name="silence_after">鈴聲持續時間：</string>
+    <string name="snooze_duration">延後時間長度</string>
+    <string name="volume_ramp">逐漸提升音量</string>
+    <string name="week_starts">一個星期開始於</string>
+    <string name="never">永不</string>
+    <string name="alarm_volume">鬧鐘音量</string>
+    <string name="silent">靜音</string>
+    <string name="show_seconds">顯示時間 (包括秒)</string>
+    <string name="change_date_time">變更日期和時間</string>
+    <string name="auto_home_clock">自動新增居住地時鐘</string>
+    <string name="auto_home_clock_hint">身處不同時區時新增居住地時鐘</string>
+    <string name="home_timezone">居住地時區</string>
+    <string name="timer_sound">計時器音效</string>
+    <string name="default_alarm_sound">預設鬧鐘音效</string>
+    <string name="timer_vibrate">計時器震動</string>
+    <string name="alarm_sound">鬧鐘音效</string>
+    <string name="alarm_label">標籤</string>
+    <string name="drag_alarm">向左快速滑動以延後，或向右關閉</string>
+    <string name="alarm_empty">沒有設定鬧鐘</string>
+    <string name="section_alarm_settings">鬧鐘</string>
+    <string name="section_timer_settings">倒數計時器</string>
+    <string name="section_world_settings">時鐘</string>
+</resources>

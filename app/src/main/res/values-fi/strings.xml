@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Herätykset</string>
+    <string name="tab_world">Kello</string>
+    <string name="tab_timer">Ajastin</string>
+    <string name="tab_stopwatch">Sekuntikello</string>
+    <string name="menu_settings">Asetukset</string>
+    <string name="settings">Asetukset</string>
+    <string name="action_add_alarm">Lisää hälytys</string>
+    <string name="alarm_title">Herätys</string>
+    <string name="timer_title">Ajastin</string>
+    <string name="daily">Joka päivä</string>
+    <string name="timer_start">Aloita</string>
+    <string name="timer_pause">Keskeytä</string>
+    <string name="timer_resume">Jatka</string>
+    <string name="timer_cancel">Peruuta</string>
+    <string name="timer_finished">Aika loppui</string>
+    <string name="stopwatch_start">Käynnistä</string>
+    <string name="stopwatch_stop">Pysäytä</string>
+    <string name="stopwatch_lap">Kierros</string>
+    <string name="stopwatch_reset">Nollaa</string>
+    <string name="snooze">Torkku</string>
+    <string name="dismiss">Ohita</string>
+    <string name="cancel">Peruuta</string>
+    <string name="reset">Nollaa</string>
+    <string name="delete">Poista</string>
+    <string name="sort_by_time">Lajittele ajan mukaan</string>
+    <string name="silence_after">Herätyksen kesto</string>
+    <string name="snooze_duration">Torkkuajan pituus</string>
+    <string name="volume_ramp">Lisää äänenvoimakkuutta vähitellen</string>
+    <string name="week_starts">Viikon aloituspäivä:</string>
+    <string name="never">Ei koskaan</string>
+    <string name="alarm_volume">Herätysäänen voimakkuus</string>
+    <string name="silent">Äänetön</string>
+    <string name="show_seconds">Näytä aika sekunteina</string>
+    <string name="change_date_time">Vaihda päivämäärä ja aika</string>
+    <string name="auto_home_clock">Automaattinen kotiajan kello</string>
+    <string name="auto_home_clock_hint">Lisää kotiaikavyöhykkeen kello matkustaessasi eri aikavyöhykkeellä</string>
+    <string name="home_timezone">Kotiaikavyöhyke</string>
+    <string name="timer_sound">Ajastimen ääni</string>
+    <string name="default_alarm_sound">Herätyksen oletusääni</string>
+    <string name="timer_vibrate">Ajastimen värinä</string>
+    <string name="alarm_sound">Hälytysääni</string>
+    <string name="alarm_label">Tunniste</string>
+    <string name="drag_alarm">Torkuta pyyhkäisemällä vasemmalle tai sulje pyyhkäisemällä oikealle.</string>
+    <string name="alarm_empty">Ei herätyksiä</string>
+    <string name="section_alarm_settings">Herätykset</string>
+    <string name="section_timer_settings">Ajastimet</string>
+    <string name="section_world_settings">Kello</string>
+</resources>

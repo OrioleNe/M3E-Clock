@@ -71,11 +71,11 @@ enum class VolumeButtonAction(val labelRes: Int) {
     NOTHING(R.string.do_nothing),
 }
 
-enum class WeekStart(val labelRes: Int, val day: DayOfWeek?) {
-    SYSTEM(R.string.system, null),
-    SATURDAY(R.string.day_sat, DayOfWeek.SATURDAY),
-    SUNDAY(R.string.day_sun, DayOfWeek.SUNDAY),
-    MONDAY(R.string.day_mon, DayOfWeek.MONDAY),
+enum class WeekStart(val day: DayOfWeek?) {
+    SYSTEM(null),
+    SATURDAY(DayOfWeek.SATURDAY),
+    SUNDAY(DayOfWeek.SUNDAY),
+    MONDAY(DayOfWeek.MONDAY),
 }
 
 /**

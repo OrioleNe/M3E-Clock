@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">နှိုးစက်များ</string>
+    <string name="tab_world">နာရီ</string>
+    <string name="tab_timer">တိုင်မာ</string>
+    <string name="tab_stopwatch">အချိန်ဖမ်းနာရီ</string>
+    <string name="menu_settings">ဆက်တင်များ</string>
+    <string name="settings">ဆက်တင်များ</string>
+    <string name="action_add_alarm">နှိုးစက် ထည့်ရန်</string>
+    <string name="alarm_title">နှိုးစက်</string>
+    <string name="timer_title">တိုင်မာ</string>
+    <string name="daily">နေ့တိုင်း</string>
+    <string name="timer_start">စတင်ရန်</string>
+    <string name="timer_pause">ရပ်တန့်ရန်</string>
+    <string name="timer_resume">ပြန်ဆက်လုပ်ရန်</string>
+    <string name="timer_cancel">မလုပ်တော့</string>
+    <string name="timer_finished">အချိန်ပြည့်သွားပါပြီ</string>
+    <string name="stopwatch_start">စတင်ရန်</string>
+    <string name="stopwatch_stop">ရပ်တန့်ရန်</string>
+    <string name="stopwatch_lap">တာတစ်ပတ်</string>
+    <string name="stopwatch_reset">ပြင်ဆင်သတ်မှတ်ရန်</string>
+    <string name="snooze">မှေးရန်</string>
+    <string name="dismiss">ပိတ်ရန်</string>
+    <string name="cancel">မလုပ်တော့</string>
+    <string name="reset">ပြင်ဆင်သတ်မှတ်ရန်</string>
+    <string name="delete">ဖျက်ရန်</string>
+    <string name="sort_by_time">အချိန်အလိုက် စီရန်</string>
+    <string name="silence_after">နှိုးစက်သံကြာချိန်</string>
+    <string name="snooze_duration">မှေးစက်ကာလ</string>
+    <string name="volume_ramp">တဖြည်းဖြည်း အသံကို ချဲ့ယူပါ</string>
+    <string name="week_starts">ရက်သတ္တပတ် စရက်</string>
+    <string name="never">ဘယ်တော့မှ</string>
+    <string name="alarm_volume">နှိုးစက်သံ အတိုးအကျယ်</string>
+    <string name="silent">အသံတိတ်ရန်</string>
+    <string name="show_seconds">အချိန်ကို စက္ကန့်ပါ ထည့်ပြရန်</string>
+    <string name="change_date_time">ရက်စွဲနှင့် အချိန် ပြောင်းရန်</string>
+    <string name="auto_home_clock">အလိုအလျောက် အိမ် နာရီ</string>
+    <string name="auto_home_clock_hint">အချိန်မတူသည့် ဒေသမှာ ခရီးထွက်နေစဉ်၊ အိမ်အတွက် နာရီကို ထည့်ပါ</string>
+    <string name="home_timezone">အိမ်၏ အချိန်ဇုန်</string>
+    <string name="timer_sound">တိုင်မာသံ</string>
+    <string name="default_alarm_sound">မူရင်းနှိုးစက်သံ</string>
+    <string name="timer_vibrate">တိုင်မာ တုန်ခါမှု</string>
+    <string name="alarm_sound">နိုးစက်သံ</string>
+    <string name="alarm_label">အညွှန်း</string>
+    <string name="drag_alarm">ပြန်မှေးရန် ဘယ်ဘက်နှင့် ပိတ်ရန် ညာဘက်သို့ ပွတ်ဆွဲပါ။</string>
+    <string name="alarm_empty">နှိုးစက် မရှိ</string>
+    <string name="section_alarm_settings">နှိုးစက်များ</string>
+    <string name="section_timer_settings">အချိန်တိုင်းစက်များ</string>
+    <string name="section_world_settings">နာရီ</string>
+</resources>

@@ -12,6 +12,24 @@ off them are in `../clock-mockups/reference/concept/`.
 Four tabs: Alarms · World Clock · Timers · Stopwatch. The concept has three (Alarms, Map, Settings)
 and no stopwatch, so two of these are extrapolated.
 
+## Translations
+
+The app is translated by volunteers on Crowdin: **<https://crowdin.com/project/REPLACE-WITH-PROJECT-SLUG>**.
+Pick your language, translate the strings that are still in English, and a pull request with your
+work is opened automatically. You do not need to touch the code or know Git.
+
+- The source text is English (`app/src/main/res/values/strings.xml`). Most strings have a short note
+  for translators; read it, because words like "Cao" or "Sắc" in the widget editor are short labels
+  whose meaning depends on context.
+- Keep placeholders such as `%1$d` and `%1$s` exactly as they are. Do not translate product, licence
+  or Android permission names.
+- Weekday names, "Today" / "Tomorrow" and "5 minutes" are not translated here; the app takes them from
+  the phone's own language data.
+- By contributing a translation you agree that it is released under the project's MIT licence.
+
+Translators who prefer GitHub can edit `app/src/main/res/values-<code>/strings.xml` directly and
+open a pull request. A language does not have to be complete: anything missing shows in English.
+
 ## Licence
 
 This project's own code is MIT. See [`LICENSE`](LICENSE).

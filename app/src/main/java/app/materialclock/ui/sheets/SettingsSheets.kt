@@ -55,7 +55,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
@@ -141,7 +140,7 @@ fun AlarmSettingsSection(
                 title = stringResource(app.materialclock.R.string.week_starts),
                 value = settings.alarms.weekStart,
                 options = WeekStart.entries,
-                label = { stringResource(it.labelRes) },
+                label = { weekStartLabel(it) },
                 onSelect = { v -> onChange { it.copy(alarms = it.alarms.copy(weekStart = v)) } },
             )
 
@@ -505,7 +504,7 @@ fun TimerSettingsSection(
 @Composable
 private fun minutesLabel(minutes: Int): String = when (minutes) {
     0 -> stringResource(app.materialclock.R.string.never)
-    else -> pluralStringResource(app.materialclock.R.plurals.minutes_count, minutes, minutes)
+    else -> app.materialclock.core.LocaleText.minutes(minutes)
 }
 
 private fun rampOptions() = listOf(0) + (5..60 step 5).toList()
@@ -513,7 +512,7 @@ private fun rampOptions() = listOf(0) + (5..60 step 5).toList()
 @Composable
 private fun secondsLabel(seconds: Int): String =
     if (seconds == 0) stringResource(app.materialclock.R.string.never)
-    else pluralStringResource(app.materialclock.R.plurals.seconds_count, seconds, seconds)
+    else app.materialclock.core.LocaleText.seconds(seconds)
 
 @Composable
 private fun AlarmVolumeRow() {
@@ -673,4 +672,11 @@ fun AllSettingsSheet(
             AboutRows()   // Giới thiệu và dòng phiên bản nằm cuối cùng
         }
     }
+}
+
+/** "System" or the weekday's short name, from the platform's own data (see LocaleText). */
+@Composable
+private fun weekStartLabel(start: WeekStart): String {
+    val day = start.day ?: return stringResource(app.materialclock.R.string.system)
+    return app.materialclock.core.LocaleText.shortWeekday(LocalContext.current, day)
 }

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">התראות</string>
+    <string name="tab_world">שעון</string>
+    <string name="tab_timer">טיימר</string>
+    <string name="tab_stopwatch">שעון עצר</string>
+    <string name="menu_settings">הגדרות</string>
+    <string name="settings">הגדרות</string>
+    <string name="action_add_alarm">הוסף התראה</string>
+    <string name="alarm_title">שעון מעורר</string>
+    <string name="timer_title">טיימר</string>
+    <string name="daily">מדי יום</string>
+    <string name="timer_start">התחל</string>
+    <string name="timer_pause">השהה</string>
+    <string name="timer_resume">המשך</string>
+    <string name="timer_cancel">ביטול</string>
+    <string name="timer_finished">נגמר הזמן</string>
+    <string name="stopwatch_start">התחל</string>
+    <string name="stopwatch_stop">עצור</string>
+    <string name="stopwatch_lap">הקפה</string>
+    <string name="stopwatch_reset">איפוס</string>
+    <string name="snooze">נודניק</string>
+    <string name="dismiss">שמענו אותך</string>
+    <string name="cancel">ביטול</string>
+    <string name="reset">איפוס</string>
+    <string name="delete">מחיקה</string>
+    <string name="sort_by_time">מיין לפי שעה</string>
+    <string name="silence_after">השתק לאחר</string>
+    <string name="snooze_duration">משך הנדנוד</string>
+    <string name="volume_ramp">הגבר בהדרגה את עוצמת הקול</string>
+    <string name="week_starts">השבוע מתחיל ב-</string>
+    <string name="never">לעולם לא</string>
+    <string name="alarm_volume">עוצמת קול של התראה</string>
+    <string name="silent">שקט</string>
+    <string name="show_seconds">הצגת השעה כולל שניות</string>
+    <string name="change_date_time">שינוי תאריך ושעה</string>
+    <string name="auto_home_clock">שעון בית אוטומטי</string>
+    <string name="auto_home_clock_hint">בעת שהייה באזור זמן שונה, הוסף שעון להצגת הזמן בבית</string>
+    <string name="home_timezone">אזור זמן מקומי</string>
+    <string name="timer_sound">צליל טיימר</string>
+    <string name="default_alarm_sound">צליל ברירת המחדל להתראה</string>
+    <string name="timer_vibrate">רטט טיימר</string>
+    <string name="alarm_sound">צליל שעון מעורר</string>
+    <string name="alarm_label">תווית</string>
+    <string name="drag_alarm">החלקה שמאלה מעבירה למצב נודניק וימינה מפסיקה את הצלצול</string>
+    <string name="alarm_empty">ללא התראות</string>
+    <string name="section_alarm_settings">התראות</string>
+    <string name="section_timer_settings">טיימרים</string>
+    <string name="section_world_settings">שעון</string>
+</resources>

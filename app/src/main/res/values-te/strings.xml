@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">అలారాలు</string>
+    <string name="tab_world">గడియారం</string>
+    <string name="tab_timer">టైమర్</string>
+    <string name="tab_stopwatch">స్టాప్ వాచ్</string>
+    <string name="menu_settings">సెట్టింగ్‌లు</string>
+    <string name="settings">సెట్టింగ్‌లు</string>
+    <string name="action_add_alarm">అలారంను జోడించు</string>
+    <string name="alarm_title">అలారం</string>
+    <string name="timer_title">టైమర్</string>
+    <string name="daily">ప్రతి రోజు</string>
+    <string name="timer_start">ప్రారంభించు</string>
+    <string name="timer_pause">పాజ్ చేయి</string>
+    <string name="timer_resume">పునఃప్రారంభించు</string>
+    <string name="timer_cancel">రద్దు చేయి</string>
+    <string name="timer_finished">సమయం ముగిసింది</string>
+    <string name="stopwatch_start">ప్రారంభించు</string>
+    <string name="stopwatch_stop">ఆపివేయి</string>
+    <string name="stopwatch_lap">ల్యాప్</string>
+    <string name="stopwatch_reset">రీసెట్ చేయి</string>
+    <string name="snooze">తాత్కాలికంగా ఆపివేయి</string>
+    <string name="dismiss">తీసివేయి</string>
+    <string name="cancel">రద్దు చేయి</string>
+    <string name="reset">రీసెట్ చేయి</string>
+    <string name="delete">తొలగించు</string>
+    <string name="sort_by_time">సమయం ద్వారా క్రమబద్ధీకరించు</string>
+    <string name="silence_after">ఇంత సమయం తర్వాత నిశ్శబ్దంగా ఉండాలి</string>
+    <string name="snooze_duration">తాత్కాలిక ఆపివేత నిడివి</string>
+    <string name="volume_ramp">వాల్యూమ్‌ను క్రమంగా పెంచు</string>
+    <string name="week_starts">వారం ప్రారంభ రోజు</string>
+    <string name="never">ఎప్పటికీ వద్దు</string>
+    <string name="alarm_volume">అలారం వాల్యూమ్</string>
+    <string name="silent">నిశ్శబ్దం</string>
+    <string name="show_seconds">సెకన్లతో సమయాన్ని ప్రదర్శించు</string>
+    <string name="change_date_time">తేదీ &amp; సమయాన్ని మార్చండి</string>
+    <string name="auto_home_clock">స్వయంచాలక స్వస్థల గడియారం</string>
+    <string name="auto_home_clock_hint">విభిన్న సమయం గల ప్రదేశంలో ప్రయాణిస్తున్నప్పుడు, స్వస్థల సమయాన్ని చూపే గడియారాన్ని జోడించుకోండి</string>
+    <string name="home_timezone">స్వస్థల సమయ మండలి</string>
+    <string name="timer_sound">టైమర్ శబ్దం</string>
+    <string name="default_alarm_sound">డిఫాల్ట్ అలారం ధ్వని</string>
+    <string name="timer_vibrate">టైమర్ వైబ్రేషన్</string>
+    <string name="alarm_sound">అలారం శబ్దం</string>
+    <string name="alarm_label">లేబుల్</string>
+    <string name="drag_alarm">తాత్కాలికంగా ఆపివేయడానికి ఎడమవైపుకు, తీసివేయడానికి కుడి వైపుకు స్వైప్ చేయండి</string>
+    <string name="alarm_empty">అలారాలు లేవు</string>
+    <string name="section_alarm_settings">అలారాలు</string>
+    <string name="section_timer_settings">టైమర్‌లు</string>
+    <string name="section_world_settings">గడియారం</string>
+</resources>

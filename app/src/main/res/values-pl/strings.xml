@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Alarmy</string>
+    <string name="tab_world">Zegar</string>
+    <string name="tab_timer">Minutnik</string>
+    <string name="tab_stopwatch">Stoper</string>
+    <string name="menu_settings">Ustawienia</string>
+    <string name="settings">Ustawienia</string>
+    <string name="action_add_alarm">Dodaj alarm</string>
+    <string name="alarm_title">Alarm</string>
+    <string name="timer_title">Minutnik</string>
+    <string name="daily">Codziennie</string>
+    <string name="timer_start">Start</string>
+    <string name="timer_pause">Wstrzymaj</string>
+    <string name="timer_resume">Wznów</string>
+    <string name="timer_cancel">Anuluj</string>
+    <string name="timer_finished">Czas minął</string>
+    <string name="stopwatch_start">Start</string>
+    <string name="stopwatch_stop">Stop</string>
+    <string name="stopwatch_lap">Okrążenie</string>
+    <string name="stopwatch_reset">Resetuj</string>
+    <string name="snooze">Drzemka</string>
+    <string name="dismiss">Wyłącz</string>
+    <string name="cancel">Anuluj</string>
+    <string name="reset">Resetuj</string>
+    <string name="delete">Usuń</string>
+    <string name="sort_by_time">Sortuj według godziny</string>
+    <string name="silence_after">Wycisz za</string>
+    <string name="snooze_duration">Długość drzemki</string>
+    <string name="volume_ramp">Stopniowo zwiększaj głośność</string>
+    <string name="week_starts">Początek tygodnia</string>
+    <string name="never">Nigdy</string>
+    <string name="alarm_volume">Głośność alarmu</string>
+    <string name="silent">Cichy</string>
+    <string name="show_seconds">Wyświetlaj czas z sekundami</string>
+    <string name="change_date_time">Zmień datę i godzinę</string>
+    <string name="auto_home_clock">Zegar dla domowej strefy czasowej</string>
+    <string name="auto_home_clock_hint">Gdy jestem w innej strefie czasowej, pokazuj też czas w moim kraju</string>
+    <string name="home_timezone">Domowa strefa czasowa</string>
+    <string name="timer_sound">Dźwięk minutnika</string>
+    <string name="default_alarm_sound">Domyślny dźwięk alarmu</string>
+    <string name="timer_vibrate">Wibracje minutnika</string>
+    <string name="alarm_sound">Dźwięk alarmu</string>
+    <string name="alarm_label">Etykieta</string>
+    <string name="drag_alarm">Przesuń w lewo, by odłożyć, lub w prawo, by zamknąć</string>
+    <string name="alarm_empty">Brak alarmów</string>
+    <string name="section_alarm_settings">Alarmy</string>
+    <string name="section_timer_settings">Minutniki</string>
+    <string name="section_world_settings">Zegar</string>
+</resources>

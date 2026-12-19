@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- App name under the launcher icon. Translate it only if your language has a usual word for a clock app. -->
     <string name="app_name">Clock</string>
     <string name="widget_description">A customizable analog clock</string>
     <string name="tab_alarms">Alarms</string>
+    <!-- Tab name. The world clock: a list of cities with their local times. -->
     <string name="tab_world">World clock</string>
     <string name="tab_timer">Timer</string>
     <string name="tab_stopwatch">Stopwatch</string>
@@ -148,13 +150,202 @@
     <string name="day_sat">Sat</string>
     <string name="day_sun">Sun</string>
     <string name="world_local_caption">Local time · %1$s · GMT%2$s</string>
-    <plurals name="minutes_count">
-        <item quantity="one">%1$d minute</item>
-        <item quantity="other">%1$d minutes</item>
-    </plurals>
-    <plurals name="seconds_count">
-        <item quantity="one">%1$d second</item>
-        <item quantity="other">%1$d seconds</item>
-    </plurals>
     <string name="never">Never</string>
+
+    <!-- Added: widget editor, presets, About, misc -->
+    <string name="opt_none">None</string>
+    <string name="opt_off">Off</string>
+    <!-- Hand tip or end style: a single dot (singular). -->
+    <string name="opt_dot">Dot</string>
+    <!-- Minute marks drawn as dots (plural). -->
+    <string name="opt_dots">Dots</string>
+    <!-- Hand tip or end style: a single ring (singular). -->
+    <string name="opt_ring">Ring</string>
+    <!-- Minute marks drawn as rings (plural). -->
+    <string name="opt_rings">Rings</string>
+    <string name="opt_diamond">Diamond</string>
+    <string name="opt_arrow">Arrow</string>
+    <!-- Size or font weight: medium. -->
+    <string name="opt_medium">Medium</string>
+    <!-- Line or font weight: thin. -->
+    <string name="opt_thin">Thin</string>
+    <!-- Hand or face drawn as an outline instead of filled. Also the name of the outline section. -->
+    <string name="opt_outline">Outline</string>
+    <!-- Home-screen clock widget editor: shape of the clock face (this and the shape_* strings below). -->
+    <string name="shape_circle">Circle</string>
+    <string name="shape_rounded_square">Rounded square</string>
+    <string name="shape_square">Square</string>
+    <!-- Clock face shape: a capsule. -->
+    <string name="shape_pill">Pill</string>
+    <string name="shape_arch">Arch</string>
+    <!-- Clock face shape: a jagged, explosion-like outline. -->
+    <string name="shape_boom">Boom</string>
+    <!-- Clock face shape: a rounded bun. -->
+    <string name="shape_bun">Bun</string>
+    <!-- Clock face shape: a star with rays. -->
+    <string name="shape_burst">Burst</string>
+    <string name="shape_clam_shell">Clam shell</string>
+    <string name="shape_fan">Fan</string>
+    <string name="shape_flower">Flower</string>
+    <string name="shape_gem">Gem</string>
+    <!-- Clock face shape: a ghost-like blob. -->
+    <string name="shape_ghostish">Ghost</string>
+    <string name="shape_heart">Heart</string>
+    <!-- Clock face shape: a capsule drawn tilted. -->
+    <string name="shape_material_pill">Tilted pill</string>
+    <string name="shape_oval">Oval</string>
+    <string name="shape_pentagon">Pentagon</string>
+    <string name="shape_pixel_circle">Pixel circle</string>
+    <string name="shape_pixel_triangle">Pixel triangle</string>
+    <!-- Clock face shape: an inflated, pillow-like outline. -->
+    <string name="shape_puffy">Puffy</string>
+    <string name="shape_puffy_diamond">Puffy diamond</string>
+    <string name="shape_semi_circle">Semicircle</string>
+    <string name="shape_slanted">Slanted</string>
+    <string name="shape_soft_boom">Soft boom</string>
+    <string name="shape_soft_burst">Soft burst</string>
+    <!-- Clock face shape: between a square and a circle. May stay untranslated. -->
+    <string name="shape_squircle">Squircle</string>
+    <string name="shape_sunny">Sunny</string>
+    <string name="shape_triangle">Triangle</string>
+    <string name="shape_very_sunny">Very sunny</string>
+    <string name="pill_horizontal">Horizontal</string>
+    <string name="pill_vertical">Vertical</string>
+    <string name="pill_diagonal">Diagonal</string>
+    <string name="fit_stretch">Stretch</string>
+    <string name="fit_uniform">Uniform</string>
+    <string name="fill_solid">Solid</string>
+    <string name="outline_hairline">Hairline</string>
+    <string name="outline_thick">Thick</string>
+    <string name="hand_baton">Baton</string>
+    <string name="hand_taper">Taper</string>
+    <string name="hand_needle">Needle</string>
+    <string name="hand_ball">Ball</string>
+    <string name="hand_leaf">Leaf</string>
+    <string name="index_all">All</string>
+    <!-- Show numerals only at 12, 3, 6 and 9. -->
+    <string name="index_quarters">Quarters</string>
+    <string name="minor_ticks">Ticks</string>
+    <string name="size_small">Small</string>
+    <string name="size_large">Large</string>
+    <!-- Numerals follow the clock face shape and stay upright. -->
+    <string name="layout_shape">Shape</string>
+    <!-- Numerals are turned to follow the edge of the clock face. -->
+    <string name="layout_rotated">Rotated</string>
+    <!-- Font width: tall, narrow letterforms; narrower than "Narrow". -->
+    <string name="width_condensed">Condensed</string>
+    <string name="width_narrow">Narrow</string>
+    <string name="width_normal">Normal</string>
+    <string name="width_wide">Wide</string>
+    <string name="width_extra_wide">Extra wide</string>
+    <string name="weight_light">Light</string>
+    <string name="weight_bold">Bold</string>
+    <!-- Font weight: the heaviest one. -->
+    <string name="weight_black">Black</string>
+    <!-- Corner style of the numerals: sharp corners. -->
+    <string name="round_sharp">Sharp</string>
+    <!-- Corner style of the numerals: slightly rounded. -->
+    <string name="round_soft">Soft</string>
+    <!-- Corner style of the numerals: fully rounded. -->
+    <string name="round_full">Round</string>
+    <string name="date_day">Day</string>
+    <!-- Show only the day of the week on the clock face. -->
+    <string name="date_weekday">Weekday</string>
+    <!-- Show weekday, day and month on the clock face. -->
+    <string name="date_full">Full</string>
+    <string name="colour_app">App</string>
+    <string name="palette">Palette</string>
+    <string name="preset_classic">Classic</string>
+    <string name="preset_bare">Plain</string>
+    <string name="preset_roman">Roman</string>
+    <string name="preset_railway">Railway</string>
+    <string name="preset_bloom">Bloom</string>
+    <string name="widget_custom_title">Custom clock</string>
+    <string name="widget_orientation">Orientation</string>
+    <!-- How the clock face fills the widget: stretch to the widget or keep proportions. -->
+    <string name="widget_fit">Fit</string>
+    <!-- Background fill of the clock face. -->
+    <string name="widget_fill">Background</string>
+    <string name="widget_hour_hand">Hour hand</string>
+    <string name="widget_minute_hand">Minute hand</string>
+    <string name="widget_second_hand">Second hand</string>
+    <string name="widget_second_note">The second hand ticks once per second. Some devices turn off the second hand system-wide; if it never shows up, yours is one of them.</string>
+    <!-- The small cap or pin at the centre where the hands meet. -->
+    <string name="widget_centre_pin">Centre pin</string>
+    <string name="widget_numerals">Numerals</string>
+    <string name="widget_shown_hours">Shown hours</string>
+    <string name="widget_numeral_size">Numeral size</string>
+    <string name="widget_numeral_position">Numeral position</string>
+    <string name="widget_numeral_width">Numeral width</string>
+    <string name="widget_numeral_weight">Numeral weight</string>
+    <string name="widget_numeral_style">Numeral style</string>
+    <string name="widget_eastern_note">Eastern Arabic numerals come from Noto Sans Arabic and only vary by weight. Width and shape do not apply.</string>
+    <string name="widget_hour_marks">Hour marks</string>
+    <string name="widget_other_hours">Other hours</string>
+    <string name="widget_date">Date</string>
+    <string name="widget_date_position">Date position</string>
+    <string name="widget_colour">Colour</string>
+    <string name="widget_back">Back</string>
+    <string name="add_widget">Add widget</string>
+    <string name="widget_custom">Custom</string>
+    <string name="widget_preview">Preview</string>
+    <string name="widget_clock_face">Clock face</string>
+    <!-- Sample alarm name shown on first launch. -->
+    <string name="seed_alarm_gym">Gym</string>
+    <!-- Sample alarm name shown on first launch. -->
+    <string name="seed_alarm_work">Work</string>
+    <!-- Sample alarm name shown on first launch. -->
+    <string name="seed_alarm_standup">Quick meeting</string>
+    <!-- Screen reader description of the minutes dial. %1$d is the current value. -->
+    <string name="pill_dial_minutes">Select minutes. Currently %1$d</string>
+    <!-- Screen reader description of the hours dial. %1$d is the current value. -->
+    <string name="pill_dial_hours">Select hour. Currently %1$d</string>
+    <!-- Time difference to the home city, for example "+7 h". %1$s is a signed number such as +7 or -5.5. Keep it short. -->
+    <string name="offset_hours">%1$s h</string>
+    <string name="timer_not_running">No timer or stopwatch is running</string>
+    <string name="about_title">About</string>
+    <string name="about_privacy">Privacy</string>
+    <string name="about_permissions">Permissions</string>
+    <string name="about_permissions_hint">What each permission is for</string>
+    <string name="about_licences">Licences</string>
+    <string name="about_licences_hint">Fonts and libraries</string>
+    <!-- %1$s is the version number, for example 17.0. -->
+    <string name="about_version">Version %1$s</string>
+    <string name="about_privacy_1">This app collects nothing, sends nothing and stores nothing outside your device.</string>
+    <string name="about_privacy_2">No accounts, no analytics, no crash reporting and no advertising identifier.</string>
+    <string name="about_privacy_3">The app cannot access the network. It does not hold the INTERNET permission, either in its own manifest or in any bundled library, so Android blocks every connection. This is enforced by the operating system rather than by the app, and you can verify it in the permissions list.</string>
+    <string name="about_privacy_4">Alarms, timers, world clocks and settings live in a single file in the app\'s private storage. No other app can read it. Uninstalling the app deletes it.</string>
+    <string name="about_privacy_5">Android\'s backup feature may copy that file to your Google account if you turn on device backup. You control this in Settings › Google › Backup, and it is the only way the data can leave the phone.</string>
+    <string name="about_privacy_6">Alarm sounds play from the ringtones already on your device. Choosing one only records which one you picked, nothing more.</string>
+    <!-- Android permission names in capitals (USE_EXACT_ALARM and similar) must stay untranslated. -->
+    <string name="about_perm_1">Alarms and reminders (USE_EXACT_ALARM): so the app rings at the exact minute you set. Inexact alarms are batched by the system and can drift by several minutes, which defeats the point of an alarm.</string>
+    <string name="about_perm_2">Notifications (POST_NOTIFICATIONS): for ringing alarms, and for timers and stopwatches you control from the notification shade.</string>
+    <string name="about_perm_3">Full-screen notifications (USE_FULL_SCREEN_INTENT): so a ringing alarm takes over the lock screen instead of being an easily missed banner.</string>
+    <string name="about_perm_4">Run at startup (RECEIVE_BOOT_COMPLETED): the system keeps alarms and loses them on reboot, so the app sets them again when the phone starts. It does nothing else then and does not run in the background.</string>
+    <string name="about_perm_5">Foreground service (FOREGROUND_SERVICE, …_MEDIA_PLAYBACK): runs only while an alarm is actually ringing, so the sound is not cut off. Timers and stopwatches use no service; their notifications update themselves.</string>
+    <string name="about_perm_6">Vibration (VIBRATE): for alarms and timers set to vibrate.</string>
+    <string name="about_perm_7">Keep screen on (WAKE_LOCK): keeps the screen on while an alarm rings.</string>
+    <string name="about_perm_8">The app does not hold the INTERNET, location, contacts, storage or microphone permissions.</string>
+    <!-- Licence text: keep product names, licence names and file names untranslated. -->
+    <string name="about_lic_1">The app\'s source code is licensed under the MIT License. The original part from the material-clock project (Rayane Bouafia) and later modifications are also MIT. The full text is in the LICENSE file shipped with the source code.</string>
+    <string name="about_lic_2">The bundled fonts are not covered by that licence but by the SIL Open Font License 1.1, full text at openfontlicense.org.</string>
+    <string name="about_lic_3">Google Sans Flex. Copyright 2015 Google LLC. SIL Open Font License 1.1. Modified: the per-script subsets Google provides were merged into one variable font because Android cannot load woff2. The outlines and all six axes are unchanged.</string>
+    <string name="about_lic_4">Noto Sans Arabic. Copyright 2022 The Noto Project Authors. SIL Open Font License 1.1. Modified: a ten-glyph subset (U+0660–0669) for the widget\'s Eastern Arabic numerals, because Google Sans Flex has no Arabic.</string>
+    <string name="about_lic_5">Jetpack Compose, AndroidX, Material Symbols and androidx.graphics.shapes are licensed under Apache 2.0, copyright The Android Open Source Project and Google LLC.</string>
+    <string name="about_lic_6">Google, Google Sans, Material, Android and Pixel are trademarks of Google LLC. This app is not affiliated with, sponsored by or endorsed by Google. It is an independent recreation of a published Material 3 Expressive design.</string>
+    <string name="shape_clover_4">4-leaf clover</string>
+    <string name="shape_clover_8">8-leaf clover</string>
+    <string name="shape_cookie_4">4-sided cookie</string>
+    <string name="shape_cookie_6">6-sided cookie</string>
+    <string name="shape_cookie_7">7-sided cookie</string>
+    <string name="shape_cookie_9">9-sided cookie</string>
+    <string name="shape_cookie_12">12-sided cookie</string>
+    <string name="minor_ticks_60">60 ticks</string>
+    <string name="numerals_arabic" translatable="false">1 2 3</string>
+    <string name="numerals_roman" translatable="false">I II III</string>
+    <string name="numerals_eastern" translatable="false">١ ٢ ٣</string>
+    <string name="index_twelve" translatable="false">12</string>
+    <string name="datepos_three" translatable="false">3</string>
+    <string name="datepos_four_thirty" translatable="false">4:30</string>
+    <string name="datepos_six" translatable="false">6</string>
 </resources>

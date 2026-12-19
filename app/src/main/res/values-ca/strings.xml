@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Alarmes</string>
+    <string name="tab_world">Rellotge</string>
+    <string name="tab_timer">Temporitzador</string>
+    <string name="tab_stopwatch">Cronòmetre</string>
+    <string name="menu_settings">Configuració</string>
+    <string name="settings">Configuració</string>
+    <string name="action_add_alarm">Afegeix una alarma</string>
+    <string name="alarm_title">Alarma</string>
+    <string name="timer_title">Temporitzador</string>
+    <string name="daily">Cada dia</string>
+    <string name="timer_start">Inicia</string>
+    <string name="timer_pause">Posa en pausa</string>
+    <string name="timer_resume">Reprèn</string>
+    <string name="timer_cancel">Cancel·la</string>
+    <string name="timer_finished">S\'ha esgotat el temps</string>
+    <string name="stopwatch_start">Inicia</string>
+    <string name="stopwatch_stop">Atura</string>
+    <string name="stopwatch_lap">Volta</string>
+    <string name="stopwatch_reset">Restableix</string>
+    <string name="snooze">Posposa</string>
+    <string name="dismiss">Ignora</string>
+    <string name="cancel">Cancel·la</string>
+    <string name="reset">Restableix</string>
+    <string name="delete">Suprimeix</string>
+    <string name="sort_by_time">Ordena per hora</string>
+    <string name="silence_after">Silencia després de</string>
+    <string name="snooze_duration">Repeteix alarma després de</string>
+    <string name="volume_ramp">Apuja el volum gradualment</string>
+    <string name="week_starts">La setmana comença</string>
+    <string name="never">Mai</string>
+    <string name="alarm_volume">Volum de l\'alarma</string>
+    <string name="silent">Silenci</string>
+    <string name="show_seconds">Mostra l\'hora amb segons</string>
+    <string name="change_date_time">Canvia la data i l\'hora</string>
+    <string name="auto_home_clock">Rellotge de la teva ciutat automàtic</string>
+    <string name="auto_home_clock_hint">Quan viatgis a una zona amb una hora diferent, afegeix un rellotge per a l\'hora de la teva ciutat</string>
+    <string name="home_timezone">Zona horària de casa</string>
+    <string name="timer_sound">So del temporitzador</string>
+    <string name="default_alarm_sound">So d\'alarma predeterminat</string>
+    <string name="timer_vibrate">Vibració del temporitzador</string>
+    <string name="alarm_sound">So de l\'alarma</string>
+    <string name="alarm_label">Etiqueta</string>
+    <string name="drag_alarm">Llisca cap a l\'esquerra per posposar l\'alarma o cap a la dreta per ignorar-la</string>
+    <string name="alarm_empty">Cap alarma</string>
+    <string name="section_alarm_settings">Alarmes</string>
+    <string name="section_timer_settings">Temporitzadors</string>
+    <string name="section_world_settings">Rellotge</string>
+</resources>

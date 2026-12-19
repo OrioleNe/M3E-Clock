@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Signalai</string>
+    <string name="tab_world">Laikrodis</string>
+    <string name="tab_timer">Laikmatis</string>
+    <string name="tab_stopwatch">Chronometras</string>
+    <string name="menu_settings">Nustatymai</string>
+    <string name="settings">Nustatymai</string>
+    <string name="action_add_alarm">Pridėti signalą</string>
+    <string name="alarm_title">Signalas</string>
+    <string name="timer_title">Laikmatis</string>
+    <string name="daily">Kasdien</string>
+    <string name="timer_start">Pradėti</string>
+    <string name="timer_pause">Pristabdyti</string>
+    <string name="timer_resume">Atnaujinti</string>
+    <string name="timer_cancel">Atšaukti</string>
+    <string name="timer_finished">Laikas baigėsi</string>
+    <string name="stopwatch_start">Pradėti</string>
+    <string name="stopwatch_stop">Stabdyti</string>
+    <string name="stopwatch_lap">Ratas</string>
+    <string name="stopwatch_reset">Nustatyti iš naujo</string>
+    <string name="snooze">Snausti</string>
+    <string name="dismiss">Atsisakyti</string>
+    <string name="cancel">Atšaukti</string>
+    <string name="reset">Nustatyti iš naujo</string>
+    <string name="delete">Ištrinti</string>
+    <string name="sort_by_time">Rūšiuoti pagal laiką</string>
+    <string name="silence_after">Nutildyti po</string>
+    <string name="snooze_duration">Snaudimo trukmė</string>
+    <string name="volume_ramp">Tolygiai didinti garsumą</string>
+    <string name="week_starts">Savaitės pradžia</string>
+    <string name="never">Niekada</string>
+    <string name="alarm_volume">Signalo garsumas</string>
+    <string name="silent">Begarsis</string>
+    <string name="show_seconds">Rodyti laiką su sekundėmis</string>
+    <string name="change_date_time">Pakeisti datą ir laiką</string>
+    <string name="auto_home_clock">Pagrindinio laiko laikrodis</string>
+    <string name="auto_home_clock_hint">Keliaujant vietovėje, kurios laikas skiriasi, pridėti namų laiką rodantį laikrodį</string>
+    <string name="home_timezone">Pagrindinė laiko juosta</string>
+    <string name="timer_sound">Laikmačio garsas</string>
+    <string name="default_alarm_sound">Numatytasis signalo garsas</string>
+    <string name="timer_vibrate">Laikmačio vibravimas</string>
+    <string name="alarm_sound">Įspėjimo garsas</string>
+    <string name="alarm_label">Etiketė</string>
+    <string name="drag_alarm">Perbraukite į kairę, kad nustatytumėte snaudimą, arba į dešinę, kad atsisakytumėte</string>
+    <string name="alarm_empty">Signalų nėra</string>
+    <string name="section_alarm_settings">Signalai</string>
+    <string name="section_timer_settings">Laikmačiai</string>
+    <string name="section_world_settings">Laikrodis</string>
+</resources>

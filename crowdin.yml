@@ -1,0 +1,16 @@
+# Crowdin configuration: https://developer.crowdin.com/configuration-file/
+#
+# Source file: the English strings. Crowdin writes every language back as
+# app/src/main/res/values-<code>/strings.xml, which is what Android expects.
+project_id_env: CROWDIN_PROJECT_ID
+api_token_env: CROWDIN_PERSONAL_TOKEN
+base_path: "."
+preserve_hierarchy: true
+
+files:
+  - source: /app/src/main/res/values/strings.xml
+    translation: /app/src/main/res/values-%android_code%/strings.xml
+    # Crowdin names Indonesian "in" (the old Android code); this project already uses "id".
+    languages_mapping:
+      android_code:
+        id: id

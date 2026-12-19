@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Signāli</string>
+    <string name="tab_world">Pulkstenis</string>
+    <string name="tab_timer">Taimeris</string>
+    <string name="tab_stopwatch">Hronometrs</string>
+    <string name="menu_settings">Iestatījumi</string>
+    <string name="settings">Iestatījumi</string>
+    <string name="action_add_alarm">Pievienot signālu</string>
+    <string name="alarm_title">Signāls</string>
+    <string name="timer_title">Taimeris</string>
+    <string name="daily">Katru dienu</string>
+    <string name="timer_start">Sākt</string>
+    <string name="timer_pause">Apturēt</string>
+    <string name="timer_resume">Atsākt</string>
+    <string name="timer_cancel">Atcelt</string>
+    <string name="timer_finished">Laiks ir beidzies!</string>
+    <string name="stopwatch_start">Sākt</string>
+    <string name="stopwatch_stop">Apturēt</string>
+    <string name="stopwatch_lap">Aplis</string>
+    <string name="stopwatch_reset">Atiestatīt</string>
+    <string name="snooze">Snauda</string>
+    <string name="dismiss">Noraidīt</string>
+    <string name="cancel">Atcelt</string>
+    <string name="reset">Atiestatīt</string>
+    <string name="delete">Dzēst</string>
+    <string name="sort_by_time">Kārtot pēc laika</string>
+    <string name="silence_after">Izslēgt skaņu pēc:</string>
+    <string name="snooze_duration">Snaudas ilgums</string>
+    <string name="volume_ramp">Pakāpeniski palielināt skaļumu</string>
+    <string name="week_starts">Noteikt nedēļas sākumu no šīs dienas:</string>
+    <string name="never">Nekad</string>
+    <string name="alarm_volume">Signāla skaļums</string>
+    <string name="silent">Klusums</string>
+    <string name="show_seconds">Laika attēlojums sekundēs</string>
+    <string name="change_date_time">Mainīt datumu un laiku</string>
+    <string name="auto_home_clock">Rādīt dzīvesvietas laiku</string>
+    <string name="auto_home_clock_hint">Ceļojot teritorijā, kurā ir atšķirīgs laiks, pievienot mājas laiku</string>
+    <string name="home_timezone">Dzīvesvietas laika josla</string>
+    <string name="timer_sound">Taimera skaņa</string>
+    <string name="default_alarm_sound">Signāla noklusējuma skaņa</string>
+    <string name="timer_vibrate">Taimera vibrācija</string>
+    <string name="alarm_sound">Signāla skaņa</string>
+    <string name="alarm_label">Iezīme</string>
+    <string name="drag_alarm">Velciet pa kreisi, lai atliktu, vai pa labi, lai noraidītu</string>
+    <string name="alarm_empty">Bez signāla</string>
+    <string name="section_alarm_settings">Signāli</string>
+    <string name="section_timer_settings">Taimeri</string>
+    <string name="section_world_settings">Pulkstenis</string>
+</resources>

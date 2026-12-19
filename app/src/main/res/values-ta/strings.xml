@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">அலாரங்கள்</string>
+    <string name="tab_world">கடிகாரம்</string>
+    <string name="tab_timer">டைமர்</string>
+    <string name="tab_stopwatch">நிறுத்தக்கடிகாரம்</string>
+    <string name="menu_settings">அமைப்பு</string>
+    <string name="settings">அமைப்பு</string>
+    <string name="action_add_alarm">அலாரத்தைச் சேர்</string>
+    <string name="alarm_title">அலாரம்</string>
+    <string name="timer_title">டைமர்</string>
+    <string name="daily">ஒவ்வொரு நாளும்</string>
+    <string name="timer_start">தொடங்கு</string>
+    <string name="timer_pause">இடைநிறுத்து</string>
+    <string name="timer_resume">மீண்டும் தொடங்கு</string>
+    <string name="timer_cancel">ரத்துசெய்</string>
+    <string name="timer_finished">நேரம் முடிந்தது</string>
+    <string name="stopwatch_start">தொடங்கு</string>
+    <string name="stopwatch_stop">நிறுத்து</string>
+    <string name="stopwatch_lap">தடம்</string>
+    <string name="stopwatch_reset">மீட்டமை</string>
+    <string name="snooze">உறக்கநிலை</string>
+    <string name="dismiss">நிராகரி</string>
+    <string name="cancel">ரத்துசெய்</string>
+    <string name="reset">மீட்டமை</string>
+    <string name="delete">நீக்கு</string>
+    <string name="sort_by_time">நேர வரிசையில்</string>
+    <string name="silence_after">அமைதியாக்க வேண்டியது</string>
+    <string name="snooze_duration">உறக்கநிலையின் காலஅளவு</string>
+    <string name="volume_ramp">படிப்படியாக ஒலியளவை அதிகரி</string>
+    <string name="week_starts">வாரத் தொடக்கம்</string>
+    <string name="never">எப்போதும் வேண்டாம்</string>
+    <string name="alarm_volume">அலாரத்தின் ஒலியளவு</string>
+    <string name="silent">நிசப்தம்</string>
+    <string name="show_seconds">வினாடிகளுடன் நேரத்தைக் காட்டு</string>
+    <string name="change_date_time">தேதி &amp; நேரத்தை மாற்று</string>
+    <string name="auto_home_clock">தாய்நாட்டு நேரத்தை இயக்கு</string>
+    <string name="auto_home_clock_hint">நேரம் மாறுபடும் இடத்தில் பயணம் மேற்கொள்ளும்போது, தாய்நாட்டு நேர மண்டலத்திற்குக் கடிகாரத்தை அமைக்கவும்</string>
+    <string name="home_timezone">தாய்நாட்டின் நேரமண்டலம்</string>
+    <string name="timer_sound">டைமர் ஒலி</string>
+    <string name="default_alarm_sound">இயல்பு அலார ஒலி</string>
+    <string name="timer_vibrate">டைமர் அதிர்வு</string>
+    <string name="alarm_sound">அலார ஒலி</string>
+    <string name="alarm_label">லேபிள்</string>
+    <string name="drag_alarm">உறக்கநிலையாக்க இடதுபுறம் அல்லது விலக்க வலதுபுறம் ஸ்வைப் செய்யவும்</string>
+    <string name="alarm_empty">அலாரங்கள் இல்லை</string>
+    <string name="section_alarm_settings">அலாரங்கள்</string>
+    <string name="section_timer_settings">டைமர்கள்</string>
+    <string name="section_world_settings">கடிகாரம்</string>
+</resources>

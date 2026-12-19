@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">ម៉ោង​រោទ៍</string>
+    <string name="tab_world">នាឡិកា</string>
+    <string name="tab_timer">កម្មវិធី​កំណត់​ម៉ោង</string>
+    <string name="tab_stopwatch">នាឡិកា​បញ្ឈប់</string>
+    <string name="menu_settings">ការ​កំណត់</string>
+    <string name="settings">ការ​កំណត់</string>
+    <string name="action_add_alarm">បន្ថែម​សំឡេង​រោទ៍</string>
+    <string name="alarm_title">សំឡេង​រោទ៍</string>
+    <string name="timer_title">កម្មវិធី​កំណត់​ម៉ោង</string>
+    <string name="daily">រាល់ថ្ងៃ</string>
+    <string name="timer_start">ចាប់ផ្ដើម</string>
+    <string name="timer_pause">ផ្អាក</string>
+    <string name="timer_resume">បន្ត</string>
+    <string name="timer_cancel">បោះ​បង់​</string>
+    <string name="timer_finished">ដល់​ម៉ោង</string>
+    <string name="stopwatch_start">ចាប់ផ្ដើម​</string>
+    <string name="stopwatch_stop">ឈប់</string>
+    <string name="stopwatch_lap">ជុំ</string>
+    <string name="stopwatch_reset">កំណត់​ឡើងវិញ</string>
+    <string name="snooze">ផ្អាក</string>
+    <string name="dismiss">បោះបង់</string>
+    <string name="cancel">បោះ​បង់​</string>
+    <string name="reset">កំណត់​ឡើងវិញ</string>
+    <string name="delete">លុប</string>
+    <string name="sort_by_time">តម្រៀប​តាម​ពេល</string>
+    <string name="silence_after">បិទ​សំឡេង​បន្ទាប់ពី</string>
+    <string name="snooze_duration">រយៈពេល​ផ្អាក</string>
+    <string name="volume_ramp">ដំឡើងសំឡេងសន្សឹមៗ</string>
+    <string name="week_starts">ចាប់ផ្តើមសប្តាហ៍នៅថ្ងៃ</string>
+    <string name="never">កុំឲ្យសោះ</string>
+    <string name="alarm_volume">កម្រិត​សំឡេង​រោទ៍</string>
+    <string name="silent">ស្ងាត់</string>
+    <string name="show_seconds">បង្ហាញម៉ោងជាមួយវិនាទី</string>
+    <string name="change_date_time">ប្តូរកាលបរិច្ឆេទ និងម៉ោង</string>
+    <string name="auto_home_clock">នាឡិកា​ក្នុងស្រុក​​ស្វ័យប្រវត្តិ</string>
+    <string name="auto_home_clock_hint">ពេល​ធ្វើ​ដំណើរ​ទៅ​តំបន់​ដែល​មាន​ម៉ោង​ខុសគ្នា បន្ថែម​នាឡិកា​​ក្នុងស្រុកមួយ</string>
+    <string name="home_timezone">តំបន់​ពេលវេលា​ក្នុងស្រុក</string>
+    <string name="timer_sound">សំឡេងកម្មវិធីកំណត់ពេល</string>
+    <string name="default_alarm_sound">សំឡេងម៉ោងរោទិ៍លំនាំដើម</string>
+    <string name="timer_vibrate">ការញ័រនៃកម្មវិធីកំណត់ម៉ោង</string>
+    <string name="alarm_sound">សំឡេងម៉ោងរោទ៍</string>
+    <string name="alarm_label">ស្លាក</string>
+    <string name="drag_alarm">អូសទៅឆ្វេងដើម្បីផ្អាក ឬទៅស្តាំដើម្បីបញ្ឈប់</string>
+    <string name="alarm_empty">គ្មាន​ការ​ជូនដំណឹង</string>
+    <string name="section_alarm_settings">ម៉ោង​រោទ៍</string>
+    <string name="section_timer_settings">កម្មវិធីកំណត់ពេល</string>
+    <string name="section_world_settings">នាឡិកា</string>
+</resources>

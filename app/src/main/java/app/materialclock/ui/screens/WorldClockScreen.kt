@@ -342,7 +342,7 @@ private fun CityRow(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    "${city.region} · ${city.offsetLabel(home, nowUtcMillis)}",
+                    "${city.region} · ${stringResource(app.materialclock.R.string.offset_hours, city.offsetText(home, nowUtcMillis))}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,

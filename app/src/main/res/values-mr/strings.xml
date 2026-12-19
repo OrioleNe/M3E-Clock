@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">अलार्म</string>
+    <string name="tab_world">घड्याळ</string>
+    <string name="tab_timer">टायमर</string>
+    <string name="tab_stopwatch">स्टॉपवॉच</string>
+    <string name="menu_settings">सेटिंग्ज</string>
+    <string name="settings">सेटिंग्ज</string>
+    <string name="action_add_alarm">अलार्म जोडा</string>
+    <string name="alarm_title">अलार्म</string>
+    <string name="timer_title">टायमर</string>
+    <string name="daily">दररोज</string>
+    <string name="timer_start">प्रारंभ करा</string>
+    <string name="timer_pause">विराम</string>
+    <string name="timer_resume">पुन्हा सुरु करा</string>
+    <string name="timer_cancel">रद्द करा</string>
+    <string name="timer_finished">वेळ संपली</string>
+    <string name="stopwatch_start">प्रारंभ करा</string>
+    <string name="stopwatch_stop">थांबा</string>
+    <string name="stopwatch_lap">लॅप</string>
+    <string name="stopwatch_reset">रीसेट करा</string>
+    <string name="snooze">स्नूझ करा</string>
+    <string name="dismiss">डिसमिस करा</string>
+    <string name="cancel">रद्द करा</string>
+    <string name="reset">रीसेट करा</string>
+    <string name="delete">हटवा</string>
+    <string name="sort_by_time">वेळेनुसार क्रमवारी लावा</string>
+    <string name="silence_after">नंतर शांतता</string>
+    <string name="snooze_duration">स्नूझ लांबी</string>
+    <string name="volume_ramp">व्हॉल्यूम हळूहळू वाढवा</string>
+    <string name="week_starts">या दिवशी अाठवड्याचा प्रारंभ</string>
+    <string name="never">कधीही नाही</string>
+    <string name="alarm_volume">अलार्म व्हॉल्यूम</string>
+    <string name="silent">मूक</string>
+    <string name="show_seconds">सेकंदांसह वेळ दर्शवा</string>
+    <string name="change_date_time">तारीख आणि वेळ बदला</string>
+    <string name="auto_home_clock">स्वयंचलित घरचे घड्याळ</string>
+    <string name="auto_home_clock_hint">वेळ भिन्न असते अशा क्षेत्रामध्ये प्रवास करत असताना, घरचे घड्याळ जोडा</string>
+    <string name="home_timezone">घरचे टाइम झोन</string>
+    <string name="timer_sound">टायमर ध्वनी</string>
+    <string name="default_alarm_sound">डीफॉल्ट अलार्म ध्वनी</string>
+    <string name="timer_vibrate">टायमर कंपन</string>
+    <string name="alarm_sound">अलार्म ध्वनी</string>
+    <string name="alarm_label">लेबल</string>
+    <string name="drag_alarm">स्नूझ करण्‍यासाठी डावीकडे किंवा डिसमिस करण्‍यासाठी उजवीकडे स्वाइप करा</string>
+    <string name="alarm_empty">कोणतेही अलार्म नाहीत</string>
+    <string name="section_alarm_settings">अलार्म</string>
+    <string name="section_timer_settings">टायमर</string>
+    <string name="section_world_settings">घड्याळ</string>
+</resources>

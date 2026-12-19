@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Дабылдар</string>
+    <string name="tab_world">Cағат</string>
+    <string name="tab_timer">Таймер</string>
+    <string name="tab_stopwatch">Секундомер</string>
+    <string name="menu_settings">Параметрлер</string>
+    <string name="settings">Параметрлер</string>
+    <string name="action_add_alarm">Дабыл қосу</string>
+    <string name="alarm_title">Дабыл</string>
+    <string name="timer_title">Таймер</string>
+    <string name="daily">Күн сайын</string>
+    <string name="timer_start">Бастау</string>
+    <string name="timer_pause">Кідірту</string>
+    <string name="timer_resume">Жалғастыру</string>
+    <string name="timer_cancel">Бас тарту</string>
+    <string name="timer_finished">Уақыт аяқталды</string>
+    <string name="stopwatch_start">Бастау</string>
+    <string name="stopwatch_stop">Тоқтату</string>
+    <string name="stopwatch_lap">Айналым</string>
+    <string name="stopwatch_reset">Қалпына келтіру</string>
+    <string name="snooze">Кейінге қалдыру</string>
+    <string name="dismiss">Өшіру</string>
+    <string name="cancel">Бас тарту</string>
+    <string name="reset">Қалпына келтіру</string>
+    <string name="delete">Жою</string>
+    <string name="sort_by_time">Уақыт бойынша сұрыптау</string>
+    <string name="silence_after">Дыбысын автоматты өшіру</string>
+    <string name="snooze_duration">Кейінге қалдыру ұзақтығы</string>
+    <string name="volume_ramp">Дыбыс деңгейін біртіндеп арттыру</string>
+    <string name="week_starts">Аптаның басы</string>
+    <string name="never">Ешқашан</string>
+    <string name="alarm_volume">Дабылдың дыбыс деңгейі</string>
+    <string name="silent">Үнсіз</string>
+    <string name="show_seconds">Секунд бойынша көрсету уақыты</string>
+    <string name="change_date_time">Күнді және уақытты өзгерту</string>
+    <string name="auto_home_clock">Автоматты үй сағаты</string>
+    <string name="auto_home_clock_hint">Басқа уақыт белдеуінде жүргенде, үй уақытын да көрсету</string>
+    <string name="home_timezone">Үй уақыт белдеуі</string>
+    <string name="timer_sound">Таймер сигналы</string>
+    <string name="default_alarm_sound">Әдепкі дабыл дыбысы</string>
+    <string name="timer_vibrate">Таймердің дірілі</string>
+    <string name="alarm_sound">Дабыл сигналы</string>
+    <string name="alarm_label">Белгі</string>
+    <string name="drag_alarm">Кідірту үшін солға, ал өшіру үшін оңға сырғытыңыз</string>
+    <string name="alarm_empty">Дабылдар жоқ</string>
+    <string name="section_alarm_settings">Дабылдар</string>
+    <string name="section_timer_settings">Таймерлер</string>
+    <string name="section_world_settings">Cағат</string>
+</resources>

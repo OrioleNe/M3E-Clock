@@ -80,7 +80,7 @@ fun <T> OptionGroup(
     label: String,
     value: T,
     options: List<T>,
-    optionLabel: (T) -> String,
+    optionLabel: @Composable (T) -> String,
     onSelect: (T) -> Unit,
 ) {
     Column(Modifier.padding(horizontal = CAROUSEL_EDGE).padding(top = ROW_GAP / 2, bottom = ROW_GAP / 2)) {
@@ -139,7 +139,7 @@ fun <T> OptionCarousel(
     label: String,
     value: T,
     options: List<T>,
-    optionLabel: (T) -> String,
+    optionLabel: @Composable (T) -> String,
     itemSize: Dp = 84.dp,
     /**
      * Whether each cell carries its own name underneath.

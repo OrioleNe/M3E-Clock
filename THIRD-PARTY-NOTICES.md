@@ -1,8 +1,8 @@
 # Third-party notices
 
-This app bundles two font binaries and links a number of Apache-2.0 libraries. Their licences and
-copyright notices are reproduced here, which is what the SIL Open Font License requires of anyone
-redistributing the font software.
+This app bundles two font binaries, links a number of Apache-2.0 libraries and adapts some translated
+words from AOSP DeskClock. Their licences and copyright notices are reproduced here, which is what the
+SIL Open Font License and the Apache License require of anyone redistributing them.
 
 ---
 
@@ -45,6 +45,26 @@ All under the Apache License 2.0:
 
 Gradle resolves these from Maven Central and Google's Maven repository at build time; no copy of any
 of them is stored in this repository.
+
+---
+
+## Translations (text adapted into this repository)
+
+### AOSP DeskClock
+
+    Copyright (C) The Android Open Source Project
+
+- **Licence:** Apache License 2.0. The AOSP notice, which reproduces the licence text, is in
+  [`licenses/Apache-2.0-AOSP-NOTICE.txt`](licenses/Apache-2.0-AOSP-NOTICE.txt).
+- **What was used:** the translated words for alarm, timer, stopwatch, snooze, dismiss, settings and
+  a few related labels, copied from `res/values-*/strings.xml` of
+  `platform/packages/apps/DeskClock` into `app/src/main/res/values-*/strings.xml` for the 65 languages
+  that have no hand-written translation in this project. Each of those files says so in its header.
+- **Modified: yes.** Only the strings listed in those files were taken, matched to this app's own
+  string names; the rest of each file is original. Weekday names, "today"/"tomorrow" and minute/second
+  plurals are not translated by the app at all; they come from the system (ICU).
+- The Vietnamese city names in `CityNames.kt` were cross-checked against DeskClock's `cities.xml`; two
+  (Băng Cốc, Phnôm Pênh) follow it. No other text was copied from that file.
 
 ---
 

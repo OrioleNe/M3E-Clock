@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Ойготкучтар</string>
+    <string name="tab_world">Саат</string>
+    <string name="tab_timer">Таймер</string>
+    <string name="tab_stopwatch">Секундомер</string>
+    <string name="menu_settings">Жөндөөлөр</string>
+    <string name="settings">Жөндөөлөр</string>
+    <string name="action_add_alarm">Ойготкуч кошуу</string>
+    <string name="alarm_title">Ойготкуч</string>
+    <string name="timer_title">Таймер</string>
+    <string name="daily">Күн сайын</string>
+    <string name="timer_start">Баштоо</string>
+    <string name="timer_pause">Тындыруу</string>
+    <string name="timer_resume">Улантуу</string>
+    <string name="timer_cancel">Жокко чыгаруу</string>
+    <string name="timer_finished">Бүттү</string>
+    <string name="stopwatch_start">Баштоо</string>
+    <string name="stopwatch_stop">Токтотуу</string>
+    <string name="stopwatch_lap">Айлампа</string>
+    <string name="stopwatch_reset">Кайра коюу</string>
+    <string name="snooze">Тындыра туруу</string>
+    <string name="dismiss">Өчүрүп коюу</string>
+    <string name="cancel">Жокко чыгаруу</string>
+    <string name="reset">Кайра коюу</string>
+    <string name="delete">Жок кылуу</string>
+    <string name="sort_by_time">Убакыт боюнча иргөө</string>
+    <string name="silence_after">Канчадан кийин үнү басылсын</string>
+    <string name="snooze_duration">Тындыруунун узактыгы</string>
+    <string name="volume_ramp">Аз-аздан катуулатуу</string>
+    <string name="week_starts">Апта башталчу күн</string>
+    <string name="never">Эч качан</string>
+    <string name="alarm_volume">Ойготкучтун үнү</string>
+    <string name="silent">Үнсүз</string>
+    <string name="show_seconds">Секундаларды көрсөтүү</string>
+    <string name="change_date_time">Күн менен убакытты өзгөртүү</string>
+    <string name="auto_home_clock">Үйдөгү убакытты көрсөтүү</string>
+    <string name="auto_home_clock_hint">Башка убакыт алкагында саякаттап жүргөндө, үйдөгү убакыт көрүнүп турат</string>
+    <string name="home_timezone">Үйдөгү убакыт аймагы</string>
+    <string name="timer_sound">Таймердин сигналы</string>
+    <string name="default_alarm_sound">Ойготкучтун демейки үнү</string>
+    <string name="timer_vibrate">Таймер дирилдөөсү</string>
+    <string name="alarm_sound">Ойготкучтун үнү</string>
+    <string name="alarm_label">Маалымат</string>
+    <string name="drag_alarm">Тындыруу үчүн солго же этибарга албоо үчүн оңго серпиңиз</string>
+    <string name="alarm_empty">Ойготкуч жок</string>
+    <string name="section_alarm_settings">Ойготкучтар</string>
+    <string name="section_timer_settings">Таймерлер</string>
+    <string name="section_world_settings">Саат</string>
+</resources>

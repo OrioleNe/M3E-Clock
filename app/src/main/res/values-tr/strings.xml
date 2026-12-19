@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Alarmlar</string>
+    <string name="tab_world">Saat</string>
+    <string name="tab_timer">Zamanlayıcı</string>
+    <string name="tab_stopwatch">Kronometre</string>
+    <string name="menu_settings">Ayarlar</string>
+    <string name="settings">Ayarlar</string>
+    <string name="action_add_alarm">Alarm ekle</string>
+    <string name="alarm_title">Alarm</string>
+    <string name="timer_title">Zamanlayıcı</string>
+    <string name="daily">Her gün</string>
+    <string name="timer_start">Başlat</string>
+    <string name="timer_pause">Duraklat</string>
+    <string name="timer_resume">Devam Ettir</string>
+    <string name="timer_cancel">İptal</string>
+    <string name="timer_finished">Süre doldu</string>
+    <string name="stopwatch_start">Başlat</string>
+    <string name="stopwatch_stop">Durdur</string>
+    <string name="stopwatch_lap">Tur</string>
+    <string name="stopwatch_reset">Sıfırla</string>
+    <string name="snooze">Ertele</string>
+    <string name="dismiss">Kapat</string>
+    <string name="cancel">İptal</string>
+    <string name="reset">Sıfırla</string>
+    <string name="delete">Sil</string>
+    <string name="sort_by_time">Saate göre sırala</string>
+    <string name="silence_after">Şu süreden sonra sessiz</string>
+    <string name="snooze_duration">Erteleme süresi</string>
+    <string name="volume_ramp">Ses düzeyini kademeli olarak artır</string>
+    <string name="week_starts">Haftanın ilk günü</string>
+    <string name="never">Hiçbir zaman</string>
+    <string name="alarm_volume">Alarm ses düzeyi</string>
+    <string name="silent">Sessiz</string>
+    <string name="show_seconds">Saatte saniye değeri göster</string>
+    <string name="change_date_time">Tarih ve saati değiştirin</string>
+    <string name="auto_home_clock">Otomatik ev saati</string>
+    <string name="auto_home_clock_hint">Saat diliminin farklı olduğu bir bölgede seyahat ederken yaşadığınız yerin saatini ekleyin</string>
+    <string name="home_timezone">Ev saat dilimi</string>
+    <string name="timer_sound">Zamanlayıcı sesi</string>
+    <string name="default_alarm_sound">Varsayılan alarm sesi</string>
+    <string name="timer_vibrate">Zamanlayıcı titreşimi</string>
+    <string name="alarm_sound">Alarm sesi</string>
+    <string name="alarm_label">Etiket</string>
+    <string name="drag_alarm">Ertelemek için sola, kapatmak için sağa hızlıca kaydırın</string>
+    <string name="alarm_empty">Alarm Yok</string>
+    <string name="section_alarm_settings">Alarmlar</string>
+    <string name="section_timer_settings">Zamanlayıcılar</string>
+    <string name="section_world_settings">Saat</string>
+</resources>

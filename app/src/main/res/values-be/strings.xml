@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Будзільнікі</string>
+    <string name="tab_world">Гадзіннік</string>
+    <string name="tab_timer">Таймер</string>
+    <string name="tab_stopwatch">Секундамер</string>
+    <string name="menu_settings">Налады</string>
+    <string name="settings">Налады</string>
+    <string name="action_add_alarm">Дадаць будзільнік</string>
+    <string name="alarm_title">Будзільнік</string>
+    <string name="timer_title">Таймер</string>
+    <string name="daily">Штодзень</string>
+    <string name="timer_start">Запусціць</string>
+    <string name="timer_pause">Прыпыніць</string>
+    <string name="timer_resume">Узнавіць</string>
+    <string name="timer_cancel">Скасаваць</string>
+    <string name="timer_finished">Час выйшаў</string>
+    <string name="stopwatch_start">Запусціць</string>
+    <string name="stopwatch_stop">Спыніць</string>
+    <string name="stopwatch_lap">Круг</string>
+    <string name="stopwatch_reset">Скінуць</string>
+    <string name="snooze">Адкласці</string>
+    <string name="dismiss">Выключыць</string>
+    <string name="cancel">Скасаваць</string>
+    <string name="reset">Скінуць</string>
+    <string name="delete">Выдаліць</string>
+    <string name="sort_by_time">Сартаваць па часе</string>
+    <string name="silence_after">Адключаць гук праз</string>
+    <string name="snooze_duration">Iнтэрвал паўтору</string>
+    <string name="volume_ramp">Паступова павялічваць гучнасць</string>
+    <string name="week_starts">Першы дзень тыдня</string>
+    <string name="never">Ніколі</string>
+    <string name="alarm_volume">Гучнасць будзільніка</string>
+    <string name="silent">Ціхі рэжым</string>
+    <string name="show_seconds">Адлюстраванне часу з секундамі</string>
+    <string name="change_date_time">Змяніць дату і час</string>
+    <string name="auto_home_clock">Гадзіннік майго часавага пояса</string>
+    <string name="auto_home_clock_hint">Паказваць на асобным гадзінніку, колькі часу дома, калі я знаходжуся ў іншым часавым поясе</string>
+    <string name="home_timezone">Дамашні часавы пояс</string>
+    <string name="timer_sound">Сігнал таймера</string>
+    <string name="default_alarm_sound">Стандартны сігнал будзільніка</string>
+    <string name="timer_vibrate">Вібрацыя таймера</string>
+    <string name="alarm_sound">Сігнал будзільніка</string>
+    <string name="alarm_label">Метка</string>
+    <string name="drag_alarm">Правядзіце пальцам налева, каб адкласці, або направа, каб адключыць</string>
+    <string name="alarm_empty">Няма будзільнікаў</string>
+    <string name="section_alarm_settings">Будзільнікі</string>
+    <string name="section_timer_settings">Таймеры</string>
+    <string name="section_world_settings">Гадзіннік</string>
+</resources>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Ama-alamu</string>
+    <string name="tab_world">Iwashi</string>
+    <string name="tab_timer">Isikali sesikhathi</string>
+    <string name="tab_stopwatch">Iwashi lokumisa</string>
+    <string name="menu_settings">Izilungiselelo</string>
+    <string name="settings">Izilungiselelo</string>
+    <string name="action_add_alarm">Engeza i-alamu</string>
+    <string name="alarm_title">I-alamu</string>
+    <string name="timer_title">Isikali sesikhathi</string>
+    <string name="daily">Nsuku zonke</string>
+    <string name="timer_start">Qala</string>
+    <string name="timer_pause">Misa isikhashana</string>
+    <string name="timer_resume">Qala futhi</string>
+    <string name="timer_cancel">Khansela</string>
+    <string name="timer_finished">Isikhathi siphelile</string>
+    <string name="stopwatch_start">Qala</string>
+    <string name="stopwatch_stop">Misa</string>
+    <string name="stopwatch_lap">Ilephu</string>
+    <string name="stopwatch_reset">Setha kabusha</string>
+    <string name="snooze">Ukusnuza</string>
+    <string name="dismiss">Cashisa</string>
+    <string name="cancel">Khansela</string>
+    <string name="reset">Setha kabusha</string>
+    <string name="delete">Susa</string>
+    <string name="sort_by_time">Hlunga ngesikhathi</string>
+    <string name="silence_after">Ukuthula ngemuva</string>
+    <string name="snooze_duration">Ubude bokusnuza</string>
+    <string name="volume_ramp">Khuphula kancane kancane ivolumu</string>
+    <string name="week_starts">Qala iviki nge-</string>
+    <string name="never">Ungalokothi</string>
+    <string name="alarm_volume">Ivolumu ye-alamu</string>
+    <string name="silent">Thulile</string>
+    <string name="show_seconds">Bonisa isikhathi namasekhondi</string>
+    <string name="change_date_time">Shintsha idethi nesikhathi</string>
+    <string name="auto_home_clock">Iwashi lasekhaya lokuzenzakalela</string>
+    <string name="auto_home_clock_hint">Ngenkathi uhambela endaweni lapho isikhathi sihluke, engeza iwashi lasekhaya</string>
+    <string name="home_timezone">Izoni yesikhathi sasekhaya</string>
+    <string name="timer_sound">Umsindo wesibali sesikhathi</string>
+    <string name="default_alarm_sound">Umsindo we-alamu ozenzakalelayo</string>
+    <string name="timer_vibrate">Ukudlidlizela kwesibali sesikhathi</string>
+    <string name="alarm_sound">Umsindo we-alamu</string>
+    <string name="alarm_label">Ilebula</string>
+    <string name="drag_alarm">Swayiphela ngakwesokunxele ukuze usnuze noma ngakwesokudla ukuze ucashise</string>
+    <string name="alarm_empty">Awekho ama-alamu</string>
+    <string name="section_alarm_settings">Ama-alamu</string>
+    <string name="section_timer_settings">Izibali sikhathi</string>
+    <string name="section_world_settings">Iwashi</string>
+</resources>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">ໂມງປຸກ</string>
+    <string name="tab_world">ໂມງ</string>
+    <string name="tab_timer">ໂມງນັບຖອຍຫຼັງ</string>
+    <string name="tab_stopwatch">ຈັບເວລາ</string>
+    <string name="menu_settings">ຕັ້ງຄ່າ</string>
+    <string name="settings">ຕັ້ງຄ່າ</string>
+    <string name="action_add_alarm">ເພີ່ມໂມງປຸກ</string>
+    <string name="alarm_title">ໂມງປຸກ</string>
+    <string name="timer_title">ໂມງນັບຖອຍຫຼັງ</string>
+    <string name="daily">ທຸກໆມື້</string>
+    <string name="timer_start">ເລີ່ມ</string>
+    <string name="timer_pause">ຢຸດຊົ່ວຄາວ</string>
+    <string name="timer_resume">ສືບຕໍ່</string>
+    <string name="timer_cancel">ຍົກເລີກ</string>
+    <string name="timer_finished">ໝົດເວລາ</string>
+    <string name="stopwatch_start">ເລີ່ມ</string>
+    <string name="stopwatch_stop">ຢຸດ</string>
+    <string name="stopwatch_lap">ຮອບ</string>
+    <string name="stopwatch_reset">ນັບໃໝ່</string>
+    <string name="snooze">ປິດສຽງເຕືອນຊົ່ວຄາວ</string>
+    <string name="dismiss">ປິດ</string>
+    <string name="cancel">ຍົກເລີກ</string>
+    <string name="reset">ນັບໃໝ່</string>
+    <string name="delete">ລຶບ</string>
+    <string name="sort_by_time">ຮຽງຕາມເວລາ</string>
+    <string name="silence_after">ປິດສຽງຫຼັງຈາກ</string>
+    <string name="snooze_duration">ຄວາມຍາວການປິດສຽງເຕືອນຊົ່ວຄາວ</string>
+    <string name="volume_ramp">ຄ່ອຍໆ​ເພີ່ມ​ລະດັບສຽງ</string>
+    <string name="week_starts">ເລີ່ມ​ຕົ້ນ​ອາ​ທິດ</string>
+    <string name="never">ບໍ່ໃຊ້</string>
+    <string name="alarm_volume">ລະດັບສຽງໂມງປຸກ</string>
+    <string name="silent">ປິດສຽງ</string>
+    <string name="show_seconds">ສະແດງເວລາພ້ອມວິນາທີ</string>
+    <string name="change_date_time">ປ່ຽນ​ວັນ​ທີ ແລະ ເວ​ລາ</string>
+    <string name="auto_home_clock">ສະແດງໂມງທ້ອງຖິ່ນອັດຕະໂນມັດ</string>
+    <string name="auto_home_clock_hint">ໃນລະຫວ່າງການເດີນທາງ ໃນຂົງເຂດທີ່ເຂດເວລາແຕກຕ່າງກັນ, ໃຫ້ເພີ່ມໂມງທ້ອງຖິ່ນຂອງທ່ານ</string>
+    <string name="home_timezone">ເຂດເວລາໂມງທ້ອງຖິ່ນ</string>
+    <string name="timer_sound">ສຽງໂມງນັບຖອຍຫຼັງ</string>
+    <string name="default_alarm_sound">ສຽງ​ໂມງ​ປຸກ​ຕາມຄ່າເລີ່ມຕົ້ນ</string>
+    <string name="timer_vibrate">ໂມງນັບຖອຍຫຼັງສັ່ນ</string>
+    <string name="alarm_sound">ສຽງໂມງປຸກ</string>
+    <string name="alarm_label">ປ້າຍກຳກັບ</string>
+    <string name="drag_alarm">ປັດ​ໄປ​ທາງ​ຊ້າຍ​ເພື່ອ​ເລື່ອນ ຫຼື​ທາງ​ຂວາ ເພື່ອ​ປິດ​ໄວ້</string>
+    <string name="alarm_empty">ບໍ່ມີການຕັ້ງໂມງປຸກ</string>
+    <string name="section_alarm_settings">ໂມງປຸກ</string>
+    <string name="section_timer_settings">ໂມງ​ຈັບ​ເວ​ລາ</string>
+    <string name="section_world_settings">ໂມງ</string>
+</resources>

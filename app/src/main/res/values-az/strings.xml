@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Siqnallar</string>
+    <string name="tab_world">Saat</string>
+    <string name="tab_timer">Vaxtölçən</string>
+    <string name="tab_stopwatch">Saniyəölçən</string>
+    <string name="menu_settings">Ayarlar</string>
+    <string name="settings">Ayarlar</string>
+    <string name="action_add_alarm">Siqnal əlavə edin</string>
+    <string name="alarm_title">Siqnal</string>
+    <string name="timer_title">Vaxtölçən</string>
+    <string name="daily">Hər gün</string>
+    <string name="timer_start">Başlat</string>
+    <string name="timer_pause">Durdurun</string>
+    <string name="timer_resume">Davam et</string>
+    <string name="timer_cancel">Ləğv et</string>
+    <string name="timer_finished">Vaxt bitdi</string>
+    <string name="stopwatch_start">Başlat</string>
+    <string name="stopwatch_stop">Dayandır</string>
+    <string name="stopwatch_lap">Dövrə</string>
+    <string name="stopwatch_reset">Sıfırlayın</string>
+    <string name="snooze">Təxirə sal</string>
+    <string name="dismiss">Burax</string>
+    <string name="cancel">Ləğv et</string>
+    <string name="reset">Sıfırlayın</string>
+    <string name="delete">Sil</string>
+    <string name="sort_by_time">Vaxta görə sırala</string>
+    <string name="silence_after">Avtomatik susma</string>
+    <string name="snooze_duration">Ertələmə intervalı</string>
+    <string name="volume_ramp">Tədricən həcmi artırın</string>
+    <string name="week_starts">Həftə bu gündən başlasın:</string>
+    <string name="never">Heç vaxt</string>
+    <string name="alarm_volume">Siqnal səsi</string>
+    <string name="silent">Səssiz</string>
+    <string name="show_seconds">Vaxtı saniyələr ilə göstərin</string>
+    <string name="change_date_time">Tarix və vaxtı dəyişin</string>
+    <string name="auto_home_clock">Avtomatik yerli vaxt</string>
+    <string name="auto_home_clock_hint">Saat qurşağı fərqli olan sahədə səyahət edərkən, yerli vaxt əlavə edin</string>
+    <string name="home_timezone">Əsas saat qurşağı</string>
+    <string name="timer_sound">Taymer səsi</string>
+    <string name="default_alarm_sound">Defolt siqnal səsi</string>
+    <string name="timer_vibrate">Taymer vibrasiyası</string>
+    <string name="alarm_sound">Siqnal səsi</string>
+    <string name="alarm_label">Etiket</string>
+    <string name="drag_alarm">Mürgü rejimi üçün sola, və ya ləğv etmək üçün sağa sürüşdürün</string>
+    <string name="alarm_empty">Zəng yoxdur</string>
+    <string name="section_alarm_settings">Siqnallar</string>
+    <string name="section_timer_settings">Vaxtölçən</string>
+    <string name="section_world_settings">Saat</string>
+</resources>

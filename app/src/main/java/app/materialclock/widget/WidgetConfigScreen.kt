@@ -57,6 +57,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import app.materialclock.R
+import app.materialclock.data.label
 import app.materialclock.data.ClockSettings
 import app.materialclock.data.ColourSource
 import app.materialclock.data.DateMode
@@ -108,7 +111,7 @@ fun WidgetConfigScreen(
     Surface(color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxSize()) {
         Column(Modifier.statusBarsPadding().navigationBarsPadding()) {
             Text(
-                if (custom) "Đồng hồ tùy chỉnh" else "Tiện ích đồng hồ",
+                if (custom) stringResource(R.string.widget_custom_title) else stringResource(R.string.clock_widget),
                 style = MaterialTheme.typography.headlineSmallEmphasized,
                 modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 16.dp, bottom = 8.dp),
             )
@@ -149,109 +152,107 @@ fun WidgetConfigScreen(
                 ShapeCarousel(config, settings) { config = config.copy(shape = it) }
                 if (config.shape == FaceShape.PILL) {
                     OptionGroup(
-                        "Hướng", config.pillOrientation, PillOrientation.entries,
+                        stringResource(R.string.widget_orientation), config.pillOrientation, PillOrientation.entries,
                         { it.label },
                     ) { config = config.copy(pillOrientation = it) }
                 }
-                OptionGroup("Vừa khít", config.fit, FitMode.entries, { it.label }) {
+                OptionGroup(stringResource(R.string.widget_fit), config.fit, FitMode.entries, { it.label }) {
                     config = config.copy(fit = it)
                 }
-                OptionGroup("Nền", config.faceFill, FaceFill.entries, { it.label }) {
+                OptionGroup(stringResource(R.string.widget_fill), config.faceFill, FaceFill.entries, { it.label }) {
                     config = config.copy(faceFill = it)
                 }
-                OptionGroup("Viền", config.outline, OutlineStyle.entries, { it.label }) {
+                OptionGroup(stringResource(R.string.opt_outline), config.outline, OutlineStyle.entries, { it.label }) {
                     config = config.copy(outline = it)
                 }
 
-                HandCarousel("Kim giờ", config.hourHand, settings, config,
+                HandCarousel(stringResource(R.string.widget_hour_hand), config.hourHand, settings, config,
                     DialGeometry.HOUR_LENGTH, DialGeometry.HOUR_WIDTH, DialGeometry.HOUR_TAIL,
                     { it.hourHand }) {
                     config = config.copy(hourHand = it)
                 }
-                HandCarousel("Kim phút", config.minuteHand, settings, config,
+                HandCarousel(stringResource(R.string.widget_minute_hand), config.minuteHand, settings, config,
                     DialGeometry.MINUTE_LENGTH, DialGeometry.MINUTE_WIDTH, DialGeometry.MINUTE_TAIL,
                     { it.minuteHand }) {
                     config = config.copy(minuteHand = it)
                 }
-                HandCarousel("Kim giây", config.secondHand, settings, config,
+                HandCarousel(stringResource(R.string.widget_second_hand), config.secondHand, settings, config,
                     DialGeometry.SECOND_LENGTH, DialGeometry.SECOND_WIDTH, DialGeometry.SECOND_TAIL,
                     { it.secondHand }) {
                     config = config.copy(secondHand = it)
                 }
                 if (config.secondHand != HandStyle.OFF) {
                     Note(
-                        "Kim giây nhảy mỗi giây một lần. Một số máy tắt kim giây trên toàn hệ thống; nếu nó không bao giờ hiện, máy bạn thuộc nhóm đó." +
-                            "",
+                        stringResource(R.string.widget_second_note),
                     )
                 }
                 SwitchRow(
-                    title = "Chốt giữa",
+                    title = stringResource(R.string.widget_centre_pin),
                     checked = config.centrePin,
                     onChange = { config = config.copy(centrePin = it) },
                 )
 
-                OptionGroup("Số", config.numerals, NumeralSystem.entries, { it.label }) {
+                OptionGroup(stringResource(R.string.widget_numerals), config.numerals, NumeralSystem.entries, { it.label }) {
                     config = config.copy(numerals = it)
                 }
                 // Everything below only describes numerals, so with "Không" chosen it would be a
                 // stack of controls that visibly do nothing. None means none, including here.
                 if (config.numerals != NumeralSystem.NONE) {
-                    OptionGroup("Giờ hiển thị", config.indexSet, IndexSet.entries, { it.label }) {
+                    OptionGroup(stringResource(R.string.widget_shown_hours), config.indexSet, IndexSet.entries, { it.label }) {
                         config = config.copy(indexSet = it)
                     }
                 }
                 if (config.numerals != NumeralSystem.NONE && config.indexSet != IndexSet.NONE) {
-                    OptionGroup("Cỡ số", config.numeralSize, NumeralSize.entries, { it.label }) {
+                    OptionGroup(stringResource(R.string.widget_numeral_size), config.numeralSize, NumeralSize.entries, { it.label }) {
                         config = config.copy(numeralSize = it)
                     }
                     OptionGroup(
-                        "Vị trí số", config.numeralLayout, NumeralLayout.entries, { it.label },
+                        stringResource(R.string.widget_numeral_position), config.numeralLayout, NumeralLayout.entries, { it.label },
                     ) { config = config.copy(numeralLayout = it) }
 
                     // The font's own axes, shown as the glyphs they produce. Google Sans Flex has
                     // six; three of them change a numeral's shape in a way worth choosing between.
                     if (config.numerals != NumeralSystem.EASTERN_ARABIC) {
                         AxisCarousel(
-                            "Độ rộng số", config.numeralWidth, NumeralWidth.entries,
+                            stringResource(R.string.widget_numeral_width), config.numeralWidth, NumeralWidth.entries,
                             { it.label }, settings, config,
                             { c, o -> c.copy(numeralWidth = o) },
                         ) { config = config.copy(numeralWidth = it) }
                     }
                     AxisCarousel(
-                        "Độ đậm số", config.numeralWeight, NumeralWeight.entries,
+                        stringResource(R.string.widget_numeral_weight), config.numeralWeight, NumeralWeight.entries,
                         { it.label }, settings, config,
                         { c, o -> c.copy(numeralWeight = o) },
                     ) { config = config.copy(numeralWeight = it) }
                     if (config.numerals != NumeralSystem.EASTERN_ARABIC) {
                         OptionGroup(
-                            "Kiểu số", config.numeralRound, NumeralRound.entries, { it.label },
+                            stringResource(R.string.widget_numeral_style), config.numeralRound, NumeralRound.entries, { it.label },
                         ) { config = config.copy(numeralRound = it) }
                     } else {
                         Note(
-                            "Chữ số Ả Rập phương Đông lấy từ Noto Sans Arabic, chỉ biến thiên theo độ đậm. Độ rộng và hình dạng không áp dụng." +
-                                "",
+                            stringResource(R.string.widget_eastern_note),
                         )
                     }
                 }
                 IndexCarousel(
                     label = if (config.numerals == NumeralSystem.NONE ||
                         config.indexSet == IndexSet.NONE
-                    ) "Vạch giờ" else "Các giờ khác",
+                    ) stringResource(R.string.widget_hour_marks) else stringResource(R.string.widget_other_hours),
                     value = config.minorIndices,
                     settings = settings,
                     config = config,
                 ) { config = config.copy(minorIndices = it) }
 
-                OptionGroup("Ngày", config.date, DateMode.entries, { it.label }) {
+                OptionGroup(stringResource(R.string.widget_date), config.date, DateMode.entries, { it.label }) {
                     config = config.copy(date = it)
                 }
                 if (config.date != DateMode.NONE && config.date != DateMode.FULL) {
                     OptionGroup(
-                        "Vị trí ngày", config.datePosition, DatePosition.entries, { it.label },
+                        stringResource(R.string.widget_date_position), config.datePosition, DatePosition.entries, { it.label },
                     ) { config = config.copy(datePosition = it) }
                 }
 
-                OptionGroup("Màu", config.colour, ColourSource.entries, { it.label }) {
+                OptionGroup(stringResource(R.string.widget_colour), config.colour, ColourSource.entries, { it.label }) {
                     config = config.copy(colour = it)
                 }
                 if (config.colour == ColourSource.PALETTE) {
@@ -271,13 +272,13 @@ fun WidgetConfigScreen(
                     onClick = { if (custom) custom = false else onCancel() },
                     modifier = Modifier.weight(1f).height(56.dp),
                 ) {
-                    Text(if (custom) "Quay lại" else "Hủy")
+                    Text(if (custom) stringResource(R.string.widget_back) else stringResource(R.string.cancel))
                 }
                 Button(
                     onClick = { onSave(config) },
                     modifier = Modifier.weight(1.6f).height(56.dp),
                 ) {
-                    Text(if (isNew) "Thêm tiện ích" else "Lưu")
+                    Text(if (isNew) stringResource(R.string.add_widget) else stringResource(R.string.save))
                 }
             }
         }
@@ -369,7 +370,7 @@ private fun PresetTile(
 private fun CustomTile(selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     TileFrame(
         selected = selected,
-        label = "Tùy chỉnh",
+        label = stringResource(R.string.widget_custom),
         modifier = modifier,
         // A different container from the five, because it is a different kind of thing: the others
         // set the widget, this one opens a screen.
@@ -462,7 +463,7 @@ private fun Preview(config: WidgetConfig, settings: ClockSettings, modifier: Mod
     ) {
         Image(
             bitmap = bitmap.asImageBitmap(),
-            contentDescription = "Xem trước",
+            contentDescription = stringResource(R.string.widget_preview),
             contentScale = ContentScale.Fit,
             modifier = Modifier.fillMaxSize(),
         )
@@ -485,7 +486,7 @@ private fun ShapeCarousel(
     val context = LocalContext.current
     val density = LocalDensity.current
     OptionCarousel(
-        label = "Mặt đồng hồ",
+        label = stringResource(R.string.widget_clock_face),
         value = config.shape,
         options = FaceShape.entries,
         optionLabel = { it.label },
@@ -545,7 +546,7 @@ private fun HandCarousel(
         val pin = if (selected) ink else colours.pin
         if (style == HandStyle.OFF) {
             Text(
-                "Tắt",
+                stringResource(R.string.opt_off),
                 style = MaterialTheme.typography.labelLarge,
                 color = if (selected) {
                     MaterialTheme.colorScheme.onPrimary
@@ -570,7 +571,7 @@ private fun HandCarousel(
 private fun PaletteCarousel(value: Palette, onSelect: (Palette) -> Unit) {
     val dark = androidx.compose.foundation.isSystemInDarkTheme()
     OptionCarousel(
-        label = "Bảng màu",
+        label = stringResource(R.string.palette),
         value = value,
         options = Palette.entries,
         optionLabel = { it.displayName },
@@ -624,7 +625,7 @@ private fun IndexCarousel(
             MaterialTheme.colorScheme.onSurfaceVariant
         }
         if (option == MinorIndex.NONE) {
-            Text("Không", style = MaterialTheme.typography.labelLarge, color = onCell)
+            Text(stringResource(R.string.opt_none), style = MaterialTheme.typography.labelLarge, color = onCell)
         } else {
             val ink = onCell.toArgb()
             val bitmap = remember(option, settings, config.colour, config.palette, ink, density) {
@@ -668,7 +669,7 @@ private fun <T> AxisCarousel(
     label: String,
     value: T,
     options: List<T>,
-    optionLabel: (T) -> String,
+    optionLabel: @Composable (T) -> String,
     settings: ClockSettings,
     config: WidgetConfig,
     apply: (WidgetConfig, T) -> WidgetConfig,

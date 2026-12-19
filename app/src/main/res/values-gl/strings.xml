@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Alarmas</string>
+    <string name="tab_world">Reloxo</string>
+    <string name="tab_timer">Temporizador</string>
+    <string name="tab_stopwatch">Cronómetro</string>
+    <string name="menu_settings">Configuración</string>
+    <string name="settings">Configuración</string>
+    <string name="action_add_alarm">Engadir alarma</string>
+    <string name="alarm_title">Alarma</string>
+    <string name="timer_title">Temporizador</string>
+    <string name="daily">Todos os días</string>
+    <string name="timer_start">Iniciar</string>
+    <string name="timer_pause">Pausa</string>
+    <string name="timer_resume">Continuar</string>
+    <string name="timer_cancel">Cancelar</string>
+    <string name="timer_finished">Acabouse o tempo</string>
+    <string name="stopwatch_start">Iniciar</string>
+    <string name="stopwatch_stop">Deter</string>
+    <string name="stopwatch_lap">Volta</string>
+    <string name="stopwatch_reset">Restablecer</string>
+    <string name="snooze">Adiar</string>
+    <string name="dismiss">Apagar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="reset">Restablecer</string>
+    <string name="delete">Eliminar</string>
+    <string name="sort_by_time">Ordenar por hora</string>
+    <string name="silence_after">Silenciar despois de</string>
+    <string name="snooze_duration">Repetir alarma despois de</string>
+    <string name="volume_ramp">Aumentar o volume gradualmente</string>
+    <string name="week_starts">A semana comeza o</string>
+    <string name="never">Nunca</string>
+    <string name="alarm_volume">Volume da alarma</string>
+    <string name="silent">Silencio</string>
+    <string name="show_seconds">Mostrar hora con segundos</string>
+    <string name="change_date_time">Cambiar data e hora</string>
+    <string name="auto_home_clock">Reloxo da túa cidade automático</string>
+    <string name="auto_home_clock_hint">Mentres viaxas nunha zona cunha hora diferente, engade un reloxo coa hora da túa cidade</string>
+    <string name="home_timezone">Fuso horario local</string>
+    <string name="timer_sound">Son do temporizador</string>
+    <string name="default_alarm_sound">Son de alarma predeterminado</string>
+    <string name="timer_vibrate">Vibración do temporizador</string>
+    <string name="alarm_sound">Son da alarma</string>
+    <string name="alarm_label">Etiqueta</string>
+    <string name="drag_alarm">Pasa o dedo cara á esquerda para adiar e cara á dereita para apagar</string>
+    <string name="alarm_empty">Non hai alarmas</string>
+    <string name="section_alarm_settings">Alarmas</string>
+    <string name="section_timer_settings">Temporizadores</string>
+    <string name="section_world_settings">Reloxo</string>
+</resources>

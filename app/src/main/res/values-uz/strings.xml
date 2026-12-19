@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Signallar</string>
+    <string name="tab_world">Soat</string>
+    <string name="tab_timer">Taymer</string>
+    <string name="tab_stopwatch">Sekundomer</string>
+    <string name="menu_settings">Sozlamalar</string>
+    <string name="settings">Sozlamalar</string>
+    <string name="action_add_alarm">Signal qo‘shish</string>
+    <string name="alarm_title">Signal</string>
+    <string name="timer_title">Taymer</string>
+    <string name="daily">Har kuni</string>
+    <string name="timer_start">Start</string>
+    <string name="timer_pause">Pauza</string>
+    <string name="timer_resume">Davom ettirish</string>
+    <string name="timer_cancel">Bekor qilish</string>
+    <string name="timer_finished">Vaqt tugadi</string>
+    <string name="stopwatch_start">Start</string>
+    <string name="stopwatch_stop">Stop</string>
+    <string name="stopwatch_lap">Aylanish</string>
+    <string name="stopwatch_reset">Boshidan</string>
+    <string name="snooze">Kechiktirish</string>
+    <string name="dismiss">O‘chirish</string>
+    <string name="cancel">Bekor qilish</string>
+    <string name="reset">Boshidan</string>
+    <string name="delete">O‘chirish</string>
+    <string name="sort_by_time">Vaqti bo‘yicha saralash</string>
+    <string name="silence_after">Avtomatik o‘chirish</string>
+    <string name="snooze_duration">Kechiktirish vaqti</string>
+    <string name="volume_ramp">Ovozni asta-sekin ko‘tarish</string>
+    <string name="week_starts">Haftaning boshi</string>
+    <string name="never">Hech qachon</string>
+    <string name="alarm_volume">Signal ovozi</string>
+    <string name="silent">Ovozsiz</string>
+    <string name="show_seconds">Vaqtni soniyasi bilan ko‘rsatish</string>
+    <string name="change_date_time">Sana va vaqtni o‘zgartirish</string>
+    <string name="auto_home_clock">Uydagi vaqtni ko‘rsatish</string>
+    <string name="auto_home_clock_hint">Agar boshqa vaqt mintaqasida bo‘lsam, uydagi vaqt alohida soatda ko‘rsatilsin</string>
+    <string name="home_timezone">Mening vaqt mintaqam</string>
+    <string name="timer_sound">Taymer ovozi</string>
+    <string name="default_alarm_sound">Standart signal</string>
+    <string name="timer_vibrate">Taymer tebranishi</string>
+    <string name="alarm_sound">Signal ovozi</string>
+    <string name="alarm_label">Izoh</string>
+    <string name="drag_alarm">Signalni kechiktirish uchun chapga, bekor qilish uchun esa o‘ngga suring</string>
+    <string name="alarm_empty">Hech qanday signal o‘rnatilmagan</string>
+    <string name="section_alarm_settings">Signallar</string>
+    <string name="section_timer_settings">Taymerlar</string>
+    <string name="section_world_settings">Soat</string>
+</resources>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Ξυπνητήρια</string>
+    <string name="tab_world">Ρολόι</string>
+    <string name="tab_timer">Χρονοδιακόπτης</string>
+    <string name="tab_stopwatch">Χρονόμετρο</string>
+    <string name="menu_settings">Ρυθμίσεις</string>
+    <string name="settings">Ρυθμίσεις</string>
+    <string name="action_add_alarm">Προσθήκη ξυπνητηριού</string>
+    <string name="alarm_title">Ξυπνητήρι</string>
+    <string name="timer_title">Χρονοδιακόπτης</string>
+    <string name="daily">Κάθε ημέρα</string>
+    <string name="timer_start">Έναρξη</string>
+    <string name="timer_pause">Παύση</string>
+    <string name="timer_resume">Συνέχιση</string>
+    <string name="timer_cancel">Ακύρωση</string>
+    <string name="timer_finished">Ο χρόνος έχει τελειώσει</string>
+    <string name="stopwatch_start">Εκκίνηση</string>
+    <string name="stopwatch_stop">Διακοπή</string>
+    <string name="stopwatch_lap">Γύρος</string>
+    <string name="stopwatch_reset">Επαναφορά</string>
+    <string name="snooze">Αναβολή</string>
+    <string name="dismiss">Παράβλεψη</string>
+    <string name="cancel">Ακύρωση</string>
+    <string name="reset">Επαναφορά</string>
+    <string name="delete">Διαγραφή</string>
+    <string name="sort_by_time">Ταξινόμηση κατά ώρα</string>
+    <string name="silence_after">Σίγαση μετά</string>
+    <string name="snooze_duration">Διάρκεια αναβολής</string>
+    <string name="volume_ramp">Σταδιακή αύξηση της έντασης</string>
+    <string name="week_starts">Έναρξη εβδομάδας</string>
+    <string name="never">Ποτέ</string>
+    <string name="alarm_volume">Ένταση ήχου ξυπνητηριού</string>
+    <string name="silent">Αθόρυβο</string>
+    <string name="show_seconds">Προβολή ώρας με δευτερόλεπτα</string>
+    <string name="change_date_time">Αλλαγή ημερομηνίας και ώρας</string>
+    <string name="auto_home_clock">Αυτόματη ώρα χώρας προέλευσης</string>
+    <string name="auto_home_clock_hint">Όταν ταξιδεύετε σε μια περιοχή με διαφορετική ώρα, να προστίθεται ένα ρολόι με την ώρα της χώρας προέλευσής σας</string>
+    <string name="home_timezone">Βασική ζώνη ώρας</string>
+    <string name="timer_sound">Ήχος χρονοδιακόπτη</string>
+    <string name="default_alarm_sound">Προεπιλεγμένος ήχος ειδοποίησης</string>
+    <string name="timer_vibrate">Δόνηση χρονοδιακόπτη</string>
+    <string name="alarm_sound">Ήχος ξυπνητηριού</string>
+    <string name="alarm_label">Ετικέτα</string>
+    <string name="drag_alarm">Σύρετε το δάχτυλό σας προς τα αριστερά για αναβολή ή προς τα δεξιά για απόρριψη</string>
+    <string name="alarm_empty">Δεν υπάρχουν ξυπνητήρια</string>
+    <string name="section_alarm_settings">Ξυπνητήρια</string>
+    <string name="section_timer_settings">Χρονόμετρα</string>
+    <string name="section_world_settings">Ρολόι</string>
+</resources>

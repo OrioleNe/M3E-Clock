@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">അലാറങ്ങൾ</string>
+    <string name="tab_world">ക്ലോക്ക്</string>
+    <string name="tab_timer">ടൈമർ</string>
+    <string name="tab_stopwatch">സ്‌റ്റോപ്പ്‌വാച്ച്</string>
+    <string name="menu_settings">ക്രമീകരണം</string>
+    <string name="settings">ക്രമീകരണം</string>
+    <string name="action_add_alarm">അലാറം ചേർക്കുക</string>
+    <string name="alarm_title">അലാറം</string>
+    <string name="timer_title">ടൈമർ</string>
+    <string name="daily">എല്ലാ ദിവസവും</string>
+    <string name="timer_start">ആരംഭിക്കൂ</string>
+    <string name="timer_pause">തൽക്കാലം നിർത്തൂ</string>
+    <string name="timer_resume">പുനരാരംഭിക്കുക</string>
+    <string name="timer_cancel">റദ്ദാക്കുക</string>
+    <string name="timer_finished">സമയം കഴിഞ്ഞു</string>
+    <string name="stopwatch_start">ആരംഭിക്കൂ</string>
+    <string name="stopwatch_stop">നിര്‍ത്തുക</string>
+    <string name="stopwatch_lap">ലാപ്</string>
+    <string name="stopwatch_reset">പുനസജ്ജമാക്കൂ</string>
+    <string name="snooze">സ്‌നൂസ് ചെയ്യുക</string>
+    <string name="dismiss">നിരസിക്കുക</string>
+    <string name="cancel">റദ്ദാക്കുക</string>
+    <string name="reset">പുനസജ്ജമാക്കൂ</string>
+    <string name="delete">ഇല്ലാതാക്കുക</string>
+    <string name="sort_by_time">സമയപ്രകാരം അടുക്കുക</string>
+    <string name="silence_after">ഇത്രയും സമയശേഷം നിശബ്‌ദമാക്കൂ</string>
+    <string name="snooze_duration">സ്‌നൂസ് ചെയ്യൽ ദൈർഘ്യം</string>
+    <string name="volume_ramp">സാവധാനം വോളിയം കൂട്ടിക്കൊണ്ടുവരിക</string>
+    <string name="week_starts">തുടങ്ങേണ്ട ദിവസം</string>
+    <string name="never">ഒരിക്കലും</string>
+    <string name="alarm_volume">അലാറം വോളിയം</string>
+    <string name="silent">നിശബ്‌ദം</string>
+    <string name="show_seconds">സെക്കൻഡ് സൂചിപ്പിക്കുന്ന സമയം കാണിക്കുക</string>
+    <string name="change_date_time">തീയതിയും സമയവും മാറ്റുക</string>
+    <string name="auto_home_clock">ഓട്ടമാറ്റിക് ഹോം ക്ലോക്ക്</string>
+    <string name="auto_home_clock_hint">മറ്റൊരു സമയമേഖലയിൽ സഞ്ചരിക്കുമ്പോൾ സ്വദേശത്തെ സമയമറിയാൻ ഒരു ക്ലോക്ക് ചേർക്കുക</string>
+    <string name="home_timezone">സ്വരാജ്യത്തെ സമയമേഖല</string>
+    <string name="timer_sound">ടൈമർ ശബ്ദം</string>
+    <string name="default_alarm_sound">ഡിഫോൾട്ട് അലാറം ശബ്ദം</string>
+    <string name="timer_vibrate">ടൈമർ വൈബ്രേഷൻ</string>
+    <string name="alarm_sound">അലാറം ശബ്ദം</string>
+    <string name="alarm_label">ലേബൽ</string>
+    <string name="drag_alarm">സ്‌നൂസ് ചെയ്യാൻ ഇടത്തോട്ടോ നിരസിക്കാൻ വലത്തോട്ടോ സ്വൈപ്പുചെയ്യുക</string>
+    <string name="alarm_empty">അലാറങ്ങളില്ല</string>
+    <string name="section_alarm_settings">അലാറങ്ങൾ</string>
+    <string name="section_timer_settings">ടൈമറുകൾ</string>
+    <string name="section_world_settings">ക്ലോക്ക്</string>
+</resources>

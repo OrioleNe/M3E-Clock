@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">අනතුරු ඇඟවීම්</string>
+    <string name="tab_world">ඔරලෝසුව</string>
+    <string name="tab_timer">කාලමාපකය</string>
+    <string name="tab_stopwatch">විරාම ඝටිකාව</string>
+    <string name="menu_settings">සැකසුම්</string>
+    <string name="settings">සැකසුම්</string>
+    <string name="action_add_alarm">ඇඟවීමක් එක් කරන්න</string>
+    <string name="alarm_title">ඇඟවීම</string>
+    <string name="timer_title">කාලමාපකය</string>
+    <string name="daily">සෑමදාම</string>
+    <string name="timer_start">ආරම්භ කරන්න</string>
+    <string name="timer_pause">විරාමය</string>
+    <string name="timer_resume">නැවත පටන්ගන්න</string>
+    <string name="timer_cancel">අවලංගු කරන්න</string>
+    <string name="timer_finished">වෙලාව ඉවරයි</string>
+    <string name="stopwatch_start">ආරම්භ කරන්න</string>
+    <string name="stopwatch_stop">නතර කරන්න</string>
+    <string name="stopwatch_lap">වට</string>
+    <string name="stopwatch_reset">යළි පිහිටුවන්න</string>
+    <string name="snooze">යළි සිහි කැඳවන්න</string>
+    <string name="dismiss">ඉවතලන්න</string>
+    <string name="cancel">අවලංගු කරන්න</string>
+    <string name="reset">යළි පිහිටුවන්න</string>
+    <string name="delete">මකන්න</string>
+    <string name="sort_by_time">කාලය අනුව අනුපිළිවෙලට සකසන්න</string>
+    <string name="silence_after">නිහඬවන්නෙ පසු</string>
+    <string name="snooze_duration">යළි සිහිකැඳවන දිග</string>
+    <string name="volume_ramp">ක්‍රමයෙන් ශබ්දය ඉහළ දමන්න</string>
+    <string name="week_starts">සතිය මෙයින් අරඹන්න</string>
+    <string name="never">කවදාවත් නොවේ</string>
+    <string name="alarm_volume">ඇඟවීම් ශබ්දය</string>
+    <string name="silent">නිහඬ</string>
+    <string name="show_seconds">තත්පර සහිත සංදර්ශන කාලය</string>
+    <string name="change_date_time">දිනය සහ වේලාව වෙනස් කරන්න</string>
+    <string name="auto_home_clock">ස්වයංක්‍රීය නිවාස ඔරලෝසුව</string>
+    <string name="auto_home_clock_hint">වෙලාව වෙනස් ප්‍රදේශයක සංචාරය කරන අතරතුර, නිවසෙහි වෙලාව සඳහා ඔරලෝසුවක් එක් කරන්න</string>
+    <string name="home_timezone">නිවසේ කාල කලාපය</string>
+    <string name="timer_sound">කාල ගණක හඬ</string>
+    <string name="default_alarm_sound">පෙරනිමි එලාම හඬ</string>
+    <string name="timer_vibrate">කාල ගණකය කම්පනය</string>
+    <string name="alarm_sound">එලාම හඬ</string>
+    <string name="alarm_label">ලේබලය</string>
+    <string name="drag_alarm">යළි සිහි කැඳවීමට වමට හෝ අස් කිරීමට දකුණට ස්වයිප් කරන්න</string>
+    <string name="alarm_empty">සීනු නැත</string>
+    <string name="section_alarm_settings">අනතුරු ඇඟවීම්</string>
+    <string name="section_timer_settings">ටයිමර</string>
+    <string name="section_world_settings">ඔරලෝසුව</string>
+</resources>

@@ -59,7 +59,7 @@ class MainActivity : ComponentActivity() {
             "stopwatch" -> FloatState.stopwatch.running
             else -> true
         }
-        if (!ok) { Toast.makeText(this, "Hẹn giờ hoặc bấm giờ chưa chạy", Toast.LENGTH_SHORT).show(); return }
+        if (!ok) { Toast.makeText(this, getString(R.string.timer_not_running), Toast.LENGTH_SHORT).show(); return }
         FloatState.mode = mode
         enterPictureInPictureMode(pipParams(false))
     }

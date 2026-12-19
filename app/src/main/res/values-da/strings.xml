@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
+  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
+  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
+-->
+<resources>
+    <string name="tab_alarms">Alarmer</string>
+    <string name="tab_world">Ur</string>
+    <string name="tab_timer">Timer</string>
+    <string name="tab_stopwatch">Stopur</string>
+    <string name="menu_settings">Indstillinger</string>
+    <string name="settings">Indstillinger</string>
+    <string name="action_add_alarm">Tilføj alarm</string>
+    <string name="alarm_title">Alarm</string>
+    <string name="timer_title">Timer</string>
+    <string name="daily">Hver dag</string>
+    <string name="timer_start">Start</string>
+    <string name="timer_pause">Sæt på pause</string>
+    <string name="timer_resume">Genoptag</string>
+    <string name="timer_cancel">Annuller</string>
+    <string name="timer_finished">Tiden er gået</string>
+    <string name="stopwatch_start">Start</string>
+    <string name="stopwatch_stop">Stop</string>
+    <string name="stopwatch_lap">Omgang</string>
+    <string name="stopwatch_reset">Nulstil</string>
+    <string name="snooze">Udsæt</string>
+    <string name="dismiss">Slå fra</string>
+    <string name="cancel">Annuller</string>
+    <string name="reset">Nulstil</string>
+    <string name="delete">Slet</string>
+    <string name="sort_by_time">Sortér efter tidszone</string>
+    <string name="silence_after">Slukkes efter</string>
+    <string name="snooze_duration">Udsættelsens varighed</string>
+    <string name="volume_ramp">Skru gradvist op for lyden</string>
+    <string name="week_starts">Første ugedag</string>
+    <string name="never">Aldrig</string>
+    <string name="alarm_volume">Lydstyrke for alarm</string>
+    <string name="silent">Lydløs</string>
+    <string name="show_seconds">Vis tid med sekunder</string>
+    <string name="change_date_time">Rediger dato og tid</string>
+    <string name="auto_home_clock">Automatisk ur for egen tidszone</string>
+    <string name="auto_home_clock_hint">Når du befinder dig i en anden tidszone, vises der et ur, der viser tiden derhjemme</string>
+    <string name="home_timezone">Egen tidszone</string>
+    <string name="timer_sound">Timerlyd</string>
+    <string name="default_alarm_sound">Standardlyd for alarmer</string>
+    <string name="timer_vibrate">Vibration for timer</string>
+    <string name="alarm_sound">Alarmlyd</string>
+    <string name="alarm_label">Etiket</string>
+    <string name="drag_alarm">Stryg til venstre for at udsætte eller til højre for at slå fra</string>
+    <string name="alarm_empty">Ingen alarmer</string>
+    <string name="section_alarm_settings">Alarmer</string>
+    <string name="section_timer_settings">Timere</string>
+    <string name="section_world_settings">Ur</string>
+</resources>
