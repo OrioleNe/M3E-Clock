@@ -1,0 +1,43 @@
+name: Crowdin sync
+
+# Uploads the English strings to Crowdin and opens a pull request with finished translations.
+# Needs two repository secrets: CROWDIN_PROJECT_ID and CROWDIN_PERSONAL_TOKEN
+# (Settings > Secrets and variables > Actions). The repository must also allow Actions to create pull
+# requests (Settings > Actions > General > Workflow permissions).
+on:
+  workflow_dispatch:
+    inputs:
+      upload_translations:
+        description: "Also upload the translations already in the repository (first run only)"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - app/src/main/res/values/strings.xml
+      - crowdin.yml
+  schedule:
+    - cron: "0 3 * * 1"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: crowdin/github-action@v2
+        with:
+          upload_sources: true
+          upload_translations: ${{ github.event_name == 'workflow_dispatch' && inputs.upload_translations }}
+          download_translations: true
+          localization_branch_name: l10n_crowdin_translations
+          create_pull_request: true
+          pull_request_title: "New Crowdin translations"
+          pull_request_base_branch_name: main
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
+          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
