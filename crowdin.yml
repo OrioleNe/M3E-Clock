@@ -12,7 +12,11 @@ files:
     translation: /app/src/main/res/values-%android_code%/strings.xml
     # Export only what has been translated, so a language file never fills up with English copies.
     skip_untranslated_strings: true
-    # Crowdin names Indonesian "in" (the old Android code); this project already uses "id".
+    # Crowdin's Android codes differ from this project's folder names for a few languages.
+    # Left unmapped, Spanish, Swedish and Norwegian would be skipped on import and export.
     languages_mapping:
       android_code:
-        id: id
+        id: id        # Crowdin says "in"; the folder is values-id
+        es-ES: es     # values-es
+        sv-SE: sv     # values-sv
+        no: nb        # values-nb

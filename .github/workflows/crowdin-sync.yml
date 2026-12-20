@@ -11,6 +11,10 @@ on:
         description: "Also upload the translations already in the repository (first run only)"
         type: boolean
         default: false
+      approve_imported:
+        description: "Mark the imported translations as approved (green bars). Only for text you trust."
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -32,6 +36,7 @@ jobs:
         with:
           upload_sources: true
           upload_translations: ${{ github.event_name == 'workflow_dispatch' && inputs.upload_translations }}
+          auto_approve_imported: ${{ github.event_name == 'workflow_dispatch' && inputs.approve_imported }}
           download_translations: true
           localization_branch_name: l10n_crowdin_translations
           create_pull_request: true
