@@ -12,11 +12,41 @@ files:
     translation: /app/src/main/res/values-%android_code%/strings.xml
     # Export only what has been translated, so a language file never fills up with English copies.
     skip_untranslated_strings: true
-    # Crowdin's Android codes differ from this project's folder names for a few languages.
-    # Left unmapped, Spanish, Swedish and Norwegian would be skipped on import and export.
+    # Crowdin's Android codes carry a region (Afrikaans is af-rZA, Hebrew iw-rIL, Norwegian no-rNO) and
+    # rarely match this project's folder names, so each language is mapped explicitly. A language added
+    # later needs a line here, otherwise its translations are not imported or exported.
     languages_mapping:
       android_code:
-        id: id        # Crowdin says "in"; the folder is values-id
-        es-ES: es     # values-es
-        sv-SE: sv     # values-sv
-        "no": nb      # values-nb (quoted: a bare no is read as false)
+        "af": af
+        "ar": ar
+        "bn": bn
+        "ca": ca
+        "cs": cs
+        "da": da
+        "de": de
+        "el": el
+        "es-ES": es
+        "fi": fi
+        "fr": fr
+        "he": iw
+        "hi": hi
+        "hu": hu
+        "id": id
+        "it": it
+        "ja": ja
+        "ko": ko
+        "nl": nl
+        "no": nb
+        "pl": pl
+        "pt-BR": pt-rBR
+        "pt-PT": pt-rPT
+        "ro": ro
+        "ru": ru
+        "sr": sr
+        "sv-SE": sv
+        "tr": tr
+        "uk": uk
+        "ur-PK": ur
+        "vi": vi
+        "zh-CN": zh-rCN
+        "zh-TW": zh-rTW
