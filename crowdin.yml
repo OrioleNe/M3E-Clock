@@ -19,4 +19,4 @@ files:
         id: id        # Crowdin says "in"; the folder is values-id
         es-ES: es     # values-es
         sv-SE: sv     # values-sv
-        no: nb        # values-nb
+        "no": nb      # values-nb (quoted: a bare no is read as false)
