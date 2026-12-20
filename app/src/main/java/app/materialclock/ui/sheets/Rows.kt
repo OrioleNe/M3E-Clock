@@ -179,7 +179,9 @@ fun NavigateRow(title: String, subtitle: String?, onClick: () -> Unit) {
     SegmentedListItem(
         onClick = onClick,
         content = { Text(title) },
-        supportingContent = subtitle?.let { { Text(it, maxLines = 1) } },
+        // Cho xuống dòng: mô tả cố định (Quyền riêng tư, Crowdin…) dài hơn một dòng. Tên nhạc chuông
+        // quá dài vẫn bị cắt bằng dấu "…" sau 4 dòng thay vì làm hàng phình ra.
+        supportingContent = subtitle?.let { { Text(it, maxLines = 4, overflow = TextOverflow.Ellipsis) } },
         colors = rowColors(),
         shapes = rowShapes(),
         modifier = rowModifier,
