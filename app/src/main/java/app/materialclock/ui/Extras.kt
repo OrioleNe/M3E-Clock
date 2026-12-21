@@ -90,10 +90,7 @@ fun ListEditor(title: String, rows: List<Pair<String, Int>>, onClose: () -> Unit
                                     placementSpec = if (dragging) {
                                         null
                                     } else {
-                                        spring(
-                                            stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow,
-                                            visibilityThreshold = androidx.compose.ui.unit.IntOffset.VisibilityThreshold,
-                                        )
+                                        spring(stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow)
                                     },
                                 )
                                 .zIndex(if (dragging || dragOffset != 0f) 1f else 0f)
