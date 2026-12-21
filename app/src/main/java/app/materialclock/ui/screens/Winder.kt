@@ -86,6 +86,8 @@ fun Winder(
      */
     stepRadians: Float = 0.080f,
     majorEvery: Int = 5,
+    /** Overrides [majorEvery] when the graduations are not evenly spaced in value. */
+    isMajor: ((Int) -> Boolean)? = null,
 ) {
     val snapSpec = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
     val scope = rememberCoroutineScope()
@@ -149,6 +151,26 @@ fun Winder(
                         onChange(rounded)
                     }
                 }
+            }
+            // The mouse wheel turns the drum a graduation at a time.
+            .pointerInput(range) {
+                awaitPointerEventScope {
+                    while (true) {
+                        val event = awaitPointerEvent()
+                        if (event.type == androidx.compose.ui.input.pointer.PointerEventType.Scroll) {
+                            val delta = event.changes.first().scrollDelta
+                            val amount = delta.y + delta.x
+                            if (amount != 0f) {
+                                val target = (pos.roundToInt() + if (amount > 0f) 1 else -1).coerceIn(range.first, range.last)
+                                if (target != emitted) { emitted = target; onChange(target) }
+                                scope.launch {
+                                    animate(initialValue = pos, targetValue = target.toFloat(), animationSpec = snapSpec) { v, _ -> pos = v }
+                                }
+                                event.changes.forEach { it.consume() }
+                            }
+                        }
+                    }
+                }
             },
     ) {
         val cx = size.width / 2f
@@ -179,7 +201,7 @@ fun Winder(
 
             val x = cx + r * sin(theta)
             val inRange = unit >= range.first && unit <= range.last
-            val major = unit % majorEvery == 0 && inRange
+            val major = (isMajor?.invoke(unit) ?: (unit % majorEvery == 0)) && inRange
 
             // Selection, smoothstepped on angular distance from the centre. There is no separate
             // handle: the graduation passing under the middle *becomes* the marker (growing,

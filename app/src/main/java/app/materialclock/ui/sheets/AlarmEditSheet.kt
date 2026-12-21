@@ -1,5 +1,26 @@
 package app.materialclock.ui.sheets
 
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.draw.alpha
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.AnimatedContent
 import android.app.Activity
 import android.content.Intent
 import android.media.RingtoneManager
@@ -305,82 +326,191 @@ private fun WideTimeField(state: TimePickerState) {
     val hour = if (state.is24hour) state.hour else ((state.hour % 12).takeIf { it != 0 } ?: 12)
     val onHour = state.selection == TimePickerSelectionMode.Hour
 
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = EDGE),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        FieldPill(
-            text = "%02d".format(hour),
-            selected = onHour,
-            onClick = { state.selection = TimePickerSelectionMode.Hour },
-        )
-        Text(
-            ":",
-            style = MaterialTheme.typography.displaySmall,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.padding(horizontal = 6.dp),
-        )
-        FieldPill(
-            text = "%02d".format(state.minute),
-            selected = !onHour,
-            onClick = { state.selection = TimePickerSelectionMode.Minute },
-        )
-        if (!state.is24hour) {
-            Spacer(Modifier.width(10.dp))
-            // AM over PM has to come to exactly the pill's height, gap included, because the two
-            // columns sit side by side and any surplus reads as the meridiem being misaligned
-            // rather than as a generous gap. Both chip heights are therefore derived from the pill
-            // rather than set: whatever the digits' cap height becomes, this follows it.
-            Column(verticalArrangement = Arrangement.spacedBy(MERIDIEM_GAP)) {
-                MeridiemChip("AM", state.hour < 12) { if (state.hour >= 12) state.hour -= 12 }
-                MeridiemChip("PM", state.hour >= 12) { if (state.hour < 12) state.hour += 12 }
+    // Typing the time. The first tap on a pill only points the dial at it, so you can still sweep a
+    // value; tapping the pill that is already selected opens the number keyboard.
+    var editing by remember { mutableStateOf<TimePickerSelectionMode?>(null) }
+    var typed by remember { mutableStateOf("") }
+    val focusRequester = remember { FocusRequester() }
+    val keyboard = LocalSoftwareKeyboardController.current
+    val focusManager = LocalFocusManager.current
+
+    fun finishEditing() {
+        editing = null
+        typed = ""
+        keyboard?.hide()
+        focusManager.clearFocus()
+    }
+
+    fun moveToMinutes() {
+        state.selection = TimePickerSelectionMode.Minute
+        editing = TimePickerSelectionMode.Minute
+        typed = ""
+    }
+
+    fun onTyped(raw: String) {
+        val mode = editing ?: return
+        var digits = raw.filter { it.isDigit() }.take(2)
+        if (mode == TimePickerSelectionMode.Hour) {
+            val max = if (state.is24hour) 23 else 12
+            var done = false
+            // A first digit that cannot start a valid two-digit hour is the whole hour: 7 is 07.
+            if (digits.length == 1) done = digits[0].digitToInt() > max / 10
+            if (digits.length == 2) {
+                val v = digits.toInt()
+                if (if (state.is24hour) v <= 23 else v in 1..12) done = true else digits = digits.take(1)
             }
+            typed = digits
+            // The dial follows each digit as it is typed.
+            if (digits.isNotEmpty()) {
+                val v = digits.toInt()
+                state.hour = if (state.is24hour) v else (v % 12) + if (state.hour >= 12) 12 else 0
+            }
+            if (done) moveToMinutes()
+        } else {
+            val done = digits.length == 2 || (digits.length == 1 && digits[0].digitToInt() > 5)
+            typed = digits
+            if (digits.isNotEmpty()) state.minute = digits.toInt()
+            if (done) finishEditing()
         }
     }
-}
 
-@Composable
-private fun FieldPill(text: String, selected: Boolean, onClick: () -> Unit) {
-    Surface(
-        color = if (selected) {
-            MaterialTheme.colorScheme.primaryContainer
-        } else {
-            MaterialTheme.colorScheme.surfaceContainerHighest
-        },
-        shape = CircleShape,
-        onClick = onClick,
-    ) {
-        Box(Modifier.padding(horizontal = 22.dp, vertical = FIELD_PAD_V)) {
-            Numerals(
-                text = text,
-                capHeight = FIELD_CAP,
-                color = if (selected) {
-                    MaterialTheme.colorScheme.onPrimaryContainer
-                } else {
-                    MaterialTheme.colorScheme.onSurface
+    // Picking on the dial while typing hands the field back to the dial.
+    LaunchedEffect(state.selection) {
+        if (editing != null && editing != state.selection) finishEditing()
+    }
+
+    Box(Modifier.fillMaxWidth()) {
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = EDGE),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            FieldPill(
+                text = if (editing == TimePickerSelectionMode.Hour && typed.isNotEmpty()) typed.padStart(2, '0') else "%02d".format(hour),
+                selected = onHour,
+                editing = editing == TimePickerSelectionMode.Hour,
+                onClick = {
+                    if (onHour) {
+                        if (editing == null) { typed = ""; editing = TimePickerSelectionMode.Hour }
+                    } else {
+                        state.selection = TimePickerSelectionMode.Hour
+                        if (editing != null) { editing = TimePickerSelectionMode.Hour; typed = "" }
+                    }
                 },
-                width = 151f,
-                weight = 460,
+            )
+            Text(
+                ":",
+                style = MaterialTheme.typography.displaySmall,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.padding(horizontal = 6.dp),
+            )
+            FieldPill(
+                text = if (editing == TimePickerSelectionMode.Minute && typed.isNotEmpty()) typed.padStart(2, '0') else "%02d".format(state.minute),
+                selected = !onHour,
+                editing = editing == TimePickerSelectionMode.Minute,
+                onClick = {
+                    if (!onHour) {
+                        if (editing == null) { typed = ""; editing = TimePickerSelectionMode.Minute }
+                    } else {
+                        state.selection = TimePickerSelectionMode.Minute
+                        if (editing != null) { editing = TimePickerSelectionMode.Minute; typed = "" }
+                    }
+                },
+            )
+            if (!state.is24hour) {
+                Spacer(Modifier.width(10.dp))
+                // AM over PM has to come to exactly the pill's height, gap included, because the two
+                // columns sit side by side and any surplus reads as the meridiem being misaligned
+                // rather than as a generous gap. Both chip heights are therefore derived from the pill
+                // rather than set: whatever the digits' cap height becomes, this follows it.
+                Column(verticalArrangement = Arrangement.spacedBy(MERIDIEM_GAP)) {
+                    MeridiemChip("AM", state.hour < 12) { if (state.hour >= 12) state.hour -= 12 }
+                    MeridiemChip("PM", state.hour >= 12) { if (state.hour < 12) state.hour += 12 }
+                }
+            }
+        }
+        if (editing != null) {
+            // The keyboard's receiver. It draws nothing; the pill shows what has been typed.
+            var hadFocus by remember { mutableStateOf(false) }
+            LaunchedEffect(Unit) {
+                focusRequester.requestFocus()
+                keyboard?.show()
+            }
+            BasicTextField(
+                value = typed,
+                onValueChange = { onTyped(it) },
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .size(1.dp)
+                    .alpha(0f)
+                    .focusRequester(focusRequester)
+                    .onFocusChanged { focus ->
+                        if (focus.isFocused) hadFocus = true else if (hadFocus) finishEditing()
+                    },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Number,
+                    imeAction = if (editing == TimePickerSelectionMode.Hour) ImeAction.Next else ImeAction.Done,
+                ),
+                keyboardActions = KeyboardActions(onDone = { finishEditing() }, onNext = { moveToMinutes() }),
             )
         }
     }
 }
 
 @Composable
+private fun FieldPill(text: String, selected: Boolean, editing: Boolean, onClick: () -> Unit) {
+    val container by animateColorAsState(
+        if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHighest,
+        label = "pill container",
+    )
+    val ink by animateColorAsState(
+        if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
+        label = "pill ink",
+    )
+    Surface(
+        color = container,
+        shape = CircleShape,
+        border = if (editing) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null,
+        onClick = onClick,
+    ) {
+        Box(Modifier.padding(horizontal = 22.dp, vertical = FIELD_PAD_V)) {
+            // The digits roll to a new value: up when it goes up, down when it goes down.
+            AnimatedContent(
+                targetState = text,
+                transitionSpec = {
+                    val up = (targetState.toIntOrNull() ?: 0) >= (initialState.toIntOrNull() ?: 0)
+                    (slideInVertically { if (up) it / 2 else -it / 2 } + fadeIn(tween(120)))
+                        .togetherWith(slideOutVertically { if (up) -it / 2 else it / 2 } + fadeOut(tween(90)))
+                },
+                label = "pill digits",
+            ) { shown ->
+                Numerals(
+                    text = shown,
+                    capHeight = FIELD_CAP,
+                    color = ink,
+                    width = 151f,
+                    weight = 460,
+                )
+            }
+        }
+    }
+}
+
+@Composable
 private fun MeridiemChip(text: String, selected: Boolean, onClick: () -> Unit) {
+    val chipColor by animateColorAsState(
+        if (selected) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.surfaceContainerHighest,
+        label = "meridiem container",
+    )
+    val chipInk by animateColorAsState(
+        if (selected) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+        label = "meridiem ink",
+    )
     Surface(
         modifier = Modifier.height(MERIDIEM_CHIP_H),
-        color = if (selected) {
-            MaterialTheme.colorScheme.tertiaryContainer
-        } else {
-            MaterialTheme.colorScheme.surfaceContainerHighest
-        },
-        contentColor = if (selected) {
-            MaterialTheme.colorScheme.onTertiaryContainer
-        } else {
-            MaterialTheme.colorScheme.onSurfaceVariant
-        },
+        color = chipColor,
+        contentColor = chipInk,
         shape = CircleShape,
         onClick = onClick,
     ) {

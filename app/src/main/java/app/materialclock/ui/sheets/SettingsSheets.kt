@@ -1,5 +1,6 @@
 package app.materialclock.ui.sheets
 
+import app.materialclock.ui.mouseScrollable
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -236,7 +237,10 @@ private fun PaletteRow(
         null
     }
 
+    val swatchRow = androidx.compose.foundation.lazy.rememberLazyListState()
     LazyRow(
+        state = swatchRow,
+        modifier = Modifier.mouseScrollable(swatchRow),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 24.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {

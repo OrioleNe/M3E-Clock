@@ -307,6 +307,7 @@ private fun SwipeAlarmControl(
             }
         }
 
+        val flick = remember { androidx.compose.ui.input.pointer.util.VelocityTracker() }
         Surface(
             color = thumbColor,
             contentColor = MaterialTheme.colorScheme.onPrimary,
@@ -316,19 +317,26 @@ private fun SwipeAlarmControl(
                 .offset { IntOffset(offset.value.roundToInt(), 0) }
                 .size(width = 88.dp, height = 64.dp)
                 .pointerInput(travel) {
+                    var travelled = 0f
                     detectDragGestures(
+                        onDragStart = { travelled = 0f; flick.resetTracking() },
                         onDrag = { change, dragAmount ->
+                            travelled += dragAmount.x
+                            flick.addPosition(change.uptimeMillis, androidx.compose.ui.geometry.Offset(travelled, 0f))
                             change.consume()
                             scope.launch {
                                 offset.snapTo((offset.value + dragAmount.x).coerceIn(-travel, travel))
                             }
                         },
                         onDragEnd = {
+                            // A quick flick counts even if it stops short of the usual threshold, and
+                            // when it falls back it carries the flick's speed into the spring.
+                            val speed = flick.calculateVelocity().x
                             scope.launch {
                                 when {
-                                    offset.value <= -travel * 0.65f -> onSnooze()
-                                    offset.value >= travel * 0.65f -> onDismiss()
-                                    else -> offset.animateTo(0f, spring())
+                                    offset.value <= -travel * 0.65f || (speed < -1500f && offset.value < -travel * 0.25f) -> onSnooze()
+                                    offset.value >= travel * 0.65f || (speed > 1500f && offset.value > travel * 0.25f) -> onDismiss()
+                                    else -> offset.animateTo(0f, spring(), initialVelocity = speed)
                                 }
                             }
                         },

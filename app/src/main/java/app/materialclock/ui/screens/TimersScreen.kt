@@ -60,7 +60,27 @@ import java.time.Duration
  *
  * A null timer *is* the setting state. There is no mode flag to fall out of step with the UI.
  */
-private const val WIND_MAX_MINUTES = 60
+/**
+ * The winder is a drum of whole units, and 24 hours at one unit a minute would be 1,440 of them,
+ * about thirty-six screens of swiping. So the unit grows with the time: a minute up to an hour
+ * (where nearly every timer lives), five minutes up to three hours, a quarter of an hour up to a
+ * day. That is 168 units, a few flicks end to end.
+ */
+private const val WIND_FINE_UNITS = 60
+private const val WIND_MID_UNITS = 84
+private const val WIND_MAX_UNITS = 168
+
+private fun windMinutes(unit: Int): Int = when {
+    unit <= WIND_FINE_UNITS -> unit
+    unit <= WIND_MID_UNITS -> 60 + (unit - WIND_FINE_UNITS) * 5
+    else -> 180 + (unit - WIND_MID_UNITS) * 15
+}
+
+private fun windUnit(minutes: Int): Int = when {
+    minutes <= 60 -> minutes
+    minutes <= 180 -> WIND_FINE_UNITS + kotlin.math.round((minutes - 60) / 5f).toInt()
+    else -> (WIND_MID_UNITS + kotlin.math.round((minutes - 180) / 15f).toInt()).coerceAtMost(WIND_MAX_UNITS)
+}
 private const val RING_SIZE_DP = 300
 
 @Composable
@@ -122,9 +142,13 @@ private fun SetTimer(
         // Below the keypad and above Start: you type an exact value or wind to a rough one, and
         // the winder sits next to the button it feeds.
         Winder(
-            value = (total / 60).toInt().coerceAtMost(WIND_MAX_MINUTES),
-            range = 0..WIND_MAX_MINUTES,
-            onValueChange = onWind,
+            value = windUnit((total / 60).toInt()),
+            range = 0..WIND_MAX_UNITS,
+            onValueChange = { onWind(windMinutes(it)) },
+            // Whole hours are the long marks beyond the first hour, so you can tell where you are.
+            isMajor = { unit ->
+                if (unit <= WIND_FINE_UNITS) unit % 5 == 0 else windMinutes(unit) % 60 == 0
+            },
         )
         Spacer(Modifier.height(10.dp))
         WidePill(

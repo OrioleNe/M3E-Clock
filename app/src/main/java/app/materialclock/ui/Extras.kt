@@ -1,5 +1,6 @@
 package app.materialclock.ui
 
+import kotlinx.coroutines.launch
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.material.icons.filled.DragHandle
@@ -57,6 +58,15 @@ fun ListEditor(title: String, rows: List<Pair<String, Int>>, onClose: () -> Unit
                     items(order, key = { it }) { i ->
                         var dragging by remember { mutableStateOf(false) }
                         var dragOffset by remember { mutableFloatStateOf(0f) }
+                        val dragScope = rememberCoroutineScope()
+                        var settle by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+                        // Let go: the row eases the last bit into its slot instead of snapping.
+                        val release: () -> Unit = {
+                            dragging = false
+                            settle = dragScope.launch {
+                                androidx.compose.animation.core.animate(dragOffset, 0f, animationSpec = spring(stiffness = 500f)) { v, _ -> dragOffset = v }
+                            }
+                        }
                         val elevation by animateDpAsState(
                             targetValue = if (dragging) 8.dp else 0.dp,
                             animationSpec = spring(stiffness = 500f),
@@ -72,10 +82,23 @@ fun ListEditor(title: String, rows: List<Pair<String, Int>>, onClose: () -> Unit
                             Modifier
                                 .fillMaxWidth()
                                 .height(56.dp)
-                                .animateItem()
-                                .zIndex(if (dragging) 1f else 0f)
+                                // The row being dragged must not animate its own placement. When it swaps
+                                // with a neighbour its slot jumps a whole row while the finger offset is
+                                // corrected at once; a placement animation on top of that slides it
+                                // backwards for a moment, against the finger. The neighbours still glide.
+                                .animateItem(
+                                    placementSpec = if (dragging) {
+                                        null
+                                    } else {
+                                        spring(
+                                            stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow,
+                                            visibilityThreshold = androidx.compose.ui.unit.IntOffset.VisibilityThreshold,
+                                        )
+                                    },
+                                )
+                                .zIndex(if (dragging || dragOffset != 0f) 1f else 0f)
                                 .graphicsLayer {
-                                    translationY = if (dragging) dragOffset else 0f
+                                    translationY = dragOffset
                                     scaleX = scale
                                     scaleY = scale
                                 }
@@ -93,9 +116,9 @@ fun ListEditor(title: String, rows: List<Pair<String, Int>>, onClose: () -> Unit
                                 contentDescription = stringResource(app.materialclock.R.string.drag_to_reorder),
                                 modifier = Modifier.padding(12.dp).size(28.dp).pointerInput(i, rowPx) {
                                     detectDragGesturesAfterLongPress(
-                                        onDragStart = { dragOffset = 0f; dragging = true },
-                                        onDragEnd = { dragOffset = 0f; dragging = false },
-                                        onDragCancel = { dragOffset = 0f; dragging = false },
+                                        onDragStart = { settle?.cancel(); dragOffset = 0f; dragging = true },
+                                        onDragEnd = { release() },
+                                        onDragCancel = { release() },
                                     ) { change, drag ->
                                         change.consume()
                                         dragOffset += drag.y
@@ -132,7 +155,8 @@ fun TimerPresets(seconds: Int, onPick: (Int) -> Unit) {
     var naming by remember { mutableStateOf(false) }
     var name by remember { mutableStateOf("") }
     fun reload() { all = prefs.all.mapValues { it.value as Int } }
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
+    val presetScroll = rememberScrollState()
+    Row(Modifier.fillMaxWidth().horizontalScroll(presetScroll).mouseScrollable(presetScroll)) {
         AssistChip(onClick = { naming = true }, enabled = seconds > 0, label = { Text("+ ${stringResource(app.materialclock.R.string.save)}") })
         all.forEach { (label, s) ->
             Spacer(Modifier.width(ButtonDefaults.IconSpacing))

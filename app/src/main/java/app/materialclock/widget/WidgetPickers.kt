@@ -1,5 +1,6 @@
 package app.materialclock.widget
 
+import app.materialclock.ui.mouseScrollable
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -169,7 +170,8 @@ fun <T> OptionCarousel(
             contentPadding = PaddingValues(horizontal = CAROUSEL_EDGE),
             modifier = Modifier
                 .fillMaxWidth()
-                .height(itemSize + if (itemLabels) LABEL_STRIP else 0.dp),
+                .height(itemSize + if (itemLabels) LABEL_STRIP else 0.dp)
+                .mouseScrollable(state),
         ) { index ->
             val option = options[index]
             val selected = option == value

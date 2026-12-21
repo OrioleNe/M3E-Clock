@@ -1,5 +1,15 @@
 package app.materialclock.ui.sheets
 
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.Animatable
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -92,6 +102,31 @@ fun PillDial(
         ClockFace.numerals(capHeight = 11.dp, width = 105f, weight = 500, tabular = false)
     }
 
+    // The hand and the puck glide to wherever the state says, by the short way round, instead of
+    // jumping. A tap eases there; a drag chases the finger on a spring stiff enough not to lag. A
+    // new target interrupts the old animation and keeps its velocity, so it never stutters.
+    val targetAngle = selectedAngle(state, minutes)
+    val handAngle = remember { Animatable(targetAngle) }
+    LaunchedEffect(targetAngle) {
+        val turn = 2f * PI.toFloat()
+        var delta = (targetAngle - handAngle.value) % turn
+        if (delta > PI.toFloat()) delta -= turn else if (delta < -PI.toFloat()) delta += turn
+        handAngle.animateTo(handAngle.value + delta, spring(dampingRatio = 0.85f, stiffness = Spring.StiffnessMedium))
+    }
+    // Hours 0-11 are the outer ring and 12-23 the inner one.
+    val selectedRing = if (rings == 2 && state.hour >= 12) 1 else 0
+    val ringFraction by animateFloatAsState(selectedRing.toFloat(), spring(stiffness = Spring.StiffnessMedium), label = "dial ring")
+    // Hours and minutes swap their numerals through a short fade rather than in one frame.
+    var shownMinutes by remember { mutableStateOf(minutes) }
+    val fade = remember { Animatable(1f) }
+    LaunchedEffect(minutes) {
+        if (shownMinutes != minutes) {
+            fade.animateTo(0f, tween(90))
+            shownMinutes = minutes
+            fade.animateTo(1f, tween(150))
+        }
+    }
+    val shownRings = if (!shownMinutes && state.is24hour) 2 else 1
     val description = if (minutes) {
         stringResource(app.materialclock.R.string.pill_dial_minutes, state.minute)
     } else {
@@ -103,6 +138,29 @@ fun PillDial(
             .aspectRatio(PILL_ASPECT)
             .semantics {
                 contentDescription = description
+            }
+            .pointerInput(minutes) {
+                // The mouse wheel steps the field being set by one.
+                awaitPointerEventScope {
+                    while (true) {
+                        val event = awaitPointerEvent()
+                        if (event.type == PointerEventType.Scroll) {
+                            val delta = event.changes.first().scrollDelta
+                            val amount = delta.y + delta.x
+                            if (amount != 0f) {
+                                val step = if (amount > 0f) 1 else -1
+                                if (minutes) {
+                                    state.minute = (state.minute + step + 60) % 60
+                                } else if (state.is24hour) {
+                                    state.hour = (state.hour + step + 24) % 24
+                                } else {
+                                    state.hour = (state.hour / 12) * 12 + ((state.hour % 12) + step + 12) % 12
+                                }
+                                event.changes.forEach { it.consume() }
+                            }
+                        }
+                    }
+                }
             }
             .pointerInput(minutes, rings) {
                 detectTapGestures { p -> apply(state, p, size.width.toFloat(), size.height.toFloat(), rings, minutes, onHourPicked) }
@@ -124,15 +182,13 @@ fun PillDial(
         )
 
         val margin = MARGIN_FRACTION * h
-        val selectedAngle = selectedAngle(state, minutes)
-        val selectedRing = if (rings == 2 && state.hour !in 1..12) 1 else 0
         // The tip is solved with the *selected* label's own support, so the hand ends on the
         // numeral rather than near it; the two must use the same inset or they drift apart.
         val selectedText = if (minutes) "%02d".format(state.minute) else currentValue(state, minutes).toString()
         val tip = place(
-            angle = selectedAngle,
+            angle = handAngle.value,
             w = w, h = h,
-            margin = margin + selectedRing * ringStep(h),
+            margin = margin + ringFraction * ringStep(h),
             half = measurer.measure(selectedText, labelStyle).size,
         )
 
@@ -146,18 +202,19 @@ fun PillDial(
         drawCircle(accent, radius = 3.dp.toPx(), center = Offset(w / 2f, h / 2f))
         drawCircle(accent, radius = PUCK_DP.dp.toPx(), center = Offset(tip.x, tip.y))
 
-        for (ring in 0 until rings) {
+        for (ring in 0 until shownRings) {
             val inset = margin + ring * ringStep(h)
             for (i in 0 until 12) {
-                val value = valueAt(i, ring, minutes, state.is24hour)
+                val value = valueAt(i, ring, shownMinutes, state.is24hour)
                 val angle = i * PI.toFloat() / 6f
-                val text = if (minutes) "%02d".format(value) else value.toString()
+                val text = if (shownMinutes) "%02d".format(value) else value.toString()
                 val laid = measurer.measure(text, labelStyle)
                 val at = place(angle, w, h, inset, laid.size)
-                val isSelected = value == currentValue(state, minutes)
+                // A numeral lights up as the puck comes over it, so the ink never lags behind the puck.
+                val reach = (1f - hypot(at.x - tip.x, at.y - tip.y) / (PUCK_DP.dp.toPx() * 1.3f)).coerceIn(0f, 1f)
                 drawText(
                     textLayoutResult = laid,
-                    color = if (isSelected) onAccent else ink,
+                    color = lerp(ink, onAccent, reach).copy(alpha = fade.value),
                     topLeft = Offset(at.x - laid.size.width / 2f, at.y - laid.size.height / 2f),
                 )
             }
@@ -241,7 +298,7 @@ private fun currentValue(state: TimePickerState, minutes: Boolean): Int = when {
 
 private fun valueAt(index: Int, ring: Int, minutes: Boolean, is24: Boolean): Int = when {
     minutes -> index * 5
-    is24 -> if (ring == 0) (index.takeIf { it != 0 } ?: 12) else (index + 12) % 24
+    is24 -> if (ring == 0) index else index + 12
     else -> index.takeIf { it != 0 } ?: 12
 }
 

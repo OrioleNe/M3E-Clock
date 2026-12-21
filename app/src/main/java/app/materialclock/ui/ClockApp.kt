@@ -212,6 +212,7 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
             containerColor = MaterialTheme.colorScheme.surface,
             snackbarHost = { SnackbarHost(snackbar) },
             topBar = {
+                TopFade {
                 TopAppBar(
                     title = {
                         val interaction = remember { MutableInteractionSource() }
@@ -273,6 +274,7 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                         titleContentColor = MaterialTheme.colorScheme.onSurface,
                     ),
                 )
+                }
             },
         ) { padding ->
             // Keep the bars' insets but let each screen own its horizontal margin, so a grid
