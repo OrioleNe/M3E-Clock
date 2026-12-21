@@ -208,12 +208,17 @@ object ClockWidgetRenderer {
             val a = Math.toRadians(angle.toDouble()).toFloat()
             face.cx + sin(a) * 0.55f * face.rMin to face.cy - cos(a) * 0.55f * face.rMin
         }
+        // The slot is the whole widget and the date sits in the middle of whatever the padding
+        // leaves free. Padding two opposite sides unequally slides that middle to (x, y), so the
+        // text is centred on the point whatever its width. The old left/top padding put the text's
+        // *left edge* near the point, which only worked for a two-character date: "T.2, 21 Th12"
+        // ran off to the right and over the numerals.
         views.setViewPadding(
             R.id.date_slot,
-            (x - sizePx * 1.2f).roundToInt().coerceAtLeast(0),
-            (y - sizePx * 0.7f).roundToInt().coerceAtLeast(0),
-            0,
-            0,
+            maxOf(0f, 2f * x - w).roundToInt(),
+            maxOf(0f, 2f * y - h).roundToInt(),
+            maxOf(0f, w - 2f * x).roundToInt(),
+            maxOf(0f, h - 2f * y).roundToInt(),
         )
     }
 

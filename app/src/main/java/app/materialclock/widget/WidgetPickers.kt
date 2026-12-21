@@ -25,7 +25,6 @@ import androidx.compose.material3.carousel.rememberCarouselState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.Role
@@ -126,6 +125,12 @@ fun <T> OptionGroup(
 /**
  * A multi-browse carousel of drawn thumbnails.
  *
+ * Multi-browse shrinks the tiles towards the edges, and a tile has to shrink *as a tile*: the cell
+ * is laid out at whatever width the carousel hands it (not a fixed one) and clipped with
+ * `maskClip`, which follows the shrinking mask and keeps all four corners round. Clipping with a
+ * plain `clip` at a fixed width is what made the edge tiles look like a cropped picture, a
+ * flat-sided sliver cut out of a full-size tile.
+ *
  * Selection inverts the cell rather than ticking it: a tick would cover the very thing being
  * chosen, and the inversion reads at a glance across a scrolling strip.
  *
@@ -171,14 +176,14 @@ fun <T> OptionCarousel(
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
-                    .width(itemSize)
+                    .fillMaxWidth()
                     .selectableGroup(),
             ) {
                 Box(
                     Modifier
-                        .width(itemSize)
+                        .fillMaxWidth()
                         .height(itemSize)
-                        .clip(RoundedCornerShape(ITEM_CORNER))
+                        .maskClip(RoundedCornerShape(ITEM_CORNER))
                         // Selection *inverts* the cell rather than ringing it: the container takes
                         // the accent and the drawn thing takes the container's colour. A border
                         // around a shape thumbnail competes with the shape's own outline; on a
@@ -212,7 +217,7 @@ fun <T> OptionCarousel(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         textAlign = TextAlign.Center,
-                        modifier = Modifier.width(itemSize).padding(top = 6.dp),
+                        modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
                     )
                 }
             }

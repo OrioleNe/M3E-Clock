@@ -28,7 +28,8 @@ data class WidgetConfig(
     val shape: FaceShape = FaceShape.CIRCLE,
     /** Only read when [shape] is [FaceShape.PILL]. */
     val pillOrientation: PillOrientation = PillOrientation.HORIZONTAL,
-    val fit: FitMode = FitMode.STRETCH,
+    /** Uniform by default: a circle stays a circle, in the editor tiles and on a wide widget alike. */
+    val fit: FitMode = FitMode.UNIFORM,
     val faceFill: FaceFill = FaceFill.CONTAINER,
     val outline: OutlineStyle = OutlineStyle.NONE,
 

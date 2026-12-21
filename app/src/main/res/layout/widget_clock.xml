@@ -28,8 +28,8 @@
         android:layout_height="match_parent" />
 
     <!--
-      Positioned at runtime with setViewPadding, which is API 16. setViewLayoutMargin would be
-      cleaner but is API 31, and this app supports 26.
+      Centred on a point chosen at runtime with setViewPadding, which is API 16 (see applyDate).
+      setViewLayoutMargin would be cleaner but is API 31, and this app supports 26.
     -->
     <FrameLayout
         android:id="@+id/date_slot"
@@ -40,7 +40,7 @@
             android:id="@+id/date"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="top|start"
+            android:layout_gravity="center"
             android:includeFontPadding="false"
             android:maxLines="1"
             android:fontFamily="@font/google_sans_flex" />
