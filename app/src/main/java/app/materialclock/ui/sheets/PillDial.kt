@@ -85,7 +85,8 @@ fun PillDial(
     modifier: Modifier = Modifier,
     onHourPicked: () -> Unit = {},
 ) {
-    val measurer = rememberTextMeasurer()
+    // The default cache holds 8 layouts; the dial draws up to 24 numerals on every animation frame.
+    val measurer = rememberTextMeasurer(cacheSize = 64)
     val density = LocalDensity.current
 
     val dialColor = MaterialTheme.colorScheme.surfaceContainerHigh

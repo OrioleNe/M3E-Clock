@@ -29,6 +29,15 @@ object LocaleText {
      * signal to use the system's name instead.
      */
     fun shortWeekday(context: Context, day: DayOfWeek): String {
+        // Alarm cards ask on every redraw, and the lookup below builds a Context; do it once per
+        // language and day.
+        val key = context.resources.configuration.locales[0].toLanguageTag() + day.name
+        return weekdayNames.getOrPut(key) { lookUpShortWeekday(context, day) }
+    }
+
+    private val weekdayNames = java.util.concurrent.ConcurrentHashMap<String, String>()
+
+    private fun lookUpShortWeekday(context: Context, day: DayOfWeek): String {
         val id = when (day) {
             DayOfWeek.MONDAY -> R.string.day_mon
             DayOfWeek.TUESDAY -> R.string.day_tue

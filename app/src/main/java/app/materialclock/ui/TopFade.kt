@@ -4,7 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -34,10 +34,8 @@ fun TopFade(
 ) {
     val scrim = MaterialTheme.colorScheme.surface
     Box(
-        modifier.drawBehind {
-            // Read here, in the draw phase, so scrolling repaints without recomposing the bar.
-            val strength = amount()
-            if (strength <= 0f) return@drawBehind
+        // The gradient is built once per size; scrolling only changes how strongly it is drawn.
+        modifier.drawWithCache {
             val fadePx = fade.toPx()
             val solidEnd = (size.height - lift.toPx()).coerceAtLeast(0f)
             val total = solidEnd + fadePx
@@ -45,18 +43,17 @@ fun TopFade(
             val stops = floatArrayOf(0f, 0.2f, 0.4f, 0.6f, 0.8f, 1f)
             val alphas = floatArrayOf(1f, 0.93f, 0.74f, 0.45f, 0.17f, 0f)
             val colorStops = ArrayList<Pair<Float, Color>>()
-            colorStops += 0f to scrim.copy(alpha = strength)
+            colorStops += 0f to scrim
             for (k in stops.indices) {
-                colorStops += ((solidEnd + stops[k] * fadePx) / total) to scrim.copy(alpha = alphas[k] * strength)
+                colorStops += ((solidEnd + stops[k] * fadePx) / total) to scrim.copy(alpha = alphas[k])
             }
-            drawRect(
-                brush = Brush.verticalGradient(
-                    colorStops = colorStops.toTypedArray(),
-                    startY = 0f,
-                    endY = total,
-                ),
-                size = Size(size.width, total),
-            )
+            val brush = Brush.verticalGradient(colorStops = colorStops.toTypedArray(), startY = 0f, endY = total)
+            val area = Size(size.width, total)
+            onDrawBehind {
+                // Read here, in the draw phase, so scrolling repaints without recomposing the bar.
+                val strength = amount().coerceIn(0f, 1f)
+                if (strength > 0f) drawRect(brush = brush, size = area, alpha = strength)
+            }
         },
     ) { content() }
 }

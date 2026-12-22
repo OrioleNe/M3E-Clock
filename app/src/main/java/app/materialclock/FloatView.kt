@@ -37,14 +37,29 @@ class FloatView(context: Context) : View(context) {
         var countdown = false
         val now = SystemClock.elapsedRealtime()
         val t = FloatState.timer
+        // Đang có cái gì thì hiện cái đó: cái đang chạy trước, cái tạm dừng sau, không có thì đồng hồ.
+        // Cả hai cùng chạy (hoặc cùng dừng) thì theo tab đang mở.
+        val sw = FloatState.stopwatch
+        val timerRunning = t != null && t.state == TimerState.RUNNING
+        val timerPaused = t != null && t.state == TimerState.PAUSED
+        val swPaused = !sw.running && !sw.elapsed(now).isZero
+        val shown = when {
+            FloatState.mode == "stopwatch" && sw.running -> "stopwatch"
+            timerRunning -> "timer"
+            sw.running -> "stopwatch"
+            FloatState.mode == "stopwatch" && swPaused -> "stopwatch"
+            timerPaused -> "timer"
+            swPaused -> "stopwatch"
+            else -> "clock"
+        }
         when {
-            FloatState.mode == "timer" && t != null && t.state == TimerState.RUNNING -> {
+            shown == "timer" && t != null -> {
                 val ms = t.remaining(now).toMillis()
                 text = String.format(Locale.US, "%02d:%02d:%02d.%02d", ms / 3600000, ms / 60000 % 60, ms / 1000 % 60, ms % 1000 / 10)
                 progress = t.fractionLeft(now); countdown = true
             }
-            FloatState.mode == "stopwatch" && FloatState.stopwatch.running -> {
-                val ms = FloatState.stopwatch.elapsed(now).toMillis()
+            shown == "stopwatch" -> {
+                val ms = sw.elapsed(now).toMillis()
                 text = String.format(Locale.US, "%02d:%02d.%02d", ms / 60000, ms / 1000 % 60, ms % 1000 / 10)
             }
             else -> {
@@ -78,7 +93,7 @@ class FloatView(context: Context) : View(context) {
             paint.color = 0xFFA8C7FA.toInt()
             c.drawPath(wave, paint)
             paint.style = Paint.Style.FILL
-            if (!countdown && FloatState.mode == "clock") {
+            if (!countdown && shown == "clock") {
                 paint.textSize = unit * 0.15f
                 for (i in 0..3) {
                     paint.color = if (progress >= (i + 1) / 4f) 0xFFA8C7FA.toInt() else 0xFF888888.toInt()

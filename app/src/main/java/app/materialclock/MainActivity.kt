@@ -5,7 +5,6 @@ import android.app.PictureInPictureParams
 import android.content.res.Configuration
 import android.os.Build
 import android.util.Rational
-import android.widget.Toast
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
@@ -55,16 +54,9 @@ class MainActivity : ComponentActivity() {
         "TIMERS" -> "timer"; "STOPWATCH" -> "stopwatch"; else -> "clock"
     }
 
-    /** Từ menu ⋮: Báo thức và Giờ thế giới hiện đồng hồ có mili giây; hẹn giờ, bấm giờ phải đang chạy. */
+    /** Từ menu ⋮: hiện hẹn giờ hoặc bấm giờ nếu đang có, không thì hiện đồng hồ (xem FloatView). */
     fun enterFloating() {
-        val mode = floatModeForButton()
-        val ok = when (mode) {
-            "timer" -> FloatState.timer?.state == TimerState.RUNNING
-            "stopwatch" -> FloatState.stopwatch.running
-            else -> true
-        }
-        if (!ok) { Toast.makeText(this, getString(R.string.timer_not_running), Toast.LENGTH_SHORT).show(); return }
-        FloatState.mode = mode
+        FloatState.mode = floatModeForButton()
         enterPictureInPictureMode(pipParams(false))
     }
 

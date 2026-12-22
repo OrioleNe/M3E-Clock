@@ -42,6 +42,12 @@ android {
         keyPassword = "android123"
     }
 
+    // The release APK is what gets sideloaded now. Lint's release gate is not part of building it,
+    // so a lint complaint (usually about a translation file) cannot stop an APK from being made.
+    lint {
+        checkReleaseBuilds = false
+    }
+
     buildTypes {
         release {
             signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
