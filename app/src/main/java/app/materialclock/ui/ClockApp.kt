@@ -1,5 +1,8 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package app.materialclock.ui
 
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import app.materialclock.ui.sheets.LanguageDialog
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
@@ -213,12 +216,19 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
 
         androidx.compose.runtime.SideEffect { app.materialclock.CurrentTab.name = tab.name }
 
+        // Tracks how far the page has scrolled under the top bar, for the fade behind it. A page
+        // with nothing to scroll never moves it, so it never gets a fade.
+        val barScroll = TopAppBarDefaults.pinnedScrollBehavior()
+        // Another tab starts at the top, so it must not inherit the last tab's fade.
+        LaunchedEffect(tab) { barScroll.state.contentOffset = 0f }
+        val fadeInPx = with(androidx.compose.ui.platform.LocalDensity.current) { 24.dp.toPx() }
+
         Scaffold(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().nestedScroll(barScroll.nestedScrollConnection),
             containerColor = MaterialTheme.colorScheme.surface,
             snackbarHost = { SnackbarHost(snackbar) },
             topBar = {
-                TopFade {
+                TopFade(amount = { (-barScroll.state.contentOffset / fadeInPx).coerceIn(0f, 1f) }) {
                 TopAppBar(
                     title = {
                         val interaction = remember { MutableInteractionSource() }
@@ -308,8 +318,11 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = Color.Transparent,
+                        // The bar itself stays clear when scrolled; TopFade does the darkening.
+                        scrolledContainerColor = Color.Transparent,
                         titleContentColor = MaterialTheme.colorScheme.onSurface,
                     ),
+                    scrollBehavior = barScroll,
                 )
                 }
             },

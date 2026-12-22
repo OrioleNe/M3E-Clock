@@ -19,30 +19,35 @@ import androidx.compose.ui.unit.dp
  * included) and fades it out across [fade]. Only half of that fade hangs below the bar ([fade] / 2
  * is [lift]); the other half sits behind the bar and the title, so a card resting just under the
  * bar is barely touched while rows that have scrolled up under it still dissolve into the title's
- * background. The fade is an eased curve rather than a straight ramp, which spreads the colour
+ * background. [amount] (0 to 1) scales the whole thing: the caller passes how far the page has
+ * scrolled, so at rest, and on a page that cannot scroll, nothing is drawn at all. The fade is an eased curve rather than a straight ramp, which spreads the colour
  * softly instead of leaving a visible band. It only draws and takes no touches. The colour is the
  * Scaffold's own, so light, dark and AMOLED each fade into their own background.
  */
 @Composable
 fun TopFade(
     modifier: Modifier = Modifier,
-    fade: Dp = 44.dp,
-    lift: Dp = fade / 2,
+    fade: Dp = 72.dp,
+    lift: Dp = 40.dp,
+    amount: () -> Float = { 1f },
     content: @Composable () -> Unit,
 ) {
     val scrim = MaterialTheme.colorScheme.surface
     Box(
         modifier.drawBehind {
+            // Read here, in the draw phase, so scrolling repaints without recomposing the bar.
+            val strength = amount()
+            if (strength <= 0f) return@drawBehind
             val fadePx = fade.toPx()
             val solidEnd = (size.height - lift.toPx()).coerceAtLeast(0f)
             val total = solidEnd + fadePx
             // Alpha at fractions of the fade: an S-curve, quick to leave full colour and slow to reach none.
             val stops = floatArrayOf(0f, 0.2f, 0.4f, 0.6f, 0.8f, 1f)
-            val alphas = floatArrayOf(1f, 0.92f, 0.7f, 0.4f, 0.14f, 0f)
+            val alphas = floatArrayOf(1f, 0.93f, 0.74f, 0.45f, 0.17f, 0f)
             val colorStops = ArrayList<Pair<Float, Color>>()
-            colorStops += 0f to scrim
+            colorStops += 0f to scrim.copy(alpha = strength)
             for (k in stops.indices) {
-                colorStops += ((solidEnd + stops[k] * fadePx) / total) to scrim.copy(alpha = alphas[k])
+                colorStops += ((solidEnd + stops[k] * fadePx) / total) to scrim.copy(alpha = alphas[k] * strength)
             }
             drawRect(
                 brush = Brush.verticalGradient(
