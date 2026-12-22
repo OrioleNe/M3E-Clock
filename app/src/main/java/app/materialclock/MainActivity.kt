@@ -24,6 +24,10 @@ import app.materialclock.alarm.Notifications
 import app.materialclock.ui.ClockApp
 
 class MainActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(app.materialclock.AppLanguage.wrap(newBase))
+    }
+
     private var pip by mutableStateOf(false)
     private var lastAuto: Boolean? = null
 

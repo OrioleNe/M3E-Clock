@@ -1,5 +1,10 @@
 package app.materialclock.ui
 
+import app.materialclock.ui.sheets.LanguageDialog
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideInHorizontally
@@ -148,6 +153,7 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
         var tab by rememberSaveable { mutableStateOf(startTab?.let { k -> Tab.entries.firstOrNull { it.key == k } } ?: Tab.ALARMS) }
         var editing by remember { mutableStateOf<Alarm?>(null) }
         var showSettings by remember { mutableStateOf(false) }
+        var showLanguages by remember { mutableStateOf(false) }
         var addingCity by remember { mutableStateOf(false) }
         val snackbar = remember { SnackbarHostState() }
         val scope = rememberCoroutineScope()
@@ -249,7 +255,38 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                             }()
                             if (tab == Tab.WORLD) item(context.getString(app.materialclock.R.string.menu_convert_timezone), Icons.Outlined.Public) { converter = true }()
                             if (tab == Tab.ALARMS || tab == Tab.WORLD) item(context.getString(app.materialclock.R.string.menu_edit_sort), Icons.Outlined.Edit) { editor = true }()
-                            item(context.getString(app.materialclock.R.string.menu_settings), Icons.Outlined.Settings) { showSettings = true }()
+                            // Hidden: hold Settings for five seconds to get the language picker.
+                            // A tap still opens Settings as usual; a hold that long swallows the tap.
+                            var languageHeld by remember { mutableStateOf(false) }
+                            val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+                            androidx.compose.material3.DropdownMenuItem(
+                                text = { Text(context.getString(app.materialclock.R.string.menu_settings)) },
+                                leadingIcon = { androidx.compose.material3.Icon(Icons.Outlined.Settings, contentDescription = null) },
+                                onClick = {
+                                    if (languageHeld) {
+                                        languageHeld = false
+                                    } else {
+                                        menu = false
+                                        showSettings = true
+                                    }
+                                },
+                                modifier = Modifier.pointerInput(Unit) {
+                                    awaitEachGesture {
+                                        awaitFirstDown(requireUnconsumed = false)
+                                        var released = false
+                                        withTimeoutOrNull(5000L) {
+                                            waitForUpOrCancellation()
+                                            released = true
+                                        }
+                                        if (!released) {
+                                            languageHeld = true
+                                            haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                                            menu = false
+                                            showLanguages = true
+                                        }
+                                    }
+                                },
+                            )
                         }
                         if (editor && tab == Tab.ALARMS) {
                             val alarms by vm.alarms.collectAsStateWithLifecycle()
@@ -421,6 +458,10 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                 onAdd = vm::addCity,
                 onDismiss = { addingCity = false },
             )
+        }
+
+        if (showLanguages) {
+            LanguageDialog(onDismiss = { showLanguages = false })
         }
 
         if (showSettings) {

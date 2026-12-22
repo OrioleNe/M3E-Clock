@@ -86,6 +86,10 @@ import kotlin.math.roundToInt
  * has had since they had a bell on top.
  */
 class AlarmRingActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(app.materialclock.AppLanguage.wrap(newBase))
+    }
+
     private var volumeButtonAction = VolumeButtonAction.CONTROL_VOLUME
 
     override fun onCreate(savedInstanceState: Bundle?) {
