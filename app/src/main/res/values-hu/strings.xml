@@ -1,25 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
-  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
-  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
--->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- App name under the launcher icon. Translate it only if your language has a usual word for a clock app. -->
     <string name="tab_alarms">Ébresztés</string>
+    <!-- Tab name. The world clock: a list of cities with their local times. -->
     <string name="tab_world">Óra</string>
     <string name="tab_timer">Időzítő</string>
     <string name="tab_stopwatch">Stopperóra</string>
     <string name="menu_settings">Beállítások</string>
-    <string name="settings">Beállítások</string>
     <string name="action_add_alarm">Ébresztés hozzáadása</string>
+    <string name="alarm_empty">Nincs ébresztés</string>
     <string name="alarm_title">Ébresztő</string>
     <string name="timer_title">Időzítő</string>
+    <string name="timer_finished">Az idő lejárt!</string>
     <string name="daily">Minden nap</string>
     <string name="timer_start">Kezdés</string>
     <string name="timer_pause">Szüneteltetés</string>
     <string name="timer_resume">Folytatás</string>
     <string name="timer_cancel">Mégse</string>
-    <string name="timer_finished">Az idő lejárt!</string>
     <string name="stopwatch_start">Indítás</string>
     <string name="stopwatch_stop">Leállítás</string>
     <string name="stopwatch_lap">Kör</string>
@@ -30,26 +27,66 @@
     <string name="reset">Visszaállítás</string>
     <string name="delete">Törlés</string>
     <string name="sort_by_time">Rendezés idő szerint</string>
+    <string name="section_alarm_settings">Ébresztés</string>
+    <string name="section_world_settings">Óra</string>
+    <string name="section_timer_settings">Időzítők</string>
+    <string name="settings">Beállítások</string>
     <string name="silence_after">Elnémítás ennyi idő után:</string>
     <string name="snooze_duration">Szundi időtartama</string>
     <string name="volume_ramp">Hangerő fokozatos növelése</string>
     <string name="week_starts">Hét kezdőnapja</string>
-    <string name="never">Soha</string>
-    <string name="alarm_volume">Ébresztés hangereje</string>
-    <string name="silent">Néma</string>
     <string name="show_seconds">Az idő megjelenítése másodpercben</string>
-    <string name="change_date_time">Dátum és idő módosítása</string>
     <string name="auto_home_clock">Automatikus otthoni óra</string>
     <string name="auto_home_clock_hint">Amikor másik időzónába utazik, hozzáadhat egy órát az otthoni idővel</string>
-    <string name="home_timezone">Otthoni időzóna</string>
+    <string name="change_date_time">Dátum és idő módosítása</string>
     <string name="timer_sound">Időzítőhang</string>
     <string name="default_alarm_sound">Alapértelmezett ébresztési hang</string>
+    <string name="silent">Néma</string>
     <string name="timer_vibrate">Időzítő rezgése</string>
-    <string name="alarm_sound">Ébresztőhang</string>
+    <string name="alarm_volume">Ébresztés hangereje</string>
+    <string name="home_timezone">Otthoni időzóna</string>
     <string name="alarm_label">Címke</string>
+    <string name="alarm_sound">Ébresztőhang</string>
     <string name="drag_alarm">A szundihoz csúsztassa gyorsan balra, az elvetéshez pedig jobbra</string>
-    <string name="alarm_empty">Nincs ébresztés</string>
-    <string name="section_alarm_settings">Ébresztés</string>
-    <string name="section_timer_settings">Időzítők</string>
-    <string name="section_world_settings">Óra</string>
+    <string name="never">Soha</string>
+    <!-- Added: widget editor, presets, About, misc -->
+    <!-- Hand tip or end style: a single dot (singular). -->
+    <!-- Minute marks drawn as dots (plural). -->
+    <!-- Hand tip or end style: a single ring (singular). -->
+    <!-- Minute marks drawn as rings (plural). -->
+    <!-- Size or font weight: medium. -->
+    <!-- Line or font weight: thin. -->
+    <!-- Hand or face drawn as an outline instead of filled. Also the name of the outline section. -->
+    <!-- Home-screen clock widget editor: shape of the clock face (this and the shape_* strings below). -->
+    <!-- Clock face shape: a capsule. -->
+    <!-- Clock face shape: a jagged, explosion-like outline. -->
+    <!-- Clock face shape: a rounded bun. -->
+    <!-- Clock face shape: a star with rays. -->
+    <!-- Clock face shape: a ghost-like blob. -->
+    <!-- Clock face shape: a capsule drawn tilted. -->
+    <!-- Clock face shape: an inflated, pillow-like outline. -->
+    <!-- Clock face shape: between a square and a circle. May stay untranslated. -->
+    <!-- Show numerals only at 12, 3, 6 and 9. -->
+    <!-- Numerals follow the clock face shape and stay upright. -->
+    <!-- Numerals are turned to follow the edge of the clock face. -->
+    <!-- Font width: tall, narrow letterforms; narrower than "Narrow". -->
+    <!-- Font weight: the heaviest one. -->
+    <!-- Corner style of the numerals: sharp corners. -->
+    <!-- Corner style of the numerals: slightly rounded. -->
+    <!-- Corner style of the numerals: fully rounded. -->
+    <!-- Show only the day of the week on the clock face. -->
+    <!-- Show weekday, day and month on the clock face. -->
+    <!-- How the clock face fills the widget: stretch to the widget or keep proportions. -->
+    <!-- Background fill of the clock face. -->
+    <!-- The small cap or pin at the centre where the hands meet. -->
+    <!-- Sample alarm name shown on first launch. -->
+    <!-- Sample alarm name shown on first launch. -->
+    <!-- Sample alarm name shown on first launch. -->
+    <!-- Screen reader description of the minutes dial. %1$d is the current value. -->
+    <!-- Screen reader description of the hours dial. %1$d is the current value. -->
+    <!-- Time difference to the home city, for example "+7 h". %1$s is a signed number such as +7 or -5.5. Keep it short. -->
+    <!-- %1$s is the version number, for example 17.0. -->
+    <!-- Android permission names in capitals (USE_EXACT_ALARM and similar) must stay untranslated. -->
+    <!-- Licence text: keep product names, licence names and file names untranslated. -->
+    <!-- About screen: a link that opens the app's Crowdin page in the browser so people can add a language. -->
 </resources>

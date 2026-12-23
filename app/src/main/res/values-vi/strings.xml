@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- App name under the launcher icon. Translate it only if your language has a usual word for a clock app. -->
     <string name="app_name">Đồng hồ</string>
     <string name="widget_description">Đồng hồ kim có thể tùy chỉnh</string>
     <string name="tab_alarms">Báo thức</string>
+    <!-- Tab name. The world clock: a list of cities with their local times. -->
     <string name="tab_world">Giờ thế giới</string>
     <string name="tab_timer">Hẹn giờ</string>
     <string name="tab_stopwatch">Bấm giờ</string>
@@ -19,6 +21,13 @@
     <string name="action_add_city">Thêm thành phố</string>
     <string name="action_add_alarm">Thêm báo thức</string>
     <string name="alarm_empty">Hiện tại bạn không có báo thức nào.</string>
+    <string name="alarm_title">Báo thức</string>
+    <string name="timer_title">Hẹn giờ</string>
+    <string name="timer_finished">Hết giờ</string>
+    <string name="alarm_ringing">Báo thức đang reo</string>
+    <string name="timer_running">Hẹn giờ đang chạy</string>
+    <string name="stopwatch_running">Bấm giờ đang chạy</string>
+    <string name="timer_paused_state">Tạm dừng · %1$s</string>
     <string name="alarm_not_scheduled">Chưa lên lịch</string>
     <string name="today">Hôm nay</string>
     <string name="tomorrow">Ngày mai</string>
@@ -28,13 +37,6 @@
     <string name="alarm_active">đang bật</string>
     <string name="alarm_inactive">đang tắt</string>
     <string name="alarm_edit_accessibility">Nhấn hai lần để sửa</string>
-    <string name="day_mon">T.2</string>
-    <string name="day_tue">T.3</string>
-    <string name="day_wed">T.4</string>
-    <string name="day_thu">T.5</string>
-    <string name="day_fri">T.6</string>
-    <string name="day_sat">T.7</string>
-    <string name="day_sun">CN</string>
     <string name="timer_start">Bắt đầu</string>
     <string name="timer_pause">Tạm dừng</string>
     <string name="timer_resume">Tiếp tục</string>
@@ -57,28 +59,6 @@
     <string name="delete_selected">Xóa mục đã chọn</string>
     <string name="preset_name">Tên bộ đếm giờ</string>
     <string name="add">Thêm</string>
-    <string name="drag_to_reorder">Giữ và kéo để đổi thứ tự</string>
-    <string name="drag_alarm">Kéo sang trái để báo lại hoặc sang phải để dừng</string>
-    <string name="snooze_minutes">Báo lại sau %1$d phút</string>
-    <string name="time_duration_accessibility">%1$s giờ, %2$s phút, %3$s giây</string>
-    <string name="stopwatch_duration_accessibility">Bấm giờ, %1$s phút, %2$s giây, %3$s phần trăm giây, %4$s</string>
-    <string name="running">đang chạy</string>
-    <string name="stopped">đã dừng</string>
-    <string name="alarm_card_accessibility">%1$s, %2$s, %3$s, %4$s</string>
-    <string name="world_local_caption">Giờ địa phương · %1$s · GMT%2$s</string>
-    <string name="remove_city_accessibility">Xóa %1$s</string>
-    <string name="timer_winder_accessibility">Thanh chỉnh thời lượng hẹn giờ</string>
-    <string name="alarm_label">Tên</string>
-    <string name="alarm_sound">Âm báo thức</string>
-    <string name="vibration_enabled">Rung: bật</string>
-    <string name="vibration_disabled">Rung: tắt</string>
-    <string name="alarm_title">Báo thức</string>
-    <string name="timer_title">Hẹn giờ</string>
-    <string name="timer_finished">Hết giờ</string>
-    <string name="alarm_ringing">Báo thức đang reo</string>
-    <string name="timer_running">Hẹn giờ đang chạy</string>
-    <string name="stopwatch_running">Bấm giờ đang chạy</string>
-    <string name="timer_paused_state">Tạm dừng · %1$s</string>
     <string name="add_clock_widget">Thêm tiện ích đồng hồ</string>
     <string name="clock_widget">Tiện ích đồng hồ</string>
     <string name="widget_long_press_hint">Nhấn giữ trên màn hình chính để đổi kiểu dáng</string>
@@ -127,6 +107,10 @@
     <string name="timezone_not_found">Không tìm thấy múi giờ</string>
     <string name="search_city_country">Tìm thành phố hoặc quốc gia</string>
     <string name="add_city_title">Thêm thành phố</string>
+    <string name="alarm_label">Tên</string>
+    <string name="alarm_sound">Âm báo thức</string>
+    <string name="vibration_enabled">Rung: bật</string>
+    <string name="vibration_disabled">Rung: tắt</string>
     <string name="convert_timezone">Chuyển đổi múi giờ</string>
     <string name="backup_data">Sao lưu dữ liệu</string>
     <string name="backup_data_hint">Lưu báo thức, thành phố và cài đặt; không gồm phiên đang chạy</string>
@@ -146,47 +130,78 @@
     <string name="backup_data_error">Không thể đọc hoặc lưu dữ liệu ứng dụng</string>
     <string name="backup_location_invalid">Vị trí lưu tệp không hợp lệ</string>
     <string name="backup_too_large">Tệp sao lưu vượt quá dung lượng cho phép</string>
-    <string name="never">Không bao giờ</string>
-    <string name="alarm_card_state_edit">%1$s, %2$s, %3$s, %4$s. %5$s</string>
     <string name="no_internet">Không tài khoản, không theo dõi, không mạng</string>
-
+    <string name="drag_to_reorder">Giữ và kéo để đổi thứ tự</string>
+    <string name="drag_alarm">Kéo sang trái để báo lại hoặc sang phải để dừng</string>
+    <string name="remove_city_accessibility">Xóa %1$s</string>
+    <string name="timer_winder_accessibility">Thanh chỉnh thời lượng hẹn giờ</string>
+    <string name="snooze_minutes">Báo lại sau %1$d phút</string>
+    <string name="time_duration_accessibility">%1$s giờ, %2$s phút, %3$s giây</string>
+    <string name="stopwatch_duration_accessibility">Bấm giờ, %1$s phút, %2$s giây, %3$s phần trăm giây, %4$s</string>
+    <string name="running">đang chạy</string>
+    <string name="stopped">đã dừng</string>
+    <string name="day_mon">T.2</string>
+    <string name="day_tue">T.3</string>
+    <string name="day_wed">T.4</string>
+    <string name="day_thu">T.5</string>
+    <string name="day_fri">T.6</string>
+    <string name="day_sat">T.7</string>
+    <string name="day_sun">CN</string>
+    <string name="world_local_caption">Giờ địa phương · %1$s · GMT%2$s</string>
+    <string name="never">Không bao giờ</string>
     <!-- Added: widget editor, presets, About, misc -->
     <string name="opt_none">Không</string>
     <string name="opt_off">Tắt</string>
+    <!-- Hand tip or end style: a single dot (singular). -->
     <string name="opt_dot">Chấm</string>
+    <!-- Minute marks drawn as dots (plural). -->
     <string name="opt_dots">Chấm</string>
+    <!-- Hand tip or end style: a single ring (singular). -->
     <string name="opt_ring">Vòng</string>
+    <!-- Minute marks drawn as rings (plural). -->
     <string name="opt_rings">Vòng</string>
     <string name="opt_diamond">Kim cương</string>
     <string name="opt_arrow">Mũi tên</string>
+    <!-- Size or font weight: medium. -->
     <string name="opt_medium">Vừa</string>
+    <!-- Line or font weight: thin. -->
     <string name="opt_thin">Mảnh</string>
+    <!-- Hand or face drawn as an outline instead of filled. Also the name of the outline section. -->
     <string name="opt_outline">Viền</string>
+    <!-- Home-screen clock widget editor: shape of the clock face (this and the shape_* strings below). -->
     <string name="shape_circle">Tròn</string>
     <string name="shape_rounded_square">Vuông bo góc</string>
     <string name="shape_square">Vuông</string>
+    <!-- Clock face shape: a capsule. -->
     <string name="shape_pill">Viên thuốc</string>
     <string name="shape_arch">Vòm</string>
+    <!-- Clock face shape: a jagged, explosion-like outline. -->
     <string name="shape_boom">Nổ</string>
+    <!-- Clock face shape: a rounded bun. -->
     <string name="shape_bun">Bánh bao</string>
+    <!-- Clock face shape: a star with rays. -->
     <string name="shape_burst">Tia</string>
     <string name="shape_clam_shell">Vỏ sò</string>
     <string name="shape_fan">Quạt</string>
     <string name="shape_flower">Hoa</string>
     <string name="shape_gem">Đá quý</string>
+    <!-- Clock face shape: a ghost-like blob. -->
     <string name="shape_ghostish">Bóng ma</string>
     <string name="shape_heart">Tim</string>
+    <!-- Clock face shape: a capsule drawn tilted. -->
     <string name="shape_material_pill">Viên nghiêng</string>
     <string name="shape_oval">Bầu dục</string>
     <string name="shape_pentagon">Ngũ giác</string>
     <string name="shape_pixel_circle">Tròn điểm ảnh</string>
     <string name="shape_pixel_triangle">Tam giác điểm ảnh</string>
+    <!-- Clock face shape: an inflated, pillow-like outline. -->
     <string name="shape_puffy">Phồng</string>
     <string name="shape_puffy_diamond">Kim cương phồng</string>
     <string name="shape_semi_circle">Bán nguyệt</string>
     <string name="shape_slanted">Nghiêng</string>
     <string name="shape_soft_boom">Nổ mềm</string>
     <string name="shape_soft_burst">Tia mềm</string>
+    <!-- Clock face shape: between a square and a circle. May stay untranslated. -->
     <string name="shape_squircle">Vuông bo</string>
     <string name="shape_sunny">Mặt trời</string>
     <string name="shape_triangle">Tam giác</string>
@@ -205,12 +220,16 @@
     <string name="hand_ball">Bi</string>
     <string name="hand_leaf">Lá</string>
     <string name="index_all">Tất cả</string>
+    <!-- Show numerals only at 12, 3, 6 and 9. -->
     <string name="index_quarters">Phần tư</string>
     <string name="minor_ticks">Vạch</string>
     <string name="size_small">Nhỏ</string>
     <string name="size_large">Lớn</string>
+    <!-- Numerals follow the clock face shape and stay upright. -->
     <string name="layout_shape">Hình dạng</string>
+    <!-- Numerals are turned to follow the edge of the clock face. -->
     <string name="layout_rotated">Xoay</string>
+    <!-- Font width: tall, narrow letterforms; narrower than "Narrow". -->
     <string name="width_condensed">Cao</string>
     <string name="width_narrow">Hẹp</string>
     <string name="width_normal">Thường</string>
@@ -218,12 +237,18 @@
     <string name="width_extra_wide">Rất rộng</string>
     <string name="weight_light">Sáng</string>
     <string name="weight_bold">Đậm</string>
+    <!-- Font weight: the heaviest one. -->
     <string name="weight_black">Rất đậm</string>
+    <!-- Corner style of the numerals: sharp corners. -->
     <string name="round_sharp">Sắc</string>
+    <!-- Corner style of the numerals: slightly rounded. -->
     <string name="round_soft">Mềm</string>
+    <!-- Corner style of the numerals: fully rounded. -->
     <string name="round_full">Tròn</string>
     <string name="date_day">Ngày</string>
+    <!-- Show only the day of the week on the clock face. -->
     <string name="date_weekday">Thứ</string>
+    <!-- Show weekday, day and month on the clock face. -->
     <string name="date_full">Đầy đủ</string>
     <string name="colour_app">Ứng dụng</string>
     <string name="palette">Bảng màu</string>
@@ -234,12 +259,15 @@
     <string name="preset_bloom">Nở hoa</string>
     <string name="widget_custom_title">Đồng hồ tùy chỉnh</string>
     <string name="widget_orientation">Hướng</string>
+    <!-- How the clock face fills the widget: stretch to the widget or keep proportions. -->
     <string name="widget_fit">Vừa khít</string>
+    <!-- Background fill of the clock face. -->
     <string name="widget_fill">Nền</string>
     <string name="widget_hour_hand">Kim giờ</string>
     <string name="widget_minute_hand">Kim phút</string>
     <string name="widget_second_hand">Kim giây</string>
     <string name="widget_second_note">Kim giây nhảy mỗi giây một lần. Một số máy tắt kim giây trên toàn hệ thống; nếu nó không bao giờ hiện, máy bạn thuộc nhóm đó.</string>
+    <!-- The small cap or pin at the centre where the hands meet. -->
     <string name="widget_centre_pin">Chốt giữa</string>
     <string name="widget_numerals">Số</string>
     <string name="widget_shown_hours">Giờ hiển thị</string>
@@ -259,11 +287,17 @@
     <string name="widget_custom">Tùy chỉnh</string>
     <string name="widget_preview">Xem trước</string>
     <string name="widget_clock_face">Mặt đồng hồ</string>
+    <!-- Sample alarm name shown on first launch. -->
     <string name="seed_alarm_gym">Tập gym</string>
+    <!-- Sample alarm name shown on first launch. -->
     <string name="seed_alarm_work">Công việc</string>
+    <!-- Sample alarm name shown on first launch. -->
     <string name="seed_alarm_standup">Họp nhanh</string>
+    <!-- Screen reader description of the minutes dial. %1$d is the current value. -->
     <string name="pill_dial_minutes">Chọn phút. Hiện tại %1$d</string>
+    <!-- Screen reader description of the hours dial. %1$d is the current value. -->
     <string name="pill_dial_hours">Chọn giờ. Hiện tại %1$d</string>
+    <!-- Time difference to the home city, for example "+7 h". %1$s is a signed number such as +7 or -5.5. Keep it short. -->
     <string name="offset_hours">%1$s giờ</string>
     <string name="timer_not_running">Hẹn giờ hoặc bấm giờ chưa chạy</string>
     <string name="about_title">Giới thiệu</string>
@@ -272,6 +306,7 @@
     <string name="about_permissions_hint">Mỗi quyền dùng để làm gì</string>
     <string name="about_licences">Giấy phép</string>
     <string name="about_licences_hint">Phông chữ và thư viện</string>
+    <!-- %1$s is the version number, for example 17.0. -->
     <string name="about_version">Phiên bản %1$s</string>
     <string name="about_privacy_1">Ứng dụng này không thu thập gì, không gửi gì và không lưu gì ra ngoài thiết bị của bạn.</string>
     <string name="about_privacy_2">Không có tài khoản, không phân tích, không báo cáo lỗi và không mã định danh quảng cáo.</string>
@@ -279,6 +314,7 @@
     <string name="about_privacy_4">Báo thức, hẹn giờ, giờ thế giới và các tùy chọn nằm trong một tệp ở vùng lưu trữ riêng của ứng dụng. Không ứng dụng nào khác đọc được. Gỡ ứng dụng là xóa tệp này.</string>
     <string name="about_privacy_5">Tính năng sao lưu của Android có thể chép tệp đó lên tài khoản Google của bạn nếu bạn bật sao lưu thiết bị. Bạn kiểm soát việc này trong Cài đặt › Google › Sao lưu, và đó là cách duy nhất dữ liệu rời khỏi điện thoại.</string>
     <string name="about_privacy_6">Âm báo thức được phát từ nhạc chuông có sẵn trên máy. Việc chọn một âm chỉ ghi lại bạn đã chọn âm nào, không gì thêm.</string>
+    <!-- Android permission names in capitals (USE_EXACT_ALARM and similar) must stay untranslated. -->
     <string name="about_perm_1">Báo thức và lời nhắc (USE_EXACT_ALARM): để app reo đúng phút bạn đặt. Báo thức không chính xác bị hệ thống gộp lại và có thể lệch nhiều phút, như vậy không còn là báo thức.</string>
     <string name="about_perm_2">Thông báo (POST_NOTIFICATIONS): cho báo thức đang reo, và cho hẹn giờ, bấm giờ bạn điều khiển được từ thanh thông báo.</string>
     <string name="about_perm_3">Thông báo toàn màn hình (USE_FULL_SCREEN_INTENT): để báo thức đang reo chiếm màn hình khóa thay vì chỉ là một biểu ngữ khó thấy.</string>
@@ -287,6 +323,7 @@
     <string name="about_perm_6">Rung (VIBRATE): cho báo thức và hẹn giờ đặt chế độ rung.</string>
     <string name="about_perm_7">Giữ màn hình sáng (WAKE_LOCK): giữ màn hình bật khi báo thức reo.</string>
     <string name="about_perm_8">Ứng dụng không có quyền INTERNET, vị trí, danh bạ, lưu trữ hay micro.</string>
+    <!-- Licence text: keep product names, licence names and file names untranslated. -->
     <string name="about_lic_1">Mã nguồn của ứng dụng theo giấy phép MIT. Phần gốc từ dự án material-clock (Rayane Bouafia) và các chỉnh sửa sau đó cùng theo MIT. Toàn văn nằm trong tệp LICENSE đi kèm mã nguồn.</string>
     <string name="about_lic_2">Các phông chữ đi kèm không theo giấy phép này mà theo SIL Open Font License 1.1, toàn văn tại openfontlicense.org.</string>
     <string name="about_lic_3">Google Sans Flex. Bản quyền 2015 Google LLC. SIL Open Font License 1.1. Có chỉnh sửa: các bộ ký tự theo từng hệ chữ mà Google cung cấp được gộp thành một phông biến thiên vì Android không nạp được woff2. Nét chữ và cả sáu trục giữ nguyên.</string>
@@ -301,14 +338,7 @@
     <string name="shape_cookie_9">Bánh quy 9 cạnh</string>
     <string name="shape_cookie_12">Bánh quy 12 cạnh</string>
     <string name="minor_ticks_60">60 vạch</string>
+    <!-- About screen: a link that opens the app's Crowdin page in the browser so people can add a language. -->
     <string name="about_translate_title">Không có ngôn ngữ mà bạn muốn</string>
     <string name="about_translate_hint">Truy cập trang Crowdin của ứng dụng để giúp chúng mình phát triển nhiều ngôn ngữ khác</string>
-    <string name="alarm_skip_next">Bỏ qua lần tới</string>
-    <string name="alarm_skip_undo">Đã bỏ qua lần tới · Hoàn tác</string>
-    <string name="alarm_upcoming">Báo thức lúc %1$s</string>
-    <string name="alarm_dismiss_early">Tắt sớm</string>
-    <string name="alarm_pre_notice">Nhắc trước báo thức</string>
-    <string name="alarm_pre_notice_hint">Trước 30 phút, có nút tắt sớm</string>
-    <string name="alarm_math">Giải phép tính để tắt</string>
-    <string name="alarm_math_hint">Báo thức chỉ tắt khi bạn trả lời đúng</string>
 </resources>

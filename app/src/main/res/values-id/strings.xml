@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- App name under the launcher icon. Translate it only if your language has a usual word for a clock app. -->
     <string name="app_name">Jam</string>
     <string name="widget_description">Jam analog yang dapat disesuaikan</string>
     <string name="tab_alarms">Alarm</string>
+    <!-- Tab name. The world clock: a list of cities with their local times. -->
     <string name="tab_world">Jam dunia</string>
-    <string name="tab_timer">Timer</string>
-    <string name="tab_stopwatch">Stopwatch</string>
     <string name="action_more">Lainnya</string>
     <string name="action_open_settings">Buka setelan</string>
     <string name="menu_float_clock">Jam mengambang</string>
@@ -19,6 +19,11 @@
     <string name="action_add_city">Tambah kota</string>
     <string name="action_add_alarm">Tambah alarm</string>
     <string name="alarm_empty">Saat ini tidak ada alarm.</string>
+    <string name="timer_finished">Waktu habis</string>
+    <string name="alarm_ringing">Alarm berbunyi</string>
+    <string name="timer_running">Timer berjalan</string>
+    <string name="stopwatch_running">Stopwatch berjalan</string>
+    <string name="timer_paused_state">Dijeda · %1$s</string>
     <string name="alarm_not_scheduled">Belum dijadwalkan</string>
     <string name="daily">Setiap hari</string>
     <string name="weekdays">Hari kerja</string>
@@ -48,29 +53,6 @@
     <string name="delete_selected">Hapus yang dipilih</string>
     <string name="preset_name">Nama preset timer</string>
     <string name="add">Tambah</string>
-    <string name="drag_to_reorder">Tekan lama dan seret untuk mengurutkan</string>
-    <string name="drag_alarm">Seret ke kiri untuk menunda atau ke kanan untuk mematikan</string>
-    <string name="snooze_minutes">Tunda %1$d menit</string>
-    <string name="time_duration_accessibility">%1$s jam, %2$s menit, %3$s detik</string>
-    <string name="stopwatch_duration_accessibility">Stopwatch, %1$s menit, %2$s detik, %3$s perseratus detik, %4$s</string>
-    <string name="running">berjalan</string>
-    <string name="stopped">berhenti</string>
-    <string name="alarm_card_accessibility">%1$s, %2$s, %3$s, %4$s</string>
-    <string name="world_local_caption">Waktu lokal · %1$s · GMT%2$s</string>
-    <string name="remove_city_accessibility">Hapus %1$s</string>
-    <string name="timer_winder_accessibility">Kontrol durasi timer</string>
-    <string name="hour_format_12">12 jam</string>
-    <string name="hour_format_24">24 jam</string>
-    <string name="alarm_label">Nama</string>
-    <string name="alarm_sound">Suara alarm</string>
-    <string name="vibration_enabled">Getaran: aktif</string>
-    <string name="vibration_disabled">Getaran: nonaktif</string>
-    <string name="alarm_title">Alarm</string>
-    <string name="timer_finished">Waktu habis</string>
-    <string name="alarm_ringing">Alarm berbunyi</string>
-    <string name="timer_running">Timer berjalan</string>
-    <string name="stopwatch_running">Stopwatch berjalan</string>
-    <string name="timer_paused_state">Dijeda · %1$s</string>
     <string name="add_clock_widget">Tambahkan widget jam</string>
     <string name="clock_widget">Widget jam</string>
     <string name="widget_long_press_hint">Tekan lama di layar utama untuk mengubah gayanya</string>
@@ -81,13 +63,11 @@
     <string name="section_world_settings">Setelan jam dunia</string>
     <string name="section_timer_settings">Setelan timer</string>
     <string name="settings">Setelan</string>
-    <string name="theme_mode">Mode</string>
     <string name="mode_system">Sistem</string>
     <string name="mode_light">Terang</string>
     <string name="mode_dark">Gelap</string>
     <string name="amoled_black">Hitam pekat</string>
     <string name="amoled_black_hint">Latar hitam pekat dalam mode gelap untuk layar OLED</string>
-    <string name="wallpaper">Wallpaper</string>
     <string name="dismiss_mode">Matikan alarm dengan satu ketukan</string>
     <string name="silence_after">Hening setelah</string>
     <string name="snooze_duration">Durasi tunda</string>
@@ -95,6 +75,8 @@
     <string name="alarm_volume_buttons">Tombol volume saat alarm berbunyi</string>
     <string name="week_starts">Awal minggu</string>
     <string name="system">Sistem</string>
+    <string name="hour_format_12">12 jam</string>
+    <string name="hour_format_24">24 jam</string>
     <string name="tap">Ketuk</string>
     <string name="swipe">Geser</string>
     <string name="volume_control">Kontrol volume</string>
@@ -117,6 +99,10 @@
     <string name="timezone_not_found">Zona waktu tidak ditemukan</string>
     <string name="search_city_country">Cari kota atau negara</string>
     <string name="add_city_title">Tambah kota</string>
+    <string name="alarm_label">Nama</string>
+    <string name="alarm_sound">Suara alarm</string>
+    <string name="vibration_enabled">Getaran: aktif</string>
+    <string name="vibration_disabled">Getaran: nonaktif</string>
     <string name="convert_timezone">Konversi zona waktu</string>
     <string name="backup_data">Cadangkan data</string>
     <string name="backup_data_hint">Simpan alarm, kota, dan setelan ke file; tidak termasuk sesi aktif</string>
@@ -135,59 +121,77 @@
     <string name="backup_write_error">File cadangan tidak dapat dibuat</string>
     <string name="backup_data_error">Data aplikasi tidak dapat dibaca atau disimpan</string>
     <string name="backup_location_invalid">Lokasi file yang dipilih tidak valid</string>
-    <string name="never">Tidak pernah</string>
-    <string name="alarm_card_state_edit">%1$s, %2$s, %3$s, %4$s. %5$s</string>
     <string name="backup_too_large">Ukuran file cadangan melebihi batas</string>
     <string name="no_internet">Tanpa akun, pelacakan, atau akses internet</string>
-    <string name="timer_title">Timer</string>
-
+    <string name="drag_to_reorder">Tekan lama dan seret untuk mengurutkan</string>
+    <string name="drag_alarm">Seret ke kiri untuk menunda atau ke kanan untuk mematikan</string>
+    <string name="remove_city_accessibility">Hapus %1$s</string>
+    <string name="timer_winder_accessibility">Kontrol durasi timer</string>
+    <string name="snooze_minutes">Tunda %1$d menit</string>
+    <string name="time_duration_accessibility">%1$s jam, %2$s menit, %3$s detik</string>
+    <string name="stopwatch_duration_accessibility">Stopwatch, %1$s menit, %2$s detik, %3$s perseratus detik, %4$s</string>
+    <string name="running">berjalan</string>
+    <string name="stopped">berhenti</string>
+    <string name="world_local_caption">Waktu lokal · %1$s · GMT%2$s</string>
+    <string name="never">Tidak pernah</string>
     <!-- Added: widget editor, presets, About, misc -->
     <string name="opt_none">Tidak ada</string>
     <string name="opt_off">Mati</string>
+    <!-- Hand tip or end style: a single dot (singular). -->
     <string name="opt_dot">Titik</string>
+    <!-- Minute marks drawn as dots (plural). -->
     <string name="opt_dots">Titik</string>
+    <!-- Hand tip or end style: a single ring (singular). -->
     <string name="opt_ring">Cincin</string>
+    <!-- Minute marks drawn as rings (plural). -->
     <string name="opt_rings">Cincin</string>
     <string name="opt_diamond">Berlian</string>
     <string name="opt_arrow">Panah</string>
+    <!-- Size or font weight: medium. -->
     <string name="opt_medium">Sedang</string>
+    <!-- Line or font weight: thin. -->
     <string name="opt_thin">Tipis</string>
+    <!-- Hand or face drawn as an outline instead of filled. Also the name of the outline section. -->
     <string name="opt_outline">Garis tepi</string>
+    <!-- Home-screen clock widget editor: shape of the clock face (this and the shape_* strings below). -->
     <string name="shape_circle">Lingkaran</string>
     <string name="shape_rounded_square">Persegi bulat</string>
     <string name="shape_square">Persegi</string>
+    <!-- Clock face shape: a capsule. -->
     <string name="shape_pill">Pil</string>
     <string name="shape_arch">Lengkungan</string>
+    <!-- Clock face shape: a jagged, explosion-like outline. -->
     <string name="shape_boom">Ledakan</string>
+    <!-- Clock face shape: a rounded bun. -->
     <string name="shape_bun">Roti bulat</string>
+    <!-- Clock face shape: a star with rays. -->
     <string name="shape_burst">Percikan</string>
     <string name="shape_clam_shell">Kerang</string>
     <string name="shape_fan">Kipas</string>
     <string name="shape_flower">Bunga</string>
     <string name="shape_gem">Permata</string>
+    <!-- Clock face shape: a ghost-like blob. -->
     <string name="shape_ghostish">Hantu</string>
     <string name="shape_heart">Hati</string>
+    <!-- Clock face shape: a capsule drawn tilted. -->
     <string name="shape_material_pill">Pil miring</string>
-    <string name="shape_oval">Oval</string>
     <string name="shape_pentagon">Segi lima</string>
     <string name="shape_pixel_circle">Lingkaran piksel</string>
     <string name="shape_pixel_triangle">Segitiga piksel</string>
+    <!-- Clock face shape: an inflated, pillow-like outline. -->
     <string name="shape_puffy">Menggembung</string>
     <string name="shape_puffy_diamond">Berlian menggembung</string>
     <string name="shape_semi_circle">Setengah lingkaran</string>
     <string name="shape_slanted">Miring</string>
     <string name="shape_soft_boom">Ledakan lembut</string>
     <string name="shape_soft_burst">Percikan lembut</string>
-    <string name="shape_squircle">Squircle</string>
+    <!-- Clock face shape: between a square and a circle. May stay untranslated. -->
     <string name="shape_sunny">Cerah</string>
     <string name="shape_triangle">Segitiga</string>
     <string name="shape_very_sunny">Sangat cerah</string>
-    <string name="pill_horizontal">Horizontal</string>
     <string name="pill_vertical">Vertikal</string>
-    <string name="pill_diagonal">Diagonal</string>
     <string name="fit_stretch">Regangkan</string>
     <string name="fit_uniform">Seragam</string>
-    <string name="fill_solid">Solid</string>
     <string name="outline_hairline">Sangat tipis</string>
     <string name="outline_thick">Tebal</string>
     <string name="hand_baton">Tongkat</string>
@@ -196,25 +200,34 @@
     <string name="hand_ball">Bola</string>
     <string name="hand_leaf">Daun</string>
     <string name="index_all">Semua</string>
+    <!-- Show numerals only at 12, 3, 6 and 9. -->
     <string name="index_quarters">Seperempat</string>
     <string name="minor_ticks">Tanda</string>
     <string name="size_small">Kecil</string>
     <string name="size_large">Besar</string>
+    <!-- Numerals follow the clock face shape and stay upright. -->
     <string name="layout_shape">Bentuk</string>
+    <!-- Numerals are turned to follow the edge of the clock face. -->
     <string name="layout_rotated">Diputar</string>
+    <!-- Font width: tall, narrow letterforms; narrower than "Narrow". -->
     <string name="width_condensed">Ringkas</string>
     <string name="width_narrow">Sempit</string>
-    <string name="width_normal">Normal</string>
     <string name="width_wide">Lebar</string>
     <string name="width_extra_wide">Sangat lebar</string>
     <string name="weight_light">Ringan</string>
     <string name="weight_bold">Tebal</string>
+    <!-- Font weight: the heaviest one. -->
     <string name="weight_black">Sangat tebal</string>
+    <!-- Corner style of the numerals: sharp corners. -->
     <string name="round_sharp">Tajam</string>
+    <!-- Corner style of the numerals: slightly rounded. -->
     <string name="round_soft">Lembut</string>
+    <!-- Corner style of the numerals: fully rounded. -->
     <string name="round_full">Bulat</string>
     <string name="date_day">Hari</string>
+    <!-- Show only the day of the week on the clock face. -->
     <string name="date_weekday">Hari dalam minggu</string>
+    <!-- Show weekday, day and month on the clock face. -->
     <string name="date_full">Lengkap</string>
     <string name="colour_app">Aplikasi</string>
     <string name="palette">Palet</string>
@@ -225,12 +238,15 @@
     <string name="preset_bloom">Mekar</string>
     <string name="widget_custom_title">Jam kustom</string>
     <string name="widget_orientation">Orientasi</string>
+    <!-- How the clock face fills the widget: stretch to the widget or keep proportions. -->
     <string name="widget_fit">Penyesuaian</string>
+    <!-- Background fill of the clock face. -->
     <string name="widget_fill">Latar</string>
     <string name="widget_hour_hand">Jarum jam</string>
     <string name="widget_minute_hand">Jarum menit</string>
     <string name="widget_second_hand">Jarum detik</string>
     <string name="widget_second_note">Jarum detik bergerak satu kali per detik. Beberapa perangkat menonaktifkan jarum detik di seluruh sistem; jika tidak pernah muncul, perangkat Anda termasuk di antaranya.</string>
+    <!-- The small cap or pin at the centre where the hands meet. -->
     <string name="widget_centre_pin">Pin tengah</string>
     <string name="widget_numerals">Angka</string>
     <string name="widget_shown_hours">Jam ditampilkan</string>
@@ -250,11 +266,16 @@
     <string name="widget_custom">Kustom</string>
     <string name="widget_preview">Pratinjau</string>
     <string name="widget_clock_face">Wajah jam</string>
-    <string name="seed_alarm_gym">Gym</string>
+    <!-- Sample alarm name shown on first launch. -->
+    <!-- Sample alarm name shown on first launch. -->
     <string name="seed_alarm_work">Kerja</string>
+    <!-- Sample alarm name shown on first launch. -->
     <string name="seed_alarm_standup">Rapat singkat</string>
+    <!-- Screen reader description of the minutes dial. %1$d is the current value. -->
     <string name="pill_dial_minutes">Pilih menit. Saat ini %1$d</string>
+    <!-- Screen reader description of the hours dial. %1$d is the current value. -->
     <string name="pill_dial_hours">Pilih jam. Saat ini %1$d</string>
+    <!-- Time difference to the home city, for example "+7 h". %1$s is a signed number such as +7 or -5.5. Keep it short. -->
     <string name="offset_hours">%1$s jam</string>
     <string name="timer_not_running">Tidak ada timer atau stopwatch yang berjalan</string>
     <string name="about_title">Tentang</string>
@@ -263,6 +284,7 @@
     <string name="about_permissions_hint">Kegunaan setiap izin</string>
     <string name="about_licences">Lisensi</string>
     <string name="about_licences_hint">Font dan pustaka</string>
+    <!-- %1$s is the version number, for example 17.0. -->
     <string name="about_version">Versi %1$s</string>
     <string name="about_privacy_1">Aplikasi ini tidak mengumpulkan, mengirim, atau menyimpan apa pun di luar perangkat Anda.</string>
     <string name="about_privacy_2">Tanpa akun, tanpa analitik, tanpa laporan error, dan tanpa ID iklan.</string>
@@ -270,6 +292,7 @@
     <string name="about_privacy_4">Alarm, timer, jam dunia, dan pengaturan disimpan dalam satu berkas di penyimpanan privat aplikasi. Aplikasi lain tidak dapat membacanya. Berkas ini terhapus saat aplikasi dicopot.</string>
     <string name="about_privacy_5">Fitur cadangan Android dapat menyalin berkas itu ke akun Google Anda jika Anda mengaktifkan pencadangan perangkat. Anda mengaturnya di Setelan › Google › Pencadangan, dan itu satu-satunya cara data dapat keluar dari ponsel.</string>
     <string name="about_privacy_6">Suara alarm diputar dari nada dering yang sudah ada di perangkat Anda. Memilih satu nada hanya mencatat nada mana yang dipilih, tidak lebih.</string>
+    <!-- Android permission names in capitals (USE_EXACT_ALARM and similar) must stay untranslated. -->
     <string name="about_perm_1">Alarm dan pengingat (USE_EXACT_ALARM): agar berbunyi tepat pada menit yang Anda atur. Alarm tidak tepat digabung oleh sistem dan bisa meleset beberapa menit, sehingga tidak lagi berguna sebagai alarm.</string>
     <string name="about_perm_2">Notifikasi (POST_NOTIFICATIONS): untuk alarm yang berbunyi, serta timer dan stopwatch yang Anda kendalikan dari bayangan notifikasi.</string>
     <string name="about_perm_3">Notifikasi layar penuh (USE_FULL_SCREEN_INTENT): agar alarm yang berbunyi mengambil alih layar kunci, bukan sekadar spanduk yang mudah terlewat.</string>
@@ -278,6 +301,7 @@
     <string name="about_perm_6">Getar (VIBRATE): untuk alarm dan timer yang diatur bergetar.</string>
     <string name="about_perm_7">Pertahankan layar menyala (WAKE_LOCK): menjaga layar tetap menyala saat alarm berbunyi.</string>
     <string name="about_perm_8">Aplikasi tidak memiliki izin INTERNET, lokasi, kontak, penyimpanan, atau mikrofon.</string>
+    <!-- Licence text: keep product names, licence names and file names untranslated. -->
     <string name="about_lic_1">Kode sumber aplikasi berlisensi MIT. Bagian asli dari proyek material-clock (Rayane Bouafia) dan modifikasi selanjutnya juga berlisensi MIT. Teks lengkapnya ada di berkas LICENSE yang disertakan dengan kode sumber.</string>
     <string name="about_lic_2">Font yang disertakan tidak tercakup lisensi itu, melainkan SIL Open Font License 1.1, teks lengkap di openfontlicense.org.</string>
     <string name="about_lic_3">Google Sans Flex. Hak cipta 2015 Google LLC. SIL Open Font License 1.1. Dimodifikasi: subset per aksara dari Google digabung menjadi satu font variabel karena Android tidak dapat memuat woff2. Kontur dan keenam sumbunya tidak berubah.</string>
@@ -292,14 +316,7 @@
     <string name="shape_cookie_9">Kue 9 sisi</string>
     <string name="shape_cookie_12">Kue 12 sisi</string>
     <string name="minor_ticks_60">60 tanda</string>
+    <!-- About screen: a link that opens the app's Crowdin page in the browser so people can add a language. -->
     <string name="about_translate_title">Bahasa Anda tidak ada?</string>
     <string name="about_translate_hint">Kunjungi halaman Crowdin aplikasi dan bantu kami menambah bahasa lain</string>
-    <string name="alarm_skip_next">Lewati berikutnya</string>
-    <string name="alarm_skip_undo">Berikutnya dilewati · Urungkan</string>
-    <string name="alarm_upcoming">Alarm pukul %1$s</string>
-    <string name="alarm_dismiss_early">Matikan sekarang</string>
-    <string name="alarm_pre_notice">Pemberitahuan alarm mendatang</string>
-    <string name="alarm_pre_notice_hint">30 menit sebelumnya, dengan tombol untuk mematikan</string>
-    <string name="alarm_math">Selesaikan hitungan untuk mematikan</string>
-    <string name="alarm_math_hint">Alarm berhenti hanya jika jawaban benar</string>
 </resources>

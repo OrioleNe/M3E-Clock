@@ -1,27 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
-  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
-  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
--->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- App name under the launcher icon. Translate it only if your language has a usual word for a clock app. -->
     <string name="tab_alarms">Alarmer</string>
+    <!-- Tab name. The world clock: a list of cities with their local times. -->
     <string name="tab_world">Ur</string>
-    <string name="tab_timer">Timer</string>
     <string name="tab_stopwatch">Stopur</string>
     <string name="menu_settings">Indstillinger</string>
-    <string name="settings">Indstillinger</string>
     <string name="action_add_alarm">Tilføj alarm</string>
-    <string name="alarm_title">Alarm</string>
-    <string name="timer_title">Timer</string>
+    <string name="alarm_empty">Ingen alarmer</string>
+    <string name="timer_finished">Tiden er gået</string>
     <string name="daily">Hver dag</string>
-    <string name="timer_start">Start</string>
     <string name="timer_pause">Sæt på pause</string>
     <string name="timer_resume">Genoptag</string>
     <string name="timer_cancel">Annuller</string>
-    <string name="timer_finished">Tiden er gået</string>
-    <string name="stopwatch_start">Start</string>
-    <string name="stopwatch_stop">Stop</string>
     <string name="stopwatch_lap">Omgang</string>
     <string name="stopwatch_reset">Nulstil</string>
     <string name="snooze">Udsæt</string>
@@ -30,26 +21,66 @@
     <string name="reset">Nulstil</string>
     <string name="delete">Slet</string>
     <string name="sort_by_time">Sortér efter tidszone</string>
+    <string name="section_alarm_settings">Alarmer</string>
+    <string name="section_world_settings">Ur</string>
+    <string name="section_timer_settings">Timere</string>
+    <string name="settings">Indstillinger</string>
     <string name="silence_after">Slukkes efter</string>
     <string name="snooze_duration">Udsættelsens varighed</string>
     <string name="volume_ramp">Skru gradvist op for lyden</string>
     <string name="week_starts">Første ugedag</string>
-    <string name="never">Aldrig</string>
-    <string name="alarm_volume">Lydstyrke for alarm</string>
-    <string name="silent">Lydløs</string>
     <string name="show_seconds">Vis tid med sekunder</string>
-    <string name="change_date_time">Rediger dato og tid</string>
     <string name="auto_home_clock">Automatisk ur for egen tidszone</string>
     <string name="auto_home_clock_hint">Når du befinder dig i en anden tidszone, vises der et ur, der viser tiden derhjemme</string>
-    <string name="home_timezone">Egen tidszone</string>
+    <string name="change_date_time">Rediger dato og tid</string>
     <string name="timer_sound">Timerlyd</string>
     <string name="default_alarm_sound">Standardlyd for alarmer</string>
+    <string name="silent">Lydløs</string>
     <string name="timer_vibrate">Vibration for timer</string>
-    <string name="alarm_sound">Alarmlyd</string>
+    <string name="alarm_volume">Lydstyrke for alarm</string>
+    <string name="home_timezone">Egen tidszone</string>
     <string name="alarm_label">Etiket</string>
+    <string name="alarm_sound">Alarmlyd</string>
     <string name="drag_alarm">Stryg til venstre for at udsætte eller til højre for at slå fra</string>
-    <string name="alarm_empty">Ingen alarmer</string>
-    <string name="section_alarm_settings">Alarmer</string>
-    <string name="section_timer_settings">Timere</string>
-    <string name="section_world_settings">Ur</string>
+    <string name="never">Aldrig</string>
+    <!-- Added: widget editor, presets, About, misc -->
+    <!-- Hand tip or end style: a single dot (singular). -->
+    <!-- Minute marks drawn as dots (plural). -->
+    <!-- Hand tip or end style: a single ring (singular). -->
+    <!-- Minute marks drawn as rings (plural). -->
+    <!-- Size or font weight: medium. -->
+    <!-- Line or font weight: thin. -->
+    <!-- Hand or face drawn as an outline instead of filled. Also the name of the outline section. -->
+    <!-- Home-screen clock widget editor: shape of the clock face (this and the shape_* strings below). -->
+    <!-- Clock face shape: a capsule. -->
+    <!-- Clock face shape: a jagged, explosion-like outline. -->
+    <!-- Clock face shape: a rounded bun. -->
+    <!-- Clock face shape: a star with rays. -->
+    <!-- Clock face shape: a ghost-like blob. -->
+    <!-- Clock face shape: a capsule drawn tilted. -->
+    <!-- Clock face shape: an inflated, pillow-like outline. -->
+    <!-- Clock face shape: between a square and a circle. May stay untranslated. -->
+    <!-- Show numerals only at 12, 3, 6 and 9. -->
+    <!-- Numerals follow the clock face shape and stay upright. -->
+    <!-- Numerals are turned to follow the edge of the clock face. -->
+    <!-- Font width: tall, narrow letterforms; narrower than "Narrow". -->
+    <!-- Font weight: the heaviest one. -->
+    <!-- Corner style of the numerals: sharp corners. -->
+    <!-- Corner style of the numerals: slightly rounded. -->
+    <!-- Corner style of the numerals: fully rounded. -->
+    <!-- Show only the day of the week on the clock face. -->
+    <!-- Show weekday, day and month on the clock face. -->
+    <!-- How the clock face fills the widget: stretch to the widget or keep proportions. -->
+    <!-- Background fill of the clock face. -->
+    <!-- The small cap or pin at the centre where the hands meet. -->
+    <!-- Sample alarm name shown on first launch. -->
+    <!-- Sample alarm name shown on first launch. -->
+    <!-- Sample alarm name shown on first launch. -->
+    <!-- Screen reader description of the minutes dial. %1$d is the current value. -->
+    <!-- Screen reader description of the hours dial. %1$d is the current value. -->
+    <!-- Time difference to the home city, for example "+7 h". %1$s is a signed number such as +7 or -5.5. Keep it short. -->
+    <!-- %1$s is the version number, for example 17.0. -->
+    <!-- Android permission names in capitals (USE_EXACT_ALARM and similar) must stay untranslated. -->
+    <!-- Licence text: keep product names, licence names and file names untranslated. -->
+    <!-- About screen: a link that opens the app's Crowdin page in the browser so people can add a language. -->
 </resources>

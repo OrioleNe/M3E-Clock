@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- App name under the launcher icon. Translate it only if your language has a usual word for a clock app. -->
     <string name="app_name">ঘড়ি</string>
     <string name="widget_description">কাস্টমাইজ করা যায় এমন অ্যানালগ ঘড়ি</string>
     <string name="tab_alarms">অ্যালার্ম</string>
+    <!-- Tab name. The world clock: a list of cities with their local times. -->
     <string name="tab_world">বিশ্ব ঘড়ি</string>
     <string name="tab_timer">টাইমার</string>
     <string name="tab_stopwatch">স্টপওয়াচ</string>
@@ -136,48 +138,62 @@
     <string name="stopwatch_duration_accessibility">স্টপওয়াচ, %1$s মিনিট, %2$s সেকেন্ড, %3$s শতকাংশ সেকেন্ড, %4$s</string>
     <string name="running">চলছে</string>
     <string name="stopped">থেমে গেছে</string>
-    <string name="alarm_card_accessibility">%1$s, %2$s, %3$s, %4$s</string>
     <string name="alarm_card_state_edit">%1$s, %2$s, %3$s, %4$s। %5$s</string>
     <string name="world_local_caption">স্থানীয় সময় · %1$s · GMT%2$s</string>
     <string name="never">কখনোই নয়</string>
-
     <!-- Added: widget editor, presets, About, misc -->
     <string name="opt_none">কিছুই নয়</string>
     <string name="opt_off">বন্ধ</string>
+    <!-- Hand tip or end style: a single dot (singular). -->
     <string name="opt_dot">বিন্দু</string>
+    <!-- Minute marks drawn as dots (plural). -->
     <string name="opt_dots">বিন্দু</string>
+    <!-- Hand tip or end style: a single ring (singular). -->
     <string name="opt_ring">বলয়</string>
+    <!-- Minute marks drawn as rings (plural). -->
     <string name="opt_rings">বলয়</string>
     <string name="opt_diamond">হীরা</string>
     <string name="opt_arrow">তীর</string>
+    <!-- Size or font weight: medium. -->
     <string name="opt_medium">মাঝারি</string>
+    <!-- Line or font weight: thin. -->
     <string name="opt_thin">সরু</string>
+    <!-- Hand or face drawn as an outline instead of filled. Also the name of the outline section. -->
     <string name="opt_outline">রূপরেখা</string>
+    <!-- Home-screen clock widget editor: shape of the clock face (this and the shape_* strings below). -->
     <string name="shape_circle">বৃত্ত</string>
     <string name="shape_rounded_square">গোলাকার বর্গ</string>
     <string name="shape_square">বর্গ</string>
+    <!-- Clock face shape: a capsule. -->
     <string name="shape_pill">ক্যাপসুল</string>
     <string name="shape_arch">খিলান</string>
+    <!-- Clock face shape: a jagged, explosion-like outline. -->
     <string name="shape_boom">বিস্ফোরণ</string>
+    <!-- Clock face shape: a rounded bun. -->
     <string name="shape_bun">বান</string>
+    <!-- Clock face shape: a star with rays. -->
     <string name="shape_burst">বিচ্ছুরণ</string>
     <string name="shape_clam_shell">ঝিনুক</string>
     <string name="shape_fan">পাখা</string>
     <string name="shape_flower">ফুল</string>
     <string name="shape_gem">রত্ন</string>
+    <!-- Clock face shape: a ghost-like blob. -->
     <string name="shape_ghostish">ভূত</string>
     <string name="shape_heart">হৃদয়</string>
+    <!-- Clock face shape: a capsule drawn tilted. -->
     <string name="shape_material_pill">হেলানো ক্যাপসুল</string>
     <string name="shape_oval">ডিম্বাকার</string>
     <string name="shape_pentagon">পঞ্চভুজ</string>
     <string name="shape_pixel_circle">পিক্সেল বৃত্ত</string>
     <string name="shape_pixel_triangle">পিক্সেল ত্রিভুজ</string>
+    <!-- Clock face shape: an inflated, pillow-like outline. -->
     <string name="shape_puffy">ফোলা</string>
     <string name="shape_puffy_diamond">ফোলা হীরা</string>
     <string name="shape_semi_circle">অর্ধবৃত্ত</string>
     <string name="shape_slanted">হেলানো</string>
     <string name="shape_soft_boom">নরম বিস্ফোরণ</string>
     <string name="shape_soft_burst">নরম বিচ্ছুরণ</string>
+    <!-- Clock face shape: between a square and a circle. May stay untranslated. -->
     <string name="shape_squircle">স্কুয়ার্কল</string>
     <string name="shape_sunny">রৌদ্রোজ্জ্বল</string>
     <string name="shape_triangle">ত্রিভুজ</string>
@@ -196,12 +212,16 @@
     <string name="hand_ball">বল</string>
     <string name="hand_leaf">পাতা</string>
     <string name="index_all">সব</string>
+    <!-- Show numerals only at 12, 3, 6 and 9. -->
     <string name="index_quarters">চতুর্থাংশ</string>
     <string name="minor_ticks">দাগ</string>
     <string name="size_small">ছোট</string>
     <string name="size_large">বড়</string>
+    <!-- Numerals follow the clock face shape and stay upright. -->
     <string name="layout_shape">আকৃতি</string>
+    <!-- Numerals are turned to follow the edge of the clock face. -->
     <string name="layout_rotated">ঘোরানো</string>
+    <!-- Font width: tall, narrow letterforms; narrower than "Narrow". -->
     <string name="width_condensed">সংকুচিত</string>
     <string name="width_narrow">সরু</string>
     <string name="width_normal">স্বাভাবিক</string>
@@ -209,12 +229,18 @@
     <string name="width_extra_wide">অতি চওড়া</string>
     <string name="weight_light">হালকা</string>
     <string name="weight_bold">গাঢ়</string>
+    <!-- Font weight: the heaviest one. -->
     <string name="weight_black">অতি গাঢ়</string>
+    <!-- Corner style of the numerals: sharp corners. -->
     <string name="round_sharp">ধারালো</string>
+    <!-- Corner style of the numerals: slightly rounded. -->
     <string name="round_soft">নরম</string>
+    <!-- Corner style of the numerals: fully rounded. -->
     <string name="round_full">গোলাকার</string>
     <string name="date_day">দিন</string>
+    <!-- Show only the day of the week on the clock face. -->
     <string name="date_weekday">বার</string>
+    <!-- Show weekday, day and month on the clock face. -->
     <string name="date_full">পূর্ণ</string>
     <string name="colour_app">অ্যাপ</string>
     <string name="palette">প্যালেট</string>
@@ -225,12 +251,15 @@
     <string name="preset_bloom">প্রস্ফুটন</string>
     <string name="widget_custom_title">কাস্টম ঘড়ি</string>
     <string name="widget_orientation">অভিমুখ</string>
+    <!-- How the clock face fills the widget: stretch to the widget or keep proportions. -->
     <string name="widget_fit">ফিট</string>
+    <!-- Background fill of the clock face. -->
     <string name="widget_fill">পটভূমি</string>
     <string name="widget_hour_hand">ঘণ্টার কাঁটা</string>
     <string name="widget_minute_hand">মিনিটের কাঁটা</string>
     <string name="widget_second_hand">সেকেন্ডের কাঁটা</string>
     <string name="widget_second_note">সেকেন্ডের কাঁটা প্রতি সেকেন্ডে একবার চলে। কিছু ডিভাইস পুরো সিস্টেমে সেকেন্ডের কাঁটা বন্ধ করে রাখে; এটি কখনও না দেখা গেলে আপনার ডিভাইসও তাদের একটি।</string>
+    <!-- The small cap or pin at the centre where the hands meet. -->
     <string name="widget_centre_pin">কেন্দ্রীয় পিন</string>
     <string name="widget_numerals">সংখ্যা</string>
     <string name="widget_shown_hours">দেখানো ঘণ্টা</string>
@@ -250,11 +279,17 @@
     <string name="widget_custom">কাস্টম</string>
     <string name="widget_preview">প্রিভিউ</string>
     <string name="widget_clock_face">ঘড়ির মুখ</string>
+    <!-- Sample alarm name shown on first launch. -->
     <string name="seed_alarm_gym">জিম</string>
+    <!-- Sample alarm name shown on first launch. -->
     <string name="seed_alarm_work">কাজ</string>
+    <!-- Sample alarm name shown on first launch. -->
     <string name="seed_alarm_standup">দ্রুত মিটিং</string>
+    <!-- Screen reader description of the minutes dial. %1$d is the current value. -->
     <string name="pill_dial_minutes">মিনিট বেছে নিন। বর্তমান %1$d</string>
+    <!-- Screen reader description of the hours dial. %1$d is the current value. -->
     <string name="pill_dial_hours">ঘণ্টা বেছে নিন। বর্তমান %1$d</string>
+    <!-- Time difference to the home city, for example "+7 h". %1$s is a signed number such as +7 or -5.5. Keep it short. -->
     <string name="offset_hours">%1$s ঘণ্টা</string>
     <string name="timer_not_running">কোনো টাইমার বা স্টপওয়াচ চলছে না</string>
     <string name="about_title">সম্পর্কে</string>
@@ -263,6 +298,7 @@
     <string name="about_permissions_hint">প্রতিটি অনুমতি কীসের জন্য</string>
     <string name="about_licences">লাইসেন্স</string>
     <string name="about_licences_hint">ফন্ট ও লাইব্রেরি</string>
+    <!-- %1$s is the version number, for example 17.0. -->
     <string name="about_version">সংস্করণ %1$s</string>
     <string name="about_privacy_1">এই অ্যাপ কিছুই সংগ্রহ করে না, কিছুই পাঠায় না এবং আপনার ডিভাইসের বাইরে কিছুই সংরক্ষণ করে না।</string>
     <string name="about_privacy_2">কোনো অ্যাকাউন্ট নেই, অ্যানালিটিক্স নেই, ক্র্যাশ রিপোর্ট নেই এবং বিজ্ঞাপন আইডি নেই।</string>
@@ -270,6 +306,7 @@
     <string name="about_privacy_4">অ্যালার্ম, টাইমার, বিশ্ব ঘড়ি ও সেটিংস অ্যাপের ব্যক্তিগত স্টোরেজের একটি ফাইলে থাকে। অন্য কোনো অ্যাপ এটি পড়তে পারে না। অ্যাপ আনইনস্টল করলে ফাইলটি মুছে যায়।</string>
     <string name="about_privacy_5">ডিভাইস ব্যাকআপ চালু করলে Android-এর ব্যাকআপ ফিচার ফাইলটি আপনার Google অ্যাকাউন্টে কপি করতে পারে। আপনি এটি সেটিংস › Google › ব্যাকআপ-এ নিয়ন্ত্রণ করেন, এবং ডেটা ফোনের বাইরে যাওয়ার এটিই একমাত্র উপায়।</string>
     <string name="about_privacy_6">অ্যালার্মের শব্দ আপনার ডিভাইসে আগে থেকে থাকা রিংটোন থেকে বাজে। একটি বেছে নিলে শুধু কোনটি বেছেছেন তা রেকর্ড হয়, আর কিছু নয়।</string>
+    <!-- Android permission names in capitals (USE_EXACT_ALARM and similar) must stay untranslated. -->
     <string name="about_perm_1">অ্যালার্ম ও রিমাইন্ডার (USE_EXACT_ALARM): যাতে অ্যাপ আপনার ঠিক করা মিনিটেই বাজে। সিস্টেম অনিশ্চিত অ্যালার্ম একসঙ্গে করে দেয় এবং তা কয়েক মিনিট পিছিয়ে যেতে পারে, যা অ্যালার্মের উদ্দেশ্যই নষ্ট করে।</string>
     <string name="about_perm_2">বিজ্ঞপ্তি (POST_NOTIFICATIONS): বাজতে থাকা অ্যালার্মের জন্য, এবং নোটিফিকেশন শেড থেকে নিয়ন্ত্রণ করা টাইমার ও স্টপওয়াচের জন্য।</string>
     <string name="about_perm_3">ফুল-স্ক্রিন বিজ্ঞপ্তি (USE_FULL_SCREEN_INTENT): যাতে বাজতে থাকা অ্যালার্ম সহজে মিস হওয়া ব্যানার না হয়ে লক স্ক্রিন দখল করে।</string>
@@ -278,6 +315,7 @@
     <string name="about_perm_6">কম্পন (VIBRATE): কম্পনে সেট করা অ্যালার্ম ও টাইমারের জন্য।</string>
     <string name="about_perm_7">স্ক্রিন চালু রাখা (WAKE_LOCK): অ্যালার্ম বাজার সময় স্ক্রিন চালু রাখে।</string>
     <string name="about_perm_8">অ্যাপটির INTERNET, অবস্থান, পরিচিতি, স্টোরেজ বা মাইক্রোফোনের অনুমতি নেই।</string>
+    <!-- Licence text: keep product names, licence names and file names untranslated. -->
     <string name="about_lic_1">অ্যাপের সোর্স কোড MIT লাইসেন্সের অধীন। material-clock প্রকল্পের (Rayane Bouafia) মূল অংশ এবং পরবর্তী পরিবর্তনও MIT-এর অধীন। পূর্ণ পাঠ সোর্স কোডের সঙ্গে থাকা LICENSE ফাইলে আছে।</string>
     <string name="about_lic_2">সংযুক্ত ফন্টগুলো এই লাইসেন্সের অধীন নয়, বরং SIL Open Font License 1.1-এর অধীন; পূর্ণ পাঠ openfontlicense.org-এ আছে।</string>
     <string name="about_lic_3">Google Sans Flex। কপিরাইট ২০১৫ Google LLC। SIL Open Font License 1.1। পরিবর্তিত: Android woff2 লোড করতে পারে না বলে Google-এর দেওয়া লিপি-ভিত্তিক সাবসেটগুলো একটি ভেরিয়েবল ফন্টে মেশানো হয়েছে। আউটলাইন ও ছয়টি অক্ষ অপরিবর্তিত।</string>
@@ -292,14 +330,7 @@
     <string name="shape_cookie_9">9-পাশের কুকি</string>
     <string name="shape_cookie_12">12-পাশের কুকি</string>
     <string name="minor_ticks_60">60টি দাগ</string>
+    <!-- About screen: a link that opens the app's Crowdin page in the browser so people can add a language. -->
     <string name="about_translate_title">আপনার ভাষা খুঁজে পাচ্ছেন না?</string>
     <string name="about_translate_hint">অ্যাপের Crowdin পেজে গিয়ে আরও ভাষা যোগ করতে আমাদের সাহায্য করুন</string>
-    <string name="alarm_skip_next">পরেরটি বাদ দিন</string>
-    <string name="alarm_skip_undo">পরেরটি বাদ · ফিরিয়ে আনুন</string>
-    <string name="alarm_upcoming">%1$s টায় অ্যালার্ম</string>
-    <string name="alarm_dismiss_early">এখনই বন্ধ করুন</string>
-    <string name="alarm_pre_notice">আসন্ন অ্যালার্মের বিজ্ঞপ্তি</string>
-    <string name="alarm_pre_notice_hint">৩০ মিনিট আগে, বন্ধ করার বোতামসহ</string>
-    <string name="alarm_math">বন্ধ করতে যোগ করুন</string>
-    <string name="alarm_math_hint">সঠিক উত্তর দিলেই অ্যালার্ম থামে</string>
 </resources>

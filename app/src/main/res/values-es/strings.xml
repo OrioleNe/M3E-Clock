@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- App name under the launcher icon. Translate it only if your language has a usual word for a clock app. -->
     <string name="app_name">Reloj</string>
     <string name="widget_description">Reloj analógico personalizable</string>
     <string name="tab_alarms">Alarmas</string>
+    <!-- Tab name. The world clock: a list of cities with their local times. -->
     <string name="tab_world">Reloj mundial</string>
     <string name="tab_timer">Temporizador</string>
     <string name="tab_stopwatch">Cronómetro</string>
@@ -19,6 +21,13 @@
     <string name="action_add_city">Añadir ciudad</string>
     <string name="action_add_alarm">Añadir alarma</string>
     <string name="alarm_empty">No tienes ninguna alarma.</string>
+    <string name="alarm_title">Alarma</string>
+    <string name="timer_title">Temporizador</string>
+    <string name="timer_finished">Se acabó el tiempo</string>
+    <string name="alarm_ringing">Alarma sonando</string>
+    <string name="timer_running">Temporizador en marcha</string>
+    <string name="stopwatch_running">Cronómetro en marcha</string>
+    <string name="timer_paused_state">En pausa · %1$s</string>
     <string name="alarm_not_scheduled">Sin programar</string>
     <string name="daily">Todos los días</string>
     <string name="weekdays">Días laborables</string>
@@ -30,7 +39,6 @@
     <string name="timer_pause">Pausar</string>
     <string name="timer_resume">Continuar</string>
     <string name="timer_cancel">Cancelar</string>
-    <string name="timer_add_minute">+1 min</string>
     <string name="timer_add_ten_seconds">+10 s</string>
     <string name="stopwatch_start">Iniciar</string>
     <string name="stopwatch_stop">Detener</string>
@@ -48,36 +56,11 @@
     <string name="delete_selected">Eliminar seleccionados</string>
     <string name="preset_name">Nombre del temporizador</string>
     <string name="add">Añadir</string>
-    <string name="drag_to_reorder">Mantén pulsado y arrastra para reordenar</string>
-    <string name="drag_alarm">Arrastra a la izquierda para posponer o a la derecha para detener</string>
-    <string name="snooze_minutes">Posponer %1$d minutos</string>
-    <string name="time_duration_accessibility">%1$s horas, %2$s minutos, %3$s segundos</string>
-    <string name="stopwatch_duration_accessibility">Cronómetro, %1$s minutos, %2$s segundos, %3$s centésimas, %4$s</string>
-    <string name="running">en marcha</string>
-    <string name="stopped">detenido</string>
-    <string name="alarm_card_accessibility">%1$s, %2$s, %3$s, %4$s</string>
-    <string name="world_local_caption">Hora local · %1$s · GMT%2$s</string>
-    <string name="remove_city_accessibility">Quitar %1$s</string>
-    <string name="timer_winder_accessibility">Control de duración del temporizador</string>
-    <string name="hour_format_12">12 horas</string>
-    <string name="hour_format_24">24 horas</string>
-    <string name="alarm_label">Nombre</string>
-    <string name="alarm_sound">Sonido de alarma</string>
-    <string name="vibration_enabled">Vibración: activada</string>
-    <string name="vibration_disabled">Vibración: desactivada</string>
-    <string name="alarm_title">Alarma</string>
-    <string name="timer_title">Temporizador</string>
-    <string name="timer_finished">Se acabó el tiempo</string>
-    <string name="alarm_ringing">Alarma sonando</string>
-    <string name="timer_running">Temporizador en marcha</string>
-    <string name="stopwatch_running">Cronómetro en marcha</string>
-    <string name="timer_paused_state">En pausa · %1$s</string>
     <string name="add_clock_widget">Añadir widget de reloj</string>
     <string name="clock_widget">Widget de reloj</string>
     <string name="widget_long_press_hint">Mantén pulsado en la pantalla de inicio para cambiar el estilo</string>
     <string name="widget_add_from_launcher_hint">Añádelo desde la lista de widgets de la pantalla de inicio</string>
     <string name="section_appearance">Apariencia</string>
-    <string name="section_widgets">Widgets</string>
     <string name="section_alarm_settings">Ajustes de alarma</string>
     <string name="section_world_settings">Ajustes del reloj mundial</string>
     <string name="section_timer_settings">Ajustes del temporizador</string>
@@ -96,6 +79,8 @@
     <string name="alarm_volume_buttons">Botones de volumen mientras suena la alarma</string>
     <string name="week_starts">La semana empieza el</string>
     <string name="system">Sistema</string>
+    <string name="hour_format_12">12 horas</string>
+    <string name="hour_format_24">24 horas</string>
     <string name="tap">Tocar</string>
     <string name="swipe">Deslizar</string>
     <string name="volume_control">Controlar volumen</string>
@@ -118,6 +103,10 @@
     <string name="timezone_not_found">No se encontraron zonas horarias</string>
     <string name="search_city_country">Buscar ciudad o país</string>
     <string name="add_city_title">Añadir ciudad</string>
+    <string name="alarm_label">Nombre</string>
+    <string name="alarm_sound">Sonido de alarma</string>
+    <string name="vibration_enabled">Vibración: activada</string>
+    <string name="vibration_disabled">Vibración: desactivada</string>
     <string name="convert_timezone">Convertir zonas horarias</string>
     <string name="backup_data">Crear copia de seguridad</string>
     <string name="backup_data_hint">Guarda alarmas, ciudades y ajustes en un archivo; no incluye sesiones activas</string>
@@ -136,55 +125,75 @@
     <string name="backup_write_error">No se pudo crear el archivo de copia de seguridad</string>
     <string name="backup_data_error">No se pudieron leer o guardar los datos de la aplicación</string>
     <string name="backup_location_invalid">La ubicación seleccionada no es válida</string>
-    <string name="never">Nunca</string>
-    <string name="alarm_card_state_edit">%1$s, %2$s, %3$s, %4$s. %5$s</string>
     <string name="backup_too_large">El archivo de copia de seguridad supera el tamaño permitido</string>
     <string name="no_internet">Sin cuenta, seguimiento ni conexión a Internet</string>
-
+    <string name="drag_to_reorder">Mantén pulsado y arrastra para reordenar</string>
+    <string name="drag_alarm">Arrastra a la izquierda para posponer o a la derecha para detener</string>
+    <string name="remove_city_accessibility">Quitar %1$s</string>
+    <string name="timer_winder_accessibility">Control de duración del temporizador</string>
+    <string name="snooze_minutes">Posponer %1$d minutos</string>
+    <string name="time_duration_accessibility">%1$s horas, %2$s minutos, %3$s segundos</string>
+    <string name="stopwatch_duration_accessibility">Cronómetro, %1$s minutos, %2$s segundos, %3$s centésimas, %4$s</string>
+    <string name="running">en marcha</string>
+    <string name="stopped">detenido</string>
+    <string name="world_local_caption">Hora local · %1$s · GMT%2$s</string>
+    <string name="never">Nunca</string>
     <!-- Added: widget editor, presets, About, misc -->
     <string name="opt_none">Ninguno</string>
     <string name="opt_off">Desactivado</string>
+    <!-- Hand tip or end style: a single dot (singular). -->
     <string name="opt_dot">Punto</string>
+    <!-- Minute marks drawn as dots (plural). -->
     <string name="opt_dots">Puntos</string>
+    <!-- Hand tip or end style: a single ring (singular). -->
     <string name="opt_ring">Anillo</string>
+    <!-- Minute marks drawn as rings (plural). -->
     <string name="opt_rings">Anillos</string>
     <string name="opt_diamond">Diamante</string>
     <string name="opt_arrow">Flecha</string>
+    <!-- Size or font weight: medium. -->
     <string name="opt_medium">Medio</string>
+    <!-- Line or font weight: thin. -->
     <string name="opt_thin">Fino</string>
+    <!-- Hand or face drawn as an outline instead of filled. Also the name of the outline section. -->
     <string name="opt_outline">Contorno</string>
+    <!-- Home-screen clock widget editor: shape of the clock face (this and the shape_* strings below). -->
     <string name="shape_circle">Círculo</string>
     <string name="shape_rounded_square">Cuadrado redondeado</string>
     <string name="shape_square">Cuadrado</string>
+    <!-- Clock face shape: a capsule. -->
     <string name="shape_pill">Píldora</string>
     <string name="shape_arch">Arco</string>
+    <!-- Clock face shape: a jagged, explosion-like outline. -->
     <string name="shape_boom">Explosión</string>
+    <!-- Clock face shape: a rounded bun. -->
     <string name="shape_bun">Bollo</string>
+    <!-- Clock face shape: a star with rays. -->
     <string name="shape_burst">Estallido</string>
     <string name="shape_clam_shell">Concha</string>
     <string name="shape_fan">Abanico</string>
     <string name="shape_flower">Flor</string>
     <string name="shape_gem">Gema</string>
+    <!-- Clock face shape: a ghost-like blob. -->
     <string name="shape_ghostish">Fantasma</string>
     <string name="shape_heart">Corazón</string>
+    <!-- Clock face shape: a capsule drawn tilted. -->
     <string name="shape_material_pill">Píldora inclinada</string>
     <string name="shape_oval">Óvalo</string>
     <string name="shape_pentagon">Pentágono</string>
     <string name="shape_pixel_circle">Círculo de píxeles</string>
     <string name="shape_pixel_triangle">Triángulo de píxeles</string>
+    <!-- Clock face shape: an inflated, pillow-like outline. -->
     <string name="shape_puffy">Inflado</string>
     <string name="shape_puffy_diamond">Diamante inflado</string>
     <string name="shape_semi_circle">Semicírculo</string>
     <string name="shape_slanted">Inclinado</string>
     <string name="shape_soft_boom">Explosión suave</string>
     <string name="shape_soft_burst">Estallido suave</string>
-    <string name="shape_squircle">Squircle</string>
+    <!-- Clock face shape: between a square and a circle. May stay untranslated. -->
     <string name="shape_sunny">Soleado</string>
     <string name="shape_triangle">Triángulo</string>
     <string name="shape_very_sunny">Muy soleado</string>
-    <string name="pill_horizontal">Horizontal</string>
-    <string name="pill_vertical">Vertical</string>
-    <string name="pill_diagonal">Diagonal</string>
     <string name="fit_stretch">Estirar</string>
     <string name="fit_uniform">Uniforme</string>
     <string name="fill_solid">Sólido</string>
@@ -196,27 +205,35 @@
     <string name="hand_ball">Bola</string>
     <string name="hand_leaf">Hoja</string>
     <string name="index_all">Todos</string>
+    <!-- Show numerals only at 12, 3, 6 and 9. -->
     <string name="index_quarters">Cuartos</string>
     <string name="minor_ticks">Marcas</string>
     <string name="size_small">Pequeño</string>
     <string name="size_large">Grande</string>
+    <!-- Numerals follow the clock face shape and stay upright. -->
     <string name="layout_shape">Forma</string>
+    <!-- Numerals are turned to follow the edge of the clock face. -->
     <string name="layout_rotated">Girado</string>
+    <!-- Font width: tall, narrow letterforms; narrower than "Narrow". -->
     <string name="width_condensed">Condensado</string>
     <string name="width_narrow">Estrecho</string>
-    <string name="width_normal">Normal</string>
     <string name="width_wide">Ancho</string>
     <string name="width_extra_wide">Muy ancho</string>
     <string name="weight_light">Ligero</string>
     <string name="weight_bold">Negrita</string>
+    <!-- Font weight: the heaviest one. -->
     <string name="weight_black">Extranegrita</string>
+    <!-- Corner style of the numerals: sharp corners. -->
     <string name="round_sharp">Nítido</string>
+    <!-- Corner style of the numerals: slightly rounded. -->
     <string name="round_soft">Suave</string>
+    <!-- Corner style of the numerals: fully rounded. -->
     <string name="round_full">Redondo</string>
     <string name="date_day">Día</string>
+    <!-- Show only the day of the week on the clock face. -->
     <string name="date_weekday">Día de la semana</string>
+    <!-- Show weekday, day and month on the clock face. -->
     <string name="date_full">Completa</string>
-    <string name="colour_app">App</string>
     <string name="palette">Paleta</string>
     <string name="preset_classic">Clásico</string>
     <string name="preset_bare">Simple</string>
@@ -225,12 +242,15 @@
     <string name="preset_bloom">Floración</string>
     <string name="widget_custom_title">Reloj personalizado</string>
     <string name="widget_orientation">Orientación</string>
+    <!-- How the clock face fills the widget: stretch to the widget or keep proportions. -->
     <string name="widget_fit">Ajuste</string>
+    <!-- Background fill of the clock face. -->
     <string name="widget_fill">Fondo</string>
     <string name="widget_hour_hand">Aguja horaria</string>
     <string name="widget_minute_hand">Aguja de minutos</string>
     <string name="widget_second_hand">Segundero</string>
     <string name="widget_second_note">El segundero avanza una vez por segundo. Algunos dispositivos desactivan el segundero en todo el sistema; si nunca aparece, el tuyo es uno de ellos.</string>
+    <!-- The small cap or pin at the centre where the hands meet. -->
     <string name="widget_centre_pin">Eje central</string>
     <string name="widget_numerals">Números</string>
     <string name="widget_shown_hours">Horas visibles</string>
@@ -250,12 +270,17 @@
     <string name="widget_custom">Personalizado</string>
     <string name="widget_preview">Vista previa</string>
     <string name="widget_clock_face">Esfera</string>
+    <!-- Sample alarm name shown on first launch. -->
     <string name="seed_alarm_gym">Gimnasio</string>
+    <!-- Sample alarm name shown on first launch. -->
     <string name="seed_alarm_work">Trabajo</string>
+    <!-- Sample alarm name shown on first launch. -->
     <string name="seed_alarm_standup">Reunión rápida</string>
+    <!-- Screen reader description of the minutes dial. %1$d is the current value. -->
     <string name="pill_dial_minutes">Seleccionar minutos. Actualmente %1$d</string>
+    <!-- Screen reader description of the hours dial. %1$d is the current value. -->
     <string name="pill_dial_hours">Seleccionar hora. Actualmente %1$d</string>
-    <string name="offset_hours">%1$s h</string>
+    <!-- Time difference to the home city, for example "+7 h". %1$s is a signed number such as +7 or -5.5. Keep it short. -->
     <string name="timer_not_running">No hay ningún temporizador ni cronómetro en marcha</string>
     <string name="about_title">Acerca de</string>
     <string name="about_privacy">Privacidad</string>
@@ -263,6 +288,7 @@
     <string name="about_permissions_hint">Para qué sirve cada permiso</string>
     <string name="about_licences">Licencias</string>
     <string name="about_licences_hint">Fuentes y bibliotecas</string>
+    <!-- %1$s is the version number, for example 17.0. -->
     <string name="about_version">Versión %1$s</string>
     <string name="about_privacy_1">Esta aplicación no recopila nada, no envía nada y no guarda nada fuera de tu dispositivo.</string>
     <string name="about_privacy_2">Sin cuentas, sin analíticas, sin informes de fallos y sin identificador de publicidad.</string>
@@ -270,6 +296,7 @@
     <string name="about_privacy_4">Las alarmas, temporizadores, relojes mundiales y ajustes están en un único archivo en el almacenamiento privado de la aplicación. Ninguna otra aplicación puede leerlo. Al desinstalar la aplicación se elimina.</string>
     <string name="about_privacy_5">La función de copia de seguridad de Android puede copiar ese archivo a tu cuenta de Google si activas la copia de seguridad del dispositivo. Lo controlas en Ajustes › Google › Copia de seguridad, y es la única forma en que los datos pueden salir del teléfono.</string>
     <string name="about_privacy_6">Los sonidos de alarma se reproducen desde los tonos que ya hay en tu dispositivo. Elegir uno solo guarda cuál elegiste, nada más.</string>
+    <!-- Android permission names in capitals (USE_EXACT_ALARM and similar) must stay untranslated. -->
     <string name="about_perm_1">Alarmas y recordatorios (USE_EXACT_ALARM): para que suene en el minuto exacto que fijaste. El sistema agrupa las alarmas inexactas y pueden desviarse varios minutos, lo que anula el sentido de una alarma.</string>
     <string name="about_perm_2">Notificaciones (POST_NOTIFICATIONS): para las alarmas que suenan y para los temporizadores y cronómetros que controlas desde el panel de notificaciones.</string>
     <string name="about_perm_3">Notificaciones a pantalla completa (USE_FULL_SCREEN_INTENT): para que una alarma que suena ocupe la pantalla de bloqueo en lugar de ser un aviso fácil de pasar por alto.</string>
@@ -278,6 +305,7 @@
     <string name="about_perm_6">Vibración (VIBRATE): para alarmas y temporizadores configurados para vibrar.</string>
     <string name="about_perm_7">Mantener la pantalla encendida (WAKE_LOCK): mantiene la pantalla encendida mientras suena una alarma.</string>
     <string name="about_perm_8">La aplicación no tiene los permisos de INTERNET, ubicación, contactos, almacenamiento ni micrófono.</string>
+    <!-- Licence text: keep product names, licence names and file names untranslated. -->
     <string name="about_lic_1">El código fuente de la aplicación está bajo la licencia MIT. La parte original del proyecto material-clock (Rayane Bouafia) y las modificaciones posteriores también son MIT. El texto completo está en el archivo LICENSE incluido con el código fuente.</string>
     <string name="about_lic_2">Las fuentes incluidas no están bajo esa licencia, sino bajo la SIL Open Font License 1.1, cuyo texto completo está en openfontlicense.org.</string>
     <string name="about_lic_3">Google Sans Flex. Copyright 2015 Google LLC. SIL Open Font License 1.1. Modificada: los subconjuntos por escritura que ofrece Google se fusionaron en una sola fuente variable porque Android no puede cargar woff2. Los contornos y los seis ejes no cambian.</string>
@@ -292,14 +320,7 @@
     <string name="shape_cookie_9">Galleta de 9 lados</string>
     <string name="shape_cookie_12">Galleta de 12 lados</string>
     <string name="minor_ticks_60">60 marcas</string>
+    <!-- About screen: a link that opens the app's Crowdin page in the browser so people can add a language. -->
     <string name="about_translate_title">¿No ves tu idioma?</string>
     <string name="about_translate_hint">Visita la página de Crowdin de la app y ayúdanos a añadir más idiomas</string>
-    <string name="alarm_skip_next">Omitir la próxima</string>
-    <string name="alarm_skip_undo">Próxima omitida · Deshacer</string>
-    <string name="alarm_upcoming">Alarma a las %1$s</string>
-    <string name="alarm_dismiss_early">Descartar ahora</string>
-    <string name="alarm_pre_notice">Aviso de próxima alarma</string>
-    <string name="alarm_pre_notice_hint">30 minutos antes, con botón para descartar</string>
-    <string name="alarm_math">Resolver una suma para apagar</string>
-    <string name="alarm_math_hint">La alarma solo se detiene si respondes bien</string>
 </resources>

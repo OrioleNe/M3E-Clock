@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- App name under the launcher icon. Translate it only if your language has a usual word for a clock app. -->
     <string name="app_name">الساعة</string>
     <string name="widget_description">ساعة عقارب قابلة للتخصيص</string>
     <string name="tab_alarms">المنبّهات</string>
+    <!-- Tab name. The world clock: a list of cities with their local times. -->
     <string name="tab_world">الساعة العالمية</string>
     <string name="tab_timer">المؤقّت</string>
     <string name="tab_stopwatch">ساعة الإيقاف</string>
@@ -140,44 +142,59 @@
     <string name="alarm_card_state_edit">%1$s، %2$s، %3$s، %4$s. %5$s</string>
     <string name="world_local_caption">الوقت المحلي · %1$s · GMT%2$s</string>
     <string name="never">أبدًا</string>
-
     <!-- Added: widget editor, presets, About, misc -->
     <string name="opt_none">بدون</string>
     <string name="opt_off">إيقاف</string>
+    <!-- Hand tip or end style: a single dot (singular). -->
     <string name="opt_dot">نقطة</string>
+    <!-- Minute marks drawn as dots (plural). -->
     <string name="opt_dots">نقاط</string>
+    <!-- Hand tip or end style: a single ring (singular). -->
     <string name="opt_ring">حلقة</string>
+    <!-- Minute marks drawn as rings (plural). -->
     <string name="opt_rings">حلقات</string>
     <string name="opt_diamond">معيّن</string>
     <string name="opt_arrow">سهم</string>
+    <!-- Size or font weight: medium. -->
     <string name="opt_medium">متوسط</string>
+    <!-- Line or font weight: thin. -->
     <string name="opt_thin">رفيع</string>
+    <!-- Hand or face drawn as an outline instead of filled. Also the name of the outline section. -->
     <string name="opt_outline">حدود</string>
+    <!-- Home-screen clock widget editor: shape of the clock face (this and the shape_* strings below). -->
     <string name="shape_circle">دائرة</string>
     <string name="shape_rounded_square">مربع بزوايا مدورة</string>
     <string name="shape_square">مربع</string>
+    <!-- Clock face shape: a capsule. -->
     <string name="shape_pill">حبة دواء</string>
     <string name="shape_arch">قوس</string>
+    <!-- Clock face shape: a jagged, explosion-like outline. -->
     <string name="shape_boom">انفجار</string>
+    <!-- Clock face shape: a rounded bun. -->
     <string name="shape_bun">كعكة</string>
+    <!-- Clock face shape: a star with rays. -->
     <string name="shape_burst">إشعاع</string>
     <string name="shape_clam_shell">صدفة</string>
     <string name="shape_fan">مروحة</string>
     <string name="shape_flower">زهرة</string>
     <string name="shape_gem">جوهرة</string>
+    <!-- Clock face shape: a ghost-like blob. -->
     <string name="shape_ghostish">شبح</string>
     <string name="shape_heart">قلب</string>
+    <!-- Clock face shape: a capsule drawn tilted. -->
     <string name="shape_material_pill">حبة مائلة</string>
     <string name="shape_oval">بيضاوي</string>
     <string name="shape_pentagon">خماسي</string>
     <string name="shape_pixel_circle">دائرة بكسلية</string>
     <string name="shape_pixel_triangle">مثلث بكسلي</string>
+    <!-- Clock face shape: an inflated, pillow-like outline. -->
     <string name="shape_puffy">منتفخ</string>
     <string name="shape_puffy_diamond">معيّن منتفخ</string>
     <string name="shape_semi_circle">نصف دائرة</string>
     <string name="shape_slanted">مائل</string>
     <string name="shape_soft_boom">انفجار ناعم</string>
     <string name="shape_soft_burst">إشعاع ناعم</string>
+    <!-- Clock face shape: between a square and a circle. May stay untranslated. -->
     <string name="shape_squircle">مربع دائري</string>
     <string name="shape_sunny">مشمس</string>
     <string name="shape_triangle">مثلث</string>
@@ -196,12 +213,16 @@
     <string name="hand_ball">كرة</string>
     <string name="hand_leaf">ورقة</string>
     <string name="index_all">الكل</string>
+    <!-- Show numerals only at 12, 3, 6 and 9. -->
     <string name="index_quarters">الأرباع</string>
     <string name="minor_ticks">علامات</string>
     <string name="size_small">صغير</string>
     <string name="size_large">كبير</string>
+    <!-- Numerals follow the clock face shape and stay upright. -->
     <string name="layout_shape">الشكل</string>
+    <!-- Numerals are turned to follow the edge of the clock face. -->
     <string name="layout_rotated">مُدار</string>
+    <!-- Font width: tall, narrow letterforms; narrower than "Narrow". -->
     <string name="width_condensed">مضغوط</string>
     <string name="width_narrow">ضيق</string>
     <string name="width_normal">عادي</string>
@@ -209,12 +230,18 @@
     <string name="width_extra_wide">عريض جدًا</string>
     <string name="weight_light">خفيف</string>
     <string name="weight_bold">عريض</string>
+    <!-- Font weight: the heaviest one. -->
     <string name="weight_black">أسود</string>
+    <!-- Corner style of the numerals: sharp corners. -->
     <string name="round_sharp">حاد</string>
+    <!-- Corner style of the numerals: slightly rounded. -->
     <string name="round_soft">ناعم</string>
+    <!-- Corner style of the numerals: fully rounded. -->
     <string name="round_full">مستدير</string>
     <string name="date_day">اليوم</string>
+    <!-- Show only the day of the week on the clock face. -->
     <string name="date_weekday">يوم الأسبوع</string>
+    <!-- Show weekday, day and month on the clock face. -->
     <string name="date_full">كاملة</string>
     <string name="colour_app">التطبيق</string>
     <string name="palette">لوحة الألوان</string>
@@ -225,12 +252,15 @@
     <string name="preset_bloom">إزهار</string>
     <string name="widget_custom_title">ساعة مخصصة</string>
     <string name="widget_orientation">الاتجاه</string>
+    <!-- How the clock face fills the widget: stretch to the widget or keep proportions. -->
     <string name="widget_fit">الملاءمة</string>
+    <!-- Background fill of the clock face. -->
     <string name="widget_fill">الخلفية</string>
     <string name="widget_hour_hand">عقرب الساعات</string>
     <string name="widget_minute_hand">عقرب الدقائق</string>
     <string name="widget_second_hand">عقرب الثواني</string>
     <string name="widget_second_note">يتحرك عقرب الثواني مرة كل ثانية. تعطّل بعض الأجهزة عقرب الثواني على مستوى النظام؛ إذا لم يظهر أبدًا فجهازك منها.</string>
+    <!-- The small cap or pin at the centre where the hands meet. -->
     <string name="widget_centre_pin">المحور المركزي</string>
     <string name="widget_numerals">الأرقام</string>
     <string name="widget_shown_hours">الساعات المعروضة</string>
@@ -250,11 +280,17 @@
     <string name="widget_custom">مخصص</string>
     <string name="widget_preview">معاينة</string>
     <string name="widget_clock_face">وجه الساعة</string>
+    <!-- Sample alarm name shown on first launch. -->
     <string name="seed_alarm_gym">النادي الرياضي</string>
+    <!-- Sample alarm name shown on first launch. -->
     <string name="seed_alarm_work">العمل</string>
+    <!-- Sample alarm name shown on first launch. -->
     <string name="seed_alarm_standup">اجتماع سريع</string>
+    <!-- Screen reader description of the minutes dial. %1$d is the current value. -->
     <string name="pill_dial_minutes">اختر الدقائق. الحالي %1$d</string>
+    <!-- Screen reader description of the hours dial. %1$d is the current value. -->
     <string name="pill_dial_hours">اختر الساعة. الحالي %1$d</string>
+    <!-- Time difference to the home city, for example "+7 h". %1$s is a signed number such as +7 or -5.5. Keep it short. -->
     <string name="offset_hours">%1$s ساعة</string>
     <string name="timer_not_running">لا يوجد مؤقّت أو ساعة إيقاف قيد التشغيل</string>
     <string name="about_title">حول</string>
@@ -263,6 +299,7 @@
     <string name="about_permissions_hint">الغرض من كل إذن</string>
     <string name="about_licences">التراخيص</string>
     <string name="about_licences_hint">الخطوط والمكتبات</string>
+    <!-- %1$s is the version number, for example 17.0. -->
     <string name="about_version">الإصدار %1$s</string>
     <string name="about_privacy_1">لا يجمع هذا التطبيق أي شيء ولا يرسل أي شيء ولا يخزّن أي شيء خارج جهازك.</string>
     <string name="about_privacy_2">لا حسابات ولا تحليلات ولا تقارير أعطال ولا معرّف إعلانات.</string>
@@ -270,6 +307,7 @@
     <string name="about_privacy_4">تُحفظ المنبّهات والمؤقتات والساعات العالمية والإعدادات في ملف واحد داخل التخزين الخاص بالتطبيق. لا يستطيع أي تطبيق آخر قراءته، ويُحذف عند إزالة التطبيق.</string>
     <string name="about_privacy_5">قد تنسخ ميزة النسخ الاحتياطي في Android هذا الملف إلى حسابك على Google إذا فعّلت نسخ الجهاز الاحتياطي. تتحكم في ذلك من الإعدادات › Google › النسخ الاحتياطي، وهذه هي الطريقة الوحيدة التي قد تغادر بها البيانات الهاتف.</string>
     <string name="about_privacy_6">تُشغَّل أصوات المنبّه من نغمات الرنين الموجودة أصلًا على جهازك. واختيار نغمة لا يسجّل سوى أيّها اخترت، ولا شيء غير ذلك.</string>
+    <!-- Android permission names in capitals (USE_EXACT_ALARM and similar) must stay untranslated. -->
     <string name="about_perm_1">المنبّهات والتذكيرات (USE_EXACT_ALARM): ليرنّ التطبيق في الدقيقة التي ضبطتها تمامًا. يجمّع النظام المنبّهات غير الدقيقة وقد تتأخر عدة دقائق، وهذا يُفسد الغرض من المنبّه.</string>
     <string name="about_perm_2">الإشعارات (POST_NOTIFICATIONS): للمنبّهات التي تدق، وللمؤقّتات وساعات الإيقاف التي تتحكم بها من شريط الإشعارات.</string>
     <string name="about_perm_3">الإشعارات بملء الشاشة (USE_FULL_SCREEN_INTENT): ليستولي المنبّه الرانّ على شاشة القفل بدل أن يكون شريطًا يسهل تفويته.</string>
@@ -278,6 +316,7 @@
     <string name="about_perm_6">الاهتزاز (VIBRATE): للمنبّهات والمؤقّتات المضبوطة على الاهتزاز.</string>
     <string name="about_perm_7">إبقاء الشاشة مضاءة (WAKE_LOCK): يُبقي الشاشة تعمل أثناء رنين المنبّه.</string>
     <string name="about_perm_8">لا يملك التطبيق أذونات INTERNET أو الموقع أو جهات الاتصال أو التخزين أو الميكروفون.</string>
+    <!-- Licence text: keep product names, licence names and file names untranslated. -->
     <string name="about_lic_1">الشفرة المصدرية للتطبيق مرخّصة بموجب رخصة MIT. والجزء الأصلي من مشروع material-clock (Rayane Bouafia) والتعديلات اللاحقة بموجب MIT أيضًا. النص الكامل في ملف LICENSE المرفق بالشفرة المصدرية.</string>
     <string name="about_lic_2">الخطوط المضمّنة ليست ضمن تلك الرخصة بل ضمن SIL Open Font License 1.1، والنص الكامل على openfontlicense.org.</string>
     <string name="about_lic_3">Google Sans Flex. حقوق النشر 2015 Google LLC. SIL Open Font License 1.1. مُعدَّل: دُمجت المجموعات الجزئية لكل نظام كتابة التي توفرها Google في خط متغيّر واحد لأن Android لا يستطيع تحميل woff2. الخطوط الخارجية وجميع المحاور الستة دون تغيير.</string>
@@ -292,14 +331,7 @@
     <string name="shape_cookie_9">كعكة بـ 9 حواف</string>
     <string name="shape_cookie_12">كعكة بـ 12 حواف</string>
     <string name="minor_ticks_60">60 علامة</string>
+    <!-- About screen: a link that opens the app's Crowdin page in the browser so people can add a language. -->
     <string name="about_translate_title">لا ترى لغتك؟</string>
     <string name="about_translate_hint">زر صفحة التطبيق على Crowdin وساعدنا في إضافة المزيد من اللغات</string>
-    <string name="alarm_skip_next">تخطي التالي</string>
-    <string name="alarm_skip_undo">تم تخطي التالي · تراجع</string>
-    <string name="alarm_upcoming">منبّه الساعة %1$s</string>
-    <string name="alarm_dismiss_early">إيقاف الآن</string>
-    <string name="alarm_pre_notice">إشعار بالمنبّه القادم</string>
-    <string name="alarm_pre_notice_hint">قبل 30 دقيقة مع زر للإيقاف</string>
-    <string name="alarm_math">حل مسألة جمع للإيقاف</string>
-    <string name="alarm_math_hint">لا يتوقف المنبّه إلا بإجابة صحيحة</string>
 </resources>
