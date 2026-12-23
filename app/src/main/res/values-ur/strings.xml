@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- App name under the launcher icon. Translate it only if your language has a usual word for a clock app. -->
     <string name="app_name">گھڑی</string>
     <string name="widget_description">حسبِ ضرورت اینالاگ گھڑی</string>
     <string name="tab_alarms">الارم</string>
+    <!-- Tab name. The world clock: a list of cities with their local times. -->
     <string name="tab_world">عالمی گھڑی</string>
     <string name="tab_timer">ٹائمر</string>
     <string name="tab_stopwatch">اسٹاپ واچ</string>
@@ -140,44 +142,59 @@
     <string name="alarm_card_state_edit">%1$s، %2$s، %3$s، %4$s۔ %5$s</string>
     <string name="world_local_caption">مقامی وقت · %1$s · GMT%2$s</string>
     <string name="never">کبھی نہیں</string>
-
     <!-- Added: widget editor, presets, About, misc -->
     <string name="opt_none">کوئی نہیں</string>
     <string name="opt_off">بند</string>
+    <!-- Hand tip or end style: a single dot (singular). -->
     <string name="opt_dot">نقطہ</string>
+    <!-- Minute marks drawn as dots (plural). -->
     <string name="opt_dots">نقطے</string>
+    <!-- Hand tip or end style: a single ring (singular). -->
     <string name="opt_ring">حلقہ</string>
+    <!-- Minute marks drawn as rings (plural). -->
     <string name="opt_rings">حلقے</string>
     <string name="opt_diamond">ہیرا</string>
     <string name="opt_arrow">تیر</string>
+    <!-- Size or font weight: medium. -->
     <string name="opt_medium">درمیانہ</string>
+    <!-- Line or font weight: thin. -->
     <string name="opt_thin">پتلا</string>
+    <!-- Hand or face drawn as an outline instead of filled. Also the name of the outline section. -->
     <string name="opt_outline">خاکہ</string>
+    <!-- Home-screen clock widget editor: shape of the clock face (this and the shape_* strings below). -->
     <string name="shape_circle">دائرہ</string>
     <string name="shape_rounded_square">گول کونوں والا مربع</string>
     <string name="shape_square">مربع</string>
+    <!-- Clock face shape: a capsule. -->
     <string name="shape_pill">کیپسول</string>
     <string name="shape_arch">محراب</string>
+    <!-- Clock face shape: a jagged, explosion-like outline. -->
     <string name="shape_boom">دھماکا</string>
+    <!-- Clock face shape: a rounded bun. -->
     <string name="shape_bun">بن</string>
+    <!-- Clock face shape: a star with rays. -->
     <string name="shape_burst">شعاعیں</string>
     <string name="shape_clam_shell">سیپی</string>
     <string name="shape_fan">پنکھا</string>
     <string name="shape_flower">پھول</string>
     <string name="shape_gem">جواہر</string>
+    <!-- Clock face shape: a ghost-like blob. -->
     <string name="shape_ghostish">بھوت</string>
     <string name="shape_heart">دل</string>
+    <!-- Clock face shape: a capsule drawn tilted. -->
     <string name="shape_material_pill">ترچھا کیپسول</string>
     <string name="shape_oval">بیضوی</string>
     <string name="shape_pentagon">پنج ضلعی</string>
     <string name="shape_pixel_circle">پکسل دائرہ</string>
     <string name="shape_pixel_triangle">پکسل مثلث</string>
+    <!-- Clock face shape: an inflated, pillow-like outline. -->
     <string name="shape_puffy">پھولا ہوا</string>
     <string name="shape_puffy_diamond">پھولا ہوا ہیرا</string>
     <string name="shape_semi_circle">نیم دائرہ</string>
     <string name="shape_slanted">ترچھا</string>
     <string name="shape_soft_boom">نرم دھماکا</string>
     <string name="shape_soft_burst">نرم شعاعیں</string>
+    <!-- Clock face shape: between a square and a circle. May stay untranslated. -->
     <string name="shape_squircle">اسکوئرکل</string>
     <string name="shape_sunny">دھوپ</string>
     <string name="shape_triangle">مثلث</string>
@@ -196,12 +213,16 @@
     <string name="hand_ball">گیند</string>
     <string name="hand_leaf">پتا</string>
     <string name="index_all">تمام</string>
+    <!-- Show numerals only at 12, 3, 6 and 9. -->
     <string name="index_quarters">چوتھائی</string>
     <string name="minor_ticks">نشان</string>
     <string name="size_small">چھوٹا</string>
     <string name="size_large">بڑا</string>
+    <!-- Numerals follow the clock face shape and stay upright. -->
     <string name="layout_shape">شکل</string>
+    <!-- Numerals are turned to follow the edge of the clock face. -->
     <string name="layout_rotated">گھمایا ہوا</string>
+    <!-- Font width: tall, narrow letterforms; narrower than "Narrow". -->
     <string name="width_condensed">سکڑا ہوا</string>
     <string name="width_narrow">تنگ</string>
     <string name="width_normal">عام</string>
@@ -209,12 +230,18 @@
     <string name="width_extra_wide">بہت چوڑا</string>
     <string name="weight_light">ہلکا</string>
     <string name="weight_bold">بولڈ</string>
+    <!-- Font weight: the heaviest one. -->
     <string name="weight_black">بہت بولڈ</string>
+    <!-- Corner style of the numerals: sharp corners. -->
     <string name="round_sharp">تیز</string>
+    <!-- Corner style of the numerals: slightly rounded. -->
     <string name="round_soft">نرم</string>
+    <!-- Corner style of the numerals: fully rounded. -->
     <string name="round_full">گول</string>
     <string name="date_day">دن</string>
+    <!-- Show only the day of the week on the clock face. -->
     <string name="date_weekday">ہفتے کا دن</string>
+    <!-- Show weekday, day and month on the clock face. -->
     <string name="date_full">مکمل</string>
     <string name="colour_app">ایپ</string>
     <string name="palette">پیلیٹ</string>
@@ -225,12 +252,15 @@
     <string name="preset_bloom">کھلنا</string>
     <string name="widget_custom_title">حسب ضرورت گھڑی</string>
     <string name="widget_orientation">رخ</string>
+    <!-- How the clock face fills the widget: stretch to the widget or keep proportions. -->
     <string name="widget_fit">فٹ</string>
+    <!-- Background fill of the clock face. -->
     <string name="widget_fill">پس منظر</string>
     <string name="widget_hour_hand">گھنٹے کی سوئی</string>
     <string name="widget_minute_hand">منٹ کی سوئی</string>
     <string name="widget_second_hand">سیکنڈ کی سوئی</string>
     <string name="widget_second_note">سیکنڈ کی سوئی ہر سیکنڈ میں ایک بار چلتی ہے۔ کچھ آلات پورے سسٹم میں سیکنڈ کی سوئی بند کر دیتے ہیں؛ اگر یہ کبھی نظر نہ آئے تو آپ کا آلہ انہی میں سے ہے۔</string>
+    <!-- The small cap or pin at the centre where the hands meet. -->
     <string name="widget_centre_pin">مرکزی پن</string>
     <string name="widget_numerals">ہندسے</string>
     <string name="widget_shown_hours">دکھائے گئے گھنٹے</string>
@@ -250,11 +280,17 @@
     <string name="widget_custom">حسب ضرورت</string>
     <string name="widget_preview">پیش منظر</string>
     <string name="widget_clock_face">گھڑی کا ڈائل</string>
+    <!-- Sample alarm name shown on first launch. -->
     <string name="seed_alarm_gym">جم</string>
+    <!-- Sample alarm name shown on first launch. -->
     <string name="seed_alarm_work">کام</string>
+    <!-- Sample alarm name shown on first launch. -->
     <string name="seed_alarm_standup">مختصر میٹنگ</string>
+    <!-- Screen reader description of the minutes dial. %1$d is the current value. -->
     <string name="pill_dial_minutes">منٹ منتخب کریں۔ فی الحال %1$d</string>
+    <!-- Screen reader description of the hours dial. %1$d is the current value. -->
     <string name="pill_dial_hours">گھنٹا منتخب کریں۔ فی الحال %1$d</string>
+    <!-- Time difference to the home city, for example "+7 h". %1$s is a signed number such as +7 or -5.5. Keep it short. -->
     <string name="offset_hours">%1$s گھنٹے</string>
     <string name="timer_not_running">کوئی ٹائمر یا اسٹاپ واچ نہیں چل رہا</string>
     <string name="about_title">تعارف</string>
@@ -263,6 +299,7 @@
     <string name="about_permissions_hint">ہر اجازت کس لیے ہے</string>
     <string name="about_licences">لائسنس</string>
     <string name="about_licences_hint">فونٹس اور لائبریریاں</string>
+    <!-- %1$s is the version number, for example 17.0. -->
     <string name="about_version">ورژن %1$s</string>
     <string name="about_privacy_1">یہ ایپ کچھ جمع نہیں کرتی، کچھ نہیں بھیجتی اور آپ کے آلے سے باہر کچھ محفوظ نہیں کرتی۔</string>
     <string name="about_privacy_2">کوئی اکاؤنٹ، تجزیات، کریش رپورٹ یا اشتہاری شناخت کنندہ نہیں۔</string>
@@ -270,6 +307,7 @@
     <string name="about_privacy_4">الارم، ٹائمر، عالمی گھڑیاں اور ترتیبات ایپ کی نجی اسٹوریج کی ایک ہی فائل میں رہتی ہیں۔ کوئی دوسری ایپ اسے نہیں پڑھ سکتی۔ ایپ ان انسٹال کرنے پر یہ فائل حذف ہو جاتی ہے۔</string>
     <string name="about_privacy_5">اگر آپ ڈیوائس بیک اپ آن کریں تو Android کا بیک اپ فیچر اس فائل کو آپ کے Google اکاؤنٹ میں کاپی کر سکتا ہے۔ آپ اسے ترتیبات › Google › بیک اپ میں کنٹرول کرتے ہیں، اور ڈیٹا کے فون سے باہر جانے کا یہی واحد طریقہ ہے۔</string>
     <string name="about_privacy_6">الارم کی آوازیں آپ کے آلے پر پہلے سے موجود رنگ ٹونز سے چلتی ہیں۔ ایک کا انتخاب صرف یہ محفوظ کرتا ہے کہ آپ نے کون سی چنی، اس سے زیادہ کچھ نہیں۔</string>
+    <!-- Android permission names in capitals (USE_EXACT_ALARM and similar) must stay untranslated. -->
     <string name="about_perm_1">الارم اور یاد دہانیاں (USE_EXACT_ALARM): تاکہ ایپ عین اسی منٹ پر بجے جو آپ نے مقرر کیا۔ غیر درست الارم سسٹم اکٹھے کر دیتا ہے اور وہ کئی منٹ ہٹ سکتے ہیں، جس سے الارم کا مقصد ہی ختم ہو جاتا ہے۔</string>
     <string name="about_perm_2">اطلاعات (POST_NOTIFICATIONS): بجتے ہوئے الارم کے لیے، اور ان ٹائمر اور اسٹاپ واچ کے لیے جنہیں آپ نوٹیفکیشن شیڈ سے کنٹرول کرتے ہیں۔</string>
     <string name="about_perm_3">فل اسکرین اطلاعات (USE_FULL_SCREEN_INTENT): تاکہ بجتا ہوا الارم آسانی سے نظر انداز ہونے والے بینر کے بجائے لاک اسکرین پر چھا جائے۔</string>
@@ -278,6 +316,7 @@
     <string name="about_perm_6">وائبریشن (VIBRATE): وائبریٹ پر سیٹ الارم اور ٹائمر کے لیے۔</string>
     <string name="about_perm_7">اسکرین آن رکھنا (WAKE_LOCK): الارم بجنے کے دوران اسکرین آن رکھتا ہے۔</string>
     <string name="about_perm_8">ایپ کے پاس INTERNET، مقام، رابطے، اسٹوریج یا مائیکروفون کی اجازت نہیں ہے۔</string>
+    <!-- Licence text: keep product names, licence names and file names untranslated. -->
     <string name="about_lic_1">ایپ کا سورس کوڈ MIT لائسنس کے تحت ہے۔ material-clock پروجیکٹ (Rayane Bouafia) کا اصل حصہ اور بعد کی تبدیلیاں بھی MIT کے تحت ہیں۔ مکمل متن سورس کوڈ کے ساتھ آنے والی LICENSE فائل میں ہے۔</string>
     <string name="about_lic_2">شامل فونٹس اس لائسنس کے تحت نہیں بلکہ SIL Open Font License 1.1 کے تحت ہیں؛ مکمل متن openfontlicense.org پر ہے۔</string>
     <string name="about_lic_3">Google Sans Flex۔ کاپی رائٹ 2015 Google LLC۔ SIL Open Font License 1.1۔ ترمیم شدہ: چونکہ Android woff2 لوڈ نہیں کر سکتا، Google کے فراہم کردہ رسم الخط وار ذیلی سیٹ ایک ویری ایبل فونٹ میں ملا دیے گئے۔ خاکے اور چھ محور بدلے نہیں گئے۔</string>
@@ -292,14 +331,7 @@
     <string name="shape_cookie_9">9 کناروں والی کوکی</string>
     <string name="shape_cookie_12">12 کناروں والی کوکی</string>
     <string name="minor_ticks_60">60 نشان</string>
+    <!-- About screen: a link that opens the app's Crowdin page in the browser so people can add a language. -->
     <string name="about_translate_title">آپ کی زبان نہیں ملی؟</string>
     <string name="about_translate_hint">ایپ کا Crowdin صفحہ کھولیں اور مزید زبانیں شامل کرنے میں ہماری مدد کریں</string>
-    <string name="alarm_skip_next">اگلا چھوڑیں</string>
-    <string name="alarm_skip_undo">اگلا چھوڑ دیا گیا · واپس لیں</string>
-    <string name="alarm_upcoming">%1$s کا الارم</string>
-    <string name="alarm_dismiss_early">ابھی بند کریں</string>
-    <string name="alarm_pre_notice">آنے والے الارم کی اطلاع</string>
-    <string name="alarm_pre_notice_hint">30 منٹ پہلے، بند کرنے کے بٹن کے ساتھ</string>
-    <string name="alarm_math">بند کرنے کے لیے جمع حل کریں</string>
-    <string name="alarm_math_hint">درست جواب پر ہی الارم رکتا ہے</string>
 </resources>

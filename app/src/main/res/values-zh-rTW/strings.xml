@@ -1,25 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Core clock vocabulary (alarm, timer, stopwatch, snooze, settings…) is taken from AOSP DeskClock,
-  Copyright (C) The Android Open Source Project, licensed under the Apache License 2.0.
-  Other strings fall back to English. Weekdays, today/tomorrow and minutes/seconds come from the system.
--->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- App name under the launcher icon. Translate it only if your language has a usual word for a clock app. -->
     <string name="tab_alarms">鬧鐘</string>
+    <!-- Tab name. The world clock: a list of cities with their local times. -->
     <string name="tab_world">時鐘</string>
     <string name="tab_timer">計時器</string>
     <string name="tab_stopwatch">碼表</string>
     <string name="menu_settings">設定</string>
-    <string name="settings">設定</string>
     <string name="action_add_alarm">新增鬧鐘</string>
+    <string name="alarm_empty">沒有設定鬧鐘</string>
     <string name="alarm_title">鬧鐘</string>
     <string name="timer_title">計時器</string>
+    <string name="timer_finished">時間到</string>
     <string name="daily">每天</string>
     <string name="timer_start">開始</string>
     <string name="timer_pause">暫停</string>
     <string name="timer_resume">繼續</string>
     <string name="timer_cancel">取消</string>
-    <string name="timer_finished">時間到</string>
     <string name="stopwatch_start">開始</string>
     <string name="stopwatch_stop">停止</string>
     <string name="stopwatch_lap">單圈計時</string>
@@ -30,26 +27,66 @@
     <string name="reset">重設</string>
     <string name="delete">刪除</string>
     <string name="sort_by_time">依時間排序</string>
+    <string name="section_alarm_settings">鬧鐘</string>
+    <string name="section_world_settings">時鐘</string>
+    <string name="section_timer_settings">計時器</string>
+    <string name="settings">設定</string>
     <string name="silence_after">鬧鐘鈴響持續時間：</string>
     <string name="snooze_duration">延後時間長度</string>
     <string name="volume_ramp">漸漸提高音量</string>
     <string name="week_starts">一週的第一天</string>
-    <string name="never">無限期</string>
-    <string name="alarm_volume">鬧鐘音量</string>
-    <string name="silent">靜音</string>
     <string name="show_seconds">顯示含秒數的時間</string>
-    <string name="change_date_time">變更日期和時間</string>
     <string name="auto_home_clock">自動增加居住地時鐘</string>
     <string name="auto_home_clock_hint">在其他時區旅行時顯示居住地時鐘</string>
-    <string name="home_timezone">居住地時區</string>
+    <string name="change_date_time">變更日期和時間</string>
     <string name="timer_sound">計時器音效</string>
     <string name="default_alarm_sound">預設鬧鐘音效</string>
+    <string name="silent">靜音</string>
     <string name="timer_vibrate">計時器震動</string>
-    <string name="alarm_sound">鬧鐘音效</string>
+    <string name="alarm_volume">鬧鐘音量</string>
+    <string name="home_timezone">居住地時區</string>
     <string name="alarm_label">標籤</string>
+    <string name="alarm_sound">鬧鐘音效</string>
     <string name="drag_alarm">向左滑動可延後鈴響，向右滑動可關閉鈴響</string>
-    <string name="alarm_empty">沒有設定鬧鐘</string>
-    <string name="section_alarm_settings">鬧鐘</string>
-    <string name="section_timer_settings">計時器</string>
-    <string name="section_world_settings">時鐘</string>
+    <string name="never">無限期</string>
+    <!-- Added: widget editor, presets, About, misc -->
+    <!-- Hand tip or end style: a single dot (singular). -->
+    <!-- Minute marks drawn as dots (plural). -->
+    <!-- Hand tip or end style: a single ring (singular). -->
+    <!-- Minute marks drawn as rings (plural). -->
+    <!-- Size or font weight: medium. -->
+    <!-- Line or font weight: thin. -->
+    <!-- Hand or face drawn as an outline instead of filled. Also the name of the outline section. -->
+    <!-- Home-screen clock widget editor: shape of the clock face (this and the shape_* strings below). -->
+    <!-- Clock face shape: a capsule. -->
+    <!-- Clock face shape: a jagged, explosion-like outline. -->
+    <!-- Clock face shape: a rounded bun. -->
+    <!-- Clock face shape: a star with rays. -->
+    <!-- Clock face shape: a ghost-like blob. -->
+    <!-- Clock face shape: a capsule drawn tilted. -->
+    <!-- Clock face shape: an inflated, pillow-like outline. -->
+    <!-- Clock face shape: between a square and a circle. May stay untranslated. -->
+    <!-- Show numerals only at 12, 3, 6 and 9. -->
+    <!-- Numerals follow the clock face shape and stay upright. -->
+    <!-- Numerals are turned to follow the edge of the clock face. -->
+    <!-- Font width: tall, narrow letterforms; narrower than "Narrow". -->
+    <!-- Font weight: the heaviest one. -->
+    <!-- Corner style of the numerals: sharp corners. -->
+    <!-- Corner style of the numerals: slightly rounded. -->
+    <!-- Corner style of the numerals: fully rounded. -->
+    <!-- Show only the day of the week on the clock face. -->
+    <!-- Show weekday, day and month on the clock face. -->
+    <!-- How the clock face fills the widget: stretch to the widget or keep proportions. -->
+    <!-- Background fill of the clock face. -->
+    <!-- The small cap or pin at the centre where the hands meet. -->
+    <!-- Sample alarm name shown on first launch. -->
+    <!-- Sample alarm name shown on first launch. -->
+    <!-- Sample alarm name shown on first launch. -->
+    <!-- Screen reader description of the minutes dial. %1$d is the current value. -->
+    <!-- Screen reader description of the hours dial. %1$d is the current value. -->
+    <!-- Time difference to the home city, for example "+7 h". %1$s is a signed number such as +7 or -5.5. Keep it short. -->
+    <!-- %1$s is the version number, for example 17.0. -->
+    <!-- Android permission names in capitals (USE_EXACT_ALARM and similar) must stay untranslated. -->
+    <!-- Licence text: keep product names, licence names and file names untranslated. -->
+    <!-- About screen: a link that opens the app's Crowdin page in the browser so people can add a language. -->
 </resources>

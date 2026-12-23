@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- App name under the launcher icon. Translate it only if your language has a usual word for a clock app. -->
     <string name="app_name">時計</string>
     <string name="widget_description">カスタマイズ可能なアナログ時計</string>
     <string name="tab_alarms">アラーム</string>
+    <!-- Tab name. The world clock: a list of cities with their local times. -->
     <string name="tab_world">世界時計</string>
     <string name="tab_timer">タイマー</string>
     <string name="tab_stopwatch">ストップウォッチ</string>
@@ -140,44 +142,59 @@
     <string name="alarm_card_state_edit">%1$s、%2$s、%3$s、%4$s。%5$s</string>
     <string name="world_local_caption">現地時刻 · %1$s · GMT%2$s</string>
     <string name="never">なし</string>
-
     <!-- Added: widget editor, presets, About, misc -->
     <string name="opt_none">なし</string>
     <string name="opt_off">オフ</string>
+    <!-- Hand tip or end style: a single dot (singular). -->
     <string name="opt_dot">ドット</string>
+    <!-- Minute marks drawn as dots (plural). -->
     <string name="opt_dots">ドット</string>
+    <!-- Hand tip or end style: a single ring (singular). -->
     <string name="opt_ring">リング</string>
+    <!-- Minute marks drawn as rings (plural). -->
     <string name="opt_rings">リング</string>
     <string name="opt_diamond">ダイヤ</string>
     <string name="opt_arrow">矢印</string>
+    <!-- Size or font weight: medium. -->
     <string name="opt_medium">中</string>
+    <!-- Line or font weight: thin. -->
     <string name="opt_thin">細い</string>
+    <!-- Hand or face drawn as an outline instead of filled. Also the name of the outline section. -->
     <string name="opt_outline">輪郭</string>
+    <!-- Home-screen clock widget editor: shape of the clock face (this and the shape_* strings below). -->
     <string name="shape_circle">円</string>
     <string name="shape_rounded_square">角丸の四角</string>
     <string name="shape_square">四角</string>
+    <!-- Clock face shape: a capsule. -->
     <string name="shape_pill">カプセル</string>
     <string name="shape_arch">アーチ</string>
+    <!-- Clock face shape: a jagged, explosion-like outline. -->
     <string name="shape_boom">爆発</string>
+    <!-- Clock face shape: a rounded bun. -->
     <string name="shape_bun">まんじゅう</string>
+    <!-- Clock face shape: a star with rays. -->
     <string name="shape_burst">スパイク</string>
     <string name="shape_clam_shell">貝殻</string>
     <string name="shape_fan">扇</string>
     <string name="shape_flower">花</string>
     <string name="shape_gem">宝石</string>
+    <!-- Clock face shape: a ghost-like blob. -->
     <string name="shape_ghostish">おばけ</string>
     <string name="shape_heart">ハート</string>
+    <!-- Clock face shape: a capsule drawn tilted. -->
     <string name="shape_material_pill">斜めのカプセル</string>
     <string name="shape_oval">楕円</string>
     <string name="shape_pentagon">五角形</string>
     <string name="shape_pixel_circle">ドットの円</string>
     <string name="shape_pixel_triangle">ドットの三角形</string>
+    <!-- Clock face shape: an inflated, pillow-like outline. -->
     <string name="shape_puffy">ふっくら</string>
     <string name="shape_puffy_diamond">ふっくらダイヤ</string>
     <string name="shape_semi_circle">半円</string>
     <string name="shape_slanted">斜め</string>
     <string name="shape_soft_boom">やわらか爆発</string>
     <string name="shape_soft_burst">やわらかスパイク</string>
+    <!-- Clock face shape: between a square and a circle. May stay untranslated. -->
     <string name="shape_squircle">スクワークル</string>
     <string name="shape_sunny">太陽</string>
     <string name="shape_triangle">三角形</string>
@@ -196,12 +213,16 @@
     <string name="hand_ball">ボール</string>
     <string name="hand_leaf">葉</string>
     <string name="index_all">すべて</string>
+    <!-- Show numerals only at 12, 3, 6 and 9. -->
     <string name="index_quarters">4分割</string>
     <string name="minor_ticks">目盛り</string>
     <string name="size_small">小</string>
     <string name="size_large">大</string>
+    <!-- Numerals follow the clock face shape and stay upright. -->
     <string name="layout_shape">形状</string>
+    <!-- Numerals are turned to follow the edge of the clock face. -->
     <string name="layout_rotated">回転</string>
+    <!-- Font width: tall, narrow letterforms; narrower than "Narrow". -->
     <string name="width_condensed">コンデンス</string>
     <string name="width_narrow">細め</string>
     <string name="width_normal">標準</string>
@@ -209,12 +230,18 @@
     <string name="width_extra_wide">特に幅広</string>
     <string name="weight_light">ライト</string>
     <string name="weight_bold">太字</string>
+    <!-- Font weight: the heaviest one. -->
     <string name="weight_black">極太</string>
+    <!-- Corner style of the numerals: sharp corners. -->
     <string name="round_sharp">シャープ</string>
+    <!-- Corner style of the numerals: slightly rounded. -->
     <string name="round_soft">ソフト</string>
+    <!-- Corner style of the numerals: fully rounded. -->
     <string name="round_full">丸</string>
     <string name="date_day">日</string>
+    <!-- Show only the day of the week on the clock face. -->
     <string name="date_weekday">曜日</string>
+    <!-- Show weekday, day and month on the clock face. -->
     <string name="date_full">フル</string>
     <string name="colour_app">アプリ</string>
     <string name="palette">パレット</string>
@@ -225,12 +252,15 @@
     <string name="preset_bloom">ブルーム</string>
     <string name="widget_custom_title">カスタム時計</string>
     <string name="widget_orientation">向き</string>
+    <!-- How the clock face fills the widget: stretch to the widget or keep proportions. -->
     <string name="widget_fit">フィット</string>
+    <!-- Background fill of the clock face. -->
     <string name="widget_fill">背景</string>
     <string name="widget_hour_hand">短針</string>
     <string name="widget_minute_hand">長針</string>
     <string name="widget_second_hand">秒針</string>
     <string name="widget_second_note">秒針は1秒に1回動きます。一部の端末ではシステム全体で秒針が無効になっています。表示されない場合は、お使いの端末がそれに該当します。</string>
+    <!-- The small cap or pin at the centre where the hands meet. -->
     <string name="widget_centre_pin">中心ピン</string>
     <string name="widget_numerals">数字</string>
     <string name="widget_shown_hours">表示する時刻</string>
@@ -250,11 +280,17 @@
     <string name="widget_custom">カスタム</string>
     <string name="widget_preview">プレビュー</string>
     <string name="widget_clock_face">文字盤</string>
+    <!-- Sample alarm name shown on first launch. -->
     <string name="seed_alarm_gym">ジム</string>
+    <!-- Sample alarm name shown on first launch. -->
     <string name="seed_alarm_work">仕事</string>
+    <!-- Sample alarm name shown on first launch. -->
     <string name="seed_alarm_standup">ミーティング</string>
+    <!-- Screen reader description of the minutes dial. %1$d is the current value. -->
     <string name="pill_dial_minutes">分を選択。現在 %1$d</string>
+    <!-- Screen reader description of the hours dial. %1$d is the current value. -->
     <string name="pill_dial_hours">時を選択。現在 %1$d</string>
+    <!-- Time difference to the home city, for example "+7 h". %1$s is a signed number such as +7 or -5.5. Keep it short. -->
     <string name="offset_hours">%1$s 時間</string>
     <string name="timer_not_running">動作中のタイマーもストップウォッチもありません</string>
     <string name="about_title">概要</string>
@@ -263,6 +299,7 @@
     <string name="about_permissions_hint">各権限の用途</string>
     <string name="about_licences">ライセンス</string>
     <string name="about_licences_hint">フォントとライブラリ</string>
+    <!-- %1$s is the version number, for example 17.0. -->
     <string name="about_version">バージョン %1$s</string>
     <string name="about_privacy_1">このアプリは何も収集せず、何も送信せず、端末の外には何も保存しません。</string>
     <string name="about_privacy_2">アカウント、分析、クラッシュレポート、広告IDはありません。</string>
@@ -270,6 +307,7 @@
     <string name="about_privacy_4">アラーム、タイマー、世界時計、設定は、アプリ専用ストレージの1つのファイルに保存されます。他のアプリは読み取れず、アプリをアンインストールすると削除されます。</string>
     <string name="about_privacy_5">端末のバックアップを有効にすると、Android のバックアップ機能がこのファイルを Google アカウントにコピーすることがあります。設定 › Google › バックアップで管理でき、これがデータが端末の外に出る唯一の経路です。</string>
     <string name="about_privacy_6">アラーム音は端末に入っている着信音から再生されます。音を選んでも、どれを選んだかが記録されるだけです。</string>
+    <!-- Android permission names in capitals (USE_EXACT_ALARM and similar) must stay untranslated. -->
     <string name="about_perm_1">アラームとリマインダー（USE_EXACT_ALARM）：設定した時刻の正確な分に鳴らすため。正確でないアラームはシステムにまとめられ、数分ずれることがあり、アラームとして意味をなしません。</string>
     <string name="about_perm_2">通知（POST_NOTIFICATIONS）：鳴っているアラームと、通知パネルから操作するタイマーやストップウォッチのため。</string>
     <string name="about_perm_3">フルスクリーン通知（USE_FULL_SCREEN_INTENT）：鳴っているアラームが、見逃しやすいバナーではなくロック画面全体に表示されるようにするため。</string>
@@ -278,6 +316,7 @@
     <string name="about_perm_6">バイブレーション（VIBRATE）：バイブレーションを有効にしたアラームとタイマーのため。</string>
     <string name="about_perm_7">画面を点灯したままにする（WAKE_LOCK）：アラームが鳴っている間、画面を点灯したままにします。</string>
     <string name="about_perm_8">このアプリには INTERNET、位置情報、連絡先、ストレージ、マイクの権限はありません。</string>
+    <!-- Licence text: keep product names, licence names and file names untranslated. -->
     <string name="about_lic_1">アプリのソースコードは MIT ライセンスです。material-clock プロジェクト（Rayane Bouafia）に由来する部分と、その後の変更も MIT です。全文はソースコードに同梱の LICENSE ファイルにあります。</string>
     <string name="about_lic_2">同梱のフォントはこのライセンスではなく SIL Open Font License 1.1 の対象で、全文は openfontlicense.org にあります。</string>
     <string name="about_lic_3">Google Sans Flex。Copyright 2015 Google LLC。SIL Open Font License 1.1。改変あり：Android が woff2 を読み込めないため、Google が提供する文字体系ごとのサブセットを1つのバリアブルフォントに統合しました。字形と6本の軸は変更していません。</string>
@@ -292,14 +331,7 @@
     <string name="shape_cookie_9">9辺のクッキー</string>
     <string name="shape_cookie_12">12辺のクッキー</string>
     <string name="minor_ticks_60">60目盛り</string>
+    <!-- About screen: a link that opens the app's Crowdin page in the browser so people can add a language. -->
     <string name="about_translate_title">お使いの言語がありませんか？</string>
     <string name="about_translate_hint">アプリの Crowdin ページで、対応言語の追加にご協力ください</string>
-    <string name="alarm_skip_next">次回をスキップ</string>
-    <string name="alarm_skip_undo">次回をスキップ中 · 元に戻す</string>
-    <string name="alarm_upcoming">%1$s のアラーム</string>
-    <string name="alarm_dismiss_early">今すぐ解除</string>
-    <string name="alarm_pre_notice">アラームの事前通知</string>
-    <string name="alarm_pre_notice_hint">30分前に通知し、解除ボタンを表示</string>
-    <string name="alarm_math">計算を解いて解除</string>
-    <string name="alarm_math_hint">正しく答えるまで止まりません</string>
 </resources>

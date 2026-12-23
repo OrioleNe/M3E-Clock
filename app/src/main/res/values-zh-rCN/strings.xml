@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- App name under the launcher icon. Translate it only if your language has a usual word for a clock app. -->
     <string name="app_name">时钟</string>
     <string name="widget_description">可自定义的模拟时钟</string>
     <string name="tab_alarms">闹钟</string>
+    <!-- Tab name. The world clock: a list of cities with their local times. -->
     <string name="tab_world">世界时钟</string>
     <string name="tab_timer">计时器</string>
     <string name="tab_stopwatch">秒表</string>
@@ -140,44 +142,59 @@
     <string name="alarm_card_state_edit">%1$s，%2$s，%3$s，%4$s。%5$s</string>
     <string name="world_local_caption">当地时间 · %1$s · GMT%2$s</string>
     <string name="never">从不</string>
-
     <!-- Added: widget editor, presets, About, misc -->
     <string name="opt_none">无</string>
     <string name="opt_off">关闭</string>
+    <!-- Hand tip or end style: a single dot (singular). -->
     <string name="opt_dot">圆点</string>
+    <!-- Minute marks drawn as dots (plural). -->
     <string name="opt_dots">圆点</string>
+    <!-- Hand tip or end style: a single ring (singular). -->
     <string name="opt_ring">圆环</string>
+    <!-- Minute marks drawn as rings (plural). -->
     <string name="opt_rings">圆环</string>
     <string name="opt_diamond">菱形</string>
     <string name="opt_arrow">箭头</string>
+    <!-- Size or font weight: medium. -->
     <string name="opt_medium">中</string>
+    <!-- Line or font weight: thin. -->
     <string name="opt_thin">细</string>
+    <!-- Hand or face drawn as an outline instead of filled. Also the name of the outline section. -->
     <string name="opt_outline">轮廓</string>
+    <!-- Home-screen clock widget editor: shape of the clock face (this and the shape_* strings below). -->
     <string name="shape_circle">圆形</string>
     <string name="shape_rounded_square">圆角方形</string>
     <string name="shape_square">方形</string>
+    <!-- Clock face shape: a capsule. -->
     <string name="shape_pill">药丸形</string>
     <string name="shape_arch">拱形</string>
+    <!-- Clock face shape: a jagged, explosion-like outline. -->
     <string name="shape_boom">爆炸</string>
+    <!-- Clock face shape: a rounded bun. -->
     <string name="shape_bun">包子</string>
+    <!-- Clock face shape: a star with rays. -->
     <string name="shape_burst">星芒</string>
     <string name="shape_clam_shell">贝壳</string>
     <string name="shape_fan">扇形</string>
     <string name="shape_flower">花朵</string>
     <string name="shape_gem">宝石</string>
+    <!-- Clock face shape: a ghost-like blob. -->
     <string name="shape_ghostish">幽灵</string>
     <string name="shape_heart">心形</string>
+    <!-- Clock face shape: a capsule drawn tilted. -->
     <string name="shape_material_pill">倾斜药丸形</string>
     <string name="shape_oval">椭圆</string>
     <string name="shape_pentagon">五边形</string>
     <string name="shape_pixel_circle">像素圆形</string>
     <string name="shape_pixel_triangle">像素三角形</string>
+    <!-- Clock face shape: an inflated, pillow-like outline. -->
     <string name="shape_puffy">膨胀形</string>
     <string name="shape_puffy_diamond">膨胀菱形</string>
     <string name="shape_semi_circle">半圆</string>
     <string name="shape_slanted">倾斜</string>
     <string name="shape_soft_boom">柔和爆炸</string>
     <string name="shape_soft_burst">柔和星芒</string>
+    <!-- Clock face shape: between a square and a circle. May stay untranslated. -->
     <string name="shape_squircle">超椭圆</string>
     <string name="shape_sunny">太阳</string>
     <string name="shape_triangle">三角形</string>
@@ -196,12 +213,16 @@
     <string name="hand_ball">球形</string>
     <string name="hand_leaf">叶形</string>
     <string name="index_all">全部</string>
+    <!-- Show numerals only at 12, 3, 6 and 9. -->
     <string name="index_quarters">四分点</string>
     <string name="minor_ticks">刻度</string>
     <string name="size_small">小</string>
     <string name="size_large">大</string>
+    <!-- Numerals follow the clock face shape and stay upright. -->
     <string name="layout_shape">形状</string>
+    <!-- Numerals are turned to follow the edge of the clock face. -->
     <string name="layout_rotated">旋转</string>
+    <!-- Font width: tall, narrow letterforms; narrower than "Narrow". -->
     <string name="width_condensed">窄体</string>
     <string name="width_narrow">窄</string>
     <string name="width_normal">常规</string>
@@ -209,12 +230,18 @@
     <string name="width_extra_wide">特宽</string>
     <string name="weight_light">细体</string>
     <string name="weight_bold">粗体</string>
+    <!-- Font weight: the heaviest one. -->
     <string name="weight_black">特粗</string>
+    <!-- Corner style of the numerals: sharp corners. -->
     <string name="round_sharp">锐利</string>
+    <!-- Corner style of the numerals: slightly rounded. -->
     <string name="round_soft">柔和</string>
+    <!-- Corner style of the numerals: fully rounded. -->
     <string name="round_full">圆润</string>
     <string name="date_day">日</string>
+    <!-- Show only the day of the week on the clock face. -->
     <string name="date_weekday">星期</string>
+    <!-- Show weekday, day and month on the clock face. -->
     <string name="date_full">完整</string>
     <string name="colour_app">应用</string>
     <string name="palette">调色板</string>
@@ -225,12 +252,15 @@
     <string name="preset_bloom">绽放</string>
     <string name="widget_custom_title">自定义时钟</string>
     <string name="widget_orientation">方向</string>
+    <!-- How the clock face fills the widget: stretch to the widget or keep proportions. -->
     <string name="widget_fit">适应方式</string>
+    <!-- Background fill of the clock face. -->
     <string name="widget_fill">背景</string>
     <string name="widget_hour_hand">时针</string>
     <string name="widget_minute_hand">分针</string>
     <string name="widget_second_hand">秒针</string>
     <string name="widget_second_note">秒针每秒跳动一次。部分设备会在系统范围内关闭秒针；如果它一直不显示，说明你的设备就是这种情况。</string>
+    <!-- The small cap or pin at the centre where the hands meet. -->
     <string name="widget_centre_pin">中心轴</string>
     <string name="widget_numerals">数字</string>
     <string name="widget_shown_hours">显示的时刻</string>
@@ -250,11 +280,17 @@
     <string name="widget_custom">自定义</string>
     <string name="widget_preview">预览</string>
     <string name="widget_clock_face">表盘</string>
+    <!-- Sample alarm name shown on first launch. -->
     <string name="seed_alarm_gym">健身</string>
+    <!-- Sample alarm name shown on first launch. -->
     <string name="seed_alarm_work">工作</string>
+    <!-- Sample alarm name shown on first launch. -->
     <string name="seed_alarm_standup">快速会议</string>
+    <!-- Screen reader description of the minutes dial. %1$d is the current value. -->
     <string name="pill_dial_minutes">选择分钟。当前为 %1$d</string>
+    <!-- Screen reader description of the hours dial. %1$d is the current value. -->
     <string name="pill_dial_hours">选择小时。当前为 %1$d</string>
+    <!-- Time difference to the home city, for example "+7 h". %1$s is a signed number such as +7 or -5.5. Keep it short. -->
     <string name="offset_hours">%1$s 小时</string>
     <string name="timer_not_running">没有正在运行的计时器或秒表</string>
     <string name="about_title">关于</string>
@@ -263,6 +299,7 @@
     <string name="about_permissions_hint">各项权限的用途</string>
     <string name="about_licences">许可证</string>
     <string name="about_licences_hint">字体和库</string>
+    <!-- %1$s is the version number, for example 17.0. -->
     <string name="about_version">版本 %1$s</string>
     <string name="about_privacy_1">此应用不收集任何数据，不发送任何数据，也不在设备之外存储任何内容。</string>
     <string name="about_privacy_2">没有账号，没有统计分析，没有崩溃报告，也没有广告标识符。</string>
@@ -270,6 +307,7 @@
     <string name="about_privacy_4">闹钟、计时器、世界时钟和设置都保存在应用私有存储中的单个文件里，其他应用无法读取。卸载应用时该文件会被删除。</string>
     <string name="about_privacy_5">如果你开启了设备备份，Android 的备份功能可能会把该文件复制到你的 Google 账号。你可以在“设置 › Google › 备份”中控制，这也是数据离开手机的唯一途径。</string>
     <string name="about_privacy_6">闹钟声音使用设备上已有的铃声播放。选择铃声只会记录你选了哪一个，不会记录其他内容。</string>
+    <!-- Android permission names in capitals (USE_EXACT_ALARM and similar) must stay untranslated. -->
     <string name="about_perm_1">闹钟和提醒（USE_EXACT_ALARM）：让应用在你设定的准确分钟响铃。系统会合并不精确的闹钟，可能偏差数分钟，这样就失去了闹钟的意义。</string>
     <string name="about_perm_2">通知（POST_NOTIFICATIONS）：用于正在响铃的闹钟，以及可在通知栏中控制的计时器和秒表。</string>
     <string name="about_perm_3">全屏通知（USE_FULL_SCREEN_INTENT）：让响铃的闹钟占满锁屏，而不是一条容易错过的横幅。</string>
@@ -278,6 +316,7 @@
     <string name="about_perm_6">振动（VIBRATE）：用于设置了振动的闹钟和计时器。</string>
     <string name="about_perm_7">保持屏幕常亮（WAKE_LOCK）：闹钟响铃时保持屏幕点亮。</string>
     <string name="about_perm_8">应用没有 INTERNET、位置、通讯录、存储或麦克风权限。</string>
+    <!-- Licence text: keep product names, licence names and file names untranslated. -->
     <string name="about_lic_1">应用源代码采用 MIT 许可证。来自 material-clock 项目（Rayane Bouafia）的原始部分及后续修改同样采用 MIT。全文见随源代码附带的 LICENSE 文件。</string>
     <string name="about_lic_2">随附的字体不适用上述许可证，而是采用 SIL Open Font License 1.1，全文见 openfontlicense.org。</string>
     <string name="about_lic_3">Google Sans Flex。版权所有 2015 Google LLC。SIL Open Font License 1.1。已修改：Google 按文字体系提供的子集被合并为一个可变字体，因为 Android 无法加载 woff2。字形轮廓和全部六个轴保持不变。</string>
@@ -292,14 +331,7 @@
     <string name="shape_cookie_9">9边饼干形</string>
     <string name="shape_cookie_12">12边饼干形</string>
     <string name="minor_ticks_60">60个刻度</string>
+    <!-- About screen: a link that opens the app's Crowdin page in the browser so people can add a language. -->
     <string name="about_translate_title">没有你的语言？</string>
     <string name="about_translate_hint">访问应用的 Crowdin 页面，帮助我们增加更多语言</string>
-    <string name="alarm_skip_next">跳过下一次</string>
-    <string name="alarm_skip_undo">已跳过下一次 · 撤销</string>
-    <string name="alarm_upcoming">%1$s 的闹钟</string>
-    <string name="alarm_dismiss_early">提前关闭</string>
-    <string name="alarm_pre_notice">闹钟预告</string>
-    <string name="alarm_pre_notice_hint">提前 30 分钟提醒，可直接关闭</string>
-    <string name="alarm_math">做算术题才能关闭</string>
-    <string name="alarm_math_hint">答对后闹钟才会停止</string>
 </resources>

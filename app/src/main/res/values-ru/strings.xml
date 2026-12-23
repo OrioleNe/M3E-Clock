@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- App name under the launcher icon. Translate it only if your language has a usual word for a clock app. -->
     <string name="app_name">Часы</string>
     <string name="widget_description">Настраиваемые аналоговые часы</string>
     <string name="tab_alarms">Будильник</string>
+    <!-- Tab name. The world clock: a list of cities with their local times. -->
     <string name="tab_world">Мировые часы</string>
     <string name="tab_timer">Таймер</string>
     <string name="tab_stopwatch">Секундомер</string>
@@ -136,48 +138,61 @@
     <string name="stopwatch_duration_accessibility">Секундомер, %1$s мин, %2$s сек, сотые доли %3$s, %4$s</string>
     <string name="running">работает</string>
     <string name="stopped">остановлен</string>
-    <string name="alarm_card_accessibility">%1$s, %2$s, %3$s, %4$s</string>
-    <string name="alarm_card_state_edit">%1$s, %2$s, %3$s, %4$s. %5$s</string>
     <string name="world_local_caption">Местное время · %1$s · GMT%2$s</string>
     <string name="never">Никогда</string>
-
     <!-- Added: widget editor, presets, About, misc -->
     <string name="opt_none">Нет</string>
     <string name="opt_off">Выкл.</string>
+    <!-- Hand tip or end style: a single dot (singular). -->
     <string name="opt_dot">Точка</string>
+    <!-- Minute marks drawn as dots (plural). -->
     <string name="opt_dots">Точки</string>
+    <!-- Hand tip or end style: a single ring (singular). -->
     <string name="opt_ring">Кольцо</string>
+    <!-- Minute marks drawn as rings (plural). -->
     <string name="opt_rings">Кольца</string>
     <string name="opt_diamond">Ромб</string>
     <string name="opt_arrow">Стрелка</string>
+    <!-- Size or font weight: medium. -->
     <string name="opt_medium">Средний</string>
+    <!-- Line or font weight: thin. -->
     <string name="opt_thin">Тонкий</string>
+    <!-- Hand or face drawn as an outline instead of filled. Also the name of the outline section. -->
     <string name="opt_outline">Контур</string>
+    <!-- Home-screen clock widget editor: shape of the clock face (this and the shape_* strings below). -->
     <string name="shape_circle">Круг</string>
     <string name="shape_rounded_square">Скруглённый квадрат</string>
     <string name="shape_square">Квадрат</string>
+    <!-- Clock face shape: a capsule. -->
     <string name="shape_pill">Таблетка</string>
     <string name="shape_arch">Арка</string>
+    <!-- Clock face shape: a jagged, explosion-like outline. -->
     <string name="shape_boom">Взрыв</string>
+    <!-- Clock face shape: a rounded bun. -->
     <string name="shape_bun">Булочка</string>
+    <!-- Clock face shape: a star with rays. -->
     <string name="shape_burst">Вспышка</string>
     <string name="shape_clam_shell">Ракушка</string>
     <string name="shape_fan">Веер</string>
     <string name="shape_flower">Цветок</string>
     <string name="shape_gem">Самоцвет</string>
+    <!-- Clock face shape: a ghost-like blob. -->
     <string name="shape_ghostish">Привидение</string>
     <string name="shape_heart">Сердце</string>
+    <!-- Clock face shape: a capsule drawn tilted. -->
     <string name="shape_material_pill">Наклонная таблетка</string>
     <string name="shape_oval">Овал</string>
     <string name="shape_pentagon">Пятиугольник</string>
     <string name="shape_pixel_circle">Пиксельный круг</string>
     <string name="shape_pixel_triangle">Пиксельный треугольник</string>
+    <!-- Clock face shape: an inflated, pillow-like outline. -->
     <string name="shape_puffy">Пухлая</string>
     <string name="shape_puffy_diamond">Пухлый ромб</string>
     <string name="shape_semi_circle">Полукруг</string>
     <string name="shape_slanted">Наклонная</string>
     <string name="shape_soft_boom">Мягкий взрыв</string>
     <string name="shape_soft_burst">Мягкая вспышка</string>
+    <!-- Clock face shape: between a square and a circle. May stay untranslated. -->
     <string name="shape_squircle">Суперэллипс</string>
     <string name="shape_sunny">Солнечный</string>
     <string name="shape_triangle">Треугольник</string>
@@ -196,12 +211,16 @@
     <string name="hand_ball">Шар</string>
     <string name="hand_leaf">Лист</string>
     <string name="index_all">Все</string>
+    <!-- Show numerals only at 12, 3, 6 and 9. -->
     <string name="index_quarters">Четверти</string>
     <string name="minor_ticks">Деления</string>
     <string name="size_small">Малый</string>
     <string name="size_large">Большой</string>
+    <!-- Numerals follow the clock face shape and stay upright. -->
     <string name="layout_shape">Форма</string>
+    <!-- Numerals are turned to follow the edge of the clock face. -->
     <string name="layout_rotated">Повёрнутые</string>
+    <!-- Font width: tall, narrow letterforms; narrower than "Narrow". -->
     <string name="width_condensed">Сжатая</string>
     <string name="width_narrow">Узкая</string>
     <string name="width_normal">Обычная</string>
@@ -209,12 +228,18 @@
     <string name="width_extra_wide">Очень широкая</string>
     <string name="weight_light">Светлый</string>
     <string name="weight_bold">Жирный</string>
+    <!-- Font weight: the heaviest one. -->
     <string name="weight_black">Сверхжирный</string>
+    <!-- Corner style of the numerals: sharp corners. -->
     <string name="round_sharp">Острые</string>
+    <!-- Corner style of the numerals: slightly rounded. -->
     <string name="round_soft">Мягкие</string>
+    <!-- Corner style of the numerals: fully rounded. -->
     <string name="round_full">Круглые</string>
     <string name="date_day">День</string>
+    <!-- Show only the day of the week on the clock face. -->
     <string name="date_weekday">День недели</string>
+    <!-- Show weekday, day and month on the clock face. -->
     <string name="date_full">Полная</string>
     <string name="colour_app">Приложение</string>
     <string name="palette">Палитра</string>
@@ -225,12 +250,15 @@
     <string name="preset_bloom">Цветение</string>
     <string name="widget_custom_title">Свои часы</string>
     <string name="widget_orientation">Ориентация</string>
+    <!-- How the clock face fills the widget: stretch to the widget or keep proportions. -->
     <string name="widget_fit">Вписывание</string>
+    <!-- Background fill of the clock face. -->
     <string name="widget_fill">Фон</string>
     <string name="widget_hour_hand">Часовая стрелка</string>
     <string name="widget_minute_hand">Минутная стрелка</string>
     <string name="widget_second_hand">Секундная стрелка</string>
     <string name="widget_second_note">Секундная стрелка делает шаг раз в секунду. Некоторые устройства отключают секундную стрелку во всей системе; если она так и не появляется, ваше устройство из их числа.</string>
+    <!-- The small cap or pin at the centre where the hands meet. -->
     <string name="widget_centre_pin">Центральная ось</string>
     <string name="widget_numerals">Цифры</string>
     <string name="widget_shown_hours">Показываемые часы</string>
@@ -250,11 +278,17 @@
     <string name="widget_custom">Свой</string>
     <string name="widget_preview">Предпросмотр</string>
     <string name="widget_clock_face">Циферблат</string>
+    <!-- Sample alarm name shown on first launch. -->
     <string name="seed_alarm_gym">Спортзал</string>
+    <!-- Sample alarm name shown on first launch. -->
     <string name="seed_alarm_work">Работа</string>
+    <!-- Sample alarm name shown on first launch. -->
     <string name="seed_alarm_standup">Планёрка</string>
+    <!-- Screen reader description of the minutes dial. %1$d is the current value. -->
     <string name="pill_dial_minutes">Выберите минуты. Сейчас %1$d</string>
+    <!-- Screen reader description of the hours dial. %1$d is the current value. -->
     <string name="pill_dial_hours">Выберите час. Сейчас %1$d</string>
+    <!-- Time difference to the home city, for example "+7 h". %1$s is a signed number such as +7 or -5.5. Keep it short. -->
     <string name="offset_hours">%1$s ч</string>
     <string name="timer_not_running">Ни таймер, ни секундомер не запущены</string>
     <string name="about_title">О приложении</string>
@@ -263,6 +297,7 @@
     <string name="about_permissions_hint">Для чего нужно каждое разрешение</string>
     <string name="about_licences">Лицензии</string>
     <string name="about_licences_hint">Шрифты и библиотеки</string>
+    <!-- %1$s is the version number, for example 17.0. -->
     <string name="about_version">Версия %1$s</string>
     <string name="about_privacy_1">Приложение ничего не собирает, ничего не отправляет и ничего не хранит за пределами вашего устройства.</string>
     <string name="about_privacy_2">Никаких аккаунтов, аналитики, отчётов о сбоях и рекламного идентификатора.</string>
@@ -270,6 +305,7 @@
     <string name="about_privacy_4">Будильники, таймеры, мировые часы и настройки хранятся в одном файле в личном хранилище приложения. Другие приложения не могут его прочитать. При удалении приложения файл стирается.</string>
     <string name="about_privacy_5">Функция резервного копирования Android может скопировать этот файл в ваш аккаунт Google, если вы включите резервное копирование устройства. Это настраивается в разделе «Настройки › Google › Резервное копирование», и только так данные могут покинуть телефон.</string>
     <string name="about_privacy_6">Звуки будильника воспроизводятся из рингтонов, уже имеющихся на устройстве. При выборе мелодии сохраняется только то, какую именно вы выбрали.</string>
+    <!-- Android permission names in capitals (USE_EXACT_ALARM and similar) must stay untranslated. -->
     <string name="about_perm_1">Будильники и напоминания (USE_EXACT_ALARM): чтобы приложение звонило точно в заданную минуту. Неточные будильники система объединяет, и они могут сдвигаться на несколько минут, а это лишает будильник смысла.</string>
     <string name="about_perm_2">Уведомления (POST_NOTIFICATIONS): для звонящих будильников, а также для таймеров и секундомеров, которыми вы управляете из шторки уведомлений.</string>
     <string name="about_perm_3">Полноэкранные уведомления (USE_FULL_SCREEN_INTENT): чтобы звонящий будильник занимал экран блокировки, а не был баннером, который легко пропустить.</string>
@@ -278,6 +314,7 @@
     <string name="about_perm_6">Вибрация (VIBRATE): для будильников и таймеров с включённой вибрацией.</string>
     <string name="about_perm_7">Не отключать экран (WAKE_LOCK): экран остаётся включённым, пока звонит будильник.</string>
     <string name="about_perm_8">У приложения нет разрешений INTERNET, на местоположение, контакты, хранилище и микрофон.</string>
+    <!-- Licence text: keep product names, licence names and file names untranslated. -->
     <string name="about_lic_1">Исходный код приложения распространяется по лицензии MIT. Исходная часть из проекта material-clock (Rayane Bouafia) и последующие изменения также под MIT. Полный текст находится в файле LICENSE, поставляемом с исходным кодом.</string>
     <string name="about_lic_2">Входящие в состав шрифты распространяются не по этой лицензии, а по SIL Open Font License 1.1, полный текст на openfontlicense.org.</string>
     <string name="about_lic_3">Google Sans Flex. © 2015 Google LLC. SIL Open Font License 1.1. Изменён: предоставляемые Google подмножества по системам письма объединены в один вариативный шрифт, потому что Android не загружает woff2. Контуры и все шесть осей не изменены.</string>
@@ -292,14 +329,7 @@
     <string name="shape_cookie_9">Печенье с 9 гранями</string>
     <string name="shape_cookie_12">Печенье с 12 гранями</string>
     <string name="minor_ticks_60">60 делений</string>
+    <!-- About screen: a link that opens the app's Crowdin page in the browser so people can add a language. -->
     <string name="about_translate_title">Нет вашего языка?</string>
     <string name="about_translate_hint">Откройте страницу приложения на Crowdin и помогите нам добавить другие языки</string>
-    <string name="alarm_skip_next">Пропустить следующий</string>
-    <string name="alarm_skip_undo">Следующий пропущен · Отменить</string>
-    <string name="alarm_upcoming">Будильник в %1$s</string>
-    <string name="alarm_dismiss_early">Отключить сейчас</string>
-    <string name="alarm_pre_notice">Напоминание о будильнике</string>
-    <string name="alarm_pre_notice_hint">За 30 минут, с кнопкой отключения</string>
-    <string name="alarm_math">Решить пример для отключения</string>
-    <string name="alarm_math_hint">Будильник выключится только после верного ответа</string>
 </resources>
