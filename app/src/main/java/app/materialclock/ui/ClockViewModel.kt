@@ -143,7 +143,7 @@ class ClockViewModel(app: Application) : AndroidViewModel(app) {
 
     fun toggleAlarm(id: Long) = viewModelScope.launch {
         val next = store.alarmsNow().map {
-            if (it.id == id) it.copy(enabled = !it.enabled, snoozedUntilMillis = null) else it
+            if (it.id == id) it.copy(enabled = !it.enabled, snoozedUntilMillis = null, skipAtMillis = null) else it
         }
         store.putAlarms(next)
         next.firstOrNull { it.id == id }?.let { a ->
@@ -151,10 +151,28 @@ class ClockViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Skip the next ring of a repeating alarm, or take that back if one is already skipped. */
+    fun toggleSkipNext(id: Long) = viewModelScope.launch {
+        val now = java.time.ZonedDateTime.now()
+        val next = store.alarmsNow().map { a ->
+            when {
+                a.id != id || a.isOneShot -> a
+                a.skipAtMillis != null && a.skipAtMillis > now.toInstant().toEpochMilli() -> a.copy(skipAtMillis = null)
+                else -> a.copy(
+                    skipAtMillis = a.copy(skipAtMillis = null, snoozedUntilMillis = null).nextFire(now)?.toInstant()?.toEpochMilli(),
+                    snoozedUntilMillis = null,
+                )
+            }
+        }
+        store.putAlarms(next)
+        AlarmScheduler.cancel(ctx, id)
+        next.firstOrNull { it.id == id && it.enabled }?.let { AlarmScheduler.schedule(ctx, it) }
+    }
+
     /** Insert or replace. A null [Alarm.id] of 0 means "new", which is what the sheet sends. */
     fun saveAlarm(draft: Alarm) = viewModelScope.launch {
         val id = if (draft.id == 0L) store.nextId() else draft.id
-        val alarm = draft.copy(id = id, snoozedUntilMillis = null)
+        val alarm = draft.copy(id = id, snoozedUntilMillis = null, skipAtMillis = null)
         val current = store.alarmsNow()
         val next = if (current.any { it.id == id }) {
             current.map { if (it.id == id) alarm else it }

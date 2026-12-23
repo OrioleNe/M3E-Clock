@@ -32,6 +32,8 @@ data class Alarm(
      * pending, which keeps every caller (scheduler, list, boot receiver) automatically correct.
      */
     val snoozedUntilMillis: Long? = null,
+    /** One occurrence of a repeating alarm the person asked to skip, as its epoch time. */
+    val skipAtMillis: Long? = null,
 ) {
     val isOneShot: Boolean get() = days.isEmpty()
 
@@ -45,9 +47,11 @@ data class Alarm(
         val todayAt = now.with(time).withSecond(0).withNano(0)
         if (isOneShot) return if (todayAt.isAfter(now)) todayAt else todayAt.plusDays(1)
         // Seven candidates is enough: a repeating alarm always has one inside a week.
-        return (0..7).asSequence()
+        return (0..14).asSequence()
             .map { todayAt.plusDays(it.toLong()) }
-            .firstOrNull { it.isAfter(now) && it.dayOfWeek in days }
+            .firstOrNull {
+                it.isAfter(now) && it.dayOfWeek in days && it.toInstant().toEpochMilli() != skipAtMillis
+            }
     }
 
     companion object {

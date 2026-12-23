@@ -294,4 +294,12 @@
     <string name="minor_ticks_60">60 علامة</string>
     <string name="about_translate_title">لا ترى لغتك؟</string>
     <string name="about_translate_hint">زر صفحة التطبيق على Crowdin وساعدنا في إضافة المزيد من اللغات</string>
+    <string name="alarm_skip_next">تخطي التالي</string>
+    <string name="alarm_skip_undo">تم تخطي التالي · تراجع</string>
+    <string name="alarm_upcoming">منبّه الساعة %1$s</string>
+    <string name="alarm_dismiss_early">إيقاف الآن</string>
+    <string name="alarm_pre_notice">إشعار بالمنبّه القادم</string>
+    <string name="alarm_pre_notice_hint">قبل 30 دقيقة مع زر للإيقاف</string>
+    <string name="alarm_math">حل مسألة جمع للإيقاف</string>
+    <string name="alarm_math_hint">لا يتوقف المنبّه إلا بإجابة صحيحة</string>
 </resources>

@@ -245,6 +245,8 @@ private fun Preferences.toSettings() = ClockSettings(
             VolumeButtonAction.CONTROL_VOLUME,
         ),
         volumeRampSeconds = rampSeconds(this[intPreferencesKey("alarmVolumeRamp")]),
+        preNotice = this[booleanPreferencesKey("preNotice")] ?: true,
+        mathToDismiss = this[booleanPreferencesKey("mathToDismiss")] ?: false,
     ),
     world = WorldClockSettings(
         showSeconds = this[booleanPreferencesKey("showSeconds")] ?: false,
@@ -279,6 +281,8 @@ private fun rampSeconds(value: Int?): Int {
 private fun androidx.datastore.preferences.core.MutablePreferences.writeSettings(s: ClockSettings) {
     this[intPreferencesKey("silenceAfter")] = s.alarms.silenceAfterMinutes
     this[intPreferencesKey("snooze")] = s.alarms.snoozeMinutes
+    this[booleanPreferencesKey("preNotice")] = s.alarms.preNotice
+    this[booleanPreferencesKey("mathToDismiss")] = s.alarms.mathToDismiss
     this[stringPreferencesKey("weekStart")] = s.alarms.weekStart.name
     this[stringPreferencesKey("dismissMode")] = s.alarms.dismissMode.name
     this[stringPreferencesKey("volumeButtonAction")] = s.alarms.volumeButtonAction.name
@@ -306,6 +310,8 @@ private fun ClockSettings.toBackupJson() = JSONObject()
         JSONObject()
             .put("silenceAfterMinutes", alarms.silenceAfterMinutes)
             .put("snoozeMinutes", alarms.snoozeMinutes)
+            .put("preNotice", alarms.preNotice)
+            .put("mathToDismiss", alarms.mathToDismiss)
             .put("weekStart", alarms.weekStart.name)
             .put("dismissMode", alarms.dismissMode.name)
             .put("volumeButtonAction", alarms.volumeButtonAction.name)
@@ -361,6 +367,9 @@ private fun JSONObject.toClockSettings(): ClockSettings {
             dismissMode = alarmJson.backupEnum("dismissMode"),
             volumeButtonAction = alarmJson.backupEnum("volumeButtonAction"),
             volumeRampSeconds = alarmRamp,
+            // Absent from backups made before these existed.
+            preNotice = alarmJson.optBoolean("preNotice", true),
+            mathToDismiss = alarmJson.optBoolean("mathToDismiss", false),
         ),
         world = WorldClockSettings(
             showSeconds = worldJson.getBoolean("showSeconds"),
@@ -452,6 +461,7 @@ private fun encodeAlarms(list: List<Alarm>) = JSONArray().apply {
                 .put("vibrate", a.vibrate)
                 .apply { a.soundUri?.let { put("sound", it) } }
                 .apply { a.snoozedUntilMillis?.let { put("snoozed", it) } }
+                .apply { a.skipAtMillis?.let { put("skip", it) } }
         )
     }
 }.toString()
@@ -470,6 +480,7 @@ private fun parseAlarms(s: String): List<Alarm> = runCatching {
             vibrate = o.optBoolean("vibrate", true),
             soundUri = o.optString("sound").takeIf { it.isNotEmpty() },
             snoozedUntilMillis = o.optLong("snoozed").takeIf { it > 0L },
+            skipAtMillis = o.optLong("skip").takeIf { it > 0L },
         )
     }
 }.getOrDefault(emptyList())

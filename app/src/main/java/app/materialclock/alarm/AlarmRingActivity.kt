@@ -1,5 +1,6 @@
 package app.materialclock.alarm
 
+import androidx.compose.runtime.setValue
 import android.app.KeyguardManager
 import android.app.PendingIntent
 import android.content.Context
@@ -91,6 +92,7 @@ class AlarmRingActivity : ComponentActivity() {
     }
 
     private var volumeButtonAction = VolumeButtonAction.CONTROL_VOLUME
+    private var mathRequired = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -111,6 +113,9 @@ class AlarmRingActivity : ComponentActivity() {
         val id = intent.getLongExtra(AlarmReceiver.EXTRA_ID, -1L)
         val label = intent.getStringExtra(EXTRA_LABEL).orEmpty()
         val store = ClockStore(applicationContext)
+        // Read before the first frame, so there is no instant in which the plain button can be tapped.
+        val math = id >= 0 && kotlinx.coroutines.runBlocking { store.settingsNow().alarms.mathToDismiss }
+        mathRequired = math
 
         onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPressedCallback(true) {
             override fun handleOnBackPressed() = Unit
@@ -127,6 +132,7 @@ class AlarmRingActivity : ComponentActivity() {
                         label = label,
                         snoozeMinutes = settings.alarms.snoozeMinutes,
                         dismissMode = settings.alarms.dismissMode,
+                        math = math,
                         onSnooze = {
                             sendBroadcast(action(ClockActionReceiver.ACTION_SNOOZE, id))
                             finish()
@@ -155,7 +161,7 @@ class AlarmRingActivity : ComponentActivity() {
                 }
             }
             VolumeButtonAction.DISMISS -> {
-                if (event.repeatCount == 0) {
+                if (event.repeatCount == 0 && !mathRequired) {
                     sendBroadcast(action(ClockActionReceiver.ACTION_DISMISS, intent.getLongExtra(AlarmReceiver.EXTRA_ID, -1L)))
                     finish()
                 }
@@ -201,6 +207,7 @@ private fun Ringing(
     label: String,
     snoozeMinutes: Int,
     dismissMode: DismissMode,
+    math: Boolean,
     onSnooze: () -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -226,8 +233,19 @@ private fun Ringing(
             weight = app.materialclock.ui.theme.ClockFace.WEIGHT_ON,
             tracking = app.materialclock.ui.theme.ClockFace.CONDENSED_TRACKING,
         )
-        Spacer(Modifier.height(56.dp))
-        if (dismissMode == DismissMode.SWIPE) {
+        Spacer(Modifier.height(if (math) 16.dp else 56.dp))
+        if (math) {
+            MathDismiss(onSolved = onDismiss)
+            Spacer(Modifier.height(12.dp))
+            WidePill(
+                text = stringResource(app.materialclock.R.string.snooze_minutes, snoozeMinutes),
+                onClick = onSnooze,
+                outlined = true,
+                content = MaterialTheme.colorScheme.onSurface,
+                height = 56.dp,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        } else if (dismissMode == DismissMode.SWIPE) {
             SwipeAlarmControl(onSnooze = onSnooze, onDismiss = onDismiss)
         } else {
             WidePill(
@@ -362,6 +380,59 @@ private fun SwipeAlarmControl(
                     contentDescription = stringResource(app.materialclock.R.string.drag_alarm),
                     modifier = Modifier.size(30.dp),
                 )
+            }
+        }
+    }
+}
+
+/** A sum and a keypad of its own: the system keyboard is unreliable over a lock screen. */
+@androidx.compose.runtime.Composable
+private fun MathDismiss(onSolved: () -> Unit) {
+    var round by remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    val first = remember(round) { (12..49).random() }
+    val second = remember(round) { (13..39).random() }
+    var typed by remember(round) { androidx.compose.runtime.mutableStateOf("") }
+    val answer = (first + second).toString()
+
+    Text(
+        "$first + $second = ${typed.ifEmpty { "?" }}",
+        style = MaterialTheme.typography.displaySmall,
+        color = MaterialTheme.colorScheme.onSurface,
+    )
+    Spacer(Modifier.height(12.dp))
+    listOf(listOf("1", "2", "3"), listOf("4", "5", "6"), listOf("7", "8", "9"), listOf("", "0", "⌫")).forEach { keys ->
+        androidx.compose.foundation.layout.Row(
+            Modifier.fillMaxWidth().padding(vertical = 3.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            keys.forEach { key ->
+                if (key.isEmpty()) {
+                    Spacer(Modifier.weight(1f))
+                } else {
+                    Surface(
+                        onClick = {
+                            if (key == "⌫") {
+                                typed = typed.dropLast(1)
+                            } else {
+                                val next = typed + key
+                                if (next == answer) {
+                                    onSolved()
+                                } else if (next.length >= answer.length) {
+                                    round++
+                                } else {
+                                    typed = next
+                                }
+                            }
+                        },
+                        shape = androidx.compose.foundation.shape.CircleShape,
+                        color = MaterialTheme.colorScheme.surfaceContainerHighest,
+                        modifier = Modifier.weight(1f).height(52.dp),
+                    ) {
+                        androidx.compose.foundation.layout.Box(contentAlignment = Alignment.Center) {
+                            Text(key, style = MaterialTheme.typography.titleLarge)
+                        }
+                    }
+                }
             }
         }
     }

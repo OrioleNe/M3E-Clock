@@ -294,4 +294,12 @@
     <string name="minor_ticks_60">60目盛り</string>
     <string name="about_translate_title">お使いの言語がありませんか？</string>
     <string name="about_translate_hint">アプリの Crowdin ページで、対応言語の追加にご協力ください</string>
+    <string name="alarm_skip_next">次回をスキップ</string>
+    <string name="alarm_skip_undo">次回をスキップ中 · 元に戻す</string>
+    <string name="alarm_upcoming">%1$s のアラーム</string>
+    <string name="alarm_dismiss_early">今すぐ解除</string>
+    <string name="alarm_pre_notice">アラームの事前通知</string>
+    <string name="alarm_pre_notice_hint">30分前に通知し、解除ボタンを表示</string>
+    <string name="alarm_math">計算を解いて解除</string>
+    <string name="alarm_math_hint">正しく答えるまで止まりません</string>
 </resources>

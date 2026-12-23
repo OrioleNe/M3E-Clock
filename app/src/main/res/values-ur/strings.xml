@@ -294,4 +294,12 @@
     <string name="minor_ticks_60">60 نشان</string>
     <string name="about_translate_title">آپ کی زبان نہیں ملی؟</string>
     <string name="about_translate_hint">ایپ کا Crowdin صفحہ کھولیں اور مزید زبانیں شامل کرنے میں ہماری مدد کریں</string>
+    <string name="alarm_skip_next">اگلا چھوڑیں</string>
+    <string name="alarm_skip_undo">اگلا چھوڑ دیا گیا · واپس لیں</string>
+    <string name="alarm_upcoming">%1$s کا الارم</string>
+    <string name="alarm_dismiss_early">ابھی بند کریں</string>
+    <string name="alarm_pre_notice">آنے والے الارم کی اطلاع</string>
+    <string name="alarm_pre_notice_hint">30 منٹ پہلے، بند کرنے کے بٹن کے ساتھ</string>
+    <string name="alarm_math">بند کرنے کے لیے جمع حل کریں</string>
+    <string name="alarm_math_hint">درست جواب پر ہی الارم رکتا ہے</string>
 </resources>

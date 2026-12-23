@@ -294,4 +294,12 @@
     <string name="minor_ticks_60">60টি দাগ</string>
     <string name="about_translate_title">আপনার ভাষা খুঁজে পাচ্ছেন না?</string>
     <string name="about_translate_hint">অ্যাপের Crowdin পেজে গিয়ে আরও ভাষা যোগ করতে আমাদের সাহায্য করুন</string>
+    <string name="alarm_skip_next">পরেরটি বাদ দিন</string>
+    <string name="alarm_skip_undo">পরেরটি বাদ · ফিরিয়ে আনুন</string>
+    <string name="alarm_upcoming">%1$s টায় অ্যালার্ম</string>
+    <string name="alarm_dismiss_early">এখনই বন্ধ করুন</string>
+    <string name="alarm_pre_notice">আসন্ন অ্যালার্মের বিজ্ঞপ্তি</string>
+    <string name="alarm_pre_notice_hint">৩০ মিনিট আগে, বন্ধ করার বোতামসহ</string>
+    <string name="alarm_math">বন্ধ করতে যোগ করুন</string>
+    <string name="alarm_math_hint">সঠিক উত্তর দিলেই অ্যালার্ম থামে</string>
 </resources>

@@ -294,4 +294,12 @@
     <string name="minor_ticks_60">60 graduations</string>
     <string name="about_translate_title">Votre langue n\'est pas là ?</string>
     <string name="about_translate_hint">Visitez la page Crowdin de l\'application et aidez-nous à ajouter d\'autres langues</string>
+    <string name="alarm_skip_next">Ignorer la prochaine</string>
+    <string name="alarm_skip_undo">Prochaine ignorée · Annuler</string>
+    <string name="alarm_upcoming">Alarme à %1$s</string>
+    <string name="alarm_dismiss_early">Désactiver maintenant</string>
+    <string name="alarm_pre_notice">Préavis d\'alarme</string>
+    <string name="alarm_pre_notice_hint">30 minutes avant, avec un bouton pour désactiver</string>
+    <string name="alarm_math">Résoudre une addition pour arrêter</string>
+    <string name="alarm_math_hint">L\'alarme ne s\'arrête qu\'avec la bonne réponse</string>
 </resources>

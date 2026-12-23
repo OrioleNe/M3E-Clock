@@ -65,6 +65,7 @@ fun AlarmsScreen(
     weekStart: WeekStart,
     onToggle: (Long) -> Unit,
     onEdit: (Alarm) -> Unit,
+    onSkip: (Long) -> Unit,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
 ) {
@@ -92,7 +93,7 @@ fun AlarmsScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         items(alarms, key = { it.id }) { alarm ->
-            AlarmTile(alarm, order, onToggle = { onToggle(alarm.id) }, onEdit = { onEdit(alarm) })
+            AlarmTile(alarm, order, onToggle = { onToggle(alarm.id) }, onEdit = { onEdit(alarm) }, onSkip = { onSkip(alarm.id) })
         }
     }
 }
@@ -108,6 +109,7 @@ private fun AlarmTile(
     order: List<DayOfWeek>,
     onToggle: () -> Unit,
     onEdit: () -> Unit,
+    onSkip: () -> Unit,
 ) {
     val armed = alarm.enabled
     val container =
@@ -175,6 +177,15 @@ private fun AlarmTile(
                         uncheckedBorderColor = ink,
                     ),
                 )
+            }
+            if (armed && !alarm.isOneShot) {
+                val skipped = alarm.skipAtMillis != null && alarm.skipAtMillis > System.currentTimeMillis()
+                androidx.compose.material3.TextButton(onClick = onSkip) {
+                    Text(
+                        stringResource(if (skipped) app.materialclock.R.string.alarm_skip_undo else app.materialclock.R.string.alarm_skip_next),
+                        color = ink,
+                    )
+                }
             }
         }
 

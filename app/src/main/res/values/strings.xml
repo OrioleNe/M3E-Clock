@@ -351,4 +351,12 @@
     <!-- About screen: a link that opens the app's Crowdin page in the browser so people can add a language. -->
     <string name="about_translate_title">Don\'t see your language?</string>
     <string name="about_translate_hint">Visit the app\'s Crowdin page and help us add more languages</string>
+    <string name="alarm_skip_next">Skip next</string>
+    <string name="alarm_skip_undo">Next one skipped · Undo</string>
+    <string name="alarm_upcoming">Alarm at %1$s</string>
+    <string name="alarm_dismiss_early">Dismiss now</string>
+    <string name="alarm_pre_notice">Upcoming alarm notice</string>
+    <string name="alarm_pre_notice_hint">30 minutes before, with a button to dismiss early</string>
+    <string name="alarm_math">Solve a sum to dismiss</string>
+    <string name="alarm_math_hint">An alarm only stops after you answer correctly</string>
 </resources>

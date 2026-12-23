@@ -294,4 +294,12 @@
     <string name="minor_ticks_60">60 marcas</string>
     <string name="about_translate_title">Não encontrou seu idioma?</string>
     <string name="about_translate_hint">Acesse a página do app no Crowdin e ajude a adicionar mais idiomas</string>
+    <string name="alarm_skip_next">Pular o próximo</string>
+    <string name="alarm_skip_undo">Próximo pulado · Desfazer</string>
+    <string name="alarm_upcoming">Alarme às %1$s</string>
+    <string name="alarm_dismiss_early">Dispensar agora</string>
+    <string name="alarm_pre_notice">Aviso de próximo alarme</string>
+    <string name="alarm_pre_notice_hint">30 minutos antes, com botão para dispensar</string>
+    <string name="alarm_math">Resolver uma soma para desligar</string>
+    <string name="alarm_math_hint">O alarme só para com a resposta certa</string>
 </resources>

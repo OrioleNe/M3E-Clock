@@ -294,4 +294,12 @@
     <string name="minor_ticks_60">60 делений</string>
     <string name="about_translate_title">Нет вашего языка?</string>
     <string name="about_translate_hint">Откройте страницу приложения на Crowdin и помогите нам добавить другие языки</string>
+    <string name="alarm_skip_next">Пропустить следующий</string>
+    <string name="alarm_skip_undo">Следующий пропущен · Отменить</string>
+    <string name="alarm_upcoming">Будильник в %1$s</string>
+    <string name="alarm_dismiss_early">Отключить сейчас</string>
+    <string name="alarm_pre_notice">Напоминание о будильнике</string>
+    <string name="alarm_pre_notice_hint">За 30 минут, с кнопкой отключения</string>
+    <string name="alarm_math">Решить пример для отключения</string>
+    <string name="alarm_math_hint">Будильник выключится только после верного ответа</string>
 </resources>

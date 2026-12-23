@@ -82,7 +82,7 @@ class AlarmService : Service() {
             val settings = store.settingsNow()
             val label = alarm?.label?.ifBlank { null } ?: getString(R.string.alarm_title)
 
-            foreground(ringingNotification(this@AlarmService, id, label))
+            foreground(ringingNotification(this@AlarmService, id, label, settings.alarms.mathToDismiss))
             play(
                 alarm?.soundUri?.let(Uri::parse) ?: defaultAlarmUri(),
                 settings.alarms.volumeRampSeconds,
@@ -217,7 +217,7 @@ class AlarmService : Service() {
             context.stopService(Intent(context, AlarmService::class.java))
         }
 
-        private fun ringingNotification(context: Context, id: Long, label: String) =
+        private fun ringingNotification(context: Context, id: Long, label: String, math: Boolean) =
             NotificationCompat.Builder(context, Notifications.CHANNEL_ALARM)
                 .setSmallIcon(R.drawable.ic_stat_alarm)
                 .setContentTitle(label)
@@ -233,7 +233,8 @@ class AlarmService : Service() {
                 .setFullScreenIntent(AlarmRingActivity.intent(context, id, label), true)
                 .setContentIntent(AlarmRingActivity.intent(context, id, label))
                 .addAction(0, context.getString(R.string.snooze), Notifications.broadcast(context, ClockActionReceiver.ACTION_SNOOZE, 10, id))
-                .addAction(0, context.getString(R.string.dismiss), Notifications.broadcast(context, ClockActionReceiver.ACTION_DISMISS, 11, id))
+                // With a sum required, the only way to stop it is the alarm screen.
+                .apply { if (!math) addAction(0, context.getString(R.string.dismiss), Notifications.broadcast(context, ClockActionReceiver.ACTION_DISMISS, 11, id)) }
                 .build()
 
         private fun timerNotification(context: Context) =

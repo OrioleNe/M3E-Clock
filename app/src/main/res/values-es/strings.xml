@@ -294,4 +294,12 @@
     <string name="minor_ticks_60">60 marcas</string>
     <string name="about_translate_title">¿No ves tu idioma?</string>
     <string name="about_translate_hint">Visita la página de Crowdin de la app y ayúdanos a añadir más idiomas</string>
+    <string name="alarm_skip_next">Omitir la próxima</string>
+    <string name="alarm_skip_undo">Próxima omitida · Deshacer</string>
+    <string name="alarm_upcoming">Alarma a las %1$s</string>
+    <string name="alarm_dismiss_early">Descartar ahora</string>
+    <string name="alarm_pre_notice">Aviso de próxima alarma</string>
+    <string name="alarm_pre_notice_hint">30 minutos antes, con botón para descartar</string>
+    <string name="alarm_math">Resolver una suma para apagar</string>
+    <string name="alarm_math_hint">La alarma solo se detiene si respondes bien</string>
 </resources>

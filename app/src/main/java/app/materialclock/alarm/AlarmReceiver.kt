@@ -39,6 +39,8 @@ class AlarmReceiver : BroadcastReceiver() {
                 when (intent.action) {
                     ACTION_FIRE -> fire(app, intent.getLongExtra(EXTRA_ID, -1L))
                     ACTION_TIMER_EXPIRED -> timerExpired(app)
+                    ACTION_NOTICE -> notice(app, intent.getLongExtra(EXTRA_ID, -1L))
+                    ACTION_SKIP -> skip(app, intent.getLongExtra(EXTRA_ID, -1L), intent.getLongExtra(EXTRA_AT, 0L))
                     else -> reschedule(app)
                 }
             } finally {
@@ -66,6 +68,7 @@ class AlarmReceiver : BroadcastReceiver() {
             }
         }
         store.putAlarms(cleared)
+        Notifications.hideUpcoming(context, id)
         cleared.firstOrNull { it.id == id }?.let { AlarmScheduler.schedule(context, it) }
 
         ContextCompat.startForegroundService(
@@ -74,6 +77,33 @@ class AlarmReceiver : BroadcastReceiver() {
                 .setAction(AlarmService.ACTION_START)
                 .putExtra(EXTRA_ID, alarm.id),
         )
+    }
+
+    private suspend fun notice(context: Context, id: Long) {
+        val store = ClockStore(context)
+        if (!store.settingsNow().alarms.preNotice) return
+        val alarm = store.alarmsNow().firstOrNull { it.id == id } ?: return
+        // A snoozed alarm is already on the person's mind.
+        if (alarm.snoozedUntilMillis != null && alarm.snoozedUntilMillis > System.currentTimeMillis()) return
+        val at = alarm.nextFire(java.time.ZonedDateTime.now())?.toInstant()?.toEpochMilli() ?: return
+        if (at - System.currentTimeMillis() > AlarmScheduler.PRE_NOTICE_MILLIS + 5 * 60_000L) return
+        Notifications.ensureChannels(context)
+        Notifications.showUpcoming(context, alarm, at)
+    }
+
+    /** "Dismiss now" on the early notice: that one ring is called off. */
+    private suspend fun skip(context: Context, id: Long, at: Long) {
+        val store = ClockStore(context)
+        val next = store.alarmsNow().map { a ->
+            when {
+                a.id != id -> a
+                a.isOneShot -> a.copy(enabled = false, snoozedUntilMillis = null)
+                else -> a.copy(skipAtMillis = at, snoozedUntilMillis = null)
+            }
+        }
+        store.putAlarms(next)
+        AlarmScheduler.cancel(context, id)
+        next.firstOrNull { it.id == id && it.enabled }?.let { AlarmScheduler.schedule(context, it) }
     }
 
     private suspend fun timerExpired(context: Context) {
@@ -104,5 +134,8 @@ class AlarmReceiver : BroadcastReceiver() {
         const val ACTION_FIRE = "app.materialclock.FIRE"
         const val ACTION_TIMER_EXPIRED = "app.materialclock.TIMER_EXPIRED"
         const val EXTRA_ID = "id"
+        const val ACTION_NOTICE = "app.materialclock.NOTICE"
+        const val ACTION_SKIP = "app.materialclock.SKIP"
+        const val EXTRA_AT = "at"
     }
 }

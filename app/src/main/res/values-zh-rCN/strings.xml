@@ -294,4 +294,12 @@
     <string name="minor_ticks_60">60个刻度</string>
     <string name="about_translate_title">没有你的语言？</string>
     <string name="about_translate_hint">访问应用的 Crowdin 页面，帮助我们增加更多语言</string>
+    <string name="alarm_skip_next">跳过下一次</string>
+    <string name="alarm_skip_undo">已跳过下一次 · 撤销</string>
+    <string name="alarm_upcoming">%1$s 的闹钟</string>
+    <string name="alarm_dismiss_early">提前关闭</string>
+    <string name="alarm_pre_notice">闹钟预告</string>
+    <string name="alarm_pre_notice_hint">提前 30 分钟提醒，可直接关闭</string>
+    <string name="alarm_math">做算术题才能关闭</string>
+    <string name="alarm_math_hint">答对后闹钟才会停止</string>
 </resources>

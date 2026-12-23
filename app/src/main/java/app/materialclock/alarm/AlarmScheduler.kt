@@ -50,6 +50,15 @@ object AlarmScheduler {
             return
         }
         val at = next.toInstant().toEpochMilli()
+
+        // The early notice. Set only if it is still ahead, so saving an alarm a few minutes away does
+        // not post one on the spot. It need not be exact.
+        val noticeAt = at - PRE_NOTICE_MILLIS
+        if (noticeAt > System.currentTimeMillis()) {
+            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, noticeAt, noticePendingIntent(context, alarm.id))
+        } else {
+            am.cancel(noticePendingIntent(context, alarm.id))
+        }
         val fire = firePendingIntent(context, alarm.id)
         if (canScheduleExact(context)) {
             // The second intent is what the *system* opens when the user taps the status-bar alarm
@@ -69,7 +78,21 @@ object AlarmScheduler {
     fun cancel(context: Context, id: Long) {
         val am = context.getSystemService<AlarmManager>() ?: return
         am.cancel(firePendingIntent(context, id))
+        am.cancel(noticePendingIntent(context, id))
+        Notifications.hideUpcoming(context, id)
     }
+
+    const val PRE_NOTICE_MILLIS = 30 * 60_000L
+
+    private fun noticePendingIntent(context: Context, id: Long): PendingIntent =
+        PendingIntent.getBroadcast(
+            context,
+            id.toInt(),
+            Intent(context, AlarmReceiver::class.java)
+                .setAction(AlarmReceiver.ACTION_NOTICE)
+                .putExtra(AlarmReceiver.EXTRA_ID, id),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
 
     private fun firePendingIntent(context: Context, id: Long): PendingIntent =
         PendingIntent.getBroadcast(

@@ -25,6 +25,10 @@ data class AlarmSettings(
     val weekStart: WeekStart = WeekStart.SYSTEM,
     val dismissMode: DismissMode = DismissMode.TAP,
     val volumeButtonAction: VolumeButtonAction = VolumeButtonAction.CONTROL_VOLUME,
+    /** A quiet notification half an hour before an alarm, with a button to switch that ring off. */
+    val preNotice: Boolean = true,
+    /** Stopping an alarm takes solving a sum. */
+    val mathToDismiss: Boolean = false,
     val volumeRampSeconds: Int = 0,
 )
 

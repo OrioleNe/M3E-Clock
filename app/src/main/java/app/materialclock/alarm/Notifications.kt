@@ -45,6 +45,8 @@ object Notifications {
     const val ID_RINGING = 1
     const val ID_TIMER = 2
     const val ID_STOPWATCH = 3
+    const val CHANNEL_UPCOMING = "upcoming"
+    private const val ID_UPCOMING_BASE = 1000
 
     fun ensureChannels(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
@@ -62,6 +64,12 @@ object Notifications {
             }
         )
         nm.createNotificationChannel(
+            NotificationChannel(CHANNEL_UPCOMING, context.getString(R.string.alarm_pre_notice), NotificationManager.IMPORTANCE_DEFAULT).apply {
+                setSound(null, null)
+                enableVibration(false)
+            }
+        )
+        nm.createNotificationChannel(
             NotificationChannel(CHANNEL_TIMER, context.getString(R.string.timer_title), NotificationManager.IMPORTANCE_LOW).apply {
                 description = context.getString(R.string.timer_running)
                 setSound(null, null)
@@ -73,6 +81,33 @@ object Notifications {
                 setSound(null, null)
             }
         )
+    }
+
+    /* ── Upcoming alarm ─────────────────────────────────────────────────────────────────────── */
+
+    fun showUpcoming(context: Context, alarm: app.materialclock.core.Alarm, at: Long) {
+        val time = java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault()).format(java.util.Date(at))
+        val dismiss = PendingIntent.getBroadcast(
+            context,
+            alarm.id.toInt(),
+            Intent(context, AlarmReceiver::class.java)
+                .setAction(AlarmReceiver.ACTION_SKIP)
+                .putExtra(AlarmReceiver.EXTRA_ID, alarm.id)
+                .putExtra(AlarmReceiver.EXTRA_AT, at),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        val b = NotificationCompat.Builder(context, CHANNEL_UPCOMING)
+            .setSmallIcon(R.drawable.ic_stat_timer)
+            .setContentTitle(context.getString(R.string.alarm_upcoming, time))
+            .setContentText(alarm.label.ifBlank { context.getString(R.string.alarm_title) })
+            .setContentIntent(openApp(context, TAB_ALARMS))
+            .setTimeoutAfter((at - System.currentTimeMillis()).coerceAtLeast(1_000L))
+            .addAction(0, context.getString(R.string.alarm_dismiss_early), dismiss)
+        post(context, ID_UPCOMING_BASE + alarm.id.toInt(), b.build())
+    }
+
+    fun hideUpcoming(context: Context, id: Long) {
+        NotificationManagerCompat.from(context).cancel(ID_UPCOMING_BASE + id.toInt())
     }
 
     /* ── Timer ──────────────────────────────────────────────────────────────────────────────── */

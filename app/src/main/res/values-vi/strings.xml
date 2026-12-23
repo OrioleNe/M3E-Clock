@@ -303,4 +303,12 @@
     <string name="minor_ticks_60">60 vạch</string>
     <string name="about_translate_title">Không có ngôn ngữ mà bạn muốn</string>
     <string name="about_translate_hint">Truy cập trang Crowdin của ứng dụng để giúp chúng mình phát triển nhiều ngôn ngữ khác</string>
+    <string name="alarm_skip_next">Bỏ qua lần tới</string>
+    <string name="alarm_skip_undo">Đã bỏ qua lần tới · Hoàn tác</string>
+    <string name="alarm_upcoming">Báo thức lúc %1$s</string>
+    <string name="alarm_dismiss_early">Tắt sớm</string>
+    <string name="alarm_pre_notice">Nhắc trước báo thức</string>
+    <string name="alarm_pre_notice_hint">Trước 30 phút, có nút tắt sớm</string>
+    <string name="alarm_math">Giải phép tính để tắt</string>
+    <string name="alarm_math_hint">Báo thức chỉ tắt khi bạn trả lời đúng</string>
 </resources>
