@@ -1,5 +1,7 @@
 package app.materialclock.ui.screens
 
+import androidx.compose.runtime.remember
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -270,10 +272,12 @@ private fun KeyBox(
     label: String,
     content: @Composable () -> Unit,
 ) {
+    val interaction = remember { MutableInteractionSource() }
     Surface(
         onClick = onClick,
         color = container,
-        shape = CircleShape,
+        shape = app.materialclock.ui.pressMorphShape(interaction, rest = 29.dp),
+        interactionSource = interaction,
         modifier = modifier
             .height(58.dp)
             .clearAndSetSemantics { contentDescription = label },

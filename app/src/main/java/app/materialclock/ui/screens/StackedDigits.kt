@@ -1,5 +1,7 @@
 package app.materialclock.ui.screens
 
+import androidx.compose.runtime.remember
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -194,10 +196,13 @@ fun WidePill(
      */
     contentAlpha: Float = 1f,
 ) {
+    val interaction = remember { MutableInteractionSource() }
     androidx.compose.material3.Button(
         onClick = onClick,
         modifier = modifier.then(if (fillWidth) Modifier.fillMaxWidth() else Modifier).height(height),
-        shape = CircleShape,
+        // Large buttons tighten to a large corner, small ones to a small one.
+        shape = app.materialclock.ui.pressMorphShape(interaction, rest = height / 2, pressed = if (height >= 80.dp) 28.dp else 16.dp),
+        interactionSource = interaction,
         colors = androidx.compose.material3.ButtonDefaults.buttonColors(
             containerColor = if (outlined) Color.Transparent else container,
             contentColor = content,

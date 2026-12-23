@@ -1,5 +1,6 @@
 package app.materialclock.ui.sheets
 
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -85,26 +86,7 @@ import java.time.format.TextStyle
 import java.util.Locale
 
 /**
- * Add and edit are the same sheet.
- *
- * The only difference is whether Delete is offered, so making them two screens would mean
- * maintaining two copies of a time picker, a day row and a ringtone picker to save one boolean.
- * A new alarm arrives as an [Alarm] with `id == 0`, which the view model reads as "insert".
- *
- * ## It fits, and it does not scroll
- *
- * Everything is on one screen. A form that scrolls is a form where you cannot see what you are
- * about to save, and inside a sheet the scroll also fights the drag gesture that closes it.
- * Fitting cost three things: the dial is scaled (see [Scaled]); the section headers are gone,
- * since a row of weekday letters and a ringtone name do not need to be told what they are; and
- * there is no sheet title, because the sheet *is* the thing you tapped, so naming it is redundant.
- *
- * ## Saving
- *
- * Editing is live. Anything but Cancel commits: the Save button, dragging the sheet down, tapping
- * the scrim. That is how every settings screen on the phone behaves. A modal form that throws
- * away work because you dismissed it the wrong way is a trap. Cancel is the explicit discard, and
- * it is the only one.
+ * The alarm editor. Only Save writes the alarm; every other way out discards the changes.
  */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
@@ -132,7 +114,7 @@ fun AlarmEditSheet(
         is24Hour = true,
     )
 
-    /** Every exit but Cancel runs this. */
+    /** Save runs this. */
     fun commitAndClose() {
         if (!discard) {
             onSave(
@@ -165,7 +147,8 @@ fun AlarmEditSheet(
         }
     }
 
-    ModalBottomSheet(onDismissRequest = { commitAndClose() }, sheetState = sheetState) {
+    // Only Save saves. Tapping outside, swiping the sheet down and Back all leave the alarm as it was.
+    ModalBottomSheet(onDismissRequest = { discard = true; onDismiss() }, sheetState = sheetState) {
         Column(Modifier.padding(bottom = 20.dp)) {
 
             // The field and the dial are composed separately, rather than letting `TimePicker`
@@ -275,7 +258,10 @@ fun AlarmEditSheet(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 if (onDelete != null) {
+                    val delPress = remember { MutableInteractionSource() }
                     FilledTonalButton(
+                        shape = app.materialclock.ui.pressMorphShape(delPress, rest = ROW_H / 2),
+                        interactionSource = delPress,
                         onClick = { onDelete(initial.id); onDismiss() },
                         colors = ButtonDefaults.filledTonalButtonColors(
                             containerColor = MaterialTheme.colorScheme.errorContainer,
@@ -288,14 +274,20 @@ fun AlarmEditSheet(
                     }
                 }
                 // Outlined, because discarding is a retreat and should not compete for the eye.
+                val cancelPress = remember { MutableInteractionSource() }
                 OutlinedButton(
+                    shape = app.materialclock.ui.pressMorphShape(cancelPress, rest = ROW_H / 2),
+                    interactionSource = cancelPress,
                     onClick = { discard = true; onDismiss() },
                     contentPadding = PaddingValues(horizontal = 12.dp),
                     modifier = Modifier.weight(1.2f).height(ROW_H),
                 ) {
                     Text(stringResource(app.materialclock.R.string.cancel), style = MaterialTheme.typography.labelLargeEmphasized)
                 }
+                val savePress = remember { MutableInteractionSource() }
                 Button(
+                    shape = app.materialclock.ui.pressMorphShape(savePress, rest = ROW_H / 2),
+                    interactionSource = savePress,
                     onClick = { commitAndClose() },
                     contentPadding = PaddingValues(horizontal = 12.dp),
                     modifier = Modifier.weight(if (onDelete != null) 1.8f else 2.4f).height(ROW_H),
@@ -468,9 +460,12 @@ private fun FieldPill(text: String, selected: Boolean, editing: Boolean, onClick
         if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
         label = "pill ink",
     )
+    // Selected is a squarer shape than unselected, and a press tightens it further.
+    val interaction = remember { MutableInteractionSource() }
     Surface(
         color = container,
-        shape = CircleShape,
+        shape = app.materialclock.ui.pressMorphShape(interaction, rest = if (selected) 18.dp else FIELD_PILL_H / 2),
+        interactionSource = interaction,
         border = if (editing) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null,
         onClick = onClick,
     ) {
@@ -507,11 +502,13 @@ private fun MeridiemChip(text: String, selected: Boolean, onClick: () -> Unit) {
         if (selected) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
         label = "meridiem ink",
     )
+    val interaction = remember { MutableInteractionSource() }
     Surface(
         modifier = Modifier.height(MERIDIEM_CHIP_H),
         color = chipColor,
         contentColor = chipInk,
-        shape = CircleShape,
+        shape = app.materialclock.ui.pressMorphShape(interaction, rest = MERIDIEM_CHIP_H / 2, pressed = 8.dp),
+        interactionSource = interaction,
         onClick = onClick,
     ) {
         Box(Modifier.padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {

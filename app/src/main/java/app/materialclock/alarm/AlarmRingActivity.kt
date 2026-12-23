@@ -409,7 +409,9 @@ private fun MathDismiss(onSolved: () -> Unit) {
                 if (key.isEmpty()) {
                     Spacer(Modifier.weight(1f))
                 } else {
+                    val interaction = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
                     Surface(
+                        interactionSource = interaction,
                         onClick = {
                             if (key == "⌫") {
                                 typed = typed.dropLast(1)
@@ -424,7 +426,7 @@ private fun MathDismiss(onSolved: () -> Unit) {
                                 }
                             }
                         },
-                        shape = androidx.compose.foundation.shape.CircleShape,
+                        shape = app.materialclock.ui.pressMorphShape(interaction, rest = 26.dp),
                         color = MaterialTheme.colorScheme.surfaceContainerHighest,
                         modifier = Modifier.weight(1f).height(52.dp),
                     ) {
