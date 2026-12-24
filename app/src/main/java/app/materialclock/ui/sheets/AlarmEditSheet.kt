@@ -1,5 +1,6 @@
 package app.materialclock.ui.sheets
 
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.outlined.EventBusy
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -156,7 +157,14 @@ fun AlarmEditSheet(
 
     // Only Save saves. Tapping outside, swiping the sheet down and Back all leave the alarm as it was.
     ModalBottomSheet(onDismissRequest = { discard = true; onDismiss() }, sheetState = sheetState) {
-        Column(Modifier.padding(bottom = 20.dp)) {
+        // Scrollable, so that on a short screen the sheet's own drag and the content's scroll can
+        // hand a gesture back and forth. With a fixed-height column taller than the window, a drag
+        // down that was let go half way left the sheet with nothing to settle against and it froze.
+        Column(
+            Modifier
+                .verticalScroll(androidx.compose.foundation.rememberScrollState())
+                .padding(bottom = 20.dp),
+        ) {
 
             // The field and the dial are composed separately, rather than letting `TimePicker`
             // draw both.
