@@ -116,7 +116,7 @@ object Notifications {
         val running = timer.state == TimerState.RUNNING
         val b = NotificationCompat.Builder(context, CHANNEL_TIMER)
             .setSmallIcon(R.drawable.ic_stat_timer)
-            .setContentTitle(timer.label.ifBlank { context.getString(R.string.timer_title) })
+            .setContentTitle(timer.label.ifBlank { context.getString(R.string.timer_title) } + " · " + timer.base.clockFormat())
             .setOngoing(true)
             .setSilent(true)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
@@ -125,10 +125,10 @@ object Notifications {
             .addAction(
                 0,
                 if (running) context.getString(R.string.timer_pause) else context.getString(R.string.timer_resume),
-                broadcast(context, ClockActionReceiver.ACTION_TIMER_TOGGLE, 20),
+                broadcast(context, ClockActionReceiver.ACTION_TIMER_TOGGLE, timerCode(timer.id, 0), timer.id),
             )
-            .addAction(0, context.getString(R.string.timer_add_minute), broadcast(context, ClockActionReceiver.ACTION_TIMER_ADD, 21))
-            .addAction(0, context.getString(R.string.timer_cancel), broadcast(context, ClockActionReceiver.ACTION_TIMER_CANCEL, 22))
+            .addAction(0, context.getString(R.string.timer_add_minute), broadcast(context, ClockActionReceiver.ACTION_TIMER_ADD, timerCode(timer.id, 1), timer.id))
+            .addAction(0, context.getString(R.string.timer_cancel), broadcast(context, ClockActionReceiver.ACTION_TIMER_CANCEL, timerCode(timer.id, 2), timer.id))
 
         if (running) {
             // The platform ticks this. `when` is the moment it reaches zero.
@@ -141,12 +141,21 @@ object Notifications {
                 .setShowWhen(false)
                 .setContentText(context.getString(R.string.timer_paused_state, timer.pausedRemaining.clockFormat()))
         }
-        post(context, ID_TIMER, b.build())
+        post(context, timerNotificationId(timer.id), b.build())
     }
 
-    fun hideTimer(context: Context) {
+    fun hideTimer(context: Context, id: Long) {
+        NotificationManagerCompat.from(context).cancel(timerNotificationId(id))
+    }
+
+    /** The single notification older versions posted. */
+    fun hideLegacyTimer(context: Context) {
         NotificationManagerCompat.from(context).cancel(ID_TIMER)
     }
+
+    private fun timerNotificationId(id: Long) = 1_000_000 + id.toInt()
+
+    private fun timerCode(id: Long, action: Int) = 2_000_000 + id.toInt() * 4 + action
 
     /* ── Stopwatch ──────────────────────────────────────────────────────────────────────────── */
 

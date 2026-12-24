@@ -247,7 +247,7 @@ class AlarmService : Service() {
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 .setOngoing(true)
                 .setContentIntent(Notifications.openApp(context, Notifications.TAB_TIMERS))
-                .addAction(0, context.getString(R.string.stopwatch_stop), Notifications.broadcast(context, ClockActionReceiver.ACTION_TIMER_CANCEL, 24))
+                .addAction(0, context.getString(R.string.stopwatch_stop), Notifications.broadcast(context, ClockActionReceiver.ACTION_TIMER_STOP, 24))
                 .build()
     }
 }

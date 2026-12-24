@@ -123,7 +123,13 @@ data class ClockTimer(
     val state: TimerState = TimerState.IDLE,
     val deadlineElapsedMillis: Long = 0L,
     val pausedRemaining: Duration = total,
+    /** The length first asked for. +1:00 grows [total]; reset goes back to this. */
+    val base: Duration = total,
 ) {
+    /** How long a finished timer has been ringing. */
+    fun overdue(nowElapsedMillis: Long): Duration =
+        Duration.ofMillis((nowElapsedMillis - deadlineElapsedMillis).coerceAtLeast(0L))
+
     fun remaining(nowElapsedMillis: Long): Duration = when (state) {
         TimerState.RUNNING ->
             Duration.ofMillis((deadlineElapsedMillis - nowElapsedMillis).coerceAtLeast(0L))

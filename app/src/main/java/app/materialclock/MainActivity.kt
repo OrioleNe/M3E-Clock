@@ -98,7 +98,13 @@ class MainActivity : ComponentActivity() {
         }
         lifecycleScope.launch {
             val store = ClockStore(applicationContext)
-            launch { store.timer.collect { FloatState.timer = it } }
+            launch {
+                store.timers.collect { list ->
+                    // The floating window has room for one: the running one that ends first.
+                    FloatState.timer = list.filter { it.state == TimerState.RUNNING }.minByOrNull { it.deadlineElapsedMillis }
+                        ?: list.firstOrNull { it.state == TimerState.PAUSED }
+                }
+            }
             launch { store.stopwatch.collect { FloatState.stopwatch = it } }
             while (true) { refreshPip(); delay(300) }
         }

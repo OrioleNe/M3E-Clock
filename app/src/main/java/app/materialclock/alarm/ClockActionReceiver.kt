@@ -4,10 +4,8 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.os.SystemClock
-import app.materialclock.core.ClockTimer
 import app.materialclock.core.Lap
 import app.materialclock.core.Stopwatch
-import app.materialclock.core.TimerState
 import app.materialclock.data.ClockStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -35,13 +33,10 @@ class ClockActionReceiver : BroadcastReceiver() {
                 when (intent.action) {
                     ACTION_SNOOZE -> snooze(app, store, id)
                     ACTION_DISMISS -> AlarmService.stop(app)
-                    ACTION_TIMER_TOGGLE -> timerToggle(app, store)
-                    ACTION_TIMER_ADD -> timerAdd(app, store)
-                    ACTION_TIMER_CANCEL -> {
-                        AlarmService.stop(app)
-                        store.putTimer(null)
-                        TimerScheduler.sync(app, null)
-                    }
+                    ACTION_TIMER_TOGGLE -> TimerOps.toggle(app, id)
+                    ACTION_TIMER_ADD -> TimerOps.addMinute(app, id)
+                    ACTION_TIMER_CANCEL -> TimerOps.delete(app, id)
+                    ACTION_TIMER_STOP -> TimerOps.stopRinging(app)
                     ACTION_SW_TOGGLE -> stopwatchToggle(app, store)
                     ACTION_SW_LAP -> stopwatchLap(app, store)
                     ACTION_SW_RESET -> {
@@ -66,30 +61,6 @@ class ClockActionReceiver : BroadcastReceiver() {
         }
         store.putAlarms(updated)
         updated.firstOrNull { it.id == id }?.let { AlarmScheduler.schedule(context, it) }
-    }
-
-    private suspend fun timerToggle(context: Context, store: ClockStore) {
-        val t = store.timerNow() ?: return
-        val now = SystemClock.elapsedRealtime()
-        val next = when (t.state) {
-            TimerState.RUNNING -> t.copy(state = TimerState.PAUSED, pausedRemaining = t.remaining(now))
-            else -> t.copy(state = TimerState.RUNNING, deadlineElapsedMillis = now + t.pausedRemaining.toMillis())
-        }
-        store.putTimer(next)
-        TimerScheduler.sync(context, next)
-    }
-
-    private suspend fun timerAdd(context: Context, store: ClockStore) {
-        val t = store.timerNow() ?: return
-        val next: ClockTimer = when (t.state) {
-            TimerState.RUNNING -> t.copy(
-                total = t.total.plusMinutes(1),
-                deadlineElapsedMillis = t.deadlineElapsedMillis + 60_000L,
-            )
-            else -> t.copy(total = t.total.plusMinutes(1), pausedRemaining = t.pausedRemaining.plusMinutes(1))
-        }
-        store.putTimer(next)
-        TimerScheduler.sync(context, next)
     }
 
     private suspend fun stopwatchToggle(context: Context, store: ClockStore) {
@@ -120,6 +91,7 @@ class ClockActionReceiver : BroadcastReceiver() {
         const val ACTION_TIMER_TOGGLE = "app.materialclock.TIMER_TOGGLE"
         const val ACTION_TIMER_ADD = "app.materialclock.TIMER_ADD"
         const val ACTION_TIMER_CANCEL = "app.materialclock.TIMER_CANCEL"
+        const val ACTION_TIMER_STOP = "app.materialclock.TIMER_STOP"
         const val ACTION_SW_TOGGLE = "app.materialclock.SW_TOGGLE"
         const val ACTION_SW_LAP = "app.materialclock.SW_LAP"
         const val ACTION_SW_RESET = "app.materialclock.SW_RESET"

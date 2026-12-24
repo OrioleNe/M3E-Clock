@@ -21,13 +21,19 @@ import app.materialclock.core.TimerState
  */
 object TimerScheduler {
 
-    fun sync(context: Context, timer: ClockTimer?) {
+    fun cancel(context: Context, id: Long) {
+        context.getSystemService<AlarmManager>()?.cancel(expiryIntent(context, id))
+        Notifications.hideTimer(context, id)
+    }
+
+    fun sync(context: Context, timer: ClockTimer) {
         val am = context.getSystemService<AlarmManager>() ?: return
-        val pi = expiryIntent(context)
+        val pi = expiryIntent(context, timer.id)
         am.cancel(pi)
 
-        if (timer == null) {
-            Notifications.hideTimer(context)
+        // Reset and finished timers have nothing pending and nothing to show in the shade.
+        if (timer.state == TimerState.IDLE || timer.state == TimerState.FINISHED) {
+            Notifications.hideTimer(context, timer.id)
             return
         }
         if (timer.state == TimerState.RUNNING) {
@@ -60,10 +66,13 @@ object TimerScheduler {
         Notifications.showTimer(context, timer)
     }
 
-    private fun expiryIntent(context: Context): PendingIntent = PendingIntent.getBroadcast(
+    private fun expiryIntent(context: Context, id: Long): PendingIntent = PendingIntent.getBroadcast(
         context,
-        900,
-        Intent(context, AlarmReceiver::class.java).setAction(AlarmReceiver.ACTION_TIMER_EXPIRED),
+        id.toInt(),
+        // The data URI is what keeps one timer's alarm from replacing another's.
+        Intent(context, AlarmReceiver::class.java).setAction(AlarmReceiver.ACTION_TIMER_EXPIRED)
+            .setData(android.net.Uri.parse("timer://$id"))
+            .putExtra(AlarmReceiver.EXTRA_ID, id),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
 }

@@ -14,6 +14,7 @@ import androidx.lifecycle.viewModelScope
 import app.materialclock.alarm.AlarmScheduler
 import app.materialclock.alarm.AlarmService
 import app.materialclock.alarm.Notifications
+import app.materialclock.alarm.TimerOps
 import app.materialclock.alarm.TimerScheduler
 import app.materialclock.core.Alarm
 import app.materialclock.core.ClockTimer
@@ -91,8 +92,8 @@ class ClockViewModel(app: Application) : AndroidViewModel(app) {
         store.alarms.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
     val cities: StateFlow<List<WorldCity>> =
         store.cities.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
-    val timer: StateFlow<ClockTimer?> =
-        store.timer.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+    val timers: StateFlow<List<ClockTimer>> =
+        store.timers.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
     val stopwatch: StateFlow<Stopwatch> =
         store.stopwatch.stateIn(viewModelScope, SharingStarted.Eagerly, Stopwatch())
 
@@ -252,46 +253,23 @@ class ClockViewModel(app: Application) : AndroidViewModel(app) {
         if (total.isZero) return@launch
         val t = ClockTimer(
             id = store.nextId(),
-            label = label ?: ctx.getString(app.materialclock.R.string.timer_title),
+            label = label.orEmpty(),
             total = total,
             state = TimerState.RUNNING,
             deadlineElapsedMillis = SystemClock.elapsedRealtime() + total.toMillis(),
         )
         timerDigits = ""
-        store.putTimer(t)
+        store.editTimers { it + t }
         TimerScheduler.sync(ctx, t)
     }
 
-    fun pauseOrResumeTimer() = viewModelScope.launch {
-        val t = store.timerNow() ?: return@launch
-        val now = SystemClock.elapsedRealtime()
-        val next = when (t.state) {
-            TimerState.RUNNING -> t.copy(state = TimerState.PAUSED, pausedRemaining = t.remaining(now))
-            else -> t.copy(state = TimerState.RUNNING, deadlineElapsedMillis = now + t.pausedRemaining.toMillis())
-        }
-        store.putTimer(next)
-        TimerScheduler.sync(ctx, next)
-    }
+    fun toggleTimer(id: Long) = viewModelScope.launch { TimerOps.toggle(ctx, id) }
 
-    /** +10 s, the one adjustment a running timer needs. Extends the deadline, not a counter. */
-    fun addTenSeconds() = viewModelScope.launch {
-        val t = store.timerNow() ?: return@launch
-        val next = when (t.state) {
-            TimerState.RUNNING -> t.copy(
-                total = t.total.plusSeconds(10),
-                deadlineElapsedMillis = t.deadlineElapsedMillis + 10_000,
-            )
-            else -> t.copy(total = t.total.plusSeconds(10), pausedRemaining = t.pausedRemaining.plusSeconds(10))
-        }
-        store.putTimer(next)
-        TimerScheduler.sync(ctx, next)
-    }
+    fun addTimerMinute(id: Long) = viewModelScope.launch { TimerOps.addMinute(ctx, id) }
 
-    fun cancelTimer() = viewModelScope.launch {
-        AlarmService.stop(ctx)
-        store.putTimer(null)
-        TimerScheduler.sync(ctx, null)
-    }
+    fun resetTimer(id: Long) = viewModelScope.launch { TimerOps.reset(ctx, id) }
+
+    fun deleteTimer(id: Long) = viewModelScope.launch { TimerOps.delete(ctx, id) }
 
     /* ── Stopwatch ──────────────────────────────────────────────────────────────────────────── */
 

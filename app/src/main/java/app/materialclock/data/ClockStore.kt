@@ -55,7 +55,7 @@ class ClockStore(private val context: Context) {
     val cities: Flow<List<WorldCity>> = context.prefs.data.map { p ->
         p[KEY_CITIES]?.let(::parseCities) ?: seedCities()
     }
-    val timer: Flow<ClockTimer?> = context.prefs.data.map { p -> p[KEY_TIMER]?.let(::parseTimer) }
+    val timers: Flow<List<ClockTimer>> = context.prefs.data.map { readTimers(it[KEY_TIMERS], it[KEY_TIMER]) }
     val stopwatch: Flow<Stopwatch> = context.prefs.data.map { p ->
         p[KEY_STOPWATCH]?.let(::parseStopwatch) ?: Stopwatch()
     }
@@ -63,7 +63,7 @@ class ClockStore(private val context: Context) {
     /** A one-shot read, for the receivers and services that have no scope to collect in. */
     suspend fun settingsNow(): ClockSettings = settings.first()
     suspend fun alarmsNow(): List<Alarm> = alarms.first()
-    suspend fun timerNow(): ClockTimer? = timer.first()
+    suspend fun timersNow(): List<ClockTimer> = timers.first()
 
     suspend fun createBackup(): String {
         val snapshot = context.prefs.data.first()
@@ -110,8 +110,13 @@ class ClockStore(private val context: Context) {
         context.prefs.edit { it[KEY_CITIES] = encodeCities(list) }
     }
 
-    suspend fun putTimer(t: ClockTimer?) {
-        context.prefs.edit { p -> if (t == null) p.remove(KEY_TIMER) else p[KEY_TIMER] = encodeTimer(t) }
+    /** One atomic read-modify-write, so the app and a notification button cannot overwrite each other. */
+    suspend fun editTimers(block: (List<ClockTimer>) -> List<ClockTimer>) {
+        context.prefs.edit { p ->
+            val next = block(readTimers(p[KEY_TIMERS], p[KEY_TIMER]))
+            p[KEY_TIMERS] = JSONArray(next.map { JSONObject(encodeTimer(it)) }).toString()
+            p.remove(KEY_TIMER)
+        }
     }
 
     suspend fun putStopwatch(s: Stopwatch) {
@@ -209,6 +214,7 @@ class ClockStore(private val context: Context) {
         val KEY_ALARMS = stringPreferencesKey("alarms")
         val KEY_CITIES = stringPreferencesKey("cities")
         val KEY_TIMER = stringPreferencesKey("timer")
+        val KEY_TIMERS = stringPreferencesKey("timers_v2")
         val KEY_STOPWATCH = stringPreferencesKey("stopwatch")
         val KEY_NEXT_ID = longPreferencesKey("nextId")
 
@@ -579,6 +585,7 @@ private fun encodeTimer(t: ClockTimer) = JSONObject()
     .put("state", t.state.name)
     .put("deadline", t.deadlineElapsedMillis)
     .put("paused", t.pausedRemaining.toMillis())
+    .put("base", t.base.toMillis())
     .toString()
 
 private fun parseTimer(s: String): ClockTimer? = runCatching {
@@ -590,8 +597,18 @@ private fun parseTimer(s: String): ClockTimer? = runCatching {
         state = enumOr(o.getString("state"), TimerState.IDLE),
         deadlineElapsedMillis = o.getLong("deadline"),
         pausedRemaining = Duration.ofMillis(o.getLong("paused")),
+        base = Duration.ofMillis(o.optLong("base", o.getLong("total"))),
     )
 }.getOrNull()
+
+/** [legacy] is the single timer written by older versions. */
+private fun readTimers(list: String?, legacy: String?): List<ClockTimer> {
+    if (list == null) return listOfNotNull(legacy?.let(::parseTimer))
+    return runCatching {
+        val a = JSONArray(list)
+        (0 until a.length()).mapNotNull { parseTimer(a.getJSONObject(it).toString()) }
+    }.getOrDefault(emptyList())
+}
 
 private fun encodeStopwatch(s: Stopwatch) = JSONObject()
     .put("running", s.running)

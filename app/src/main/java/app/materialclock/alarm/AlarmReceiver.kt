@@ -38,7 +38,7 @@ class AlarmReceiver : BroadcastReceiver() {
             try {
                 when (intent.action) {
                     ACTION_FIRE -> fire(app, intent.getLongExtra(EXTRA_ID, -1L))
-                    ACTION_TIMER_EXPIRED -> timerExpired(app)
+                    ACTION_TIMER_EXPIRED -> timerExpired(app, intent.getLongExtra(EXTRA_ID, -1L))
                     ACTION_NOTICE -> notice(app, intent.getLongExtra(EXTRA_ID, -1L))
                     ACTION_SKIP -> skip(app, intent.getLongExtra(EXTRA_ID, -1L), intent.getLongExtra(EXTRA_AT, 0L))
                     else -> reschedule(app)
@@ -106,15 +106,24 @@ class AlarmReceiver : BroadcastReceiver() {
         next.firstOrNull { it.id == id && it.enabled }?.let { AlarmScheduler.schedule(context, it) }
     }
 
-    private suspend fun timerExpired(context: Context) {
+    private suspend fun timerExpired(context: Context, id: Long) {
         val store = ClockStore(context)
-        store.timerNow() ?: return
-        // Clear the timer, don't leave it at zero. A finished countdown is not a paused one, and a
-        // stored timer at 00:00 makes the app open on a dead ring instead of the keypad.
-        store.putTimer(null)
+        var finished = false
+        // The timer stays in the list, counting below zero, until it is stopped on screen.
+        store.editTimers { list ->
+            list.map { t ->
+                if (t.id == id && t.state == app.materialclock.core.TimerState.RUNNING) {
+                    finished = true
+                    t.copy(state = app.materialclock.core.TimerState.FINISHED, pausedRemaining = java.time.Duration.ZERO)
+                } else {
+                    t
+                }
+            }
+        }
+        if (!finished) return
         // Only the ringer's own notification. An earlier version also posted a separate "Hết giờ"
         // and the shade showed the same sentence twice, one dismissible and one not.
-        Notifications.hideTimer(context)
+        Notifications.hideTimer(context, id)
         ContextCompat.startForegroundService(
             context,
             Intent(context, AlarmService::class.java).setAction(AlarmService.ACTION_START_TIMER),
@@ -127,7 +136,8 @@ class AlarmReceiver : BroadcastReceiver() {
         AlarmScheduler.scheduleAll(context, store.alarmsNow())
         // A reboot resets elapsedRealtime, so any stored deadline is meaningless. Rebuild the
         // timer's notification from what survived and let the store's own clamp decide.
-        store.timerNow()?.let { TimerScheduler.sync(context, it) }
+        Notifications.hideLegacyTimer(context)
+        store.timersNow().forEach { TimerScheduler.sync(context, it) }
     }
 
     companion object {

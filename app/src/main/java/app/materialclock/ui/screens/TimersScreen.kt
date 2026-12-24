@@ -1,5 +1,36 @@
+@file:OptIn(
+    androidx.compose.material3.ExperimentalMaterial3Api::class,
+    androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class,
+)
+
 package app.materialclock.ui.screens
 
+import android.icu.text.MeasureFormat
+import android.icu.util.Measure
+import android.icu.util.MeasureUnit
+import java.util.Locale
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Stop
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.runtime.remember
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.animation.AnimatedContent
@@ -20,7 +51,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Backspace
-import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
@@ -29,7 +59,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.WavyProgressIndicatorDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,18 +78,8 @@ import app.materialclock.ui.theme.Numerals
 import java.time.Duration
 
 /**
- * The timer, in two states.
- *
- * **Setting** shows the entered time on one line, a ten-digit keypad, and a winder below it. The
- * winder is a drum seen edge-on rather than a slider; see [Winder] for why a slider was the wrong
- * shape for it. It and the keypad drive the same value, so you can type an exact 90 seconds or
- * wind roughly to twenty minutes, whichever the moment calls for.
- *
- * **Running** is a wavy circular ring with the remaining time inside it, and two controls: pause
- * and +10 s. `CircularWavyProgressIndicator` is genuinely expressive rather than a restyled
- * baseline ring, and the wave is the one thing on the screen in motion.
- *
- * A null timer *is* the setting state. There is no mode flag to fall out of step with the UI.
+ * Timers: a keypad when there are none, otherwise a card for each. More are added from the dock's
+ * plus button, which opens the same keypad in a sheet.
  */
 /**
  * The winder is a drum of whole units, and 24 hours at one unit a minute would be 1,440 of them,
@@ -87,29 +106,53 @@ private const val RING_SIZE_DP = 300
 
 @Composable
 fun TimersScreen(
-    timer: ClockTimer?,
+    timers: List<ClockTimer>,
     draft: Duration,
     nowElapsedMillis: Long,
+    adding: Boolean,
+    onDismissAdd: () -> Unit,
     onDigit: (Char) -> Unit,
     onBackspace: () -> Unit,
     onWind: (Int) -> Unit,
     onStart: () -> Unit,
-    onPauseResume: () -> Unit,
-    onAddTen: () -> Unit,
-    onCancel: () -> Unit,
+    onToggle: (Long) -> Unit,
+    onAddMinute: (Long) -> Unit,
+    onReset: (Long) -> Unit,
+    onDelete: (Long) -> Unit,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
 ) {
     AnimatedContent(
-        targetState = timer != null,
+        targetState = timers.isNotEmpty(),
         transitionSpec = { fadeIn() togetherWith fadeOut() },
         label = "timer-state",
         modifier = modifier.fillMaxSize().padding(contentPadding),
-    ) { running ->
-        if (running && timer != null) {
-            RunningTimer(timer, nowElapsedMillis, onPauseResume, onAddTen, onCancel)
+    ) { any ->
+        if (any) {
+            TimerGrid(timers, nowElapsedMillis, onToggle, onAddMinute, onReset, onDelete)
         } else {
-            SetTimer(draft, onDigit, onBackspace, onWind, onStart)
+            SetTimer(draft, onDigit, onBackspace, onWind, onStart, Modifier.fillMaxSize())
+        }
+    }
+
+    if (adding) {
+        ModalBottomSheet(
+            onDismissRequest = onDismissAdd,
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        ) {
+            SetTimer(
+                draft = draft,
+                onDigit = onDigit,
+                onBackspace = onBackspace,
+                onWind = onWind,
+                onStart = {
+                    if (!draft.isZero) {
+                        onStart()
+                        onDismissAdd()
+                    }
+                },
+                modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+            )
         }
     }
 }
@@ -123,6 +166,7 @@ private fun SetTimer(
     onBackspace: () -> Unit,
     onWind: (Int) -> Unit,
     onStart: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val total = draft.seconds
     val hh = "%02d".format(total / 3600)
@@ -131,7 +175,7 @@ private fun SetTimer(
     val armed = total > 0
 
     Column(
-        modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp),
+        modifier = modifier.padding(horizontal = 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Spacer(Modifier.height(4.dp))
@@ -286,110 +330,222 @@ private fun KeyBox(
     }
 }
 
-/* ── Running ───────────────────────────────────────────────────────────────────────────────── */
+/* ── The list ──────────────────────────────────────────────────────────────────────────────── */
+
+/** One timer fills the width; two or more sit side by side. */
+@Composable
+private fun TimerGrid(
+    timers: List<ClockTimer>,
+    nowElapsedMillis: Long,
+    onToggle: (Long) -> Unit,
+    onAddMinute: (Long) -> Unit,
+    onReset: (Long) -> Unit,
+    onDelete: (Long) -> Unit,
+) {
+    val single = timers.size == 1
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(if (single) 1 else 2),
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        // Newest first, so the one just started is in view.
+        items(timers.asReversed(), key = { it.id }) { t ->
+            TimerCard(
+                timer = t,
+                nowElapsedMillis = nowElapsedMillis,
+                large = single,
+                onToggle = { onToggle(t.id) },
+                onAddMinute = { onAddMinute(t.id) },
+                onReset = { onReset(t.id) },
+                onDelete = { onDelete(t.id) },
+                modifier = Modifier.animateItem(),
+            )
+        }
+    }
+}
 
 @Composable
-private fun RunningTimer(
+private fun TimerCard(
     timer: ClockTimer,
     nowElapsedMillis: Long,
-    onPauseResume: () -> Unit,
-    onAddTen: () -> Unit,
-    onCancel: () -> Unit,
+    large: Boolean,
+    onToggle: () -> Unit,
+    onAddMinute: () -> Unit,
+    onReset: () -> Unit,
+    onDelete: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    val remaining = timer.remaining(nowElapsedMillis)
-    val secs = remaining.seconds
-    val text = if (secs >= 3600) {
-        "%d:%02d:%02d".format(secs / 3600, (secs % 3600) / 60, secs % 60)
-    } else {
-        "%02d:%02d".format((secs % 3600) / 60, secs % 60)
-    }
+    val colors = MaterialTheme.colorScheme
     val running = timer.state == TimerState.RUNNING
+    val finished = timer.state == TimerState.FINISHED
+    val idle = timer.state == TimerState.IDLE
+    val onCard = if (finished) colors.onPrimaryContainer else colors.onSurface
 
-    // The readout is fitted, not fixed. "25:00" and "1:05:00" are different widths and the second
-    // one ran straight out of the ring: a timer set past an hour is exactly when you would not be
-    // watching it closely, so it must not be the case that breaks. Measured against the chord
-    // available inside the stroke, then scaled down only if it does not fit, so short times keep
-    // the full 62 dp.
+    // Round up while counting down, so 00:00 is the moment it rings and not a second before.
+    val secs = if (finished) {
+        timer.overdue(nowElapsedMillis).seconds
+    } else {
+        (timer.remaining(nowElapsedMillis).toMillis() + 999) / 1000
+    }
+    val text = (if (finished && secs > 0) "-" else "") + clockText(secs)
+
+    val locale = LocalConfiguration.current.locales[0]
+    val duration = remember(timer.base, locale) { spokenDuration(timer.base, locale) }
+    val title = timer.label.ifBlank { stringResource(app.materialclock.R.string.timer_title) } + " · " + duration
+    val action = stringResource(
+        when {
+            finished -> app.materialclock.R.string.stopwatch_stop
+            running -> app.materialclock.R.string.timer_pause
+            else -> app.materialclock.R.string.timer_resume
+        },
+    )
+
+    Surface(
+        color = if (finished) colors.primaryContainer else colors.surfaceContainer,
+        shape = RoundedCornerShape(28.dp),
+        modifier = modifier.fillMaxWidth(),
+    ) {
+        Column(
+            Modifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Row(Modifier.fillMaxWidth().padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    title,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = onCard,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+                IconButton(onClick = onDelete) {
+                    Icon(Icons.Rounded.Close, stringResource(app.materialclock.R.string.delete), tint = onCard)
+                }
+            }
+
+            // The whole dial is the pause / resume / stop button.
+            BoxWithConstraints(
+                Modifier
+                    .widthIn(max = RING_SIZE_DP.dp)
+                    .fillMaxWidth()
+                    .aspectRatio(1f)
+                    .clip(CircleShape)
+                    .clickable(onClickLabel = action, role = Role.Button, onClick = onToggle)
+                    .background(if (finished) colors.primary else Color.Transparent),
+                contentAlignment = Alignment.Center,
+            ) {
+                val side = maxWidth
+                if (!finished) {
+                    val stroke = Stroke(
+                        width = with(LocalDensity.current) { (if (large) 14.dp else 8.dp).toPx() },
+                        cap = StrokeCap.Round,
+                    )
+                    CircularWavyProgressIndicator(
+                        progress = { timer.fractionLeft(nowElapsedMillis) },
+                        modifier = Modifier.size(side),
+                        color = colors.primary,
+                        trackColor = colors.surfaceContainerHighest,
+                        stroke = stroke,
+                        trackStroke = stroke,
+                        gapSize = if (large) 10.dp else 6.dp,
+                        wavelength = if (large) 76.dp else 40.dp,
+                        amplitude = { if (running) 1f else 0f },
+                        waveSpeed = if (running) 28.dp else 0.dp,
+                    )
+                }
+                val ink = if (finished) colors.onPrimary else colors.onSurface
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    FittedTime(text, maxWidth = side * 0.66f, maxCap = if (large) 62.dp else 34.dp, color = ink)
+                    Spacer(Modifier.height(if (large) 16.dp else 8.dp))
+                    Icon(
+                        when {
+                            finished -> Icons.Rounded.Stop
+                            running -> Icons.Rounded.Pause
+                            else -> Icons.Rounded.PlayArrow
+                        },
+                        contentDescription = null,
+                        tint = ink,
+                        modifier = Modifier.size(if (large) 32.dp else 22.dp),
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(12.dp))
+            // A reset timer has no buttons, but keeps their room so cards in a row stay level.
+            val buttonHeight = if (large) 64.dp else 40.dp
+            Row(
+                Modifier.fillMaxWidth().height(buttonHeight),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            ) {
+                if (!idle) {
+                    CardButton(onClick = onAddMinute, height = buttonHeight, modifier = Modifier.weight(1f, fill = false).width(140.dp)) {
+                        Text("+1:00", style = MaterialTheme.typography.titleMedium, maxLines = 1)
+                    }
+                    if (!finished) {
+                        CardButton(onClick = onReset, height = buttonHeight, modifier = Modifier.width(buttonHeight)) {
+                            Icon(Icons.Rounded.Refresh, stringResource(app.materialclock.R.string.stopwatch_reset))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CardButton(onClick: () -> Unit, height: Dp, modifier: Modifier, content: @Composable () -> Unit) {
+    val interaction = remember { MutableInteractionSource() }
+    Surface(
+        onClick = onClick,
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+        shape = app.materialclock.ui.pressMorphShape(interaction, rest = height / 2),
+        interactionSource = interaction,
+        modifier = modifier.height(height),
+    ) {
+        Box(contentAlignment = Alignment.Center) { content() }
+    }
+}
+
+/** Full size when it fits inside the ring, scaled down when it does not (hours). */
+@Composable
+private fun FittedTime(text: String, maxWidth: Dp, maxCap: Dp, color: Color) {
     val measurer = rememberTextMeasurer()
-    val maxTextWidth = RING_SIZE_DP.dp * 0.62f
     val capHeight = with(LocalDensity.current) {
-        val ref = 62.dp
-        val refStyle = ClockFace.numerals(
-            capHeight = ref,
+        val style = ClockFace.numerals(
+            capHeight = maxCap,
             width = ClockFace.TIMER_WIDTH,
             weight = ClockFace.TIMER_WEIGHT,
             slashedZero = true,
         )
-        val measured = measurer.measure(text, refStyle).size.width.toDp()
-        if (measured <= maxTextWidth) ref else ref * (maxTextWidth / measured)
+        val measured = measurer.measure(text, style).size.width.toDp()
+        if (measured <= maxWidth) maxCap else maxCap * (maxWidth / measured)
     }
+    Numerals(
+        text = text,
+        capHeight = capHeight,
+        color = color,
+        width = ClockFace.TIMER_WIDTH,
+        weight = ClockFace.TIMER_WEIGHT,
+        slashedZero = true,
+    )
+}
 
-    Column(
-        Modifier.fillMaxSize().padding(horizontal = 20.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Spacer(Modifier.weight(1f))
-        Box(contentAlignment = Alignment.Center) {
-            CircularWavyProgressIndicator(
-                progress = { timer.fractionLeft(nowElapsedMillis) },
-                modifier = Modifier.size(RING_SIZE_DP.dp),
-                color = MaterialTheme.colorScheme.primary,
-                trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                stroke = Stroke(width = with(LocalDensity.current) { 18.dp.toPx() }, cap = StrokeCap.Round),
-                trackStroke = Stroke(width = with(LocalDensity.current) { 18.dp.toPx() }, cap = StrokeCap.Round),
-                gapSize = 10.dp,
-                // Retuned for the size it is actually drawn at. The defaults come from
-                // CircularProgressIndicatorTokens, which describe a **40 dp** indicator: 15 dp
-                // wavelength, 1.6 dp amplitude, 4 dp stroke. Rendered at 300 dp with those, the
-                // circumference fits about 63 waves and the amplitude is under a percent of the
-                // radius, which is why it read as a fuzzy edge rather than a wave. At 76 dp the
-                // ring carries about twelve, each big enough to see.
-                wavelength = 76.dp,
-                amplitude = { if (running) 1f else 0f },
-                // The one thing on the screen that moves. A countdown that is visibly running is
-                // the entire point of the state, and a still ring made it look paused.
-                waveSpeed = if (running) 28.dp else 0.dp,
-            )
-            Numerals(
-                text = text,
-                capHeight = capHeight,
-                color = MaterialTheme.colorScheme.onSurface,
-                width = ClockFace.TIMER_WIDTH,
-                weight = ClockFace.TIMER_WEIGHT,
-                slashedZero = true,
-            )
-        }
-        Spacer(Modifier.weight(1f))
+private fun clockText(secs: Long): String = if (secs >= 3600) {
+    "%d:%02d:%02d".format(secs / 3600, (secs % 3600) / 60, secs % 60)
+} else {
+    "%02d:%02d".format(secs / 60, secs % 60)
+}
 
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Box(Modifier.weight(1f)) {
-                WidePill(
-                    text = stringResource(if (running) app.materialclock.R.string.timer_pause else app.materialclock.R.string.timer_resume),
-                    icon = if (running) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                    onClick = onPauseResume,
-                    height = 78.dp,
-                )
-            }
-            Box(Modifier.weight(1f)) {
-                WidePill(
-                    text = stringResource(app.materialclock.R.string.timer_add_ten_seconds),
-                    icon = Icons.Rounded.Add,
-                    onClick = onAddTen,
-                    height = 78.dp,
-                    container = MaterialTheme.colorScheme.secondaryContainer,
-                    content = MaterialTheme.colorScheme.onSecondaryContainer,
-                )
-            }
-        }
-        Spacer(Modifier.height(8.dp))
-        WidePill(
-            text = stringResource(app.materialclock.R.string.timer_cancel),
-            icon = Icons.Rounded.Close,
-            onClick = onCancel,
-            outlined = true,
-            content = MaterialTheme.colorScheme.onSurfaceVariant,
-            height = 78.dp,
-        )
-        Spacer(Modifier.height(10.dp))
-    }
+/** "1 minute, 23 seconds" in the app's language, from the platform's own unit names. */
+private fun spokenDuration(d: Duration, locale: Locale): String {
+    val s = d.seconds
+    val parts = listOfNotNull(
+        (s / 3600).takeIf { it > 0 }?.let { Measure(it, MeasureUnit.HOUR) },
+        (s % 3600 / 60).takeIf { it > 0 }?.let { Measure(it, MeasureUnit.MINUTE) },
+        (s % 60).takeIf { it > 0 }?.let { Measure(it, MeasureUnit.SECOND) },
+    )
+    return MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.WIDE).formatMeasures(*parts.toTypedArray())
 }

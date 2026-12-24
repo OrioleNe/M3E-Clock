@@ -158,6 +158,8 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
         var showSettings by remember { mutableStateOf(false) }
         var showLanguages by remember { mutableStateOf(false) }
         var addingCity by remember { mutableStateOf(false) }
+        var addingTimer by remember { mutableStateOf(false) }
+        val hasTimers = vm.timers.collectAsStateWithLifecycle().value.isNotEmpty()
         val snackbar = remember { SnackbarHostState() }
         val scope = rememberCoroutineScope()
         val createBackup = rememberLauncherForActivityResult(
@@ -403,20 +405,28 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                     }
 
                     Tab.TIMERS -> {
-                        val timer by vm.timer.collectAsStateWithLifecycle()
-                        // Only tick while a timer exists; the setting screen has nothing moving.
-                        val now by rememberElapsedTicker(active = timer != null)
+                        val timers by vm.timers.collectAsStateWithLifecycle()
+                        // Only tick while something is counting.
+                        val now by rememberElapsedTicker(
+                            active = timers.any {
+                                it.state == app.materialclock.core.TimerState.RUNNING ||
+                                    it.state == app.materialclock.core.TimerState.FINISHED
+                            },
+                        )
                         TimersScreen(
-                            timer = timer,
+                            timers = timers,
                             draft = vm.draftDuration,
                             nowElapsedMillis = now,
+                            adding = addingTimer,
+                            onDismissAdd = { addingTimer = false },
                             onDigit = vm::pressDigit,
                             onBackspace = vm::backspace,
                             onWind = vm::windToMinutes,
                             onStart = { vm.startTimer() },
-                            onPauseResume = { vm.pauseOrResumeTimer() },
-                            onAddTen = { vm.addTenSeconds() },
-                            onCancel = { vm.cancelTimer() },
+                            onToggle = { vm.toggleTimer(it) },
+                            onAddMinute = { vm.addTimerMinute(it) },
+                            onReset = { vm.resetTimer(it) },
+                            onDelete = { vm.deleteTimer(it) },
                             contentPadding = edgeToEdge,
                         )
                     }
@@ -440,11 +450,22 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                 destinations = Tab.entries,
                 selected = tab,
                 onSelect = { tab = it },
-                // Timers and Stopwatch have nothing to add: you create those with the controls on
-                // the screen itself. The button therefore leaves rather than sitting there inert.
-                showAdd = tab == Tab.ALARMS || tab == Tab.WORLD,
-                addLabel = stringResource(if (tab == Tab.WORLD) app.materialclock.R.string.action_add_city else app.materialclock.R.string.action_add_alarm),
-                onAdd = { if (tab == Tab.WORLD) addingCity = true else editing = vm.blankAlarm() },
+                // With no timer the keypad is already on screen, and Stopwatch has nothing to add.
+                showAdd = tab == Tab.ALARMS || tab == Tab.WORLD || (tab == Tab.TIMERS && hasTimers),
+                addLabel = stringResource(
+                    when (tab) {
+                        Tab.WORLD -> app.materialclock.R.string.action_add_city
+                        Tab.TIMERS -> app.materialclock.R.string.add
+                        else -> app.materialclock.R.string.action_add_alarm
+                    },
+                ),
+                onAdd = {
+                    when (tab) {
+                        Tab.WORLD -> addingCity = true
+                        Tab.TIMERS -> addingTimer = true
+                        else -> editing = vm.blankAlarm()
+                    }
+                },
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .navigationBarsPadding()
