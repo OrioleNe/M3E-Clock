@@ -111,16 +111,34 @@ class AlarmReceiver : BroadcastReceiver() {
     private suspend fun timerExpired(context: Context, id: Long) {
         val store = ClockStore(context)
         var finished = false
-        // The timer stays in the list, counting below zero, until it is stopped on screen.
+        var advanced: app.materialclock.core.ClockTimer? = null
+        // The timer stays in the list, counting below zero, until it is stopped on screen. A routine
+        // with steps left moves to the next one instead and keeps going.
         store.editTimers { list ->
             list.map { t ->
-                if (t.id == id && t.state == app.materialclock.core.TimerState.RUNNING) {
-                    finished = true
-                    t.copy(state = app.materialclock.core.TimerState.FINISHED, pausedRemaining = java.time.Duration.ZERO)
-                } else {
-                    t
+                when {
+                    t.id != id || t.state != app.materialclock.core.TimerState.RUNNING -> t
+                    t.steps.isNotEmpty() && t.step < t.steps.lastIndex -> {
+                        val length = java.time.Duration.ofSeconds(t.steps[t.step + 1].toLong())
+                        t.copy(
+                            step = t.step + 1,
+                            total = length,
+                            base = length,
+                            pausedRemaining = length,
+                            deadlineElapsedMillis = android.os.SystemClock.elapsedRealtime() + length.toMillis(),
+                        ).also { advanced = it }
+                    }
+                    else -> {
+                        finished = true
+                        t.copy(state = app.materialclock.core.TimerState.FINISHED, pausedRemaining = java.time.Duration.ZERO)
+                    }
                 }
             }
+        }
+        advanced?.let {
+            TimerScheduler.sync(context, it)
+            Notifications.stepAlert(context, it)
+            return
         }
         if (!finished) return
         // Only the ringer's own notification. An earlier version also posted a separate "Hết giờ"

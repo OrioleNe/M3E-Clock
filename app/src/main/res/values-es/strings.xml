@@ -344,4 +344,19 @@
     <string name="alarm_shake_prompt">Agita el teléfono para apagar</string>
     <string name="alarm_escalate">Más fuerte tras cada posposición</string>
     <string name="alarm_escalate_hint">Empieza más bajo y sube con cada posposición</string>
+    <string name="menu_desk_mode">Modo escritorio</string>
+    <string name="menu_routine">Temporizador de intervalos</string>
+    <string name="routine_focus">Enfoque</string>
+    <string name="routine_break">Descanso</string>
+    <string name="routine_rounds">Rondas</string>
+    <string name="routine_start">Iniciar</string>
+    <string name="alarm_speak_time">Decir la hora al apagar</string>
+    <string name="alarm_speak_time_hint">Lee en voz alta la hora y la fecha tras detener la alarma</string>
+    <string name="alarm_sunrise">Brillo gradual de pantalla</string>
+    <string name="alarm_sunrise_hint">La pantalla empieza oscura y se ilumina mientras suena la alarma</string>
+    <string name="alarm_group">Grupo</string>
+    <string name="widget_next_label">Próxima alarma</string>
+    <string name="widget_next_skip">Omitir</string>
+    <string name="panel_type">Tipo de pantalla · en LCD el modo escritorio termina tras 1 minuto</string>
+    <string name="panel_auto">Automático</string>
 </resources>

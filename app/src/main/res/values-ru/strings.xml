@@ -353,4 +353,19 @@
     <string name="alarm_shake_prompt">Встряхните телефон, чтобы выключить</string>
     <string name="alarm_escalate">Громче после каждой отсрочки</string>
     <string name="alarm_escalate_hint">Сначала тише, с каждой отсрочкой громче</string>
+    <string name="menu_desk_mode">Режим настольных часов</string>
+    <string name="menu_routine">Интервальный таймер</string>
+    <string name="routine_focus">Работа</string>
+    <string name="routine_break">Перерыв</string>
+    <string name="routine_rounds">Раунды</string>
+    <string name="routine_start">Старт</string>
+    <string name="alarm_speak_time">Озвучить время при выключении</string>
+    <string name="alarm_speak_time_hint">После остановки будильника вслух называет время и дату</string>
+    <string name="alarm_sunrise">Плавное увеличение яркости</string>
+    <string name="alarm_sunrise_hint">Экран начинает с темного и становится ярче, пока звонит будильник</string>
+    <string name="alarm_group">Группа</string>
+    <string name="widget_next_label">Следующий будильник</string>
+    <string name="widget_next_skip">Пропустить</string>
+    <string name="panel_type">Тип экрана · на LCD режим закрывается через 1 минуту</string>
+    <string name="panel_auto">Авто</string>
 </resources>

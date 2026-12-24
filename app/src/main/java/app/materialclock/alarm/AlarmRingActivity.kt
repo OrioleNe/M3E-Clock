@@ -94,6 +94,7 @@ class AlarmRingActivity : ComponentActivity() {
     private var volumeButtonAction = VolumeButtonAction.CONTROL_VOLUME
     private var mathRequired = false
     private var shakeRequired = false
+    private var sunrise: android.animation.ValueAnimator? = null
     private var sensorManager: android.hardware.SensorManager? = null
     private var shakeHits = 0
     private var shakeWindowStart = 0L
@@ -123,6 +124,11 @@ class AlarmRingActivity : ComponentActivity() {
         }
 
         override fun onAccuracyChanged(sensor: android.hardware.Sensor?, accuracy: Int) = Unit
+    }
+
+    override fun onDestroy() {
+        sunrise?.cancel()
+        super.onDestroy()
     }
 
     override fun onResume() {
@@ -170,6 +176,18 @@ class AlarmRingActivity : ComponentActivity() {
             ?.getDefaultSensor(android.hardware.Sensor.TYPE_ACCELEROMETER) != null
         val shake = alarmSettings?.shakeToDismiss == true && hasAccelerometer
         shakeRequired = shake
+        if (alarmSettings?.sunriseScreen == true) {
+            val rampMs = maxOf(alarmSettings?.volumeRampSeconds ?: 0, 30) * 1000L
+            sunrise = android.animation.ValueAnimator.ofFloat(0.03f, 1f).apply {
+                duration = rampMs
+                addUpdateListener {
+                    val p = window.attributes
+                    p.screenBrightness = it.animatedValue as Float
+                    window.attributes = p
+                }
+                start()
+            }
+        }
         mathRequired = math || shake
 
         onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPressedCallback(true) {

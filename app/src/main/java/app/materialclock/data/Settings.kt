@@ -33,6 +33,10 @@ data class AlarmSettings(
     val shakeToDismiss: Boolean = false,
     /** Each snooze rings louder than the last. */
     val escalateOnSnooze: Boolean = false,
+    /** After an alarm is stopped, say the time and date aloud. */
+    val speakTime: Boolean = false,
+    /** The ring screen starts dark and brightens while the alarm sounds. */
+    val sunriseScreen: Boolean = false,
     val volumeRampSeconds: Int = 0,
 )
 

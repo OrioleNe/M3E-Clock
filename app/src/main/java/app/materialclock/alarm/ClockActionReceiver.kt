@@ -32,7 +32,10 @@ class ClockActionReceiver : BroadcastReceiver() {
             try {
                 when (intent.action) {
                     ACTION_SNOOZE -> snooze(app, store, id)
-                    ACTION_DISMISS -> AlarmService.stop(app)
+                    ACTION_DISMISS -> {
+                        AlarmService.stop(app)
+                        if (store.settingsNow().alarms.speakTime) speakTime(app)
+                    }
                     ACTION_TIMER_TOGGLE -> TimerOps.toggle(app, id)
                     ACTION_TIMER_ADD -> TimerOps.addMinute(app, id)
                     ACTION_TIMER_CANCEL -> TimerOps.delete(app, id)
@@ -86,6 +89,44 @@ class ClockActionReceiver : BroadcastReceiver() {
         val next = sw.copy(laps = listOf(Lap(sw.laps.size + 1, total.minus(previous), total)) + sw.laps)
         store.putStopwatch(next)
         Notifications.showStopwatch(context, next)
+    }
+
+    /** Reads the time and date aloud, then lets go. Gives up after a few seconds rather than hang. */
+    private suspend fun speakTime(context: Context) {
+        kotlinx.coroutines.withTimeoutOrNull(9_000L) {
+            kotlinx.coroutines.suspendCancellableCoroutine<Unit> { cont ->
+                var engine: android.speech.tts.TextToSpeech? = null
+                engine = android.speech.tts.TextToSpeech(context) { status ->
+                    val tts = engine
+                    if (status != android.speech.tts.TextToSpeech.SUCCESS || tts == null) {
+                        if (cont.isActive) cont.resumeWith(Result.success(Unit))
+                        return@TextToSpeech
+                    }
+                    val locale = app.materialclock.AppLanguage.wrap(context).resources.configuration.locales[0]
+                    tts.language = locale
+                    tts.setOnUtteranceProgressListener(object : android.speech.tts.UtteranceProgressListener() {
+                        override fun onStart(utteranceId: String?) = Unit
+
+                        override fun onDone(utteranceId: String?) {
+                            tts.shutdown()
+                            if (cont.isActive) cont.resumeWith(Result.success(Unit))
+                        }
+
+                        @Deprecated("Required by the base class")
+                        override fun onError(utteranceId: String?) {
+                            tts.shutdown()
+                            if (cont.isActive) cont.resumeWith(Result.success(Unit))
+                        }
+                    })
+                    val now = java.time.ZonedDateTime.now()
+                    val text = java.time.format.DateTimeFormatter.ofLocalizedTime(java.time.format.FormatStyle.SHORT)
+                        .withLocale(locale).format(now) + ", " +
+                        java.time.format.DateTimeFormatter.ofPattern("EEEE d MMMM", locale).format(now)
+                    tts.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "time")
+                }
+                cont.invokeOnCancellation { engine?.shutdown() }
+            }
+        }
     }
 
     companion object {

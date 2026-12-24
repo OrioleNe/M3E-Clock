@@ -36,6 +36,8 @@ data class Alarm(
     val skipAtMillis: Long? = null,
     /** Epoch day the alarm rings again from; earlier days are skipped. Null means not paused. */
     val resumeOnEpochDay: Long? = null,
+    /** Alarms with the same non-blank group can be switched on and off together. */
+    val group: String = "",
 ) {
     val isOneShot: Boolean get() = days.isEmpty()
 
@@ -130,6 +132,10 @@ data class ClockTimer(
     val pausedRemaining: Duration = total,
     /** The length first asked for. +1:00 grows [total]; reset goes back to this. */
     val base: Duration = total,
+    /** An interval routine: the length in seconds of each step, focus and break alternating. */
+    val steps: List<Int> = emptyList(),
+    /** Which of [steps] is running. */
+    val step: Int = 0,
 ) {
     /** How long a finished timer has been ringing. */
     fun overdue(nowElapsedMillis: Long): Duration =

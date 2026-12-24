@@ -111,6 +111,56 @@
 
         <receiver android:name=".alarm.ClockActionReceiver" android:exported="false" />
 
+        <receiver
+            android:name=".widget.NextAlarmWidget"
+            android:exported="false"
+            android:label="@string/widget_next_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/next_alarm_widget_info" />
+        </receiver>
+
+        <!-- Desk mode as a screen saver. -->
+        <service
+            android:name=".dream.DeskDreamService"
+            android:exported="true"
+            android:icon="@drawable/ic_stat_timer"
+            android:label="@string/menu_desk_mode"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.dream"
+                android:resource="@xml/desk_dream" />
+        </service>
+
+        <service
+            android:name=".tile.TimerTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_stat_timer"
+            android:label="@string/tab_timer"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".tile.StopwatchTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_stat_stopwatch"
+            android:label="@string/tab_stopwatch"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
         <!-- Timer presets and the stopwatch, one tap each from the home screen. -->
         <receiver
             android:name=".widget.QuickTimerWidget"

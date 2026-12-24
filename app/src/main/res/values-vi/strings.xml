@@ -362,4 +362,19 @@
     <string name="alarm_shake_prompt">Lắc điện thoại để tắt</string>
     <string name="alarm_escalate">Chuông to dần mỗi lần báo lại</string>
     <string name="alarm_escalate_hint">Bắt đầu nhỏ hơn và to dần sau mỗi lần báo lại</string>
+    <string name="menu_desk_mode">Chế độ đặt bàn</string>
+    <string name="menu_routine">Chuỗi hẹn giờ</string>
+    <string name="routine_focus">Tập trung</string>
+    <string name="routine_break">Nghỉ</string>
+    <string name="routine_rounds">Số vòng</string>
+    <string name="routine_start">Bắt đầu</string>
+    <string name="alarm_speak_time">Đọc giờ khi tắt báo thức</string>
+    <string name="alarm_speak_time_hint">Đọc to giờ và ngày sau khi bạn tắt báo thức</string>
+    <string name="alarm_sunrise">Màn hình sáng dần</string>
+    <string name="alarm_sunrise_hint">Màn hình bắt đầu tối rồi sáng dần khi báo thức reo</string>
+    <string name="alarm_group">Nhóm</string>
+    <string name="widget_next_label">Báo thức kế tiếp</string>
+    <string name="widget_next_skip">Bỏ qua</string>
+    <string name="panel_type">Loại màn hình · LCD tự tắt chế độ đặt bàn sau 1 phút</string>
+    <string name="panel_auto">Tự động</string>
 </resources>

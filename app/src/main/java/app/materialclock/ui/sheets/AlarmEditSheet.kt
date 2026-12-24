@@ -109,6 +109,7 @@ fun AlarmEditSheet(
     var discard by remember(initial.id) { mutableStateOf(false) }
     var resumeDay by rememberSaveable(initial.id) { mutableStateOf(initial.resumeOnEpochDay) }
     var pickingDate by remember { mutableStateOf(false) }
+    var group by rememberSaveable(initial.id) { mutableStateOf(initial.group) }
 
     val timeState = rememberTimePickerState(
         initialHour = initial.time.hour,
@@ -130,6 +131,7 @@ fun AlarmEditSheet(
                     vibrate = vibrate,
                     soundUri = soundUri,
                     resumeOnEpochDay = resumeDay,
+                    group = group.trim(),
                 )
             )
         }
@@ -194,6 +196,15 @@ fun AlarmEditSheet(
                 value = label,
                 onValueChange = { label = it },
                 label = { Text(stringResource(app.materialclock.R.string.alarm_label)) },
+                singleLine = true,
+                shape = MaterialTheme.shapes.large,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = EDGE),
+            )
+            Spacer(Modifier.height(8.dp))
+            OutlinedTextField(
+                value = group,
+                onValueChange = { group = it.take(24) },
+                label = { Text(stringResource(app.materialclock.R.string.alarm_group)) },
                 singleLine = true,
                 shape = MaterialTheme.shapes.large,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = EDGE),

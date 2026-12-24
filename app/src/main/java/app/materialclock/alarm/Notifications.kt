@@ -46,6 +46,7 @@ object Notifications {
     const val ID_TIMER = 2
     const val ID_STOPWATCH = 3
     const val CHANNEL_UPCOMING = "upcoming"
+    const val CHANNEL_STEP = "step"
     private const val ID_UPCOMING_BASE = 1000
 
     fun ensureChannels(context: Context) {
@@ -68,6 +69,10 @@ object Notifications {
                 setSound(null, null)
                 enableVibration(false)
             }
+        )
+        // Unlike the timer channel this one has a sound: it marks the hand-over between two steps.
+        nm.createNotificationChannel(
+            NotificationChannel(CHANNEL_STEP, context.getString(R.string.menu_routine), NotificationManager.IMPORTANCE_HIGH)
         )
         nm.createNotificationChannel(
             NotificationChannel(CHANNEL_TIMER, context.getString(R.string.timer_title), NotificationManager.IMPORTANCE_LOW).apply {
@@ -116,7 +121,7 @@ object Notifications {
         val running = timer.state == TimerState.RUNNING
         val b = NotificationCompat.Builder(context, CHANNEL_TIMER)
             .setSmallIcon(R.drawable.ic_stat_timer)
-            .setContentTitle(timer.label.ifBlank { context.getString(R.string.timer_title) } + " · " + timer.base.clockFormat())
+            .setContentTitle(if (timer.steps.isNotEmpty()) routineTitle(context, timer) else timer.label.ifBlank { context.getString(R.string.timer_title) } + " · " + timer.base.clockFormat())
             .setOngoing(true)
             .setSilent(true)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
@@ -142,6 +147,27 @@ object Notifications {
                 .setContentText(context.getString(R.string.timer_paused_state, timer.pausedRemaining.clockFormat()))
         }
         post(context, timerNotificationId(timer.id), b.build())
+    }
+
+    /** "Focus · 2/4" or "Break · 2/4". */
+    fun routineTitle(context: Context, timer: app.materialclock.core.ClockTimer): String {
+        val kind = context.getString(if (timer.step % 2 == 0) R.string.routine_focus else R.string.routine_break)
+        return listOfNotNull(timer.label.takeIf { it.isNotBlank() }, kind, "${timer.step / 2 + 1}/${(timer.steps.size + 1) / 2}")
+            .joinToString(" · ")
+    }
+
+    /** A short chime and a heads-up when a routine moves on to its next step. */
+    fun stepAlert(context: Context, timer: app.materialclock.core.ClockTimer) {
+        ensureChannels(context)
+        val n = NotificationCompat.Builder(context, CHANNEL_STEP)
+            .setSmallIcon(R.drawable.ic_stat_timer)
+            .setContentTitle(routineTitle(context, timer))
+            .setContentText(java.time.Duration.ofSeconds(timer.steps[timer.step].toLong()).clockFormat())
+            .setAutoCancel(true)
+            .setTimeoutAfter(15_000L)
+            .setContentIntent(openApp(context, TAB_TIMERS))
+            .build()
+        post(context, 1_500_000 + timer.id.toInt(), n)
     }
 
     fun hideTimer(context: Context, id: Long) {

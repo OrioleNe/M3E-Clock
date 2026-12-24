@@ -355,4 +355,19 @@
     <string name="alarm_shake_prompt">بند کرنے کے لیے فون ہلائیں</string>
     <string name="alarm_escalate">ہر اسنوز کے بعد آواز تیز</string>
     <string name="alarm_escalate_hint">ابتدا میں آہستہ، ہر اسنوز پر تیز ہوتا جاتا ہے</string>
+    <string name="menu_desk_mode">ڈیسک موڈ</string>
+    <string name="menu_routine">وقفہ وار ٹائمر</string>
+    <string name="routine_focus">توجہ</string>
+    <string name="routine_break">وقفہ</string>
+    <string name="routine_rounds">راؤنڈ</string>
+    <string name="routine_start">شروع کریں</string>
+    <string name="alarm_speak_time">بند کرنے پر وقت بولیں</string>
+    <string name="alarm_speak_time_hint">الارم بند کرنے کے بعد وقت اور تاریخ بول کر سنائی جاتی ہے</string>
+    <string name="alarm_sunrise">اسکرین آہستہ آہستہ روشن</string>
+    <string name="alarm_sunrise_hint">الارم بجنے کے دوران اسکرین تاریکی سے آہستہ آہستہ روشن ہوتی ہے</string>
+    <string name="alarm_group">گروپ</string>
+    <string name="widget_next_label">اگلا الارم</string>
+    <string name="widget_next_skip">چھوڑیں</string>
+    <string name="panel_type">اسکرین کی قسم · LCD پر ڈیسک موڈ 1 منٹ بعد بند ہو جاتا ہے</string>
+    <string name="panel_auto">خودکار</string>
 </resources>

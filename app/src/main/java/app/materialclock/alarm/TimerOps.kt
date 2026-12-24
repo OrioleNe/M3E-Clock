@@ -57,6 +57,24 @@ object TimerOps {
         TimerScheduler.sync(context, t)
     }
 
+    /** Focus and break steps one after another; each hand-over rings briefly, the last one rings for real. */
+    suspend fun startRoutine(context: Context, steps: List<Int>) {
+        if (steps.isEmpty()) return
+        val store = ClockStore(context)
+        val first = java.time.Duration.ofSeconds(steps[0].toLong())
+        val t = ClockTimer(
+            id = store.nextId(),
+            label = "",
+            total = first,
+            state = TimerState.RUNNING,
+            deadlineElapsedMillis = SystemClock.elapsedRealtime() + first.toMillis(),
+            steps = steps,
+            step = 0,
+        )
+        store.editTimers { it + t }
+        TimerScheduler.sync(context, t)
+    }
+
     suspend fun reset(context: Context, id: Long) = change(context, id) { it.rewound() }
 
     suspend fun delete(context: Context, id: Long) {
@@ -77,8 +95,10 @@ object TimerOps {
         AlarmService.stop(context)
     }
 
-    private fun ClockTimer.rewound() =
-        copy(state = TimerState.IDLE, total = base, pausedRemaining = base, deadlineElapsedMillis = 0L)
+    private fun ClockTimer.rewound(): ClockTimer {
+        val first = steps.firstOrNull()?.let { java.time.Duration.ofSeconds(it.toLong()) } ?: base
+        return copy(state = TimerState.IDLE, step = 0, total = first, base = first, pausedRemaining = first, deadlineElapsedMillis = 0L)
+    }
 
     private suspend fun change(context: Context, id: Long, block: (ClockTimer) -> ClockTimer) {
         val store = ClockStore(context)

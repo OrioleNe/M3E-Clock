@@ -340,4 +340,19 @@
     <string name="alarm_shake_prompt">Goyang ponsel untuk mematikan</string>
     <string name="alarm_escalate">Makin keras setiap tunda</string>
     <string name="alarm_escalate_hint">Mulai pelan dan makin keras setiap kali ditunda</string>
+    <string name="menu_desk_mode">Mode meja</string>
+    <string name="menu_routine">Timer interval</string>
+    <string name="routine_focus">Fokus</string>
+    <string name="routine_break">Istirahat</string>
+    <string name="routine_rounds">Putaran</string>
+    <string name="routine_start">Mulai</string>
+    <string name="alarm_speak_time">Ucapkan jam saat dimatikan</string>
+    <string name="alarm_speak_time_hint">Membacakan jam dan tanggal setelah alarm dimatikan</string>
+    <string name="alarm_sunrise">Layar makin terang bertahap</string>
+    <string name="alarm_sunrise_hint">Layar mulai gelap lalu makin terang saat alarm berbunyi</string>
+    <string name="alarm_group">Grup</string>
+    <string name="widget_next_label">Alarm berikutnya</string>
+    <string name="widget_next_skip">Lewati</string>
+    <string name="panel_type">Jenis layar · pada LCD mode meja berhenti setelah 1 menit</string>
+    <string name="panel_auto">Otomatis</string>
 </resources>

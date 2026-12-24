@@ -355,4 +355,19 @@
     <string name="alarm_shake_prompt">摇晃手机以关闭</string>
     <string name="alarm_escalate">每次贪睡后音量变大</string>
     <string name="alarm_escalate_hint">起初音量较小，每次贪睡后逐渐变大</string>
+    <string name="menu_desk_mode">桌面模式</string>
+    <string name="menu_routine">间歇计时</string>
+    <string name="routine_focus">专注</string>
+    <string name="routine_break">休息</string>
+    <string name="routine_rounds">轮数</string>
+    <string name="routine_start">开始</string>
+    <string name="alarm_speak_time">关闭时报时</string>
+    <string name="alarm_speak_time_hint">关闭闹钟后朗读当前时间和日期</string>
+    <string name="alarm_sunrise">屏幕渐亮</string>
+    <string name="alarm_sunrise_hint">闹钟响起时屏幕从暗到亮逐渐变亮</string>
+    <string name="alarm_group">分组</string>
+    <string name="widget_next_label">下一个闹钟</string>
+    <string name="widget_next_skip">跳过</string>
+    <string name="panel_type">屏幕类型 · LCD 屏会在 1 分钟后退出桌面模式</string>
+    <string name="panel_auto">自动</string>
 </resources>

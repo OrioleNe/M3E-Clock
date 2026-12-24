@@ -376,4 +376,21 @@
     <string name="alarm_shake_prompt">Shake the phone to dismiss</string>
     <string name="alarm_escalate">Louder after each snooze</string>
     <string name="alarm_escalate_hint">Starts quieter and gets louder every time you snooze</string>
+    <string name="menu_desk_mode">Desk mode</string>
+    <string name="menu_routine">Interval timer</string>
+    <string name="routine_focus">Focus</string>
+    <string name="routine_break">Break</string>
+    <string name="routine_rounds">Rounds</string>
+    <string name="routine_start">Start</string>
+    <string name="alarm_speak_time">Say the time when dismissed</string>
+    <string name="alarm_speak_time_hint">Reads the time and date aloud after you stop an alarm</string>
+    <string name="alarm_sunrise">Gradual screen brightness</string>
+    <string name="alarm_sunrise_hint">The screen starts dark and brightens while the alarm rings</string>
+    <string name="alarm_group">Group</string>
+    <string name="widget_next_label">Next alarm</string>
+    <string name="widget_next_skip">Skip</string>
+    <string name="panel_type">Screen type · LCD ends desk mode after 1 minute</string>
+    <string name="panel_auto">Automatic</string>
+    <string name="panel_oled" translatable="false">OLED</string>
+    <string name="panel_lcd" translatable="false">LCD</string>
 </resources>

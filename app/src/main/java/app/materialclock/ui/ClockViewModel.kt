@@ -152,6 +152,16 @@ class ClockViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    fun setGroupEnabled(group: String, enabled: Boolean) = viewModelScope.launch {
+        val next = store.alarmsNow().map {
+            if (it.group == group) it.copy(enabled = enabled, snoozedUntilMillis = null, skipAtMillis = null) else it
+        }
+        store.putAlarms(next)
+        next.filter { it.group == group }.forEach {
+            if (enabled) AlarmScheduler.schedule(ctx, it) else AlarmScheduler.cancel(ctx, it.id)
+        }
+    }
+
     /** Skip the next ring of a repeating alarm, or take that back if one is already skipped. */
     fun toggleSkipNext(id: Long) = viewModelScope.launch {
         val now = java.time.ZonedDateTime.now()
@@ -266,6 +276,16 @@ class ClockViewModel(app: Application) : AndroidViewModel(app) {
     fun toggleTimer(id: Long) = viewModelScope.launch { TimerOps.toggle(ctx, id) }
 
     fun addTimerMinute(id: Long) = viewModelScope.launch { TimerOps.addMinute(ctx, id) }
+
+    fun startRoutine(focusMin: Int, breakMin: Int, rounds: Int) = viewModelScope.launch {
+        val steps = buildList {
+            repeat(rounds) { r ->
+                add(focusMin * 60)
+                if (r < rounds - 1) add(breakMin * 60)
+            }
+        }
+        TimerOps.startRoutine(ctx, steps)
+    }
 
     fun renameTimer(id: Long, label: String) = viewModelScope.launch { TimerOps.rename(ctx, id, label) }
 

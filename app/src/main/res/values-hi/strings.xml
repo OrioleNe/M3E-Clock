@@ -353,4 +353,19 @@
     <string name="alarm_shake_prompt">बंद करने के लिए फ़ोन हिलाएँ</string>
     <string name="alarm_escalate">हर स्नूज़ के बाद तेज़ आवाज़</string>
     <string name="alarm_escalate_hint">शुरू में धीमा, हर स्नूज़ पर तेज़ होता जाता है</string>
+    <string name="menu_desk_mode">डेस्क मोड</string>
+    <string name="menu_routine">अंतराल टाइमर</string>
+    <string name="routine_focus">फ़ोकस</string>
+    <string name="routine_break">ब्रेक</string>
+    <string name="routine_rounds">राउंड</string>
+    <string name="routine_start">शुरू करें</string>
+    <string name="alarm_speak_time">बंद करने पर समय बोलें</string>
+    <string name="alarm_speak_time_hint">अलार्म बंद करने के बाद समय और तारीख़ बोलकर सुनाता है</string>
+    <string name="alarm_sunrise">स्क्रीन धीरे-धीरे उज्ज्वल</string>
+    <string name="alarm_sunrise_hint">अलार्म बजने के दौरान स्क्रीन अँधेरे से धीरे-धीरे उज्ज्वल होती है</string>
+    <string name="alarm_group">समूह</string>
+    <string name="widget_next_label">अगला अलार्म</string>
+    <string name="widget_next_skip">छोड़ें</string>
+    <string name="panel_type">स्क्रीन का प्रकार · LCD पर डेस्क मोड 1 मिनट बाद बंद हो जाता है</string>
+    <string name="panel_auto">स्वचालित</string>
 </resources>

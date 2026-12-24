@@ -135,8 +135,9 @@ fun StopwatchScreen(
                 contentPadding = PaddingValues(horizontal = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(LAP_GAP),
             ) {
+                val average = if (stopwatch.laps.size >= 2) stopwatch.laps.map { it.split.toMillis() }.average().toLong() else null
                 items(stopwatch.laps, key = { it.index }) { lap ->
-                    LapRow(lap, fastest == lap.index, slowest == lap.index)
+                    LapRow(lap, fastest == lap.index, slowest == lap.index, average?.let { lap.split.toMillis() - it })
                 }
             }
         }
@@ -357,7 +358,7 @@ private val LAP_ROW_HEIGHT = 48.dp
 private val LAP_GAP = 4.dp
 
 @Composable
-private fun LapRow(lap: Lap, isFastest: Boolean, isSlowest: Boolean) {
+private fun LapRow(lap: Lap, isFastest: Boolean, isSlowest: Boolean, deltaMs: Long?) {
     val badge = when {
         isFastest -> MaterialTheme.colorScheme.tertiaryContainer
         isSlowest -> MaterialTheme.colorScheme.errorContainer
@@ -396,6 +397,15 @@ private fun LapRow(lap: Lap, isFastest: Boolean, isSlowest: Boolean) {
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.weight(1f),
             )
+            // How far this lap was from the average one: quicker in the good colour, slower in the bad.
+            if (deltaMs != null) {
+                val a = kotlin.math.abs(deltaMs)
+                Text(
+                    (if (deltaMs > 0) "+" else "\u2212") + "${a / 1000}.${"%02d".format(a % 1000 / 10)}",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = if (deltaMs > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.tertiary,
+                )
+            }
             Text(
                 "$tm:$ts.$tcs",
                 style = MaterialTheme.typography.bodyMedium,

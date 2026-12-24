@@ -2,6 +2,8 @@
 
 package app.materialclock.ui
 
+import androidx.compose.material.icons.outlined.Repeat
+import androidx.compose.material.icons.outlined.DesktopWindows
 import androidx.compose.material.icons.outlined.Bedtime
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import app.materialclock.ui.sheets.LanguageDialog
@@ -253,6 +255,8 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                         var converter by remember { mutableStateOf(false) }
                         var editor by remember { mutableStateOf(false) }
                         var sleepTimer by remember { mutableStateOf(false) }
+                        var deskMode by remember { mutableStateOf(false) }
+                        var routine by remember { mutableStateOf(false) }
                         fun item(label: String, icon: androidx.compose.ui.graphics.vector.ImageVector, run: () -> Unit): @androidx.compose.runtime.Composable () -> Unit = {
                             androidx.compose.material3.DropdownMenuItem(
                                 text = { Text(label) },
@@ -267,6 +271,8 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                             item(context.getString(app.materialclock.R.string.menu_float_clock), Icons.Outlined.PictureInPictureAlt) {
                                 generateSequence(context) { (it as? android.content.ContextWrapper)?.baseContext }.filterIsInstance<app.materialclock.MainActivity>().firstOrNull()?.enterFloating()
                             }()
+                            item(context.getString(app.materialclock.R.string.menu_desk_mode), Icons.Outlined.DesktopWindows) { deskMode = true }()
+                            if (tab == Tab.TIMERS) item(context.getString(app.materialclock.R.string.menu_routine), Icons.Outlined.Repeat) { routine = true }()
                             item(context.getString(app.materialclock.R.string.menu_sleep_timer), Icons.Outlined.Bedtime) { sleepTimer = true }()
                             if (tab == Tab.WORLD) item(context.getString(app.materialclock.R.string.menu_convert_timezone), Icons.Outlined.Public) { converter = true }()
                             if (tab == Tab.ALARMS || tab == Tab.WORLD) item(context.getString(app.materialclock.R.string.menu_edit_sort), Icons.Outlined.Edit) { editor = true }()
@@ -317,6 +323,13 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                             }
                         }
                         if (sleepTimer) app.materialclock.ui.sheets.SleepTimerDialog { sleepTimer = false }
+                        if (deskMode) app.materialclock.ui.sheets.DeskMode { deskMode = false }
+                        if (routine) {
+                            app.materialclock.ui.sheets.RoutineDialog(
+                                onDismiss = { routine = false },
+                                onStart = { f, b, r -> vm.startRoutine(f, b, r) },
+                            )
+                        }
                         if (converter) {
                             val cities by vm.cities.collectAsStateWithLifecycle()
                             ZoneConverter(cities) { converter = false }
@@ -370,6 +383,7 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                             alarms = alarms,
                             weekStart = settings.alarms.weekStart,
                             onToggle = vm::toggleAlarm,
+                            onToggleGroup = vm::setGroupEnabled,
                             onEdit = { editing = it },
                             onSkip = { vm.toggleSkipNext(it) },
                             contentPadding = body,

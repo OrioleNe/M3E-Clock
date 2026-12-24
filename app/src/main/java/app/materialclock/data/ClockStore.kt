@@ -104,6 +104,7 @@ class ClockStore(private val context: Context) {
 
     suspend fun putAlarms(list: List<Alarm>) {
         context.prefs.edit { it[KEY_ALARMS] = encodeAlarms(list) }
+        app.materialclock.widget.NextAlarmWidget.refresh(context)
     }
 
     suspend fun putCities(list: List<WorldCity>) {
@@ -255,6 +256,8 @@ private fun Preferences.toSettings() = ClockSettings(
         mathToDismiss = this[booleanPreferencesKey("mathToDismiss")] ?: false,
         shakeToDismiss = this[booleanPreferencesKey("shakeToDismiss")] ?: false,
         escalateOnSnooze = this[booleanPreferencesKey("escalateOnSnooze")] ?: false,
+        speakTime = this[booleanPreferencesKey("speakTime")] ?: false,
+        sunriseScreen = this[booleanPreferencesKey("sunriseScreen")] ?: false,
     ),
     world = WorldClockSettings(
         showSeconds = this[booleanPreferencesKey("showSeconds")] ?: false,
@@ -293,6 +296,8 @@ private fun androidx.datastore.preferences.core.MutablePreferences.writeSettings
     this[booleanPreferencesKey("mathToDismiss")] = s.alarms.mathToDismiss
     this[booleanPreferencesKey("shakeToDismiss")] = s.alarms.shakeToDismiss
     this[booleanPreferencesKey("escalateOnSnooze")] = s.alarms.escalateOnSnooze
+    this[booleanPreferencesKey("speakTime")] = s.alarms.speakTime
+    this[booleanPreferencesKey("sunriseScreen")] = s.alarms.sunriseScreen
     this[stringPreferencesKey("weekStart")] = s.alarms.weekStart.name
     this[stringPreferencesKey("dismissMode")] = s.alarms.dismissMode.name
     this[stringPreferencesKey("volumeButtonAction")] = s.alarms.volumeButtonAction.name
@@ -324,6 +329,8 @@ private fun ClockSettings.toBackupJson() = JSONObject()
             .put("mathToDismiss", alarms.mathToDismiss)
             .put("shakeToDismiss", alarms.shakeToDismiss)
             .put("escalateOnSnooze", alarms.escalateOnSnooze)
+            .put("speakTime", alarms.speakTime)
+            .put("sunriseScreen", alarms.sunriseScreen)
             .put("weekStart", alarms.weekStart.name)
             .put("dismissMode", alarms.dismissMode.name)
             .put("volumeButtonAction", alarms.volumeButtonAction.name)
@@ -384,6 +391,8 @@ private fun JSONObject.toClockSettings(): ClockSettings {
             mathToDismiss = alarmJson.optBoolean("mathToDismiss", false),
             shakeToDismiss = alarmJson.optBoolean("shakeToDismiss", false),
             escalateOnSnooze = alarmJson.optBoolean("escalateOnSnooze", false),
+            speakTime = alarmJson.optBoolean("speakTime", false),
+            sunriseScreen = alarmJson.optBoolean("sunriseScreen", false),
         ),
         world = WorldClockSettings(
             showSeconds = worldJson.getBoolean("showSeconds"),
@@ -439,6 +448,7 @@ private fun parseBackupAlarms(array: JSONArray): List<Alarm> {
             soundUri = sound,
             snoozedUntilMillis = snoozed,
             resumeOnEpochDay = item.optLong("resume").takeIf { it > 0L },
+            group = item.optString("group", ""),
         )
     }
     require(alarms.map { it.id }.distinct().size == alarms.size) { "Duplicate alarm id" }
@@ -478,6 +488,7 @@ private fun encodeAlarms(list: List<Alarm>) = JSONArray().apply {
                 .apply { a.snoozedUntilMillis?.let { put("snoozed", it) } }
                 .apply { a.skipAtMillis?.let { put("skip", it) } }
                 .apply { a.resumeOnEpochDay?.let { put("resume", it) } }
+                .apply { if (a.group.isNotBlank()) put("group", a.group) }
         )
     }
 }.toString()
@@ -498,6 +509,7 @@ private fun parseAlarms(s: String): List<Alarm> = runCatching {
             snoozedUntilMillis = o.optLong("snoozed").takeIf { it > 0L },
             skipAtMillis = o.optLong("skip").takeIf { it > 0L },
             resumeOnEpochDay = o.optLong("resume").takeIf { it > 0L },
+            group = o.optString("group", ""),
         )
     }
 }.getOrDefault(emptyList())
@@ -597,6 +609,8 @@ private fun encodeTimer(t: ClockTimer) = JSONObject()
     .put("deadline", t.deadlineElapsedMillis)
     .put("paused", t.pausedRemaining.toMillis())
     .put("base", t.base.toMillis())
+    .put("steps", JSONArray(t.steps))
+    .put("step", t.step)
     .toString()
 
 private fun parseTimer(s: String): ClockTimer? = runCatching {
@@ -609,6 +623,8 @@ private fun parseTimer(s: String): ClockTimer? = runCatching {
         deadlineElapsedMillis = o.getLong("deadline"),
         pausedRemaining = Duration.ofMillis(o.getLong("paused")),
         base = Duration.ofMillis(o.optLong("base", o.getLong("total"))),
+        steps = o.optJSONArray("steps")?.let { a -> List(a.length()) { a.getInt(it) } } ?: emptyList(),
+        step = o.optInt("step", 0),
     )
 }.getOrNull()
 

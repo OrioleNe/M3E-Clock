@@ -343,4 +343,19 @@
     <string name="alarm_shake_prompt">Agite o celular para desligar</string>
     <string name="alarm_escalate">Mais alto a cada soneca</string>
     <string name="alarm_escalate_hint">Começa mais baixo e fica mais alto a cada soneca</string>
+    <string name="menu_desk_mode">Modo mesa</string>
+    <string name="menu_routine">Temporizador de intervalos</string>
+    <string name="routine_focus">Foco</string>
+    <string name="routine_break">Pausa</string>
+    <string name="routine_rounds">Rodadas</string>
+    <string name="routine_start">Iniciar</string>
+    <string name="alarm_speak_time">Falar a hora ao desligar</string>
+    <string name="alarm_speak_time_hint">Lê a hora e a data em voz alta depois que você para o alarme</string>
+    <string name="alarm_sunrise">Brilho gradual da tela</string>
+    <string name="alarm_sunrise_hint">A tela começa escura e clareia enquanto o alarme toca</string>
+    <string name="alarm_group">Grupo</string>
+    <string name="widget_next_label">Próximo alarme</string>
+    <string name="widget_next_skip">Pular</string>
+    <string name="panel_type">Tipo de tela · em LCD o modo mesa termina após 1 minuto</string>
+    <string name="panel_auto">Automático</string>
 </resources>

@@ -131,6 +131,18 @@ fun AlarmSettingsSection(
                 checked = settings.alarms.escalateOnSnooze,
                 onChange = { v -> onChange { it.copy(alarms = it.alarms.copy(escalateOnSnooze = v)) } },
             )
+            SwitchRow(
+                title = stringResource(app.materialclock.R.string.alarm_speak_time),
+                subtitle = stringResource(app.materialclock.R.string.alarm_speak_time_hint),
+                checked = settings.alarms.speakTime,
+                onChange = { v -> onChange { it.copy(alarms = it.alarms.copy(speakTime = v)) } },
+            )
+            SwitchRow(
+                title = stringResource(app.materialclock.R.string.alarm_sunrise),
+                subtitle = stringResource(app.materialclock.R.string.alarm_sunrise_hint),
+                checked = settings.alarms.sunriseScreen,
+                onChange = { v -> onChange { it.copy(alarms = it.alarms.copy(sunriseScreen = v)) } },
+            )
             ChoiceRow(
                 title = stringResource(app.materialclock.R.string.silence_after),
                 value = settings.alarms.silenceAfterMinutes,
@@ -367,6 +379,18 @@ fun AppearanceSettingsSection(
                 subtitle = stringResource(app.materialclock.R.string.amoled_black_hint),
                 checked = settings.theme.amoledBlack,
                 onChange = { v -> onChange { it.copy(theme = it.theme.copy(amoledBlack = v)) } },
+            )
+            val panelContext = LocalContext.current
+            var panel by remember { mutableStateOf(app.materialclock.data.PanelType.preference(panelContext)) }
+            ChoiceRow(
+                title = stringResource(app.materialclock.R.string.panel_type),
+                value = panel,
+                options = app.materialclock.data.PanelPref.entries,
+                label = { stringResource(it.labelRes) },
+                onSelect = { v ->
+                    panel = v
+                    app.materialclock.data.PanelType.set(panelContext, v)
+                },
             )
 
             // Always on show, with the wallpaper as the first swatch rather than as a switch

@@ -355,4 +355,19 @@
     <string name="alarm_shake_prompt">スマートフォンを振って止める</string>
     <string name="alarm_escalate">スヌーズのたびに音を大きく</string>
     <string name="alarm_escalate_hint">最初は小さめで、スヌーズするたびに大きくなります</string>
+    <string name="menu_desk_mode">デスクモード</string>
+    <string name="menu_routine">インターバルタイマー</string>
+    <string name="routine_focus">集中</string>
+    <string name="routine_break">休憩</string>
+    <string name="routine_rounds">ラウンド数</string>
+    <string name="routine_start">開始</string>
+    <string name="alarm_speak_time">止めたときに時刻を読み上げ</string>
+    <string name="alarm_speak_time_hint">アラームを止めたあと、時刻と日付を読み上げます</string>
+    <string name="alarm_sunrise">画面を徐々に明るく</string>
+    <string name="alarm_sunrise_hint">アラームが鳴っている間、画面は暗い状態から徐々に明るくなります</string>
+    <string name="alarm_group">グループ</string>
+    <string name="widget_next_label">次のアラーム</string>
+    <string name="widget_next_skip">スキップ</string>
+    <string name="panel_type">画面の種類 · LCD は1分後にデスクモードを終了</string>
+    <string name="panel_auto">自動</string>
 </resources>

@@ -354,4 +354,19 @@
     <string name="alarm_shake_prompt">বন্ধ করতে ফোন ঝাঁকান</string>
     <string name="alarm_escalate">প্রতিবার স্নুজের পর আরও জোরে</string>
     <string name="alarm_escalate_hint">শুরুতে আস্তে, প্রতিবার স্নুজে আরও জোরে হয়</string>
+    <string name="menu_desk_mode">ডেস্ক মোড</string>
+    <string name="menu_routine">ইন্টারভাল টাইমার</string>
+    <string name="routine_focus">মনোযোগ</string>
+    <string name="routine_break">বিরতি</string>
+    <string name="routine_rounds">রাউন্ড</string>
+    <string name="routine_start">শুরু করুন</string>
+    <string name="alarm_speak_time">বন্ধ করলে সময় বলুন</string>
+    <string name="alarm_speak_time_hint">অ্যালার্ম বন্ধ করার পর সময় ও তারিখ জোরে পড়ে শোনায়</string>
+    <string name="alarm_sunrise">পর্দা ধীরে ধীরে উজ্জ্বল</string>
+    <string name="alarm_sunrise_hint">অ্যালার্ম বাজার সময় পর্দা অন্ধকার থেকে ধীরে ধীরে উজ্জ্বল হয়</string>
+    <string name="alarm_group">গ্রুপ</string>
+    <string name="widget_next_label">পরবর্তী অ্যালার্ম</string>
+    <string name="widget_next_skip">বাদ দিন</string>
+    <string name="panel_type">স্ক্রিনের ধরন · LCD হলে ডেস্ক মোড ১ মিনিট পরে বন্ধ হয়</string>
+    <string name="panel_auto">স্বয়ংক্রিয়</string>
 </resources>

@@ -450,7 +450,15 @@ private fun TimerCard(
 
     val locale = LocalConfiguration.current.locales[0]
     val duration = remember(timer.base, locale) { spokenDuration(timer.base, locale) }
-    val title = timer.label.ifBlank { stringResource(app.materialclock.R.string.timer_title) } + " · " + duration
+    val kind = stringResource(
+        if (timer.step % 2 == 0) app.materialclock.R.string.routine_focus else app.materialclock.R.string.routine_break,
+    )
+    val title = if (timer.steps.isNotEmpty()) {
+        listOfNotNull(timer.label.takeIf { it.isNotBlank() }, kind, "${timer.step / 2 + 1}/${(timer.steps.size + 1) / 2}")
+            .joinToString(" · ")
+    } else {
+        timer.label.ifBlank { stringResource(app.materialclock.R.string.timer_title) } + " · " + duration
+    }
     val action = stringResource(
         when {
             finished -> app.materialclock.R.string.stopwatch_stop

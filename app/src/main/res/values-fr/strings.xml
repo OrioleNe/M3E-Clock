@@ -339,4 +339,19 @@
     <string name="alarm_shake_prompt">Secouez le téléphone pour arrêter</string>
     <string name="alarm_escalate">Plus fort après chaque report</string>
     <string name="alarm_escalate_hint">Commence plus bas et monte à chaque report</string>
+    <string name="menu_desk_mode">Mode bureau</string>
+    <string name="menu_routine">Minuteur d’intervalles</string>
+    <string name="routine_focus">Concentration</string>
+    <string name="routine_break">Pause</string>
+    <string name="routine_rounds">Séries</string>
+    <string name="routine_start">Démarrer</string>
+    <string name="alarm_speak_time">Annoncer l’heure à l’arrêt</string>
+    <string name="alarm_speak_time_hint">Lit l’heure et la date à voix haute après l’arrêt de l’alarme</string>
+    <string name="alarm_sunrise">Luminosité progressive</string>
+    <string name="alarm_sunrise_hint">L’écran démarre sombre et s’éclaircit pendant que l’alarme sonne</string>
+    <string name="alarm_group">Groupe</string>
+    <string name="widget_next_label">Prochaine alarme</string>
+    <string name="widget_next_skip">Ignorer</string>
+    <string name="panel_type">Type d’écran · sur LCD, le mode bureau s’arrête après 1 minute</string>
+    <string name="panel_auto">Auto</string>
 </resources>
