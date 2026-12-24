@@ -37,6 +37,8 @@ class ClockActionReceiver : BroadcastReceiver() {
                     ACTION_TIMER_ADD -> TimerOps.addMinute(app, id)
                     ACTION_TIMER_CANCEL -> TimerOps.delete(app, id)
                     ACTION_TIMER_STOP -> TimerOps.stopRinging(app)
+                    // From the home-screen widget: the "id" extra carries the length in seconds.
+                    ACTION_TIMER_START -> TimerOps.start(app, id)
                     ACTION_SW_TOGGLE -> stopwatchToggle(app, store)
                     ACTION_SW_LAP -> stopwatchLap(app, store)
                     ACTION_SW_RESET -> {
@@ -52,6 +54,7 @@ class ClockActionReceiver : BroadcastReceiver() {
 
     private suspend fun snooze(context: Context, store: ClockStore, id: Long) {
         AlarmService.stop(context)
+        if (id >= 0) SnoozeCount.bump(context, id)
         val minutes = store.settingsNow().alarms.snoozeMinutes
         val due = System.currentTimeMillis() + minutes * 60_000L
         val updated = store.alarmsNow().map {
@@ -91,6 +94,7 @@ class ClockActionReceiver : BroadcastReceiver() {
         const val ACTION_TIMER_TOGGLE = "app.materialclock.TIMER_TOGGLE"
         const val ACTION_TIMER_ADD = "app.materialclock.TIMER_ADD"
         const val ACTION_TIMER_CANCEL = "app.materialclock.TIMER_CANCEL"
+        const val ACTION_TIMER_START = "app.materialclock.TIMER_START"
         const val ACTION_TIMER_STOP = "app.materialclock.TIMER_STOP"
         const val ACTION_SW_TOGGLE = "app.materialclock.SW_TOGGLE"
         const val ACTION_SW_LAP = "app.materialclock.SW_LAP"

@@ -29,6 +29,10 @@ data class AlarmSettings(
     val preNotice: Boolean = true,
     /** Stopping an alarm takes solving a sum. */
     val mathToDismiss: Boolean = false,
+    /** Stopping an alarm takes shaking the phone. Exclusive with [mathToDismiss]. */
+    val shakeToDismiss: Boolean = false,
+    /** Each snooze rings louder than the last. */
+    val escalateOnSnooze: Boolean = false,
     val volumeRampSeconds: Int = 0,
 )
 

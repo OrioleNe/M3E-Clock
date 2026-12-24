@@ -223,14 +223,17 @@ fun PillDial(
     }
 }
 
-/** 360 × 184 in the prototype, which is the proportion the pill was drawn at. */
-private const val PILL_ASPECT = 360f / 184f
+/**
+ * Taller than the 360 × 184 prototype. In 24-hour mode the inner ring sits on a circle too small
+ * for twelve numerals at that height, and 20, 21 and 22 ran into each other.
+ */
+private const val PILL_ASPECT = 360f / 250f
 /** Ink clearance, not anchor distance. See [place]. 20 px on the prototype's 184 px pill. */
-private const val MARGIN_FRACTION = 20f / 184f
+private const val MARGIN_FRACTION = 14f / 184f
 private const val PUCK_DP = 18f
 
 /** How far the inner ring of a 24-hour dial sits inside the outer one. */
-private fun ringStep(h: Float) = 0.20f * h
+private fun ringStep(h: Float) = 0.17f * h
 
 private class Spoke(val x: Float, val y: Float, val nx: Float, val ny: Float)
 

@@ -338,4 +338,21 @@
     <string name="alarm_pre_notice_hint">提前 30 分钟提醒，并带有提前关闭按钮</string>
     <string name="alarm_math">解题后才能关闭</string>
     <string name="alarm_math_hint">答对题目后闹钟才会停止</string>
+    <string name="timer_rename_title">计时器名称</string>
+    <string name="timer_save_preset">保存为预设</string>
+    <string name="timer_preset_saved">已保存</string>
+    <string name="alarm_pause_until">暂停到某天</string>
+    <string name="alarm_resume_on">%1$s 起恢复响铃</string>
+    <string name="menu_sleep_timer">定时停止音乐</string>
+    <string name="sleep_timer_title">多久后停止音乐</string>
+    <string name="sleep_minutes">%1$d 分钟</string>
+    <string name="sleep_timer_started">音乐将在 %1$d 分钟后渐弱并停止</string>
+    <string name="sleep_timer_off">关闭定时</string>
+    <string name="widget_quick_label">计时器和秒表</string>
+    <string name="stopwatch_share">分享分圈记录</string>
+    <string name="alarm_shake">摇一摇关闭</string>
+    <string name="alarm_shake_hint">用力摇晃手机才能停止闹钟</string>
+    <string name="alarm_shake_prompt">摇晃手机以关闭</string>
+    <string name="alarm_escalate">每次贪睡后音量变大</string>
+    <string name="alarm_escalate_hint">起初音量较小，每次贪睡后逐渐变大</string>
 </resources>

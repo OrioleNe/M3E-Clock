@@ -39,6 +39,24 @@ object TimerOps {
         }
     }
 
+    suspend fun rename(context: Context, id: Long, label: String) = change(context, id) { it.copy(label = label) }
+
+    /** Starts a new timer; used by the home-screen widget. */
+    suspend fun start(context: Context, seconds: Long) {
+        if (seconds <= 0) return
+        val store = ClockStore(context)
+        val length = java.time.Duration.ofSeconds(seconds)
+        val t = ClockTimer(
+            id = store.nextId(),
+            label = "",
+            total = length,
+            state = TimerState.RUNNING,
+            deadlineElapsedMillis = SystemClock.elapsedRealtime() + length.toMillis(),
+        )
+        store.editTimers { it + t }
+        TimerScheduler.sync(context, t)
+    }
+
     suspend fun reset(context: Context, id: Long) = change(context, id) { it.rewound() }
 
     suspend fun delete(context: Context, id: Long) {
@@ -73,7 +91,7 @@ object TimerOps {
         }
         val next = after ?: return
         TimerScheduler.sync(context, next)
-        if (before?.state == TimerState.FINISHED) silenceIfDone(context, store)
+        if (before?.state == TimerState.FINISHED && after?.state != TimerState.FINISHED) silenceIfDone(context, store)
     }
 
     private suspend fun silenceIfDone(context: Context, store: ClockStore) {

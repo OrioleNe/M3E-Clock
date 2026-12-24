@@ -338,4 +338,21 @@
     <string name="alarm_pre_notice_hint">قبل 30 دقيقة، مع زر لإلغائه مبكرًا</string>
     <string name="alarm_math">حلّ مسألة حسابية للإيقاف</string>
     <string name="alarm_math_hint">لا يتوقف المنبّه إلا بعد أن تجيب إجابة صحيحة</string>
+    <string name="timer_rename_title">اسم المؤقّت</string>
+    <string name="timer_save_preset">حفظ كإعداد مسبق</string>
+    <string name="timer_preset_saved">تم الحفظ</string>
+    <string name="alarm_pause_until">إيقاف مؤقت حتى تاريخ</string>
+    <string name="alarm_resume_on">يعمل مجددًا في %1$s</string>
+    <string name="menu_sleep_timer">مؤقّت إيقاف الموسيقى</string>
+    <string name="sleep_timer_title">إيقاف الموسيقى بعد</string>
+    <string name="sleep_minutes">%1$d دقيقة</string>
+    <string name="sleep_timer_started">ستخفت الموسيقى وتتوقف بعد %1$d دقيقة</string>
+    <string name="sleep_timer_off">إيقاف المؤقّت</string>
+    <string name="widget_quick_label">المؤقّت وساعة الإيقاف</string>
+    <string name="stopwatch_share">مشاركة اللفّات</string>
+    <string name="alarm_shake">هزّ الهاتف للإيقاف</string>
+    <string name="alarm_shake_hint">هزّ الهاتف بقوة لإيقاف المنبّه</string>
+    <string name="alarm_shake_prompt">هزّ الهاتف لإيقاف المنبّه</string>
+    <string name="alarm_escalate">صوت أعلى بعد كل غفوة</string>
+    <string name="alarm_escalate_hint">يبدأ بصوت أخفض ويرتفع مع كل غفوة</string>
 </resources>

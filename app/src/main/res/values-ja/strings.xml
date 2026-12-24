@@ -338,4 +338,21 @@
     <string name="alarm_pre_notice_hint">30分前に通知し、早めにスキップするボタンを表示</string>
     <string name="alarm_math">計算を解いて止める</string>
     <string name="alarm_math_hint">正解するまでアラームは止まりません</string>
+    <string name="timer_rename_title">タイマー名</string>
+    <string name="timer_save_preset">プリセットとして保存</string>
+    <string name="timer_preset_saved">保存しました</string>
+    <string name="alarm_pause_until">指定日まで一時停止</string>
+    <string name="alarm_resume_on">%1$s から再開</string>
+    <string name="menu_sleep_timer">音楽停止タイマー</string>
+    <string name="sleep_timer_title">音楽を止めるまで</string>
+    <string name="sleep_minutes">%1$d 分</string>
+    <string name="sleep_timer_started">%1$d 分後に音楽がフェードアウトして停止します</string>
+    <string name="sleep_timer_off">タイマーをオフ</string>
+    <string name="widget_quick_label">タイマーとストップウォッチ</string>
+    <string name="stopwatch_share">ラップを共有</string>
+    <string name="alarm_shake">振って止める</string>
+    <string name="alarm_shake_hint">スマートフォンを強く振るとアラームが止まります</string>
+    <string name="alarm_shake_prompt">スマートフォンを振って止める</string>
+    <string name="alarm_escalate">スヌーズのたびに音を大きく</string>
+    <string name="alarm_escalate_hint">最初は小さめで、スヌーズするたびに大きくなります</string>
 </resources>

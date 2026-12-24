@@ -52,6 +52,8 @@ class AlarmReceiver : BroadcastReceiver() {
     private suspend fun fire(context: Context, id: Long) {
         val store = ClockStore(context)
         val alarm = store.alarmsNow().firstOrNull { it.id == id } ?: return
+        // A fresh occurrence starts quiet again; only a ring that came from a snooze keeps its count.
+        if (alarm.snoozedUntilMillis == null) SnoozeCount.reset(context, id)
 
         // Clearing the snooze first matters: if the ring is what a snooze produced, leaving the
         // stamp in place would make `nextFire` keep returning a moment in the past forever.

@@ -1,5 +1,7 @@
 package app.materialclock.ui.sheets
 
+import androidx.compose.material.icons.outlined.EventBusy
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.ImeAction
@@ -105,6 +107,8 @@ fun AlarmEditSheet(
     var vibrate by rememberSaveable(initial.id) { mutableStateOf(initial.vibrate) }
     var soundUri by rememberSaveable(initial.id) { mutableStateOf(initial.soundUri) }
     var discard by remember(initial.id) { mutableStateOf(false) }
+    var resumeDay by rememberSaveable(initial.id) { mutableStateOf(initial.resumeOnEpochDay) }
+    var pickingDate by remember { mutableStateOf(false) }
 
     val timeState = rememberTimePickerState(
         initialHour = initial.time.hour,
@@ -125,6 +129,7 @@ fun AlarmEditSheet(
                     enabled = true,
                     vibrate = vibrate,
                     soundUri = soundUri,
+                    resumeOnEpochDay = resumeDay,
                 )
             )
         }
@@ -246,6 +251,66 @@ fun AlarmEditSheet(
                         ),
                     )
                 }
+            }
+
+            Spacer(Modifier.height(10.dp))
+            val dateLocale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
+            val dateFormat = remember(dateLocale) {
+                java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM).withLocale(dateLocale)
+            }
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = EDGE),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                FilledTonalButton(
+                    onClick = { pickingDate = true },
+                    contentPadding = PaddingValues(horizontal = 18.dp),
+                    modifier = Modifier.weight(1f).height(ROW_H),
+                ) {
+                    Icon(Icons.Outlined.EventBusy, contentDescription = null, Modifier.size(20.dp))
+                    Spacer(Modifier.width(10.dp))
+                    Text(
+                        resumeDay?.let {
+                            stringResource(app.materialclock.R.string.alarm_resume_on, java.time.LocalDate.ofEpochDay(it).format(dateFormat))
+                        } ?: stringResource(app.materialclock.R.string.alarm_pause_until),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        style = MaterialTheme.typography.labelLargeEmphasized,
+                    )
+                }
+                if (resumeDay != null) {
+                    androidx.compose.material3.IconButton(onClick = { resumeDay = null }, modifier = Modifier.size(ROW_H)) {
+                        Icon(Icons.Rounded.Close, contentDescription = stringResource(app.materialclock.R.string.delete))
+                    }
+                }
+            }
+            if (pickingDate) {
+                val tomorrowUtc = java.time.LocalDate.now().plusDays(1)
+                    .atStartOfDay(java.time.ZoneOffset.UTC).toInstant().toEpochMilli()
+                val pickerState = androidx.compose.material3.rememberDatePickerState(
+                    initialSelectedDateMillis = resumeDay?.let { java.time.LocalDate.ofEpochDay(it).atStartOfDay(java.time.ZoneOffset.UTC).toInstant().toEpochMilli() }
+                        ?.coerceAtLeast(tomorrowUtc) ?: tomorrowUtc,
+                    selectableDates = object : androidx.compose.material3.SelectableDates {
+                        override fun isSelectableDate(utcTimeMillis: Long) = utcTimeMillis >= tomorrowUtc
+                    },
+                )
+                androidx.compose.material3.DatePickerDialog(
+                    onDismissRequest = { pickingDate = false },
+                    confirmButton = {
+                        androidx.compose.material3.TextButton(onClick = {
+                            pickerState.selectedDateMillis?.let {
+                                resumeDay = java.time.Instant.ofEpochMilli(it).atZone(java.time.ZoneOffset.UTC).toLocalDate().toEpochDay()
+                            }
+                            pickingDate = false
+                        }) { Text(stringResource(app.materialclock.R.string.save)) }
+                    },
+                    dismissButton = {
+                        androidx.compose.material3.TextButton(onClick = { pickingDate = false }) {
+                            Text(stringResource(app.materialclock.R.string.cancel))
+                        }
+                    },
+                ) { androidx.compose.material3.DatePicker(state = pickerState) }
             }
 
             Spacer(Modifier.height(18.dp))

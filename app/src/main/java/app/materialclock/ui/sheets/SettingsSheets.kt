@@ -109,7 +109,27 @@ fun AlarmSettingsSection(
                 title = stringResource(app.materialclock.R.string.alarm_math),
                 subtitle = stringResource(app.materialclock.R.string.alarm_math_hint),
                 checked = settings.alarms.mathToDismiss,
-                onChange = { v -> onChange { it.copy(alarms = it.alarms.copy(mathToDismiss = v)) } },
+                onChange = { v ->
+                    onChange {
+                        it.copy(alarms = it.alarms.copy(mathToDismiss = v, shakeToDismiss = it.alarms.shakeToDismiss && !v))
+                    }
+                },
+            )
+            SwitchRow(
+                title = stringResource(app.materialclock.R.string.alarm_shake),
+                subtitle = stringResource(app.materialclock.R.string.alarm_shake_hint),
+                checked = settings.alarms.shakeToDismiss,
+                onChange = { v ->
+                    onChange {
+                        it.copy(alarms = it.alarms.copy(shakeToDismiss = v, mathToDismiss = it.alarms.mathToDismiss && !v))
+                    }
+                },
+            )
+            SwitchRow(
+                title = stringResource(app.materialclock.R.string.alarm_escalate),
+                subtitle = stringResource(app.materialclock.R.string.alarm_escalate_hint),
+                checked = settings.alarms.escalateOnSnooze,
+                onChange = { v -> onChange { it.copy(alarms = it.alarms.copy(escalateOnSnooze = v)) } },
             )
             ChoiceRow(
                 title = stringResource(app.materialclock.R.string.silence_after),

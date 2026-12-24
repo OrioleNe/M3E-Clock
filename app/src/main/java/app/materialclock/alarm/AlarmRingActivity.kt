@@ -93,6 +93,55 @@ class AlarmRingActivity : ComponentActivity() {
 
     private var volumeButtonAction = VolumeButtonAction.CONTROL_VOLUME
     private var mathRequired = false
+    private var shakeRequired = false
+    private var sensorManager: android.hardware.SensorManager? = null
+    private var shakeHits = 0
+    private var shakeWindowStart = 0L
+    private var lastJolt = 0L
+    private var finishedByShake = false
+
+    /** Four hard jolts inside a second and a half. One bump in a pocket will not do it. */
+    private val shakeListener = object : android.hardware.SensorEventListener {
+        override fun onSensorChanged(e: android.hardware.SensorEvent) {
+            val g = kotlin.math.sqrt(
+                e.values[0] * e.values[0] + e.values[1] * e.values[1] + e.values[2] * e.values[2],
+            ) / android.hardware.SensorManager.GRAVITY_EARTH
+            if (g < 2.6f) return
+            val t = android.os.SystemClock.elapsedRealtime()
+            if (t - lastJolt < 150) return
+            lastJolt = t
+            if (t - shakeWindowStart > 1500) {
+                shakeWindowStart = t
+                shakeHits = 0
+            }
+            shakeHits++
+            if (shakeHits >= 4 && !finishedByShake) {
+                finishedByShake = true
+                sendBroadcast(action(ClockActionReceiver.ACTION_DISMISS, intent.getLongExtra(AlarmReceiver.EXTRA_ID, -1L)))
+                finish()
+            }
+        }
+
+        override fun onAccuracyChanged(sensor: android.hardware.Sensor?, accuracy: Int) = Unit
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (shakeRequired) {
+            val sm = getSystemService<android.hardware.SensorManager>()
+            sensorManager = sm
+            sm?.registerListener(
+                shakeListener,
+                sm.getDefaultSensor(android.hardware.Sensor.TYPE_ACCELEROMETER),
+                android.hardware.SensorManager.SENSOR_DELAY_GAME,
+            )
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        sensorManager?.unregisterListener(shakeListener)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -114,8 +163,14 @@ class AlarmRingActivity : ComponentActivity() {
         val label = intent.getStringExtra(EXTRA_LABEL).orEmpty()
         val store = ClockStore(applicationContext)
         // Read before the first frame, so there is no instant in which the plain button can be tapped.
-        val math = id >= 0 && kotlinx.coroutines.runBlocking { store.settingsNow().alarms.mathToDismiss }
-        mathRequired = math
+        val alarmSettings = if (id >= 0) kotlinx.coroutines.runBlocking { store.settingsNow().alarms } else null
+        val math = alarmSettings?.mathToDismiss == true
+        // Without an accelerometer there is no way to shake, so fall back to the plain button.
+        val hasAccelerometer = getSystemService<android.hardware.SensorManager>()
+            ?.getDefaultSensor(android.hardware.Sensor.TYPE_ACCELEROMETER) != null
+        val shake = alarmSettings?.shakeToDismiss == true && hasAccelerometer
+        shakeRequired = shake
+        mathRequired = math || shake
 
         onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPressedCallback(true) {
             override fun handleOnBackPressed() = Unit
@@ -133,6 +188,7 @@ class AlarmRingActivity : ComponentActivity() {
                         snoozeMinutes = settings.alarms.snoozeMinutes,
                         dismissMode = settings.alarms.dismissMode,
                         math = math,
+                        shake = shake,
                         onSnooze = {
                             sendBroadcast(action(ClockActionReceiver.ACTION_SNOOZE, id))
                             finish()
@@ -208,6 +264,7 @@ private fun Ringing(
     snoozeMinutes: Int,
     dismissMode: DismissMode,
     math: Boolean,
+    shake: Boolean,
     onSnooze: () -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -237,6 +294,22 @@ private fun Ringing(
         if (math) {
             MathDismiss(onSolved = onDismiss)
             Spacer(Modifier.height(12.dp))
+            WidePill(
+                text = stringResource(app.materialclock.R.string.snooze_minutes, snoozeMinutes),
+                onClick = onSnooze,
+                outlined = true,
+                content = MaterialTheme.colorScheme.onSurface,
+                height = 56.dp,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        } else if (shake) {
+            Text(
+                stringResource(app.materialclock.R.string.alarm_shake_prompt),
+                style = MaterialTheme.typography.headlineSmall,
+                color = MaterialTheme.colorScheme.onSurface,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            )
+            Spacer(Modifier.height(32.dp))
             WidePill(
                 text = stringResource(app.materialclock.R.string.snooze_minutes, snoozeMinutes),
                 onClick = onSnooze,

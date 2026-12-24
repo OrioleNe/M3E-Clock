@@ -253,6 +253,8 @@ private fun Preferences.toSettings() = ClockSettings(
         volumeRampSeconds = rampSeconds(this[intPreferencesKey("alarmVolumeRamp")]),
         preNotice = this[booleanPreferencesKey("preNotice")] ?: true,
         mathToDismiss = this[booleanPreferencesKey("mathToDismiss")] ?: false,
+        shakeToDismiss = this[booleanPreferencesKey("shakeToDismiss")] ?: false,
+        escalateOnSnooze = this[booleanPreferencesKey("escalateOnSnooze")] ?: false,
     ),
     world = WorldClockSettings(
         showSeconds = this[booleanPreferencesKey("showSeconds")] ?: false,
@@ -289,6 +291,8 @@ private fun androidx.datastore.preferences.core.MutablePreferences.writeSettings
     this[intPreferencesKey("snooze")] = s.alarms.snoozeMinutes
     this[booleanPreferencesKey("preNotice")] = s.alarms.preNotice
     this[booleanPreferencesKey("mathToDismiss")] = s.alarms.mathToDismiss
+    this[booleanPreferencesKey("shakeToDismiss")] = s.alarms.shakeToDismiss
+    this[booleanPreferencesKey("escalateOnSnooze")] = s.alarms.escalateOnSnooze
     this[stringPreferencesKey("weekStart")] = s.alarms.weekStart.name
     this[stringPreferencesKey("dismissMode")] = s.alarms.dismissMode.name
     this[stringPreferencesKey("volumeButtonAction")] = s.alarms.volumeButtonAction.name
@@ -318,6 +322,8 @@ private fun ClockSettings.toBackupJson() = JSONObject()
             .put("snoozeMinutes", alarms.snoozeMinutes)
             .put("preNotice", alarms.preNotice)
             .put("mathToDismiss", alarms.mathToDismiss)
+            .put("shakeToDismiss", alarms.shakeToDismiss)
+            .put("escalateOnSnooze", alarms.escalateOnSnooze)
             .put("weekStart", alarms.weekStart.name)
             .put("dismissMode", alarms.dismissMode.name)
             .put("volumeButtonAction", alarms.volumeButtonAction.name)
@@ -376,6 +382,8 @@ private fun JSONObject.toClockSettings(): ClockSettings {
             // Absent from backups made before these existed.
             preNotice = alarmJson.optBoolean("preNotice", true),
             mathToDismiss = alarmJson.optBoolean("mathToDismiss", false),
+            shakeToDismiss = alarmJson.optBoolean("shakeToDismiss", false),
+            escalateOnSnooze = alarmJson.optBoolean("escalateOnSnooze", false),
         ),
         world = WorldClockSettings(
             showSeconds = worldJson.getBoolean("showSeconds"),
@@ -430,6 +438,7 @@ private fun parseBackupAlarms(array: JSONArray): List<Alarm> {
             vibrate = item.getBoolean("vibrate"),
             soundUri = sound,
             snoozedUntilMillis = snoozed,
+            resumeOnEpochDay = item.optLong("resume").takeIf { it > 0L },
         )
     }
     require(alarms.map { it.id }.distinct().size == alarms.size) { "Duplicate alarm id" }
@@ -468,6 +477,7 @@ private fun encodeAlarms(list: List<Alarm>) = JSONArray().apply {
                 .apply { a.soundUri?.let { put("sound", it) } }
                 .apply { a.snoozedUntilMillis?.let { put("snoozed", it) } }
                 .apply { a.skipAtMillis?.let { put("skip", it) } }
+                .apply { a.resumeOnEpochDay?.let { put("resume", it) } }
         )
     }
 }.toString()
@@ -487,6 +497,7 @@ private fun parseAlarms(s: String): List<Alarm> = runCatching {
             soundUri = o.optString("sound").takeIf { it.isNotEmpty() },
             snoozedUntilMillis = o.optLong("snoozed").takeIf { it > 0L },
             skipAtMillis = o.optLong("skip").takeIf { it > 0L },
+            resumeOnEpochDay = o.optLong("resume").takeIf { it > 0L },
         )
     }
 }.getOrDefault(emptyList())

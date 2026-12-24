@@ -345,4 +345,21 @@
     <string name="alarm_pre_notice_hint">Trước 30 phút, có nút để bỏ qua sớm</string>
     <string name="alarm_math">Giải phép tính để tắt</string>
     <string name="alarm_math_hint">Báo thức chỉ dừng sau khi bạn trả lời đúng</string>
+    <string name="timer_rename_title">Tên hẹn giờ</string>
+    <string name="timer_save_preset">Lưu làm hẹn giờ đặt sẵn</string>
+    <string name="timer_preset_saved">Đã lưu</string>
+    <string name="alarm_pause_until">Tạm tắt đến ngày</string>
+    <string name="alarm_resume_on">Báo lại từ %1$s</string>
+    <string name="menu_sleep_timer">Hẹn giờ tắt nhạc</string>
+    <string name="sleep_timer_title">Tắt nhạc sau</string>
+    <string name="sleep_minutes">%1$d phút</string>
+    <string name="sleep_timer_started">Nhạc sẽ nhỏ dần rồi tắt sau %1$d phút</string>
+    <string name="sleep_timer_off">Tắt hẹn giờ</string>
+    <string name="widget_quick_label">Hẹn giờ và bấm giờ</string>
+    <string name="stopwatch_share">Chia sẻ vòng</string>
+    <string name="alarm_shake">Lắc máy để tắt</string>
+    <string name="alarm_shake_hint">Lắc mạnh điện thoại để dừng báo thức</string>
+    <string name="alarm_shake_prompt">Lắc điện thoại để tắt</string>
+    <string name="alarm_escalate">Chuông to dần mỗi lần báo lại</string>
+    <string name="alarm_escalate_hint">Bắt đầu nhỏ hơn và to dần sau mỗi lần báo lại</string>
 </resources>

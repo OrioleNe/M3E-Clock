@@ -5,6 +5,9 @@
 
 package app.materialclock.ui.screens
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
 import android.icu.text.MeasureFormat
 import android.icu.util.Measure
 import android.icu.util.MeasureUnit
@@ -119,6 +122,7 @@ fun TimersScreen(
     onAddMinute: (Long) -> Unit,
     onReset: (Long) -> Unit,
     onDelete: (Long) -> Unit,
+    onRename: (Long, String) -> Unit,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
 ) {
@@ -129,7 +133,7 @@ fun TimersScreen(
         modifier = modifier.fillMaxSize().padding(contentPadding),
     ) { any ->
         if (any) {
-            TimerGrid(timers, nowElapsedMillis, onToggle, onAddMinute, onReset, onDelete)
+            TimerGrid(timers, nowElapsedMillis, onToggle, onAddMinute, onReset, onDelete, onRename)
         } else {
             SetTimer(draft, onDigit, onBackspace, onWind, onStart, Modifier.fillMaxSize())
         }
@@ -341,29 +345,81 @@ private fun TimerGrid(
     onAddMinute: (Long) -> Unit,
     onReset: (Long) -> Unit,
     onDelete: (Long) -> Unit,
+    onRename: (Long, String) -> Unit,
 ) {
     val single = timers.size == 1
-    LazyVerticalGrid(
-        columns = GridCells.Fixed(if (single) 1 else 2),
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        // Newest first, so the one just started is in view.
-        items(timers.asReversed(), key = { it.id }) { t ->
-            TimerCard(
-                timer = t,
-                nowElapsedMillis = nowElapsedMillis,
-                large = single,
-                onToggle = { onToggle(t.id) },
-                onAddMinute = { onAddMinute(t.id) },
-                onReset = { onReset(t.id) },
-                onDelete = { onDelete(t.id) },
-                modifier = Modifier.animateItem(),
-            )
+    var renaming by remember { mutableStateOf<ClockTimer?>(null) }
+    Box(Modifier.fillMaxSize()) {
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(if (single) 1 else 2),
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            // Newest first, so the one just started is in view.
+            items(timers.asReversed(), key = { it.id }) { t ->
+                TimerCard(
+                    timer = t,
+                    nowElapsedMillis = nowElapsedMillis,
+                    large = single,
+                    onToggle = { onToggle(t.id) },
+                    onAddMinute = { onAddMinute(t.id) },
+                    onReset = { onReset(t.id) },
+                    onDelete = { onDelete(t.id) },
+                    onRename = { renaming = t },
+                    modifier = Modifier.animateItem(),
+                )
+            }
         }
     }
+    renaming?.let { t ->
+        RenameDialog(t, onDismiss = { renaming = null }, onRename = { onRename(t.id, it) })
+    }
+}
+
+/** Name the timer, or keep its length as a preset for the keypad screen and the widget. */
+@Composable
+private fun RenameDialog(timer: ClockTimer, onDismiss: () -> Unit, onRename: (String) -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var name by remember(timer.id) { mutableStateOf(timer.label) }
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(app.materialclock.R.string.timer_rename_title)) },
+        text = {
+            Column {
+                androidx.compose.material3.OutlinedTextField(
+                    value = name,
+                    onValueChange = { name = it.take(40) },
+                    singleLine = true,
+                )
+                Spacer(Modifier.height(8.dp))
+                androidx.compose.material3.TextButton(onClick = {
+                    val secs = timer.base.seconds.toInt()
+                    val key = name.trim().ifBlank { clockText(secs.toLong()) }
+                    context.getSharedPreferences("presets", android.content.Context.MODE_PRIVATE)
+                        .edit().putInt(key, secs).apply()
+                    app.materialclock.widget.QuickTimerWidget.refresh(context)
+                    android.widget.Toast.makeText(
+                        context,
+                        context.getString(app.materialclock.R.string.timer_preset_saved),
+                        android.widget.Toast.LENGTH_SHORT,
+                    ).show()
+                    onDismiss()
+                }) { Text(stringResource(app.materialclock.R.string.timer_save_preset)) }
+            }
+        },
+        confirmButton = {
+            androidx.compose.material3.TextButton(onClick = { onRename(name.trim()); onDismiss() }) {
+                Text(stringResource(app.materialclock.R.string.save))
+            }
+        },
+        dismissButton = {
+            androidx.compose.material3.TextButton(onClick = onDismiss) {
+                Text(stringResource(app.materialclock.R.string.cancel))
+            }
+        },
+    )
 }
 
 @Composable
@@ -375,6 +431,7 @@ private fun TimerCard(
     onAddMinute: () -> Unit,
     onReset: () -> Unit,
     onDelete: () -> Unit,
+    onRename: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -402,6 +459,7 @@ private fun TimerCard(
         },
     )
 
+    val renameLabel = stringResource(app.materialclock.R.string.timer_rename_title)
     Surface(
         color = if (finished) colors.primaryContainer else colors.surfaceContainer,
         shape = RoundedCornerShape(28.dp),
@@ -418,7 +476,11 @@ private fun TimerCard(
                     color = onCard,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable(enabled = !finished, onClickLabel = renameLabel, onClick = onRename)
+                        .padding(horizontal = 4.dp, vertical = 10.dp),
                 )
                 IconButton(onClick = onDelete) {
                     Icon(Icons.Rounded.Close, stringResource(app.materialclock.R.string.delete), tint = onCard)

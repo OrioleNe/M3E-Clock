@@ -267,6 +267,8 @@ class ClockViewModel(app: Application) : AndroidViewModel(app) {
 
     fun addTimerMinute(id: Long) = viewModelScope.launch { TimerOps.addMinute(ctx, id) }
 
+    fun renameTimer(id: Long, label: String) = viewModelScope.launch { TimerOps.rename(ctx, id, label) }
+
     fun resetTimer(id: Long) = viewModelScope.launch { TimerOps.reset(ctx, id) }
 
     fun deleteTimer(id: Long) = viewModelScope.launch { TimerOps.delete(ctx, id) }

@@ -323,4 +323,21 @@
     <string name="alarm_pre_notice_hint">30 menit sebelumnya, dengan tombol untuk membatalkan lebih awal</string>
     <string name="alarm_math">Selesaikan soal hitung untuk mematikan</string>
     <string name="alarm_math_hint">Alarm hanya berhenti setelah Anda menjawab dengan benar</string>
+    <string name="timer_rename_title">Nama timer</string>
+    <string name="timer_save_preset">Simpan sebagai preset</string>
+    <string name="timer_preset_saved">Tersimpan</string>
+    <string name="alarm_pause_until">Jeda sampai tanggal</string>
+    <string name="alarm_resume_on">Berbunyi lagi pada %1$s</string>
+    <string name="menu_sleep_timer">Timer hentikan musik</string>
+    <string name="sleep_timer_title">Hentikan musik setelah</string>
+    <string name="sleep_minutes">%1$d menit</string>
+    <string name="sleep_timer_started">Musik akan memelan lalu berhenti dalam %1$d menit</string>
+    <string name="sleep_timer_off">Matikan timer</string>
+    <string name="widget_quick_label">Timer dan stopwatch</string>
+    <string name="stopwatch_share">Bagikan putaran</string>
+    <string name="alarm_shake">Goyang untuk mematikan</string>
+    <string name="alarm_shake_hint">Goyang ponsel dengan kuat untuk menghentikan alarm</string>
+    <string name="alarm_shake_prompt">Goyang ponsel untuk mematikan</string>
+    <string name="alarm_escalate">Makin keras setiap tunda</string>
+    <string name="alarm_escalate_hint">Mulai pelan dan makin keras setiap kali ditunda</string>
 </resources>

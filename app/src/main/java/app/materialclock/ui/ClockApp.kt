@@ -2,6 +2,7 @@
 
 package app.materialclock.ui
 
+import androidx.compose.material.icons.outlined.Bedtime
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import app.materialclock.ui.sheets.LanguageDialog
 import androidx.compose.ui.input.pointer.pointerInput
@@ -251,6 +252,7 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                         var menu by remember { mutableStateOf(false) }
                         var converter by remember { mutableStateOf(false) }
                         var editor by remember { mutableStateOf(false) }
+                        var sleepTimer by remember { mutableStateOf(false) }
                         fun item(label: String, icon: androidx.compose.ui.graphics.vector.ImageVector, run: () -> Unit): @androidx.compose.runtime.Composable () -> Unit = {
                             androidx.compose.material3.DropdownMenuItem(
                                 text = { Text(label) },
@@ -265,6 +267,7 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                             item(context.getString(app.materialclock.R.string.menu_float_clock), Icons.Outlined.PictureInPictureAlt) {
                                 generateSequence(context) { (it as? android.content.ContextWrapper)?.baseContext }.filterIsInstance<app.materialclock.MainActivity>().firstOrNull()?.enterFloating()
                             }()
+                            item(context.getString(app.materialclock.R.string.menu_sleep_timer), Icons.Outlined.Bedtime) { sleepTimer = true }()
                             if (tab == Tab.WORLD) item(context.getString(app.materialclock.R.string.menu_convert_timezone), Icons.Outlined.Public) { converter = true }()
                             if (tab == Tab.ALARMS || tab == Tab.WORLD) item(context.getString(app.materialclock.R.string.menu_edit_sort), Icons.Outlined.Edit) { editor = true }()
                             // Hidden: hold Settings for five seconds to get the language picker.
@@ -313,6 +316,7 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                                 vm.editCities(order.map { list[it] })
                             }
                         }
+                        if (sleepTimer) app.materialclock.ui.sheets.SleepTimerDialog { sleepTimer = false }
                         if (converter) {
                             val cities by vm.cities.collectAsStateWithLifecycle()
                             ZoneConverter(cities) { converter = false }
@@ -427,6 +431,7 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                             onAddMinute = { vm.addTimerMinute(it) },
                             onReset = { vm.resetTimer(it) },
                             onDelete = { vm.deleteTimer(it) },
+                            onRename = { id, name -> vm.renameTimer(id, name) },
                             contentPadding = edgeToEdge,
                         )
                     }
@@ -503,7 +508,11 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
             AllSettingsSheet(
                 settings = settings,
                 onChange = vm::updateSettings,
-                onBackupExportRequested = { createBackup.launch("DongHo-backup.json") },
+                onBackupExportRequested = { createBackup.launch(
+                    context.getString(app.materialclock.R.string.app_name)
+                        .replace(Regex("[\\\\/:*?\"<>|]"), "").trim()
+                        .ifBlank { "Clock" } + "-backup.json"
+                ) },
                 onBackupRestoreRequested = {
                     openBackup.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
                 },

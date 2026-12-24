@@ -104,7 +104,25 @@
             </intent-filter>
         </receiver>
 
+        <service
+            android:name=".alarm.SleepTimerService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
         <receiver android:name=".alarm.ClockActionReceiver" android:exported="false" />
+
+        <!-- Timer presets and the stopwatch, one tap each from the home screen. -->
+        <receiver
+            android:name=".widget.QuickTimerWidget"
+            android:exported="false"
+            android:label="@string/widget_quick_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/quick_timer_widget_info" />
+        </receiver>
 
         <!--
           The clock widget. exported="false" is correct: every one of these broadcasts comes from

@@ -326,4 +326,21 @@
     <string name="alarm_pre_notice_hint">30 minutos antes, com um botão para dispensar antecipadamente</string>
     <string name="alarm_math">Resolver uma conta para desligar</string>
     <string name="alarm_math_hint">O alarme só para depois que você responder corretamente</string>
+    <string name="timer_rename_title">Nome do temporizador</string>
+    <string name="timer_save_preset">Salvar como predefinição</string>
+    <string name="timer_preset_saved">Salvo</string>
+    <string name="alarm_pause_until">Pausar até uma data</string>
+    <string name="alarm_resume_on">Volta a tocar em %1$s</string>
+    <string name="menu_sleep_timer">Temporizador para parar a música</string>
+    <string name="sleep_timer_title">Parar a música em</string>
+    <string name="sleep_minutes">%1$d min</string>
+    <string name="sleep_timer_started">A música diminuirá e vai parar em %1$d minutos</string>
+    <string name="sleep_timer_off">Desligar temporizador</string>
+    <string name="widget_quick_label">Temporizador e cronômetro</string>
+    <string name="stopwatch_share">Compartilhar voltas</string>
+    <string name="alarm_shake">Agitar para desligar</string>
+    <string name="alarm_shake_hint">Agite o celular com força para parar o alarme</string>
+    <string name="alarm_shake_prompt">Agite o celular para desligar</string>
+    <string name="alarm_escalate">Mais alto a cada soneca</string>
+    <string name="alarm_escalate_hint">Começa mais baixo e fica mais alto a cada soneca</string>
 </resources>

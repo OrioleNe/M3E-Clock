@@ -147,7 +147,8 @@ fun ListEditor(title: String, rows: List<Pair<String, Int>>, onClose: () -> Unit
 /** Bộ đếm giờ đặt sẵn, tự đặt tên. */
 @Composable
 fun TimerPresets(seconds: Int, onPick: (Int) -> Unit) {
-    val prefs = LocalContext.current.getSharedPreferences("presets", Context.MODE_PRIVATE)
+    val ctxW = LocalContext.current
+    val prefs = ctxW.getSharedPreferences("presets", Context.MODE_PRIVATE)
     var all by remember { mutableStateOf(prefs.all.mapValues { it.value as Int }) }
     var naming by remember { mutableStateOf(false) }
     var name by remember { mutableStateOf("") }
@@ -158,14 +159,14 @@ fun TimerPresets(seconds: Int, onPick: (Int) -> Unit) {
         all.forEach { (label, s) ->
             Spacer(Modifier.width(ButtonDefaults.IconSpacing))
             InputChip(selected = false, onClick = { onPick(s) }, label = { Text(label) },
-                trailingIcon = { TextButton(onClick = { prefs.edit().remove(label).apply(); reload() }) { Text("×") } })
+                trailingIcon = { TextButton(onClick = { prefs.edit().remove(label).apply(); reload(); app.materialclock.widget.QuickTimerWidget.refresh(ctxW) }) { Text("×") } })
         }
     }
     if (naming) AlertDialog(
         onDismissRequest = { naming = false },
         title = { Text(stringResource(app.materialclock.R.string.preset_name)) },
         text = { OutlinedTextField(name, { name = it }, singleLine = true) },
-        confirmButton = { TextButton(onClick = { prefs.edit().putInt(name.ifBlank { "${seconds}s" }, seconds).apply(); reload(); naming = false; name = "" }) { Text(stringResource(app.materialclock.R.string.add)) } },
+        confirmButton = { TextButton(onClick = { prefs.edit().putInt(name.ifBlank { "${seconds}s" }, seconds).apply(); reload(); app.materialclock.widget.QuickTimerWidget.refresh(ctxW); naming = false; name = "" }) { Text(stringResource(app.materialclock.R.string.add)) } },
         dismissButton = { TextButton(onClick = { naming = false }) { Text(stringResource(app.materialclock.R.string.cancel)) } },
     )
 }

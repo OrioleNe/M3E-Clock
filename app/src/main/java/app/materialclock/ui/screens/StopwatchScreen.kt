@@ -1,5 +1,7 @@
 package app.materialclock.ui.screens
 
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
@@ -108,7 +110,25 @@ fun StopwatchScreen(
                 onLap = onLap,
                 onReset = onReset,
             )
-            Spacer(Modifier.height(14.dp))
+            // Its height is always reserved, so a first lap cannot make the list jump.
+            val context = androidx.compose.ui.platform.LocalContext.current
+            val shareLabel = stringResource(app.materialclock.R.string.stopwatch_share)
+            Box(
+                Modifier.fillMaxWidth().height(44.dp).padding(horizontal = 12.dp),
+                contentAlignment = Alignment.CenterEnd,
+            ) {
+                if (stopwatch.laps.isNotEmpty()) {
+                    androidx.compose.material3.TextButton(onClick = { shareLaps(context, stopwatch.laps, shareLabel) }) {
+                        androidx.compose.material3.Icon(
+                            Icons.Rounded.Share,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp),
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text(shareLabel)
+                    }
+                }
+            }
             LazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxWidth().weight(1f),
@@ -383,4 +403,21 @@ private fun LapRow(lap: Lap, isFastest: Boolean, isSlowest: Boolean) {
             )
         }
     }
+}
+
+/** The laps as CSV text, oldest first, handed to the system share sheet. */
+private fun shareLaps(context: android.content.Context, laps: List<Lap>, title: String) {
+    fun fmt(d: java.time.Duration): String {
+        val ms = d.toMillis().coerceAtLeast(0)
+        return String.format(java.util.Locale.US, "%d:%02d:%02d.%02d", ms / 3_600_000, ms / 60_000 % 60, ms / 1000 % 60, ms % 1000 / 10)
+    }
+    val csv = buildString {
+        append("lap,split,total\n")
+        laps.sortedBy { it.index }.forEach { append("${it.index},${fmt(it.split)},${fmt(it.total)}\n") }
+    }
+    val send = android.content.Intent(android.content.Intent.ACTION_SEND)
+        .setType("text/plain")
+        .putExtra(android.content.Intent.EXTRA_SUBJECT, "stopwatch-laps.csv")
+        .putExtra(android.content.Intent.EXTRA_TEXT, csv)
+    context.startActivity(android.content.Intent.createChooser(send, title))
 }

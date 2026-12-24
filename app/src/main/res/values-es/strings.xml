@@ -327,4 +327,21 @@
     <string name="alarm_pre_notice_hint">30 minutos antes, con un botón para descartarla antes</string>
     <string name="alarm_math">Resolver una operación para apagar</string>
     <string name="alarm_math_hint">La alarma solo se detiene tras responder correctamente</string>
+    <string name="timer_rename_title">Nombre del temporizador</string>
+    <string name="timer_save_preset">Guardar como preajuste</string>
+    <string name="timer_preset_saved">Guardado</string>
+    <string name="alarm_pause_until">Pausar hasta una fecha</string>
+    <string name="alarm_resume_on">Vuelve a sonar el %1$s</string>
+    <string name="menu_sleep_timer">Temporizador para detener la música</string>
+    <string name="sleep_timer_title">Detener la música en</string>
+    <string name="sleep_minutes">%1$d min</string>
+    <string name="sleep_timer_started">La música bajará y se detendrá en %1$d minutos</string>
+    <string name="sleep_timer_off">Apagar temporizador</string>
+    <string name="widget_quick_label">Temporizador y cronómetro</string>
+    <string name="stopwatch_share">Compartir vueltas</string>
+    <string name="alarm_shake">Agitar para apagar</string>
+    <string name="alarm_shake_hint">Agita el teléfono con fuerza para detener la alarma</string>
+    <string name="alarm_shake_prompt">Agita el teléfono para apagar</string>
+    <string name="alarm_escalate">Más fuerte tras cada posposición</string>
+    <string name="alarm_escalate_hint">Empieza más bajo y sube con cada posposición</string>
 </resources>

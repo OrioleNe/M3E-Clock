@@ -359,4 +359,21 @@
     <string name="alarm_pre_notice_hint">30 minutes before, with a button to dismiss early</string>
     <string name="alarm_math">Solve a sum to dismiss</string>
     <string name="alarm_math_hint">An alarm only stops after you answer correctly</string>
+    <string name="timer_rename_title">Timer name</string>
+    <string name="timer_save_preset">Save as a preset</string>
+    <string name="timer_preset_saved">Preset saved</string>
+    <string name="alarm_pause_until">Pause until a date</string>
+    <string name="alarm_resume_on">Rings again on %1$s</string>
+    <string name="menu_sleep_timer">Stop music timer</string>
+    <string name="sleep_timer_title">Stop music after</string>
+    <string name="sleep_minutes">%1$d min</string>
+    <string name="sleep_timer_started">Music will fade out and stop in %1$d minutes</string>
+    <string name="sleep_timer_off">Turn off timer</string>
+    <string name="widget_quick_label">Timer and stopwatch</string>
+    <string name="stopwatch_share">Share laps</string>
+    <string name="alarm_shake">Shake to dismiss</string>
+    <string name="alarm_shake_hint">Shake the phone firmly to stop the alarm</string>
+    <string name="alarm_shake_prompt">Shake the phone to dismiss</string>
+    <string name="alarm_escalate">Louder after each snooze</string>
+    <string name="alarm_escalate_hint">Starts quieter and gets louder every time you snooze</string>
 </resources>

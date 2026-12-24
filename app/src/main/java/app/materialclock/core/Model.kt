@@ -34,6 +34,8 @@ data class Alarm(
     val snoozedUntilMillis: Long? = null,
     /** One occurrence of a repeating alarm the person asked to skip, as its epoch time. */
     val skipAtMillis: Long? = null,
+    /** Epoch day the alarm rings again from; earlier days are skipped. Null means not paused. */
+    val resumeOnEpochDay: Long? = null,
 ) {
     val isOneShot: Boolean get() = days.isEmpty()
 
@@ -45,12 +47,15 @@ data class Alarm(
             if (snooze.isAfter(now)) return snooze
         }
         val todayAt = now.with(time).withSecond(0).withNano(0)
-        if (isOneShot) return if (todayAt.isAfter(now)) todayAt else todayAt.plusDays(1)
-        // Seven candidates is enough: a repeating alarm always has one inside a week.
-        return (0..14).asSequence()
+        val resume = resumeOnEpochDay ?: Long.MIN_VALUE
+        // A paused alarm can be a year away, so the window is wider than a week.
+        return (0..400).asSequence()
             .map { todayAt.plusDays(it.toLong()) }
             .firstOrNull {
-                it.isAfter(now) && it.dayOfWeek in days && it.toInstant().toEpochMilli() != skipAtMillis
+                it.isAfter(now) &&
+                    it.toLocalDate().toEpochDay() >= resume &&
+                    (isOneShot || it.dayOfWeek in days) &&
+                    it.toInstant().toEpochMilli() != skipAtMillis
             }
     }
 

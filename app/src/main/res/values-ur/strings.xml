@@ -338,4 +338,21 @@
     <string name="alarm_pre_notice_hint">30 منٹ پہلے، جلد منسوخ کرنے کے بٹن کے ساتھ</string>
     <string name="alarm_math">بند کرنے کے لیے حساب حل کریں</string>
     <string name="alarm_math_hint">الارم صرف درست جواب دینے کے بعد ہی بند ہوگا</string>
+    <string name="timer_rename_title">ٹائمر کا نام</string>
+    <string name="timer_save_preset">پری سیٹ کے طور پر محفوظ کریں</string>
+    <string name="timer_preset_saved">محفوظ ہو گیا</string>
+    <string name="alarm_pause_until">کسی تاریخ تک روکیں</string>
+    <string name="alarm_resume_on">%1$s سے دوبارہ بجے گا</string>
+    <string name="menu_sleep_timer">موسیقی بند کرنے کا ٹائمر</string>
+    <string name="sleep_timer_title">موسیقی بند کریں بعد</string>
+    <string name="sleep_minutes">%1$d منٹ</string>
+    <string name="sleep_timer_started">%1$d منٹ بعد موسیقی آہستہ ہو کر بند ہو جائے گی</string>
+    <string name="sleep_timer_off">ٹائمر بند کریں</string>
+    <string name="widget_quick_label">ٹائمر اور اسٹاپ واچ</string>
+    <string name="stopwatch_share">لیپس شیئر کریں</string>
+    <string name="alarm_shake">ہلا کر بند کریں</string>
+    <string name="alarm_shake_hint">الارم روکنے کے لیے فون کو زور سے ہلائیں</string>
+    <string name="alarm_shake_prompt">بند کرنے کے لیے فون ہلائیں</string>
+    <string name="alarm_escalate">ہر اسنوز کے بعد آواز تیز</string>
+    <string name="alarm_escalate_hint">ابتدا میں آہستہ، ہر اسنوز پر تیز ہوتا جاتا ہے</string>
 </resources>

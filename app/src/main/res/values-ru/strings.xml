@@ -336,4 +336,21 @@
     <string name="alarm_pre_notice_hint">За 30 минут, с кнопкой для досрочной отмены</string>
     <string name="alarm_math">Решите пример, чтобы выключить</string>
     <string name="alarm_math_hint">Будильник отключится только после правильного ответа</string>
+    <string name="timer_rename_title">Название таймера</string>
+    <string name="timer_save_preset">Сохранить как шаблон</string>
+    <string name="timer_preset_saved">Сохранено</string>
+    <string name="alarm_pause_until">Приостановить до даты</string>
+    <string name="alarm_resume_on">Снова зазвонит %1$s</string>
+    <string name="menu_sleep_timer">Таймер остановки музыки</string>
+    <string name="sleep_timer_title">Остановить музыку через</string>
+    <string name="sleep_minutes">%1$d мин</string>
+    <string name="sleep_timer_started">Через %1$d мин музыка затихнет и остановится</string>
+    <string name="sleep_timer_off">Выключить таймер</string>
+    <string name="widget_quick_label">Таймер и секундомер</string>
+    <string name="stopwatch_share">Поделиться кругами</string>
+    <string name="alarm_shake">Встряхнуть, чтобы выключить</string>
+    <string name="alarm_shake_hint">Сильно встряхните телефон, чтобы остановить будильник</string>
+    <string name="alarm_shake_prompt">Встряхните телефон, чтобы выключить</string>
+    <string name="alarm_escalate">Громче после каждой отсрочки</string>
+    <string name="alarm_escalate_hint">Сначала тише, с каждой отсрочкой громче</string>
 </resources>

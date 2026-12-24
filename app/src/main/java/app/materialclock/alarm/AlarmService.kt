@@ -82,10 +82,16 @@ class AlarmService : Service() {
             val settings = store.settingsNow()
             val label = alarm?.label?.ifBlank { null } ?: getString(R.string.alarm_title)
 
-            foreground(ringingNotification(this@AlarmService, id, label, settings.alarms.mathToDismiss))
+            foreground(ringingNotification(this@AlarmService, id, label, settings.alarms.mathToDismiss || settings.alarms.shakeToDismiss))
+            val loudness = if (settings.alarms.escalateOnSnooze) {
+                (0.5f + 0.25f * SnoozeCount.get(this@AlarmService, id)).coerceAtMost(1f)
+            } else {
+                1f
+            }
             play(
                 alarm?.soundUri?.let(Uri::parse) ?: defaultAlarmUri(),
                 settings.alarms.volumeRampSeconds,
+                loudness,
             )
             if (alarm?.vibrate != false) vibrate(ALARM_PATTERN)
 
@@ -126,7 +132,7 @@ class AlarmService : Service() {
         }
     }
 
-    private fun play(uri: Uri, rampSeconds: Int) {
+    private fun play(uri: Uri, rampSeconds: Int, maxVolume: Float = 1f) {
         rampJob?.cancel()
         player?.let {
             runCatching { it.stop() }
@@ -144,7 +150,7 @@ class AlarmService : Service() {
                 )
                 setDataSource(this@AlarmService, uri)
                 isLooping = true
-                if (rampDuration > 0) setVolume(0f, 0f)
+                if (rampDuration > 0) setVolume(0f, 0f) else if (maxVolume < 1f) setVolume(maxVolume, maxVolume)
                 prepare()
                 start()
             }
@@ -155,7 +161,7 @@ class AlarmService : Service() {
                 player = MediaPlayer.create(this, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM))
                     ?.apply {
                         isLooping = true
-                        if (rampDuration > 0) setVolume(0f, 0f)
+                        if (rampDuration > 0) setVolume(0f, 0f) else if (maxVolume < 1f) setVolume(maxVolume, maxVolume)
                         start()
                     }
             }
@@ -166,7 +172,7 @@ class AlarmService : Service() {
             rampJob = scope.launch {
                 for (step in 1..steps) {
                     if (player !== activePlayer) return@launch
-                    val volume = step.toFloat() / steps
+                    val volume = step.toFloat() / steps * maxVolume
                     activePlayer.setVolume(volume, volume)
                     delay(100)
                 }

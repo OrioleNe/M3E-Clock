@@ -337,4 +337,21 @@
     <string name="alarm_pre_notice_hint">৩০ মিনিট আগে, আগেভাগে বাতিল করার বোতামসহ</string>
     <string name="alarm_math">বন্ধ করতে অঙ্ক কষুন</string>
     <string name="alarm_math_hint">সঠিক উত্তর দেওয়ার পরই অ্যালার্ম বন্ধ হবে</string>
+    <string name="timer_rename_title">টাইমারের নাম</string>
+    <string name="timer_save_preset">প্রিসেট হিসেবে সংরক্ষণ করুন</string>
+    <string name="timer_preset_saved">সংরক্ষিত হয়েছে</string>
+    <string name="alarm_pause_until">নির্দিষ্ট তারিখ পর্যন্ত বন্ধ রাখুন</string>
+    <string name="alarm_resume_on">%1$s থেকে আবার বাজবে</string>
+    <string name="menu_sleep_timer">গান বন্ধের টাইমার</string>
+    <string name="sleep_timer_title">যতক্ষণ পরে গান বন্ধ হবে</string>
+    <string name="sleep_minutes">%1$d মিনিট</string>
+    <string name="sleep_timer_started">%1$d মিনিট পরে গান ধীরে ধীরে কমে বন্ধ হবে</string>
+    <string name="sleep_timer_off">টাইমার বন্ধ করুন</string>
+    <string name="widget_quick_label">টাইমার ও স্টপওয়াচ</string>
+    <string name="stopwatch_share">ল্যাপ শেয়ার করুন</string>
+    <string name="alarm_shake">ঝাঁকিয়ে বন্ধ করুন</string>
+    <string name="alarm_shake_hint">অ্যালার্ম থামাতে ফোনটি জোরে ঝাঁকান</string>
+    <string name="alarm_shake_prompt">বন্ধ করতে ফোন ঝাঁকান</string>
+    <string name="alarm_escalate">প্রতিবার স্নুজের পর আরও জোরে</string>
+    <string name="alarm_escalate_hint">শুরুতে আস্তে, প্রতিবার স্নুজে আরও জোরে হয়</string>
 </resources>
