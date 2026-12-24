@@ -334,4 +334,8 @@
     <!-- About screen: a link that opens the app's Crowdin page in the browser so people can add a language. -->
     <string name="about_translate_title">لا ترى لغتك؟</string>
     <string name="about_translate_hint">زر صفحة التطبيق على Crowdin وساعدنا في إضافة المزيد من اللغات</string>
+    <string name="alarm_pre_notice">إشعار المنبّه القادم</string>
+    <string name="alarm_pre_notice_hint">قبل 30 دقيقة، مع زر لإلغائه مبكرًا</string>
+    <string name="alarm_math">حلّ مسألة حسابية للإيقاف</string>
+    <string name="alarm_math_hint">لا يتوقف المنبّه إلا بعد أن تجيب إجابة صحيحة</string>
 </resources>

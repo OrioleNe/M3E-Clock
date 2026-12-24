@@ -334,4 +334,8 @@
     <!-- About screen: a link that opens the app's Crowdin page in the browser so people can add a language. -->
     <string name="about_translate_title">没有你的语言？</string>
     <string name="about_translate_hint">访问应用的 Crowdin 页面，帮助我们增加更多语言</string>
+    <string name="alarm_pre_notice">即将响铃提醒</string>
+    <string name="alarm_pre_notice_hint">提前 30 分钟提醒，并带有提前关闭按钮</string>
+    <string name="alarm_math">解题后才能关闭</string>
+    <string name="alarm_math_hint">答对题目后闹钟才会停止</string>
 </resources>

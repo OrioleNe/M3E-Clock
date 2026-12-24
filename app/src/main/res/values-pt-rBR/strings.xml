@@ -322,4 +322,8 @@
     <!-- About screen: a link that opens the app's Crowdin page in the browser so people can add a language. -->
     <string name="about_translate_title">Não encontrou seu idioma?</string>
     <string name="about_translate_hint">Acesse a página do app no Crowdin e ajude a adicionar mais idiomas</string>
+    <string name="alarm_pre_notice">Aviso de alarme próximo</string>
+    <string name="alarm_pre_notice_hint">30 minutos antes, com um botão para dispensar antecipadamente</string>
+    <string name="alarm_math">Resolver uma conta para desligar</string>
+    <string name="alarm_math_hint">O alarme só para depois que você responder corretamente</string>
 </resources>

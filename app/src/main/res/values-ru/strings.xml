@@ -332,4 +332,8 @@
     <!-- About screen: a link that opens the app's Crowdin page in the browser so people can add a language. -->
     <string name="about_translate_title">Нет вашего языка?</string>
     <string name="about_translate_hint">Откройте страницу приложения на Crowdin и помогите нам добавить другие языки</string>
+    <string name="alarm_pre_notice">Уведомление о скором будильнике</string>
+    <string name="alarm_pre_notice_hint">За 30 минут, с кнопкой для досрочной отмены</string>
+    <string name="alarm_math">Решите пример, чтобы выключить</string>
+    <string name="alarm_math_hint">Будильник отключится только после правильного ответа</string>
 </resources>

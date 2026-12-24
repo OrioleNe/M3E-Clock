@@ -319,4 +319,8 @@
     <!-- About screen: a link that opens the app's Crowdin page in the browser so people can add a language. -->
     <string name="about_translate_title">Bahasa Anda tidak ada?</string>
     <string name="about_translate_hint">Kunjungi halaman Crowdin aplikasi dan bantu kami menambah bahasa lain</string>
+    <string name="alarm_pre_notice">Pemberitahuan alarm mendatang</string>
+    <string name="alarm_pre_notice_hint">30 menit sebelumnya, dengan tombol untuk membatalkan lebih awal</string>
+    <string name="alarm_math">Selesaikan soal hitung untuk mematikan</string>
+    <string name="alarm_math_hint">Alarm hanya berhenti setelah Anda menjawab dengan benar</string>
 </resources>

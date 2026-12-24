@@ -341,4 +341,8 @@
     <!-- About screen: a link that opens the app's Crowdin page in the browser so people can add a language. -->
     <string name="about_translate_title">Không có ngôn ngữ mà bạn muốn</string>
     <string name="about_translate_hint">Truy cập trang Crowdin của ứng dụng để giúp chúng mình phát triển nhiều ngôn ngữ khác</string>
+    <string name="alarm_pre_notice">Thông báo báo thức sắp tới</string>
+    <string name="alarm_pre_notice_hint">Trước 30 phút, có nút để bỏ qua sớm</string>
+    <string name="alarm_math">Giải phép tính để tắt</string>
+    <string name="alarm_math_hint">Báo thức chỉ dừng sau khi bạn trả lời đúng</string>
 </resources>

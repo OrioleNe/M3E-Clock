@@ -334,4 +334,8 @@
     <!-- About screen: a link that opens the app's Crowdin page in the browser so people can add a language. -->
     <string name="about_translate_title">آپ کی زبان نہیں ملی؟</string>
     <string name="about_translate_hint">ایپ کا Crowdin صفحہ کھولیں اور مزید زبانیں شامل کرنے میں ہماری مدد کریں</string>
+    <string name="alarm_pre_notice">آنے والے الارم کی اطلاع</string>
+    <string name="alarm_pre_notice_hint">30 منٹ پہلے، جلد منسوخ کرنے کے بٹن کے ساتھ</string>
+    <string name="alarm_math">بند کرنے کے لیے حساب حل کریں</string>
+    <string name="alarm_math_hint">الارم صرف درست جواب دینے کے بعد ہی بند ہوگا</string>
 </resources>

@@ -332,4 +332,8 @@
     <!-- About screen: a link that opens the app's Crowdin page in the browser so people can add a language. -->
     <string name="about_translate_title">आपकी भाषा नहीं मिली?</string>
     <string name="about_translate_hint">ऐप का Crowdin पेज खोलें और और भाषाएँ जोड़ने में हमारी मदद करें</string>
+    <string name="alarm_pre_notice">आगामी अलार्म की सूचना</string>
+    <string name="alarm_pre_notice_hint">30 मिनट पहले, जल्दी हटाने के बटन के साथ</string>
+    <string name="alarm_math">बंद करने के लिए गणित हल करें</string>
+    <string name="alarm_math_hint">सही उत्तर देने के बाद ही अलार्म बंद होगा</string>
 </resources>

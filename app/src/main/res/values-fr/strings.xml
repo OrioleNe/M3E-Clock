@@ -318,4 +318,8 @@
     <!-- About screen: a link that opens the app's Crowdin page in the browser so people can add a language. -->
     <string name="about_translate_title">Votre langue n\'est pas là ?</string>
     <string name="about_translate_hint">Visitez la page Crowdin de l\'application et aidez-nous à ajouter d\'autres langues</string>
+    <string name="alarm_pre_notice">Préavis de l’alarme</string>
+    <string name="alarm_pre_notice_hint">30 minutes avant, avec un bouton pour l’ignorer à l’avance</string>
+    <string name="alarm_math">Résoudre un calcul pour arrêter</string>
+    <string name="alarm_math_hint">L’alarme ne s’arrête qu’après une bonne réponse</string>
 </resources>
