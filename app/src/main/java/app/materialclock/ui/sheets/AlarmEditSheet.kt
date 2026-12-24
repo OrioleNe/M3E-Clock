@@ -534,24 +534,29 @@ private fun FieldPill(text: String, selected: Boolean, editing: Boolean, onClick
         border = if (editing) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null,
         onClick = onClick,
     ) {
-        Box(Modifier.padding(horizontal = 22.dp, vertical = FIELD_PAD_V)) {
+        // The vertical padding lives inside the animated content, so the clip that AnimatedContent
+        // applies is the whole pill. With the digits' own height as the clip, a value that was still
+        // rolling while the dial was dragged showed only half of itself.
+        Box(Modifier.padding(horizontal = 22.dp)) {
             // The digits roll to a new value: up when it goes up, down when it goes down.
             AnimatedContent(
                 targetState = text,
                 transitionSpec = {
                     val up = (targetState.toIntOrNull() ?: 0) >= (initialState.toIntOrNull() ?: 0)
-                    (slideInVertically { if (up) it / 2 else -it / 2 } + fadeIn(tween(120)))
-                        .togetherWith(slideOutVertically { if (up) -it / 2 else it / 2 } + fadeOut(tween(90)))
+                    (slideInVertically { if (up) it / 3 else -it / 3 } + fadeIn(tween(120)))
+                        .togetherWith(slideOutVertically { if (up) -it / 3 else it / 3 } + fadeOut(tween(90)))
                 },
                 label = "pill digits",
             ) { shown ->
-                Numerals(
-                    text = shown,
-                    capHeight = FIELD_CAP,
-                    color = ink,
-                    width = 151f,
-                    weight = 460,
-                )
+                Box(Modifier.padding(vertical = FIELD_PAD_V)) {
+                    Numerals(
+                        text = shown,
+                        capHeight = FIELD_CAP,
+                        color = ink,
+                        width = 151f,
+                        weight = 460,
+                    )
+                }
             }
         }
     }

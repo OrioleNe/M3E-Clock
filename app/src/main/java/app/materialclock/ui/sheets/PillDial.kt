@@ -106,9 +106,16 @@ fun PillDial(
     // The hand and the puck glide to wherever the state says, by the short way round, instead of
     // jumping. A tap eases there; a drag chases the finger on a spring stiff enough not to lag. A
     // new target interrupts the old animation and keeps its velocity, so it never stutters.
+    // While a finger is down the hand points exactly at it; on release it glides to the nearest mark.
+    var fingerAngle by remember { mutableStateOf<Float?>(null) }
     val targetAngle = selectedAngle(state, minutes)
     val handAngle = remember { Animatable(targetAngle) }
-    LaunchedEffect(targetAngle) {
+    LaunchedEffect(targetAngle, fingerAngle) {
+        val finger = fingerAngle
+        if (finger != null) {
+            handAngle.snapTo(finger)
+            return@LaunchedEffect
+        }
         val turn = 2f * PI.toFloat()
         var delta = (targetAngle - handAngle.value) % turn
         if (delta > PI.toFloat()) delta -= turn else if (delta < -PI.toFloat()) delta += turn
@@ -168,8 +175,17 @@ fun PillDial(
             }
             .pointerInput(minutes, rings) {
                 detectDragGestures(
-                    onDragEnd = { if (!minutes) onHourPicked() },
+                    onDragStart = { p ->
+                        fingerAngle = angleOf(p, size.width.toFloat(), size.height.toFloat())
+                        apply(state, p, size.width.toFloat(), size.height.toFloat(), rings, minutes, null)
+                    },
+                    onDragEnd = {
+                        fingerAngle = null
+                        if (!minutes) onHourPicked()
+                    },
+                    onDragCancel = { fingerAngle = null },
                 ) { change, _ ->
+                    fingerAngle = angleOf(change.position, size.width.toFloat(), size.height.toFloat())
                     apply(state, change.position, size.width.toFloat(), size.height.toFloat(), rings, minutes, null)
                 }
             },
@@ -292,6 +308,12 @@ private fun spoke(angle: Float, w: Float, h: Float, margin: Float): Spoke {
         val by = cy + uy * r
         Spoke(bx - ux * margin, by - uy * margin, -ux, -uy)
     }
+}
+
+/** Clockwise from twelve o'clock, 0 until 2π, for a point on the dial. */
+private fun angleOf(at: Offset, w: Float, h: Float): Float {
+    val a = atan2(at.x - w / 2f, -(at.y - h / 2f))
+    return if (a < 0f) a + 2f * PI.toFloat() else a
 }
 
 private fun currentValue(state: TimePickerState, minutes: Boolean): Int = when {
