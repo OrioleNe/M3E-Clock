@@ -66,7 +66,6 @@ fun AlarmsScreen(
     onToggle: (Long) -> Unit,
     onEdit: (Alarm) -> Unit,
     onSkip: (Long) -> Unit,
-    onToggleGroup: (String, Boolean) -> Unit,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
 ) {
@@ -93,17 +92,8 @@ fun AlarmsScreen(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        items(alarms.filter { it.group.isBlank() }, key = { it.id }) { alarm ->
+        items(alarms, key = { it.id }) { alarm ->
             AlarmTile(alarm, order, onToggle = { onToggle(alarm.id) }, onEdit = { onEdit(alarm) }, onSkip = { onSkip(alarm.id) })
-        }
-        // Grouped alarms follow, each group under a header with one switch for all of them.
-        alarms.filter { it.group.isNotBlank() }.groupBy { it.group }.forEach { (name, members) ->
-            item(key = "group:$name") {
-                GroupHeader(name, members.any { it.enabled }) { onToggleGroup(name, it) }
-            }
-            items(members, key = { it.id }) { alarm ->
-                AlarmTile(alarm, order, onToggle = { onToggle(alarm.id) }, onEdit = { onEdit(alarm) }, onSkip = { onSkip(alarm.id) })
-            }
         }
     }
 }
@@ -199,20 +189,5 @@ private fun AlarmTile(
             }
         }
 
-    }
-}
-
-@Composable
-private fun GroupHeader(name: String, on: Boolean, onChange: (Boolean) -> Unit) {
-    androidx.compose.foundation.layout.Row(
-        Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp, top = 8.dp),
-        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
-    ) {
-        androidx.compose.material3.Text(
-            name,
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.weight(1f),
-        )
-        androidx.compose.material3.Switch(checked = on, onCheckedChange = onChange)
     }
 }

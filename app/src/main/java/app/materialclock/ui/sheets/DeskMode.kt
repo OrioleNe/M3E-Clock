@@ -1,5 +1,11 @@
 package app.materialclock.ui.sheets
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import android.content.Context
 import android.os.BatteryManager
 import android.view.WindowManager
@@ -115,14 +121,23 @@ fun DeskMode(onExit: () -> Unit) {
                 maxHeight * 0.5f,
             )
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Numerals(
-                    text = "%02d:%02d".format(now.hour, now.minute),
-                    capHeight = cap,
-                    color = Color(0xFFD9E2F5),
-                    width = ClockFace.TIMER_WIDTH,
-                    weight = ClockFace.TIMER_WEIGHT,
-                    slashedZero = true,
-                )
+                // The minute rolls over instead of flipping, one gentle slide a minute.
+                AnimatedContent(
+                    targetState = "%02d:%02d".format(now.hour, now.minute),
+                    transitionSpec = {
+                        (slideInVertically { it / 4 } + fadeIn()) togetherWith (slideOutVertically { -it / 4 } + fadeOut())
+                    },
+                    label = "desk time",
+                ) { shown ->
+                    Numerals(
+                        text = shown,
+                        capHeight = cap,
+                        color = Color(0xFFD9E2F5),
+                        width = ClockFace.TIMER_WIDTH,
+                        weight = ClockFace.TIMER_WEIGHT,
+                        slashedZero = true,
+                    )
+                }
                 Spacer(Modifier.height(cap * 0.2f))
                 Text(
                     date,

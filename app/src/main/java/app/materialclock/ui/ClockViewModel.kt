@@ -152,16 +152,6 @@ class ClockViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun setGroupEnabled(group: String, enabled: Boolean) = viewModelScope.launch {
-        val next = store.alarmsNow().map {
-            if (it.group == group) it.copy(enabled = enabled, snoozedUntilMillis = null, skipAtMillis = null) else it
-        }
-        store.putAlarms(next)
-        next.filter { it.group == group }.forEach {
-            if (enabled) AlarmScheduler.schedule(ctx, it) else AlarmScheduler.cancel(ctx, it.id)
-        }
-    }
-
     /** Skip the next ring of a repeating alarm, or take that back if one is already skipped. */
     fun toggleSkipNext(id: Long) = viewModelScope.launch {
         val now = java.time.ZonedDateTime.now()

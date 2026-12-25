@@ -394,7 +394,6 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                             alarms = alarms,
                             weekStart = settings.alarms.weekStart,
                             onToggle = vm::toggleAlarm,
-                            onToggleGroup = vm::setGroupEnabled,
                             onEdit = { editing = it },
                             onSkip = { vm.toggleSkipNext(it) },
                             contentPadding = body,

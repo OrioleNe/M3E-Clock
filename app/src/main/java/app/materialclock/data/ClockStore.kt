@@ -448,7 +448,6 @@ private fun parseBackupAlarms(array: JSONArray): List<Alarm> {
             soundUri = sound,
             snoozedUntilMillis = snoozed,
             resumeOnEpochDay = item.optLong("resume").takeIf { it > 0L },
-            group = item.optString("group", ""),
         )
     }
     require(alarms.map { it.id }.distinct().size == alarms.size) { "Duplicate alarm id" }
@@ -488,7 +487,6 @@ private fun encodeAlarms(list: List<Alarm>) = JSONArray().apply {
                 .apply { a.snoozedUntilMillis?.let { put("snoozed", it) } }
                 .apply { a.skipAtMillis?.let { put("skip", it) } }
                 .apply { a.resumeOnEpochDay?.let { put("resume", it) } }
-                .apply { if (a.group.isNotBlank()) put("group", a.group) }
         )
     }
 }.toString()
@@ -509,7 +507,6 @@ private fun parseAlarms(s: String): List<Alarm> = runCatching {
             snoozedUntilMillis = o.optLong("snoozed").takeIf { it > 0L },
             skipAtMillis = o.optLong("skip").takeIf { it > 0L },
             resumeOnEpochDay = o.optLong("resume").takeIf { it > 0L },
-            group = o.optString("group", ""),
         )
     }
 }.getOrDefault(emptyList())

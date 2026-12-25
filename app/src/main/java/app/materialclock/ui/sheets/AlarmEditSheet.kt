@@ -1,5 +1,14 @@
 package app.materialclock.ui.sheets
 
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.animateContentSize
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.outlined.EventBusy
 import androidx.compose.material.icons.rounded.Close
@@ -110,7 +119,6 @@ fun AlarmEditSheet(
     var discard by remember(initial.id) { mutableStateOf(false) }
     var resumeDay by rememberSaveable(initial.id) { mutableStateOf(initial.resumeOnEpochDay) }
     var pickingDate by remember { mutableStateOf(false) }
-    var group by rememberSaveable(initial.id) { mutableStateOf(initial.group) }
 
     val timeState = rememberTimePickerState(
         initialHour = initial.time.hour,
@@ -132,7 +140,6 @@ fun AlarmEditSheet(
                     vibrate = vibrate,
                     soundUri = soundUri,
                     resumeOnEpochDay = resumeDay,
-                    group = group.trim(),
                 )
             )
         }
@@ -166,69 +173,85 @@ fun AlarmEditSheet(
                 .padding(bottom = 20.dp),
         ) {
 
-            // The field and the dial are composed separately, rather than letting `TimePicker`
-            // draw both.
-            //
-            // Two reasons. `TimePicker` puts a fixed spacer between its display and its dial that
-            // no parameter reaches, and its selector boxes are a hard 96 x 80 dp from
-            // `TimeSelectorContainerWidth`/`Height`, which is the wrong shape entirely once the
-            // digits inside are half again as wide as they are tall. Building the field means the
-            // pills can be sized *by the numerals*, and means there is no gap to remove.
-            //
-            // The dial is still the library's own `ClockFace`, driven by the same `TimePickerState`
-            // through an `AnalogTimePickerState`, so dragging, snapping and the auto-advance from
-            // hour to minute are all unchanged.
-            WideTimeField(state = timeState)
+            // Summary first, like the clock apps people already know: the time as plain text with an
+            // Edit button, and the dial only inside a dialog. The old sheet held the dial inline and
+            // grew taller than a short screen, which is what made it freeze when dragged.
+            var editingTime by remember { mutableStateOf(false) }
+            var textField by remember { mutableStateOf(0) } // 1 = name
+            var draft by remember { mutableStateOf("") }
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = EDGE),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Numerals(
+                    text = "%02d:%02d".format(timeState.hour, timeState.minute),
+                    capHeight = 36.dp,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    width = 151f,
+                    weight = 460,
+                )
+                Spacer(Modifier.weight(1f))
+                val editPress = remember { MutableInteractionSource() }
+                FilledTonalButton(
+                    onClick = { editingTime = true },
+                    shape = app.materialclock.ui.pressMorphShape(editPress, rest = 20.dp),
+                    interactionSource = editPress,
+                ) {
+                    Text(stringResource(app.materialclock.R.string.edit_time), style = MaterialTheme.typography.labelLargeEmphasized)
+                }
+            }
 
-            // Small, but not nothing: the field's pills and the dial's pill are the same shape in
-            // the same colour family, and with them touching they read as one container with a
-            // notch in it rather than as a readout above a picker.
-            Spacer(Modifier.height(8.dp))
-            PillDial(
-                state = timeState,
-                modifier = Modifier.padding(horizontal = EDGE),
-                // Same courtesy the library's dial does: picking an hour moves you on to minutes,
-                // because nobody sets an alarm for exactly o'clock and then stops.
-                onHourPicked = { timeState.selection = TimePickerSelectionMode.Minute },
-            )
-
-            Spacer(Modifier.height(4.dp))
+            Spacer(Modifier.height(12.dp))
             DayToggles(
                 order = weekStart.order(systemFirstDay()),
                 selected = days,
                 onToggle = { d -> days = if (d in days) days - d else days + d },
             )
 
+            val dateLocale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
+            val dateFormat = remember(dateLocale) {
+                java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM).withLocale(dateLocale)
+            }
             Spacer(Modifier.height(12.dp))
-            OutlinedTextField(
-                value = label,
-                onValueChange = { label = it },
-                label = { Text(stringResource(app.materialclock.R.string.alarm_label)) },
-                singleLine = true,
-                shape = MaterialTheme.shapes.large,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = EDGE),
-            )
-            Spacer(Modifier.height(8.dp))
-            OutlinedTextField(
-                value = group,
-                onValueChange = { group = it.take(24) },
-                label = { Text(stringResource(app.materialclock.R.string.alarm_group)) },
-                singleLine = true,
-                shape = MaterialTheme.shapes.large,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = EDGE),
-            )
-
-            Spacer(Modifier.height(10.dp))
-            // Sound and vibrate are one decision (how this alarm gets your attention), so they
-            // are one line. Both sit on the same [EDGE] as the field above; the previous version
-            // used a ListItem for the sound, whose own 16 dp inset put it 8 dp out of line with
-            // everything else on the sheet.
-            Row(
+            Column(
                 Modifier.fillMaxWidth().padding(horizontal = EDGE),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                FilledTonalButton(
+                SettingRow(
+                    index = 0,
+                    icon = Icons.Outlined.EventBusy,
+                    title = stringResource(app.materialclock.R.string.alarm_pause_until),
+                    value = resumeDay?.let { java.time.LocalDate.ofEpochDay(it).format(dateFormat) },
+                    onClick = { pickingDate = true },
+                ) {
+                    AnimatedContent(
+                        targetState = resumeDay == null,
+                        transitionSpec = {
+                            (scaleIn(initialScale = 0.4f) + fadeIn()) togetherWith (scaleOut(targetScale = 0.4f) + fadeOut())
+                        },
+                        label = "pause trailing",
+                    ) { empty ->
+                        if (empty) {
+                            Icon(Icons.Rounded.Add, contentDescription = null)
+                        } else {
+                            androidx.compose.material3.IconButton(onClick = { resumeDay = null }) {
+                                Icon(Icons.Rounded.Close, contentDescription = stringResource(app.materialclock.R.string.delete))
+                            }
+                        }
+                    }
+                }
+                SettingRow(
+                    index = 1,
+                    icon = Icons.Outlined.Edit,
+                    title = stringResource(app.materialclock.R.string.alarm_label),
+                    value = label.ifBlank { null },
+                    onClick = { draft = label; textField = 1 },
+                )
+                SettingRow(
+                    index = 2,
+                    icon = Icons.Outlined.MusicNote,
+                    title = stringResource(app.materialclock.R.string.alarm_sound),
+                    value = ringtoneName(soundUri),
                     onClick = {
                         ringtonePicker.launch(
                             Intent(RingtoneManager.ACTION_RINGTONE_PICKER)
@@ -242,68 +265,87 @@ fun AlarmEditSheet(
                                 )
                         )
                     },
-                    contentPadding = PaddingValues(horizontal = 18.dp),
-                    modifier = Modifier.weight(1f).height(ROW_H),
+                )
+                SettingRow(
+                    index = 3,
+                    icon = Icons.Outlined.Vibration,
+                    title = stringResource(app.materialclock.R.string.alarm_vibrate),
+                    value = null,
+                    onClick = { vibrate = !vibrate },
                 ) {
-                    Icon(Icons.Outlined.MusicNote, contentDescription = null, Modifier.size(20.dp))
-                    Spacer(Modifier.width(10.dp))
-                    Text(
-                        ringtoneName(soundUri),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        style = MaterialTheme.typography.labelLargeEmphasized,
-                    )
-                }
-                // State as shape, not only fill: the expressive toggle goes round → squircle when
-                // it is on, so it reads without relying on colour.
-                FilledIconToggleButton(
-                    checked = vibrate,
-                    onCheckedChange = { vibrate = it },
-                    shapes = IconButtonDefaults.toggleableShapes(),
-                    modifier = Modifier.size(ROW_H),
-                ) {
-                    Icon(
-                        Icons.Outlined.Vibration,
-                        contentDescription = stringResource(
-                            if (vibrate) app.materialclock.R.string.vibration_enabled
-                            else app.materialclock.R.string.vibration_disabled,
-                        ),
-                    )
+                    androidx.compose.material3.Switch(checked = vibrate, onCheckedChange = { vibrate = it })
                 }
             }
 
-            Spacer(Modifier.height(10.dp))
-            val dateLocale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
-            val dateFormat = remember(dateLocale) {
-                java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM).withLocale(dateLocale)
-            }
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = EDGE),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                FilledTonalButton(
-                    onClick = { pickingDate = true },
-                    contentPadding = PaddingValues(horizontal = 18.dp),
-                    modifier = Modifier.weight(1f).height(ROW_H),
+            if (editingTime) {
+                androidx.compose.ui.window.Dialog(
+                    onDismissRequest = { editingTime = false },
+                    properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
                 ) {
-                    Icon(Icons.Outlined.EventBusy, contentDescription = null, Modifier.size(20.dp))
-                    Spacer(Modifier.width(10.dp))
-                    Text(
-                        resumeDay?.let {
-                            stringResource(app.materialclock.R.string.alarm_resume_on, java.time.LocalDate.ofEpochDay(it).format(dateFormat))
-                        } ?: stringResource(app.materialclock.R.string.alarm_pause_until),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        style = MaterialTheme.typography.labelLargeEmphasized,
-                    )
-                }
-                if (resumeDay != null) {
-                    androidx.compose.material3.IconButton(onClick = { resumeDay = null }, modifier = Modifier.size(ROW_H)) {
-                        Icon(Icons.Rounded.Close, contentDescription = stringResource(app.materialclock.R.string.delete))
+                    var appear by remember { mutableStateOf(false) }
+                    androidx.compose.runtime.LaunchedEffect(Unit) { appear = true }
+                    androidx.compose.animation.AnimatedVisibility(
+                        visible = appear,
+                        enter = scaleIn(initialScale = 0.85f, animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()) + fadeIn(),
+                    ) {
+                    androidx.compose.material3.Surface(
+                        shape = MaterialTheme.shapes.extraLarge,
+                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        modifier = Modifier.padding(12.dp).widthIn(max = 460.dp),
+                    ) {
+                        Column(
+                            Modifier
+                                .verticalScroll(androidx.compose.foundation.rememberScrollState())
+                                .padding(vertical = 20.dp),
+                        ) {
+                            // The field and the dial are composed separately, so the pills can be
+                            // sized by the numerals and there is no gap to remove. The dial is the
+                            // library's own, driven by the same TimePickerState.
+                            WideTimeField(state = timeState)
+                            Spacer(Modifier.height(8.dp))
+                            PillDial(
+                                state = timeState,
+                                modifier = Modifier.padding(horizontal = 16.dp),
+                                // Picking an hour moves on to minutes, because nobody sets an alarm
+                                // for exactly o'clock and then stops.
+                                onHourPicked = { timeState.selection = TimePickerSelectionMode.Minute },
+                            )
+                            Row(Modifier.fillMaxWidth().padding(end = 16.dp), horizontalArrangement = Arrangement.End) {
+                                androidx.compose.material3.TextButton(onClick = { editingTime = false }) {
+                                    Text(stringResource(android.R.string.ok))
+                                }
+                            }
+                        }
+                    }
                     }
                 }
             }
+
+            if (textField != 0) {
+                androidx.compose.material3.AlertDialog(
+                    onDismissRequest = { textField = 0 },
+                    title = { Text(stringResource(app.materialclock.R.string.alarm_label)) },
+                    text = {
+                        OutlinedTextField(
+                            value = draft,
+                            onValueChange = { draft = it.take(60) },
+                            singleLine = true,
+                        )
+                    },
+                    confirmButton = {
+                        androidx.compose.material3.TextButton(onClick = {
+                            label = draft
+                            textField = 0
+                        }) { Text(stringResource(app.materialclock.R.string.save)) }
+                    },
+                    dismissButton = {
+                        androidx.compose.material3.TextButton(onClick = { textField = 0 }) {
+                            Text(stringResource(app.materialclock.R.string.cancel))
+                        }
+                    },
+                )
+            }
+
             if (pickingDate) {
                 val tomorrowUtc = java.time.LocalDate.now().plusDays(1)
                     .atStartOfDay(java.time.ZoneOffset.UTC).toInstant().toEpochMilli()
@@ -688,3 +730,75 @@ private fun DayToggles(order: List<DayOfWeek>, selected: Set<DayOfWeek>, onToggl
 /** The locale's own first day, used when the setting says "system default". */
 fun systemFirstDay(): DayOfWeek =
     java.time.temporal.WeekFields.of(Locale.getDefault()).firstDayOfWeek
+
+/**
+ * One line of the alarm sheet: icon, title, the current value, and whatever sits at the end.
+ * Expressive touches: it rises into place with a spring, staggered by [index]; its corners tighten
+ * while pressed; and a value that changes grows or shrinks the row smoothly instead of jumping.
+ */
+@Composable
+private fun SettingRow(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    title: String,
+    value: String?,
+    onClick: () -> Unit,
+    index: Int = 0,
+    trailing: (@Composable () -> Unit)? = null,
+) {
+    val press = remember { MutableInteractionSource() }
+    var shown by remember { mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        kotlinx.coroutines.delay(60L + index * 45L)
+        shown = true
+    }
+    val rise by androidx.compose.animation.core.animateFloatAsState(
+        targetValue = if (shown) 1f else 0f,
+        animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
+        label = "row rise",
+    )
+    val lift = with(androidx.compose.ui.platform.LocalDensity.current) { 28.dp.toPx() }
+    androidx.compose.material3.Surface(
+        onClick = onClick,
+        shape = app.materialclock.ui.pressMorphShape(press, rest = 20.dp, pressed = 8.dp),
+        interactionSource = press,
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        modifier = Modifier
+            .fillMaxWidth()
+            .graphicsLayer {
+                alpha = rise.coerceIn(0f, 1f)
+                translationY = (1f - rise) * lift
+            },
+    ) {
+        Row(
+            Modifier
+                .padding(start = 16.dp, end = if (trailing != null) 8.dp else 16.dp)
+                .defaultMinSize(minHeight = 56.dp)
+                .animateContentSize(MaterialTheme.motionScheme.defaultSpatialSpec()),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(icon, contentDescription = null, Modifier.size(22.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.width(16.dp))
+            Text(title, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+            AnimatedContent(
+                targetState = value,
+                transitionSpec = { (fadeIn() + scaleIn(initialScale = 0.9f)) togetherWith fadeOut() },
+                label = "row value",
+            ) { shownValue ->
+                if (shownValue != null) {
+                    Text(
+                        shownValue,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.widthIn(max = 160.dp),
+                    )
+                }
+            }
+            if (trailing != null) {
+                Spacer(Modifier.width(8.dp))
+                trailing()
+            }
+        }
+    }
+}

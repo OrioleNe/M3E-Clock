@@ -386,11 +386,12 @@
     <string name="alarm_speak_time_hint">Reads the time and date aloud after you stop an alarm</string>
     <string name="alarm_sunrise">Gradual screen brightness</string>
     <string name="alarm_sunrise_hint">The screen starts dark and brightens while the alarm rings</string>
-    <string name="alarm_group">Group</string>
     <string name="widget_next_label">Next alarm</string>
     <string name="widget_next_skip">Skip</string>
     <string name="panel_type">Screen type · LCD ends desk mode after 1 minute</string>
     <string name="panel_auto">Automatic</string>
     <string name="panel_oled" translatable="false">OLED</string>
     <string name="panel_lcd" translatable="false">LCD</string>
+    <string name="edit_time">Edit</string>
+    <string name="alarm_vibrate">Vibration</string>
 </resources>

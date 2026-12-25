@@ -1,5 +1,18 @@
 package app.materialclock.ui.sheets
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.remember
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -69,8 +82,34 @@ fun RoutineDialog(onDismiss: () -> Unit, onStart: (focusMin: Int, breakMin: Int,
 private fun StepperRow(label: String, value: String, onMinus: () -> Unit, onPlus: () -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(label, Modifier.weight(1f))
-        IconButton(onClick = onMinus) { Icon(Icons.Rounded.Remove, contentDescription = null) }
-        Text(value, Modifier.widthIn(min = 72.dp), textAlign = TextAlign.Center)
-        IconButton(onClick = onPlus) { Icon(Icons.Rounded.Add, contentDescription = null) }
+        StepButton(Icons.Rounded.Remove, onMinus)
+        // The number rolls up for plus and down for minus, like the digits in the alarm field.
+        AnimatedContent(
+            targetState = value,
+            transitionSpec = {
+                (slideInVertically { it / 2 } + fadeIn()) togetherWith (slideOutVertically { -it / 2 } + fadeOut())
+            },
+            label = "stepper value",
+            modifier = Modifier.widthIn(min = 72.dp),
+        ) { shown ->
+            Text(shown, Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+        }
+        StepButton(Icons.Rounded.Add, onPlus)
+    }
+}
+
+/** A round button that squares off while pressed. */
+@Composable
+private fun StepButton(icon: androidx.compose.ui.graphics.vector.ImageVector, onClick: () -> Unit) {
+    val press = remember { MutableInteractionSource() }
+    Surface(
+        onClick = onClick,
+        shape = app.materialclock.ui.pressMorphShape(press, rest = 20.dp, pressed = 10.dp),
+        interactionSource = press,
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+        modifier = Modifier.padding(horizontal = 4.dp).size(40.dp),
+    ) {
+        Box(contentAlignment = Alignment.Center) { Icon(icon, contentDescription = null) }
     }
 }

@@ -135,7 +135,14 @@ fun TimersScreen(
         if (any) {
             TimerGrid(timers, nowElapsedMillis, onToggle, onAddMinute, onReset, onDelete, onRename)
         } else {
-            SetTimer(draft, onDigit, onBackspace, onWind, onStart, Modifier.fillMaxSize().verticalScroll(rememberScrollState()))
+            // On a normal phone the screen is laid out exactly as it always was. Only in a window too
+            // short for it (a pop-up, a split screen) does it scroll, so the rest can be reached
+            // instead of being squeezed or cut off.
+            val shortWindow = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 640
+            SetTimer(
+                draft, onDigit, onBackspace, onWind, onStart,
+                if (shortWindow) Modifier.fillMaxSize().verticalScroll(rememberScrollState()) else Modifier.fillMaxSize(),
+            )
         }
     }
 
@@ -232,26 +239,7 @@ private fun SetTimer(
 private fun DraftReadout(hh: String, mm: String, ss: String) {
     val text = "$hh:$mm:$ss"
     val firstReal = text.indexOfFirst { it in '1'..'9' }.let { if (it < 0) text.length - 1 else it }
-    // Shrinks to fit a narrow window, such as a pop-up: eight numerals at a fixed size ran off the
-    // right edge there.
-    val measurer = rememberTextMeasurer()
-    val density = LocalDensity.current
-    val available = LocalConfiguration.current.screenWidthDp.dp - 40.dp
-    val cap = remember(available) {
-        val probe = 56.dp
-        val widest = with(density) {
-            measurer.measure(
-                "00:00:00",
-                ClockFace.numerals(
-                    capHeight = probe,
-                    width = ClockFace.TIMER_WIDTH,
-                    weight = ClockFace.TIMER_WEIGHT,
-                    slashedZero = true,
-                ),
-            ).size.width.toDp()
-        }
-        if (widest <= available) probe else probe * (available / widest)
-    }
+    val cap = 56.dp
     val durationDescription = stringResource(
         app.materialclock.R.string.time_duration_accessibility,
         hh,
@@ -370,8 +358,7 @@ private fun TimerGrid(
     var renaming by remember { mutableStateOf<ClockTimer?>(null) }
     Box(Modifier.fillMaxSize()) {
         LazyVerticalGrid(
-            // One column in a very narrow window, where two cards would each be a sliver.
-            columns = GridCells.Fixed(if (single || androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp < 320) 1 else 2),
+            columns = GridCells.Fixed(if (single) 1 else 2),
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -489,7 +476,11 @@ private fun TimerCard(
 
     val renameLabel = stringResource(app.materialclock.R.string.timer_rename_title)
     Surface(
-        color = if (finished) colors.primaryContainer else colors.surfaceContainer,
+        color = androidx.compose.animation.animateColorAsState(
+            targetValue = if (finished) colors.primaryContainer else colors.surfaceContainer,
+            animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
+            label = "card colour",
+        ).value,
         shape = RoundedCornerShape(28.dp),
         modifier = modifier.fillMaxWidth(),
     ) {

@@ -36,8 +36,6 @@ data class Alarm(
     val skipAtMillis: Long? = null,
     /** Epoch day the alarm rings again from; earlier days are skipped. Null means not paused. */
     val resumeOnEpochDay: Long? = null,
-    /** Alarms with the same non-blank group can be switched on and off together. */
-    val group: String = "",
 ) {
     val isOneShot: Boolean get() = days.isEmpty()
 
