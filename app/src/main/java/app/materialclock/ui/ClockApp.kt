@@ -156,7 +156,18 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
     }
 
     ClockTheme(settings.theme) {
-        var tab by rememberSaveable { mutableStateOf(startTab?.let { k -> Tab.entries.firstOrNull { it.key == k } } ?: Tab.ALARMS) }
+        // A window opened beside or over this one (pop-up, split screen) is a new instance, so the tab is
+        // kept on disk as well and the new window opens on the tab this one was on. A shortcut that
+        // names a tab still wins.
+        val tabPrefs = remember { context.getSharedPreferences("ui", android.content.Context.MODE_PRIVATE) }
+        var tab by rememberSaveable {
+            mutableStateOf(
+                startTab?.let { k -> Tab.entries.firstOrNull { it.key == k } }
+                    ?: Tab.entries.firstOrNull { it.key == tabPrefs.getString("tab", null) }
+                    ?: Tab.ALARMS,
+            )
+        }
+        androidx.compose.runtime.LaunchedEffect(tab) { tabPrefs.edit().putString("tab", tab.key).apply() }
         var editing by remember { mutableStateOf<Alarm?>(null) }
         var showSettings by remember { mutableStateOf(false) }
         var showLanguages by remember { mutableStateOf(false) }
@@ -273,7 +284,7 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                             }()
                             item(context.getString(app.materialclock.R.string.menu_desk_mode), Icons.Outlined.DesktopWindows) { deskMode = true }()
                             if (tab == Tab.TIMERS) item(context.getString(app.materialclock.R.string.menu_routine), Icons.Outlined.Repeat) { routine = true }()
-                            item(context.getString(app.materialclock.R.string.menu_sleep_timer), Icons.Outlined.Bedtime) { sleepTimer = true }()
+                            if (tab == Tab.TIMERS) item(context.getString(app.materialclock.R.string.menu_sleep_timer), Icons.Outlined.Bedtime) { sleepTimer = true }()
                             if (tab == Tab.WORLD) item(context.getString(app.materialclock.R.string.menu_convert_timezone), Icons.Outlined.Public) { converter = true }()
                             if (tab == Tab.ALARMS || tab == Tab.WORLD) item(context.getString(app.materialclock.R.string.menu_edit_sort), Icons.Outlined.Edit) { editor = true }()
                             // Hidden: hold Settings for five seconds to get the language picker.

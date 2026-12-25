@@ -1,5 +1,12 @@
 package app.materialclock.ui
 
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.rememberTextMeasurer
+import android.app.Activity
+import android.content.ContextWrapper
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Box
@@ -84,10 +91,25 @@ fun ClockDock(
     // light/dark/system setting and an AMOLED variant on top of it, and only the scheme knows
     // which of those actually won.
     val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    // In a pop-up or split window the four tabs and a label no longer fit side by side, so the
+    // label goes and only the icons stay. Roles and descriptions still carry the names.
 
     // Nút + nằm riêng phía trên thanh tab để không bị ép hẹp
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+    // Measured, not guessed from the window mode: add up what the pill needs with the selected
+    // tab's label showing (the longest label, so that it does not flip between tabs) and drop the
+    // labels only when that is more than the width on offer. A pop-up, a split screen or a big
+    // font size all end up here by the same road.
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val labelStyle = MaterialTheme.typography.labelLargeEmphasized
+    val labels = destinations.map { stringResource(it.labelRes) }
+    val longest = with(density) { labels.maxOfOrNull { measurer.measure(it, labelStyle).size.width.toDp() } ?: 0.dp }
+    val unselectedWidth = maxOf(ITEM_HEIGHT, ICON_SIZE + 28.dp)
+    val needed = unselectedWidth * (destinations.size - 1) + (ICON_SIZE + 6.dp + longest + 32.dp) + 24.dp
+    val compact = needed > maxWidth - 32.dp
     Column(
-        modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp),  // ContainerExternalPadding 16dp
+        modifier = Modifier.fillMaxWidth().padding(horizontal = if (compact) 8.dp else 16.dp),  // ContainerExternalPadding 16dp
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(Modifier.fillMaxWidth().height(FAB_SIZE), contentAlignment = Alignment.CenterEnd) {
@@ -128,14 +150,15 @@ fun ClockDock(
             modifier = Modifier.selectableGroup().height(DOCK_HEIGHT),
         ) {
             destinations.forEach { d ->
-                DockItem(tab = d, selected = d == selected, dark = dark, onClick = { onSelect(d) })
+                DockItem(tab = d, selected = d == selected, dark = dark, showLabel = !compact, onClick = { onSelect(d) })
             }
         }
+    }
     }
 }
 
 @Composable
-private fun DockItem(tab: Tab, selected: Boolean, dark: Boolean, onClick: () -> Unit) {
+private fun DockItem(tab: Tab, selected: Boolean, dark: Boolean, showLabel: Boolean, onClick: () -> Unit) {
     // The selected chip is a *solid* container, not a wash of the content colour over the pill.
     // In each mode exactly one of the pill and the chip carries the accent, never both.
     //
@@ -167,7 +190,7 @@ private fun DockItem(tab: Tab, selected: Boolean, dark: Boolean, onClick: () -> 
             // neither. Without these three lines the whole pattern is inaccessible.
             .selectable(selected = selected, role = Role.Tab, onClick = onClick)
             .defaultMinSize(minWidth = ITEM_HEIGHT)
-            .padding(horizontal = if (selected) 16.dp else 14.dp),
+            .padding(horizontal = if (!showLabel) 10.dp else if (selected) 16.dp else 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
@@ -175,12 +198,12 @@ private fun DockItem(tab: Tab, selected: Boolean, dark: Boolean, onClick: () -> 
             imageVector = tab.icon,
             // The label below is the accessible name when it is shown; when it is not, the icon
             // has to carry it.
-            contentDescription = if (selected) null else stringResource(tab.labelRes),
+            contentDescription = if (selected && showLabel) null else stringResource(tab.labelRes),
             tint = content,
             modifier = Modifier.size(ICON_SIZE),
         )
         AnimatedVisibility(
-            visible = selected,
+            visible = selected && showLabel,
             enter = fadeIn() + expandHorizontally(clip = false),
             exit = fadeOut() + shrinkHorizontally(clip = false),
         ) {
