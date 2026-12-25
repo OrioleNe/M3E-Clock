@@ -195,6 +195,8 @@ fun WidePill(
      * width.
      */
     contentAlpha: Float = 1f,
+    /** Draws the icon alone; [text] stays as the accessibility label so nothing can be clipped. */
+    iconOnly: Boolean = false,
 ) {
     val interaction = remember { MutableInteractionSource() }
     androidx.compose.material3.Button(
@@ -218,6 +220,14 @@ fun WidePill(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.graphicsLayer { alpha = contentAlpha },
         ) {
+            if (iconOnly && icon != null) {
+                androidx.compose.material3.Icon(
+                    icon,
+                    contentDescription = text,
+                    modifier = Modifier.size(34.dp),
+                )
+                return@Row
+            }
             if (icon != null) {
                 androidx.compose.material3.Icon(
                     icon,

@@ -228,6 +228,7 @@ private fun StopwatchControls(
             },
             height = ROW_HEIGHT,
             compact = compact,
+            iconOnly = true,
         )
     }
 

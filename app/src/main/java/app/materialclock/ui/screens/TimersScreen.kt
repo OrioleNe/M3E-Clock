@@ -130,10 +130,12 @@ fun TimersScreen(
         targetState = timers.isNotEmpty(),
         transitionSpec = { fadeIn() togetherWith fadeOut() },
         label = "timer-state",
-        modifier = modifier.fillMaxSize().padding(contentPadding),
+        // No padding out here: AnimatedContent clips to its own bounds, so padding on it cut the
+        // cards off short of the dock and left a dead band. The padding goes into the content.
+        modifier = modifier.fillMaxSize(),
     ) { any ->
         if (any) {
-            TimerGrid(timers, nowElapsedMillis, onToggle, onAddMinute, onReset, onDelete, onRename)
+            TimerGrid(timers, nowElapsedMillis, onToggle, onAddMinute, onReset, onDelete, onRename, contentPadding)
         } else {
             // On a normal phone the screen is laid out exactly as it always was. Only in a window too
             // short for it (a pop-up, a split screen) does it scroll, so the rest can be reached
@@ -141,7 +143,11 @@ fun TimersScreen(
             val shortWindow = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 640
             SetTimer(
                 draft, onDigit, onBackspace, onWind, onStart,
-                if (shortWindow) Modifier.fillMaxSize().verticalScroll(rememberScrollState()) else Modifier.fillMaxSize(),
+                if (shortWindow) {
+                    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(contentPadding)
+                } else {
+                    Modifier.fillMaxSize().padding(contentPadding)
+                },
             )
         }
     }
@@ -353,14 +359,23 @@ private fun TimerGrid(
     onReset: (Long) -> Unit,
     onDelete: (Long) -> Unit,
     onRename: (Long, String) -> Unit,
+    contentPadding: PaddingValues,
 ) {
     val single = timers.size == 1
+    val direction = androidx.compose.ui.platform.LocalLayoutDirection.current
     var renaming by remember { mutableStateOf<ClockTimer?>(null) }
     Box(Modifier.fillMaxSize()) {
         LazyVerticalGrid(
             columns = GridCells.Fixed(if (single) 1 else 2),
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
+            // The bar and dock room is the grid's own padding, so cards scroll right to the dock;
+            // the extra at the bottom keeps the last card clear of the + button.
+            contentPadding = PaddingValues(
+                start = 16.dp + contentPadding.calculateStartPadding(direction),
+                end = 16.dp + contentPadding.calculateEndPadding(direction),
+                top = 8.dp + contentPadding.calculateTopPadding(),
+                bottom = 88.dp + contentPadding.calculateBottomPadding(),
+            ),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {

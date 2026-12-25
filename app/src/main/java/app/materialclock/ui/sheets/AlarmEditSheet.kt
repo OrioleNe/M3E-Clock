@@ -183,12 +183,13 @@ fun AlarmEditSheet(
                 Modifier.fillMaxWidth().padding(horizontal = EDGE),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Numerals(
+                // A heading, not the dial's wide numerals: those are made for the picker and crowded
+                // the Edit button into two lines.
+                Text(
                     text = "%02d:%02d".format(timeState.hour, timeState.minute),
-                    capHeight = 36.dp,
+                    style = MaterialTheme.typography.headlineLargeEmphasized,
                     color = MaterialTheme.colorScheme.onSurface,
-                    width = 151f,
-                    weight = 460,
+                    maxLines = 1,
                 )
                 Spacer(Modifier.weight(1f))
                 val editPress = remember { MutableInteractionSource() }
@@ -197,7 +198,12 @@ fun AlarmEditSheet(
                     shape = app.materialclock.ui.pressMorphShape(editPress, rest = 20.dp),
                     interactionSource = editPress,
                 ) {
-                    Text(stringResource(app.materialclock.R.string.edit_time), style = MaterialTheme.typography.labelLargeEmphasized)
+                    Text(
+                        stringResource(app.materialclock.R.string.edit_time),
+                        style = MaterialTheme.typography.labelLargeEmphasized,
+                        maxLines = 1,
+                        softWrap = false,
+                    )
                 }
             }
 
@@ -290,7 +296,9 @@ fun AlarmEditSheet(
                     ) {
                     androidx.compose.material3.Surface(
                         shape = MaterialTheme.shapes.extraLarge,
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        // Not surfaceContainerHigh: that is the dial pill's own colour, and on it the pill
+                        // vanished and the numbers floated with no frame around them.
+                        color = MaterialTheme.colorScheme.surfaceContainerLow,
                         modifier = Modifier.padding(12.dp).widthIn(max = 460.dp),
                     ) {
                         Column(
