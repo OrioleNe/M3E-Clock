@@ -1,5 +1,7 @@
 package app.materialclock.ui.screens
 
+import androidx.compose.ui.unit.coerceIn
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.animation.core.animateFloatAsState
@@ -76,12 +78,16 @@ fun StopwatchScreen(
         if (stopwatch.laps.isNotEmpty()) listState.animateScrollToItem(0)
     }
 
+    // The three rows of digits are the tallest thing on the screen. In a window much shorter than a
+    // phone held upright (a pop-up, a split, a 3:4 freeform window) they shrink to leave room for
+    // the buttons and the laps. On a normal phone this works out to the usual size.
+    val readoutCap = (LocalConfiguration.current.screenHeightDp * 0.095f).dp.coerceIn(36.dp, READOUT_CAP)
     Column(modifier = modifier.fillMaxSize().padding(contentPadding)) {
         Spacer(Modifier.height(12.dp))
 
         StackedDigits(
             parts = listOf(a, b, c),
-            capHeight = READOUT_CAP,
+            capHeight = readoutCap,
             color = MaterialTheme.colorScheme.primary,
             leading = Icons.Rounded.Timer,
             label = stringResource(
