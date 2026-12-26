@@ -94,23 +94,29 @@ fun WorldClockScreen(
         HourFormat.H24 -> true
     }
     val measurer = rememberTextMeasurer()
+    val window = androidx.compose.ui.platform.LocalConfiguration.current
+    val showDial = window.screenWidthDp >= 300 && window.screenHeightDp >= 600
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = contentPadding,
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        item {
-            CityDial(
-                cities = cities,
-                nowUtcMillis = nowUtcMillis,
-                measurer = measurer,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    // Not a full-width circle: at 130 dp per row a 372 dp dial leaves room for
-                    // barely one city, and the list is the dial's fallback for colliding offsets.
-                    .padding(start = 54.dp, end = 54.dp, top = 4.dp, bottom = 18.dp)
-                    .aspectRatio(1f),
-            )
+        // In a small window the dial is a few hundred pixels across and its city labels pile up
+        // on one another, so it is left out and the list below carries the information.
+        if (showDial) {
+            item {
+                CityDial(
+                    cities = cities,
+                    nowUtcMillis = nowUtcMillis,
+                    measurer = measurer,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        // Not a full-width circle: at 130 dp per row a 372 dp dial leaves room for
+                        // barely one city, and the list is the dial's fallback for colliding offsets.
+                        .padding(start = 54.dp, end = 54.dp, top = 4.dp, bottom = 18.dp)
+                        .aspectRatio(1f),
+                )
+            }
         }
         item { LocalTimeReadout() }
         items(cities, key = { it.zone.id }) { city ->

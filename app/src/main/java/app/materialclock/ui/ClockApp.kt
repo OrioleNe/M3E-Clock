@@ -456,6 +456,7 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                             onReset = { vm.resetTimer(it) },
                             onDelete = { vm.deleteTimer(it) },
                             onRename = { id, name -> vm.renameTimer(id, name) },
+                            onDigitLimit = vm::setDigitLimit,
                             contentPadding = edgeToEdge,
                         )
                     }

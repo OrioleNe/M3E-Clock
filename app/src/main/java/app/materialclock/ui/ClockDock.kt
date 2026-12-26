@@ -1,5 +1,8 @@
 package app.materialclock.ui
 
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -96,18 +99,21 @@ fun ClockDock(
 
     // Nút + nằm riêng phía trên thanh tab để không bị ép hẹp
     BoxWithConstraints(modifier.fillMaxWidth()) {
-    // Measured, not guessed from the window mode: add up what the pill needs with the selected
-    // tab's label showing (the longest label, so that it does not flip between tabs) and drop the
-    // labels only when that is more than the width on offer. A pop-up, a split screen or a big
-    // font size all end up here by the same road.
+    // Measured, not guessed from the window mode. The room left for the selected tab's label is
+    // what remains of the width once the icons, the paddings and the selected chip's own padding
+    // are paid for. If the whole label fits it is shown whole; if only part of it fits it is cut
+    // with an ellipsis; and only when there is not room for a couple of letters does the label go
+    // and leave the icon alone. A pop-up, a split screen or a big font all end up here by the
+    // same road.
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
     val labelStyle = MaterialTheme.typography.labelLargeEmphasized
     val labels = destinations.map { stringResource(it.labelRes) }
     val longest = with(density) { labels.maxOfOrNull { measurer.measure(it, labelStyle).size.width.toDp() } ?: 0.dp }
     val unselectedWidth = maxOf(ITEM_HEIGHT, ICON_SIZE + 28.dp)
-    val needed = unselectedWidth * (destinations.size - 1) + (ICON_SIZE + 6.dp + longest + 32.dp) + 24.dp
-    val compact = needed > maxWidth - 32.dp
+    val labelRoom = maxWidth - 32.dp - 24.dp - unselectedWidth * (destinations.size - 1) - (ICON_SIZE + 6.dp + 32.dp)
+    val compact = labelRoom < 28.dp
+    val labelMax = minOf(longest, labelRoom).coerceAtLeast(0.dp)
     Column(
         modifier = Modifier.fillMaxWidth().padding(horizontal = if (compact) 8.dp else 16.dp),  // ContainerExternalPadding 16dp
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -150,7 +156,7 @@ fun ClockDock(
             modifier = Modifier.selectableGroup().height(DOCK_HEIGHT),
         ) {
             destinations.forEach { d ->
-                DockItem(tab = d, selected = d == selected, dark = dark, showLabel = !compact, onClick = { onSelect(d) })
+                DockItem(tab = d, selected = d == selected, dark = dark, showLabel = !compact, labelMaxWidth = labelMax, onClick = { onSelect(d) })
             }
         }
     }
@@ -158,7 +164,7 @@ fun ClockDock(
 }
 
 @Composable
-private fun DockItem(tab: Tab, selected: Boolean, dark: Boolean, showLabel: Boolean, onClick: () -> Unit) {
+private fun DockItem(tab: Tab, selected: Boolean, dark: Boolean, showLabel: Boolean, labelMaxWidth: Dp, onClick: () -> Unit) {
     // The selected chip is a *solid* container, not a wash of the content colour over the pill.
     // In each mode exactly one of the pill and the chip carries the accent, never both.
     //
@@ -171,26 +177,44 @@ private fun DockItem(tab: Tab, selected: Boolean, dark: Boolean, showLabel: Bool
     // seed, and on a real wallpaper that put a navy chip inside a yellow-green app. `primary` is
     // the one accent role guaranteed to be the colour the rest of the screen is already using.
     val scheme = MaterialTheme.colorScheme
+    // Unselected is the chip's own colour at zero alpha, not Color.Transparent: fading from
+    // transparent black would pass through a muddy grey on the way.
     val container = when {
-        !selected -> Color.Transparent
+        !selected -> (if (dark) scheme.primary else scheme.surfaceContainer).copy(alpha = 0f)
         dark -> scheme.primary
         else -> scheme.surfaceContainer
     }
-    val content = when {
+    val contentTarget = when {
         !selected -> LocalContentColor.current
         dark -> scheme.onPrimary
         else -> scheme.onSurface
     }
+    val content by animateColorAsState(contentTarget, MaterialTheme.motionScheme.defaultEffectsSpec(), label = "tab content")
+    // Everything that differs between selected and not eases on the app's spring motion scheme, so
+    // switching tab reads as one chip handing over to the next: the old one shrinks and fades as
+    // the new one grows, the icon gives a small bounce, and the label slides out or in.
+    val motion = MaterialTheme.motionScheme
+    val shownContainer by animateColorAsState(container, motion.defaultEffectsSpec(), label = "tab container")
+    val sidePadding by animateDpAsState(
+        targetValue = if (!showLabel) 10.dp else if (selected) 16.dp else 14.dp,
+        animationSpec = motion.fastSpatialSpec(),
+        label = "tab padding",
+    )
+    val iconScale by animateFloatAsState(
+        targetValue = if (selected) 1.12f else 1f,
+        animationSpec = motion.fastSpatialSpec(),
+        label = "tab icon",
+    )
     Row(
         modifier = Modifier
             .height(ITEM_HEIGHT)
             .clip(RoundedCornerShape(50))
-            .background(container)
+            .background(shownContainer)
             // Role.Tab and the selected state are supplied here because the component supplies
             // neither. Without these three lines the whole pattern is inaccessible.
             .selectable(selected = selected, role = Role.Tab, onClick = onClick)
             .defaultMinSize(minWidth = ITEM_HEIGHT)
-            .padding(horizontal = if (!showLabel) 10.dp else if (selected) 16.dp else 14.dp),
+            .padding(horizontal = sidePadding),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
@@ -200,19 +224,23 @@ private fun DockItem(tab: Tab, selected: Boolean, dark: Boolean, showLabel: Bool
             // has to carry it.
             contentDescription = if (selected && showLabel) null else stringResource(tab.labelRes),
             tint = content,
-            modifier = Modifier.size(ICON_SIZE),
+            modifier = Modifier.size(ICON_SIZE).graphicsLayer {
+                scaleX = iconScale
+                scaleY = iconScale
+            },
         )
         AnimatedVisibility(
             visible = selected && showLabel,
-            enter = fadeIn() + expandHorizontally(clip = false),
-            exit = fadeOut() + shrinkHorizontally(clip = false),
+            enter = fadeIn(motion.defaultEffectsSpec()) + expandHorizontally(motion.defaultSpatialSpec(), clip = false),
+            exit = fadeOut(motion.fastEffectsSpec()) + shrinkHorizontally(motion.fastSpatialSpec(), clip = false),
         ) {
             Text(
                 text = stringResource(tab.labelRes),
                 style = MaterialTheme.typography.labelLargeEmphasized,
                 color = content,
                 maxLines = 1,
-                overflow = TextOverflow.Clip,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.widthIn(max = labelMaxWidth),
             )
         }
     }

@@ -230,13 +230,30 @@ class ClockViewModel(app: Application) : AndroidViewModel(app) {
                 .plusSeconds(d.substring(4, 6).toLong())
         }
 
+    /** 6 digits is hh:mm:ss. A window too narrow for the hours column allows 4, which is mm:ss. */
+    private var digitLimit = 6
+
+    fun setDigitLimit(n: Int) {
+        digitLimit = n
+        if (n <= 4) {
+            val t = timerDigits.takeLast(4).padStart(4, '0')
+            timerDigits = "%02d%02d".format(t.take(2).toInt().coerceAtMost(59), t.drop(2).toInt().coerceAtMost(59)).trimStart('0')
+        }
+    }
+
     fun pressDigit(c: Char) {
-        if (timerDigits.length >= 6) return
+        if (timerDigits.length >= digitLimit) return
         if (timerDigits.isEmpty() && c == '0') return
         timerDigits += c
-        // Tối đa 99:59:59
-        val t = timerDigits.padStart(6, '0').chunked(2).map { it.toInt() }
-        if (t[0] * 3600 + t[1] * 60 + t[2] > 359999) timerDigits = "995959"
+        if (digitLimit <= 4) {
+            // Tối đa 59:59
+            val t = timerDigits.padStart(4, '0')
+            timerDigits = "%02d%02d".format(t.take(2).toInt().coerceAtMost(59), t.drop(2).toInt().coerceAtMost(59)).trimStart('0')
+        } else {
+            // Tối đa 99:59:59
+            val t = timerDigits.padStart(6, '0').chunked(2).map { it.toInt() }
+            if (t[0] * 3600 + t[1] * 60 + t[2] > 359999) timerDigits = "995959"
+        }
     }
 
     fun backspace() {
@@ -244,7 +261,8 @@ class ClockViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** The winder. Sets whole minutes, which is what a spring-wound dial can actually express. */
-    fun windToMinutes(minutes: Int) {
+    fun windToMinutes(requested: Int) {
+        val minutes = if (digitLimit <= 4) requested.coerceAtMost(59) else requested
         timerDigits = if (minutes <= 0) "" else "%d%02d00".format(minutes / 60, minutes % 60).trimStart('0')
     }
 

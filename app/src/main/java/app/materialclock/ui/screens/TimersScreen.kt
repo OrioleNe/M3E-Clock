@@ -123,9 +123,14 @@ fun TimersScreen(
     onReset: (Long) -> Unit,
     onDelete: (Long) -> Unit,
     onRename: (Long, String) -> Unit,
+    onDigitLimit: (Int) -> Unit,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
 ) {
+    // In a window too narrow for hh:mm:ss at a readable size (a small pop-up) the timer is set in
+    // minutes and seconds only, so the longest it can be is 59:59.
+    val narrow = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp < 300
+    androidx.compose.runtime.LaunchedEffect(narrow) { onDigitLimit(if (narrow) 4 else 6) }
     AnimatedContent(
         targetState = timers.isNotEmpty(),
         transitionSpec = { fadeIn() togetherWith fadeOut() },
@@ -243,7 +248,8 @@ private fun SetTimer(
  */
 @Composable
 private fun DraftReadout(hh: String, mm: String, ss: String) {
-    val text = "$hh:$mm:$ss"
+    val narrow = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp < 300
+    val text = if (narrow) "$mm:$ss" else "$hh:$mm:$ss"
     val firstReal = text.indexOfFirst { it in '1'..'9' }.let { if (it < 0) text.length - 1 else it }
     val cap = 56.dp
     val durationDescription = stringResource(
