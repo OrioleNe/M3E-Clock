@@ -73,8 +73,17 @@ object ClockFace {
      * Google Sans Flex ships as the `zero` OpenType feature. Far heavier than the alarm grid's off
      * state, which is what an earlier build wrongly reused here.
      */
-    const val TIMER_WIDTH = 95f
-    const val TIMER_WEIGHT = 490
+    /*
+     * Since v80 the readout is the app's Heading 1 at its normal width: the same rounded, heavy
+     * letterform as the screen titles (`HEADING1_COMPACT` in Type.kt: wght 700, wdth 100, ROND
+     * 100), but not stretched out to wdth 151 the way the titles themselves are.
+     */
+    const val TIMER_WIDTH = 100f
+    const val TIMER_WEIGHT = 700
+    const val TIMER_ROUNDNESS = 100f
+
+    /** `ROND` for all text: 100 is the fully rounded cut that the headings already use. */
+    const val ROUNDNESS = 100f
 
     /**
      * Armed. Measured, not picked: the armed stem measures 0.0639 of the cap height in the render,
@@ -133,7 +142,8 @@ object ClockFace {
         width: Float = NORMAL,
         weight: Int = 400,
         grade: Float = 0f,
-        roundness: Float = 0f,
+        // Every face in the app is fully rounded, the same as the headings. Pass 0 for a square one.
+        roundness: Float = ROUNDNESS,
     ): FontFamily {
         val key = (opticalSize.toInt() * 31 + width.toInt()) * 31 * 31 +
             weight * 31 + grade.toInt() * 7 + roundness.toInt()
@@ -179,6 +189,7 @@ object ClockFace {
         tabular: Boolean = true,
         tracking: Float = 0f,
         slashedZero: Boolean = false,
+        roundness: Float = ROUNDNESS,
     ): TextStyle = TextStyle(
         // opsz tracks the type size, clamped at the font's 144 max. Every one of the 30
         // documented styles sets opsz equal to its point size; the Do is explicit.
@@ -186,6 +197,7 @@ object ClockFace {
             opticalSize = fontSizeFor(capHeight).value,
             width = width,
             weight = weight,
+            roundness = roundness,
         ),
         fontSize = fontSizeFor(capHeight).value.sp,
         letterSpacing = tracking.em,

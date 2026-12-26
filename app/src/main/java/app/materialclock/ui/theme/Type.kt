@@ -84,7 +84,7 @@ private class Axes(val wght: Int, val wdth: Float, val rond: Float, val slnt: Fl
 private val HEADING1 = Axes(wght = 1000, wdth = 151f, rond = 100f, slnt = 0f)   // 28
 // Heading 1 thu hẹp: dùng cho chữ nằm trong ô nhỏ, vẫn đậm và tròn nhưng không bị cắt chữ.
 private val HEADING1_COMPACT = Axes(wght = 700, wdth = 100f, rond = 100f, slnt = 0f)
-private val HEADING2 = Axes(wght = 400, wdth = 100f, rond = 0f, slnt = 0f)      // 22
+private val HEADING2 = Axes(wght = 400, wdth = 100f, rond = 100f, slnt = 0f)      // 22
 private val HEADING3 = Axes(wght = 300, wdth = 100f, rond = 100f, slnt = 0f)  // 18 (không nghiêng)
 
 private val axesCache = HashMap<String, FontFamily>()

@@ -1,5 +1,7 @@
 package app.materialclock.ui.sheets
 
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.animateContentSize
@@ -607,14 +609,11 @@ private fun FieldPill(text: String, selected: Boolean, editing: Boolean, onClick
         // applies is the whole pill. With the digits' own height as the clip, a value that was still
         // rolling while the dial was dragged showed only half of itself.
         Box(Modifier.padding(horizontal = 22.dp)) {
-            // The digits roll to a new value: up when it goes up, down when it goes down.
+            // The digits change in place. They used to roll up and down, which was tiring to watch
+            // while the dial was being dragged, so the swap is now instant.
             AnimatedContent(
                 targetState = text,
-                transitionSpec = {
-                    val up = (targetState.toIntOrNull() ?: 0) >= (initialState.toIntOrNull() ?: 0)
-                    (slideInVertically { if (up) it / 3 else -it / 3 } + fadeIn(tween(120)))
-                        .togetherWith(slideOutVertically { if (up) -it / 3 else it / 3 } + fadeOut(tween(90)))
-                },
+                transitionSpec = { EnterTransition.None togetherWith ExitTransition.None },
                 label = "pill digits",
             ) { shown ->
                 Box(Modifier.padding(vertical = FIELD_PAD_V)) {
