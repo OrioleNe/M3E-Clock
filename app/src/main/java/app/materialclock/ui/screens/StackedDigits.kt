@@ -226,8 +226,7 @@ fun WidePill(
                     contentDescription = text,
                     modifier = Modifier.size(34.dp),
                 )
-                return@Row
-            }
+            } else {
             if (icon != null) {
                 androidx.compose.material3.Icon(
                     icon,
@@ -246,6 +245,7 @@ fun WidePill(
                 },
                 maxLines = 1,
             )
+            }
         }
     }
 }

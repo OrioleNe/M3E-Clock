@@ -371,8 +371,8 @@ private fun TimerGrid(
             // The bar and dock room is the grid's own padding, so cards scroll right to the dock;
             // the extra at the bottom keeps the last card clear of the + button.
             contentPadding = PaddingValues(
-                start = 16.dp + contentPadding.calculateStartPadding(direction),
-                end = 16.dp + contentPadding.calculateEndPadding(direction),
+                start = 16.dp + contentPadding.calculateLeftPadding(direction),
+                end = 16.dp + contentPadding.calculateRightPadding(direction),
                 top = 8.dp + contentPadding.calculateTopPadding(),
                 bottom = 88.dp + contentPadding.calculateBottomPadding(),
             ),

@@ -85,6 +85,7 @@ enum class VolumeButtonAction(val labelRes: Int) {
 
 enum class WeekStart(val day: DayOfWeek?) {
     SYSTEM(null),
+    FRIDAY(DayOfWeek.FRIDAY),
     SATURDAY(DayOfWeek.SATURDAY),
     SUNDAY(DayOfWeek.SUNDAY),
     MONDAY(DayOfWeek.MONDAY),

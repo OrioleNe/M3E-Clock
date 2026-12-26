@@ -183,8 +183,16 @@ fun AlarmSettingsSection(
             FullScreenIntentRow()
             ChoiceRow(
                 title = stringResource(app.materialclock.R.string.week_starts),
-                value = settings.alarms.weekStart,
-                options = WeekStart.entries,
+                // "System" is no longer offered: the person picks a day. A setting still stored as
+                // System shows the day the system would have used.
+                value = settings.alarms.weekStart.let { saved ->
+                    if (saved == WeekStart.SYSTEM) {
+                        WeekStart.entries.firstOrNull { it.day == systemFirstDay() } ?: WeekStart.MONDAY
+                    } else {
+                        saved
+                    }
+                },
+                options = WeekStart.entries.filter { it != WeekStart.SYSTEM },
                 label = { weekStartLabel(it) },
                 onSelect = { v -> onChange { it.copy(alarms = it.alarms.copy(weekStart = v)) } },
             )
@@ -464,8 +472,14 @@ fun WorldSettingsSection(
             )
             ChoiceRow(
                 title = stringResource(app.materialclock.R.string.time_format),
-                value = settings.world.hourFormat,
-                options = HourFormat.entries,
+                value = settings.world.hourFormat.let { saved ->
+                    if (saved == HourFormat.SYSTEM) {
+                        if (android.text.format.DateFormat.is24HourFormat(LocalContext.current)) HourFormat.H24 else HourFormat.H12
+                    } else {
+                        saved
+                    }
+                },
+                options = listOf(HourFormat.H12, HourFormat.H24),
                 label = { stringResource(it.labelRes) },
                 onSelect = { v -> onChange { it.copy(world = it.world.copy(hourFormat = v)) } },
             )
