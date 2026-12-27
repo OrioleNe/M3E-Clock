@@ -145,7 +145,8 @@ fun TimersScreen(
             // On a normal phone the screen is laid out exactly as it always was. Only in a window too
             // short for it (a pop-up, a split screen) does it scroll, so the rest can be reached
             // instead of being squeezed or cut off.
-            val shortWindow = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 640
+            val shortWindow = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 640 ||
+                app.materialclock.ui.isLandscapeLayout()
             SetTimer(
                 draft, onDigit, onBackspace, onWind, onStart,
                 if (shortWindow) {
@@ -196,6 +197,11 @@ private fun SetTimer(
     val ss = "%02d".format(total % 60)
     val armed = total > 0
 
+    if (app.materialclock.ui.isLandscapeLayout()) {
+        SetTimerWide(draft, hh, mm, ss, armed, onDigit, onBackspace, onStart, modifier)
+        return
+    }
+
     Column(
         modifier = modifier.padding(horizontal = 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -240,6 +246,48 @@ private fun SetTimer(
 }
 
 /**
+ * The same screen on its side, laid out the way Google's clock does it: the readout, the presets
+ * and Start on the left, the keypad on the right. The winder is left out; there is no height for
+ * it, and the keypad and the presets do the same job.
+ */
+@Composable
+private fun SetTimerWide(
+    draft: Duration,
+    hh: String,
+    mm: String,
+    ss: String,
+    armed: Boolean,
+    onDigit: (Char) -> Unit,
+    onBackspace: () -> Unit,
+    onStart: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val model = androidx.lifecycle.viewmodel.compose.viewModel<app.materialclock.ui.ClockViewModel>()
+    Row(
+        modifier = modifier.padding(horizontal = 20.dp),
+        horizontalArrangement = Arrangement.spacedBy(24.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+            DraftReadout(hh, mm, ss)
+            app.materialclock.ui.TimerPresets(draft.seconds.toInt(), model::setTimerSeconds)
+            Spacer(Modifier.height(12.dp))
+            WidePill(
+                text = stringResource(app.materialclock.R.string.timer_start),
+                icon = Icons.Rounded.PlayArrow,
+                onClick = onStart,
+                height = 64.dp,
+                container = if (armed) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainer,
+                content = if (armed) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Column(Modifier.weight(1f)) {
+            Keypad(onDigit = onDigit, onBackspace = onBackspace)
+        }
+    }
+}
+
+/**
  * `00:25:00` on one line, with the digits not yet reached dimmed.
  *
  * Two runs rather than a per-character colour, because each numeral run is one ink-tight box.
@@ -271,7 +319,7 @@ private fun DraftReadout(hh: String, mm: String, ss: String) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.32f),
                 width = ClockFace.TIMER_WIDTH,
                 weight = ClockFace.TIMER_WEIGHT,
-                slashedZero = true,
+                slashedZero = false,
             )
         }
         Numerals(
@@ -280,7 +328,7 @@ private fun DraftReadout(hh: String, mm: String, ss: String) {
             color = MaterialTheme.colorScheme.onSurface,
             width = ClockFace.TIMER_WIDTH,
             weight = ClockFace.TIMER_WEIGHT,
-            slashedZero = true,
+            slashedZero = false,
         )
     }
 }
@@ -367,12 +415,14 @@ private fun TimerGrid(
     onRename: (Long, String) -> Unit,
     contentPadding: PaddingValues,
 ) {
-    val single = timers.size == 1
+    val landscape = app.materialclock.ui.isLandscapeLayout()
+    // A lone card fills the width only in portrait; on its side the ring would be taller than the screen.
+    val single = timers.size == 1 && !landscape
     val direction = androidx.compose.ui.platform.LocalLayoutDirection.current
     var renaming by remember { mutableStateOf<ClockTimer?>(null) }
     Box(Modifier.fillMaxSize()) {
         LazyVerticalGrid(
-            columns = GridCells.Fixed(if (single) 1 else 2),
+            columns = GridCells.Fixed(if (single) 1 else if (landscape) 3 else 2),
             modifier = Modifier.fillMaxSize(),
             // The bar and dock room is the grid's own padding, so cards scroll right to the dock;
             // the extra at the bottom keeps the last card clear of the + button.
@@ -620,7 +670,7 @@ private fun FittedTime(text: String, maxWidth: Dp, maxCap: Dp, color: Color) {
             capHeight = maxCap,
             width = ClockFace.TIMER_WIDTH,
             weight = ClockFace.TIMER_WEIGHT,
-            slashedZero = true,
+            slashedZero = false,
         )
         val measured = measurer.measure(text, style).size.width.toDp()
         if (measured <= maxWidth) maxCap else maxCap * (maxWidth / measured)
@@ -631,7 +681,7 @@ private fun FittedTime(text: String, maxWidth: Dp, maxCap: Dp, color: Color) {
         color = color,
         width = ClockFace.TIMER_WIDTH,
         weight = ClockFace.TIMER_WEIGHT,
-        slashedZero = true,
+        slashedZero = false,
     )
 }
 

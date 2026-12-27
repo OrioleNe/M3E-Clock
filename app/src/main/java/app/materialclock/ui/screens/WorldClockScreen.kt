@@ -1,5 +1,6 @@
 package app.materialclock.ui.screens
 
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
@@ -96,6 +97,10 @@ fun WorldClockScreen(
     val measurer = rememberTextMeasurer()
     val window = androidx.compose.ui.platform.LocalConfiguration.current
     val showDial = window.screenWidthDp >= 300 && window.screenHeightDp >= 600
+    if (app.materialclock.ui.isLandscapeLayout()) {
+        WorldClockWide(cities, home, nowUtcMillis, use24h, settings, onRemove, contentPadding, modifier)
+        return
+    }
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = contentPadding,
@@ -129,6 +134,68 @@ fun WorldClockScreen(
                 onRemove = { onRemove(city) },
                 modifier = Modifier.animateItem(),
             )
+        }
+    }
+}
+
+/**
+ * On its side: the dial on its own on the left, as a square that takes the full height, and on the
+ * right the local time and date with the list of cities under them.
+ */
+@Composable
+private fun WorldClockWide(
+    cities: List<WorldCity>,
+    home: ZoneId,
+    nowUtcMillis: Long,
+    use24h: Boolean,
+    settings: WorldClockSettings,
+    onRemove: (WorldCity) -> Unit,
+    contentPadding: PaddingValues,
+    modifier: Modifier = Modifier,
+) {
+    val measurer = rememberTextMeasurer()
+    androidx.compose.foundation.layout.Row(modifier.fillMaxSize()) {
+        Box(
+            Modifier
+                .weight(1f)
+                .fillMaxHeight()
+                .padding(
+                    top = contentPadding.calculateTopPadding() + 4.dp,
+                    bottom = contentPadding.calculateBottomPadding() + 4.dp,
+                    start = 16.dp,
+                    end = 8.dp,
+                ),
+            contentAlignment = Alignment.Center,
+        ) {
+            // 1:1, whatever the width: the height decides the size and the width follows.
+            CityDial(
+                cities = cities,
+                nowUtcMillis = nowUtcMillis,
+                measurer = measurer,
+                modifier = Modifier.fillMaxHeight().aspectRatio(1f),
+            )
+        }
+        LazyColumn(
+            modifier = Modifier.weight(1f).fillMaxHeight(),
+            contentPadding = PaddingValues(
+                end = 16.dp,
+                top = contentPadding.calculateTopPadding(),
+                bottom = 88.dp + contentPadding.calculateBottomPadding(),
+            ),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            item { LocalTimeReadout() }
+            items(cities, key = { it.zone.id }) { city ->
+                CityRow(
+                    city = city,
+                    home = home,
+                    nowUtcMillis = nowUtcMillis,
+                    use24h = use24h,
+                    showSeconds = settings.showSeconds,
+                    onRemove = { onRemove(city) },
+                    modifier = Modifier.animateItem(),
+                )
+            }
         }
     }
 }

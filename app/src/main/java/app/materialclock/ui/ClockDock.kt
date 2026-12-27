@@ -216,7 +216,6 @@ private fun DockItem(tab: Tab, selected: Boolean, dark: Boolean, showLabel: Bool
             .defaultMinSize(minWidth = ITEM_HEIGHT)
             .padding(horizontal = sidePadding),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Icon(
             imageVector = tab.icon,
@@ -240,7 +239,10 @@ private fun DockItem(tab: Tab, selected: Boolean, dark: Boolean, showLabel: Bool
                 color = content,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.widthIn(max = labelMaxWidth),
+                // The gap to the icon lives on the label, not in the row: a row-wide spacedBy kept a
+                // 6 dp gap behind every icon whose label was hidden, which pushed each icon off
+                // the middle of its own chip.
+                modifier = Modifier.padding(start = 6.dp).widthIn(max = labelMaxWidth),
             )
         }
     }

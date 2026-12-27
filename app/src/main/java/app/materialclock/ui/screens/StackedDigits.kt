@@ -43,7 +43,7 @@ import app.materialclock.ui.theme.Numerals
  * gap of 35.2 dp. The separator dots sit in the leading cell on the baseline, 18 dp across with
  * their centres 40.8 dp apart, and row one's pictogram is centred in that same cell.
  *
- * The readout has its own cut of the same family, `wdth` 95 / `wght` 490 with the slashed zero.
+ * The readout has its own cut of the same family, `wdth` 95 / `wght` 490 (since v85 without the slashed zero).
  * That cut was measured off the render rather than borrowed from the alarm grid, which is a much
  * narrower and much lighter face and looked nothing like it.
  */
@@ -117,11 +117,11 @@ fun DigitRow(
             text = part,
             capHeight = capHeight,
             color = color,
-            // The concept's Plank cut: 0.66 wide over tall, stroke 0.139 of cap, slashed zero. Not
+            // The concept's Plank cut: 0.66 wide over tall, stroke 0.139 of cap. Not
             // the alarm grid's condensed face and not its light off-weight.
             width = ClockFace.TIMER_WIDTH,
             weight = ClockFace.TIMER_WEIGHT,
-            slashedZero = true,
+            slashedZero = false,
         )
     }
 }

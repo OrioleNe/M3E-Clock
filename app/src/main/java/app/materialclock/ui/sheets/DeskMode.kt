@@ -135,7 +135,7 @@ fun DeskMode(onExit: () -> Unit) {
                         color = Color(0xFFD9E2F5),
                         width = ClockFace.TIMER_WIDTH,
                         weight = ClockFace.TIMER_WEIGHT,
-                        slashedZero = true,
+                        slashedZero = false,
                     )
                 }
                 Spacer(Modifier.height(cap * 0.2f))

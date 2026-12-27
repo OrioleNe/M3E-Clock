@@ -86,7 +86,7 @@ fun AlarmsScreen(
         return
     }
     LazyVerticalGrid(
-        columns = GridCells.Fixed(1),
+        columns = GridCells.Fixed(if (app.materialclock.ui.isLandscapeLayout()) 2 else 1),
         modifier = modifier.fillMaxSize(),
         contentPadding = contentPadding,
         horizontalArrangement = Arrangement.spacedBy(12.dp),

@@ -1,5 +1,9 @@
 package app.materialclock.ui.screens
 
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.runtime.remember
+import app.materialclock.ui.theme.ClockFace
+import app.materialclock.ui.theme.Numerals
 import androidx.compose.ui.unit.coerceIn
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.foundation.layout.width
@@ -75,36 +79,50 @@ fun StopwatchScreen(
     // keeps displaying the oldest three. Ride it back to the top instead.
     val listState = rememberLazyListState()
     LaunchedEffect(stopwatch.laps.size) {
-        if (stopwatch.laps.isNotEmpty()) listState.animateScrollToItem(0)
+        // Index 0 is the first item of the screen (the readout side), so a new lap leaves the view
+        // where it is when the list is already at the top.
+        if (stopwatch.laps.isNotEmpty() && listState.firstVisibleItemIndex > 5) listState.animateScrollToItem(5)
     }
 
-    Column(modifier = modifier.fillMaxSize().padding(contentPadding)) {
-        Spacer(Modifier.height(12.dp))
+    if (app.materialclock.ui.isLandscapeLayout()) {
+        StopwatchWide(stopwatch, elapsed, a, b, c, onToggle, onLap, onReset, contentPadding, modifier)
+        return
+    }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val shareLabel = stringResource(app.materialclock.R.string.stopwatch_share)
+    val average = if (stopwatch.laps.size >= 2) stopwatch.laps.map { it.split.toMillis() }.average().toLong() else null
 
-        StackedDigits(
-            parts = listOf(a, b, c),
-            capHeight = READOUT_CAP,
-            color = MaterialTheme.colorScheme.primary,
-            leading = Icons.Rounded.Timer,
-            label = stringResource(
-                app.materialclock.R.string.stopwatch_duration_accessibility,
-                a,
-                b,
-                c,
-                stringResource(if (stopwatch.running) app.materialclock.R.string.running else app.materialclock.R.string.stopped),
-            ),
-            modifier = Modifier.padding(horizontal = 20.dp),
-        )
-
-        // The same 35 dp that separates mm from ss inside the readout. The readout's rows are
-        // ink-tight boxes, so this is a true ink gap and the button sits on the stack's own rhythm
-        // rather than at some other distance that happens to look close.
-        Spacer(Modifier.height(STACK_GAP))
-
-        // The control row is one height, always, so the band left for laps is the same on every
-        // frame of the screen's life: before the first press, mid-run, and after a reset. Nothing
-        // below the readout ever moves because of what is above it.
-        Column(modifier = Modifier.fillMaxWidth().weight(1f)) {
+    // The whole screen is one list, so in a window too short for the readout and the buttons it
+    // scrolls and nothing is cut off. On a tall screen it looks exactly as before: the readout and
+    // the controls are the first items and stay where they are, and the laps follow underneath.
+    LazyColumn(
+        state = listState,
+        modifier = modifier.fillMaxSize(),
+        contentPadding = contentPadding,
+    ) {
+        item { Spacer(Modifier.height(12.dp)) }
+        item {
+            StackedDigits(
+                parts = listOf(a, b, c),
+                capHeight = READOUT_CAP,
+                color = MaterialTheme.colorScheme.primary,
+                leading = Icons.Rounded.Timer,
+                label = stringResource(
+                    app.materialclock.R.string.stopwatch_duration_accessibility,
+                    a,
+                    b,
+                    c,
+                    stringResource(if (stopwatch.running) app.materialclock.R.string.running else app.materialclock.R.string.stopped),
+                ),
+                modifier = Modifier.padding(horizontal = 20.dp),
+            )
+        }
+        // The same 35 dp that separates mm from ss inside the readout, so the button sits on the
+        // stack's own rhythm.
+        item { Spacer(Modifier.height(STACK_GAP)) }
+        // The control row is one height, always, so nothing below the readout moves because of
+        // what is above it.
+        item {
             StopwatchControls(
                 idle = !stopwatch.running && elapsed.isZero,
                 running = stopwatch.running,
@@ -112,9 +130,9 @@ fun StopwatchScreen(
                 onLap = onLap,
                 onReset = onReset,
             )
-            // Its height is always reserved, so a first lap cannot make the list jump.
-            val context = androidx.compose.ui.platform.LocalContext.current
-            val shareLabel = stringResource(app.materialclock.R.string.stopwatch_share)
+        }
+        // Its height is always reserved, so a first lap cannot make the list jump.
+        item {
             Box(
                 Modifier.fillMaxWidth().height(44.dp).padding(horizontal = 12.dp),
                 contentAlignment = Alignment.CenterEnd,
@@ -131,19 +149,113 @@ fun StopwatchScreen(
                     }
                 }
             }
-            LazyColumn(
-                state = listState,
-                modifier = Modifier.fillMaxWidth().weight(1f),
-                contentPadding = PaddingValues(horizontal = 20.dp),
-                verticalArrangement = Arrangement.spacedBy(LAP_GAP),
-            ) {
-                val average = if (stopwatch.laps.size >= 2) stopwatch.laps.map { it.split.toMillis() }.average().toLong() else null
-                items(stopwatch.laps, key = { it.index }) { lap ->
-                    LapRow(lap, fastest == lap.index, slowest == lap.index, average?.let { lap.split.toMillis() - it })
-                }
+        }
+        items(stopwatch.laps, key = { it.index }) { lap ->
+            Box(Modifier.padding(start = 20.dp, end = 20.dp, bottom = LAP_GAP)) {
+                LapRow(lap, fastest == lap.index, slowest == lap.index, average?.let { lap.split.toMillis() - it })
             }
         }
-        Spacer(Modifier.height(10.dp))
+        item { Spacer(Modifier.height(10.dp)) }
+    }
+}
+
+/**
+ * On its side, as in Google's clock: the time on one line on the left, and the three buttons
+ * stacked on the right. The laps sit under the buttons, in the same scrolling column.
+ */
+@Composable
+private fun StopwatchWide(
+    stopwatch: Stopwatch,
+    elapsed: java.time.Duration,
+    a: String,
+    b: String,
+    c: String,
+    onToggle: () -> Unit,
+    onLap: () -> Unit,
+    onReset: () -> Unit,
+    contentPadding: PaddingValues,
+    modifier: Modifier = Modifier,
+) {
+    val colors = MaterialTheme.colorScheme
+    val idle = !stopwatch.running && elapsed.isZero
+    val text = if (elapsed.toHours() > 0) "$a:$b:$c" else "$a:$b.$c"
+    androidx.compose.foundation.layout.Row(
+        modifier.fillMaxSize().padding(horizontal = 24.dp),
+        horizontalArrangement = Arrangement.spacedBy(24.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        androidx.compose.foundation.layout.BoxWithConstraints(
+            Modifier.weight(1.2f).padding(top = contentPadding.calculateTopPadding()),
+            contentAlignment = Alignment.Center,
+        ) {
+            // About six cap-heights wide for "00:00.00"; size it to the room, within a ceiling.
+            val cap = minOf(72.dp, maxWidth / 5.6f)
+            Numerals(
+                text = text,
+                capHeight = cap,
+                color = colors.primary,
+                width = ClockFace.TIMER_WIDTH,
+                weight = ClockFace.TIMER_WEIGHT,
+            )
+        }
+        LazyColumn(
+            modifier = Modifier.weight(1f).fillMaxHeight(),
+            contentPadding = PaddingValues(
+                top = contentPadding.calculateTopPadding(),
+                bottom = 88.dp + contentPadding.calculateBottomPadding(),
+            ),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            item {
+                WideButton(
+                    text = stringResource(if (stopwatch.running) app.materialclock.R.string.stopwatch_stop else app.materialclock.R.string.stopwatch_start),
+                    container = if (stopwatch.running) colors.errorContainer else colors.primaryContainer,
+                    content = if (stopwatch.running) colors.onErrorContainer else colors.onPrimaryContainer,
+                    onClick = onToggle,
+                )
+            }
+            if (!idle) {
+                item {
+                    WideButton(
+                        text = stringResource(app.materialclock.R.string.stopwatch_reset),
+                        container = colors.surfaceContainerHigh,
+                        content = colors.onSurface,
+                        onClick = onReset,
+                    )
+                }
+                if (stopwatch.running) {
+                    item {
+                        WideButton(
+                            text = stringResource(app.materialclock.R.string.stopwatch_lap),
+                            container = colors.surfaceContainerHigh,
+                            content = colors.onSurface,
+                            onClick = onLap,
+                        )
+                    }
+                }
+            }
+            val average = if (stopwatch.laps.size >= 2) stopwatch.laps.map { it.split.toMillis() }.average().toLong() else null
+            items(stopwatch.laps, key = { it.index }) { lap ->
+                LapRow(lap, stopwatch.fastest == lap.index, stopwatch.slowest == lap.index, average?.let { lap.split.toMillis() - it })
+            }
+        }
+    }
+}
+
+@Composable
+private fun WideButton(text: String, container: androidx.compose.ui.graphics.Color, content: androidx.compose.ui.graphics.Color, onClick: () -> Unit) {
+    val press = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+    androidx.compose.material3.Surface(
+        onClick = onClick,
+        shape = app.materialclock.ui.pressMorphShape(press, rest = 28.dp, pressed = 12.dp),
+        interactionSource = press,
+        color = container,
+        contentColor = content,
+        modifier = Modifier.fillMaxWidth().height(56.dp),
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Text(text, style = MaterialTheme.typography.titleMedium, maxLines = 1)
+        }
     }
 }
 

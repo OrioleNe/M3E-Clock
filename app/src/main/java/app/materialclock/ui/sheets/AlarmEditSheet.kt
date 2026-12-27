@@ -286,6 +286,7 @@ fun AlarmEditSheet(
             }
 
             if (editingTime) {
+                val landscape = app.materialclock.ui.isLandscapeLayout()
                 androidx.compose.ui.window.Dialog(
                     onDismissRequest = { editingTime = false },
                     properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
@@ -301,7 +302,7 @@ fun AlarmEditSheet(
                         // Not surfaceContainerHigh: that is the dial pill's own colour, and on it the pill
                         // vanished and the numbers floated with no frame around them.
                         color = MaterialTheme.colorScheme.surfaceContainerLow,
-                        modifier = Modifier.padding(12.dp).widthIn(max = 460.dp),
+                        modifier = Modifier.padding(12.dp).widthIn(max = if (landscape) 720.dp else 460.dp),
                     ) {
                         Column(
                             Modifier
@@ -311,18 +312,40 @@ fun AlarmEditSheet(
                             // The field and the dial are composed separately, so the pills can be
                             // sized by the numerals and there is no gap to remove. The dial is the
                             // library's own, driven by the same TimePickerState.
-                            WideTimeField(state = timeState)
-                            Spacer(Modifier.height(8.dp))
-                            PillDial(
-                                state = timeState,
-                                modifier = Modifier.padding(horizontal = 16.dp),
-                                // Picking an hour moves on to minutes, because nobody sets an alarm
-                                // for exactly o'clock and then stops.
-                                onHourPicked = { timeState.selection = TimePickerSelectionMode.Minute },
-                            )
-                            Row(Modifier.fillMaxWidth().padding(end = 16.dp), horizontalArrangement = Arrangement.End) {
-                                androidx.compose.material3.TextButton(onClick = { editingTime = false }) {
-                                    Text(stringResource(android.R.string.ok))
+                            val toMinutes = { timeState.selection = TimePickerSelectionMode.Minute }
+                            if (landscape) {
+                                // Like Google's: the readout on the left, the dial on the right, so
+                                // the dialog is wide and short instead of tall.
+                                Row(
+                                    Modifier.padding(horizontal = 16.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Column(Modifier.weight(1f)) {
+                                        WideTimeField(state = timeState)
+                                        Spacer(Modifier.height(16.dp))
+                                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                                            androidx.compose.material3.TextButton(onClick = { editingTime = false }) {
+                                                Text(stringResource(android.R.string.ok))
+                                            }
+                                        }
+                                    }
+                                    PillDial(state = timeState, modifier = Modifier.weight(1f), onHourPicked = toMinutes)
+                                }
+                            } else {
+                                WideTimeField(state = timeState)
+                                Spacer(Modifier.height(8.dp))
+                                PillDial(
+                                    state = timeState,
+                                    modifier = Modifier.padding(horizontal = 16.dp),
+                                    // Picking an hour moves on to minutes, because nobody sets an alarm
+                                    // for exactly o'clock and then stops.
+                                    onHourPicked = toMinutes,
+                                )
+                                Row(Modifier.fillMaxWidth().padding(end = 16.dp), horizontalArrangement = Arrangement.End) {
+                                    androidx.compose.material3.TextButton(onClick = { editingTime = false }) {
+                                        Text(stringResource(android.R.string.ok))
+                                    }
                                 }
                             }
                         }
