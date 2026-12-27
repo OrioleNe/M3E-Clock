@@ -132,8 +132,7 @@ private fun AlarmTile(
             alarm.days.size == 7 -> context.getString(app.materialclock.R.string.daily)
             alarm.days == Alarm.WEEKDAYS -> context.getString(app.materialclock.R.string.weekdays)
             alarm.days == Alarm.WEEKENDS -> context.getString(app.materialclock.R.string.weekends)
-            else -> order.filter { it in alarm.days }
-                .joinToString(" ") { app.materialclock.core.LocaleText.shortWeekday(context, it) }
+            else -> daysSummary(context, order, alarm.days)
         }
     }
     val header = if (alarm.label.isBlank()) schedule else "${alarm.label} · $schedule"
@@ -189,5 +188,34 @@ private fun AlarmTile(
             }
         }
 
+    }
+}
+
+/**
+ * The repeat days as short names. Three or more days in a row are written as a range, "T.2-T.6",
+ * and anything else is listed one by one. A run may wrap past the end of the week: Saturday,
+ * Sunday and Monday are one run, Sat-Mon, whichever day the week starts on.
+ */
+private fun daysSummary(
+    context: android.content.Context,
+    order: List<java.time.DayOfWeek>,
+    days: Set<java.time.DayOfWeek>,
+): String {
+    fun name(d: java.time.DayOfWeek) = app.materialclock.core.LocaleText.shortWeekday(context, d)
+    val gap = order.indexOfFirst { it !in days }
+    // Start just after a day that is off, so no run is cut in two by where the week begins.
+    val rotated = if (gap < 0) order else order.drop(gap + 1) + order.take(gap + 1)
+    val runs = mutableListOf<MutableList<java.time.DayOfWeek>>()
+    var previousOn = false
+    for (day in rotated) {
+        if (day in days) {
+            if (previousOn) runs.last().add(day) else runs.add(mutableListOf(day))
+            previousOn = true
+        } else {
+            previousOn = false
+        }
+    }
+    return runs.sortedBy { order.indexOf(it.first()) }.joinToString(" ") { run ->
+        if (run.size >= 3) "${name(run.first())}-${name(run.last())}" else run.joinToString(" ") { name(it) }
     }
 }

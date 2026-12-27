@@ -167,8 +167,9 @@ private fun WorldClockWide(
             Modifier
                 .weight(1f)
                 .fillMaxHeight()
-                .padding(top = contentPadding.calculateTopPadding(), start = 16.dp),
-            contentAlignment = Alignment.Center,
+                .padding(top = contentPadding.calculateTopPadding() + 8.dp, start = 16.dp),
+            // At the top: centred, the readout ran down into the tab bar.
+            contentAlignment = Alignment.TopCenter,
         ) {
             LocalTimeReadout(large = true)
         }
@@ -441,20 +442,31 @@ private fun LocalTimeReadout(large: Boolean = false) {
         while (true) { now = java.time.ZonedDateTime.now(); kotlinx.coroutines.delay(200) }
     }
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().padding(12.dp)) {
-        // Sized to the room: wide enough that "00:00:00" takes most of the width, up to a ceiling.
-        val cap = minOf(72.dp, maxWidth * 0.92f / 5.7f)
         androidx.compose.foundation.layout.Column(
             Modifier.fillMaxWidth(),
             horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
         ) {
-            app.materialclock.ui.theme.Numerals(
-                text = now.format(java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss")),
-                capHeight = cap,
-                color = MaterialTheme.colorScheme.onSurface,
-                width = app.materialclock.ui.theme.ClockFace.TIMER_WIDTH,
-                weight = app.materialclock.ui.theme.ClockFace.TIMER_WEIGHT,
-            )
-            androidx.compose.foundation.layout.Spacer(Modifier.height(8.dp))
+            val clock = now.format(java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss"))
+            if (large) {
+                // On its side there is room, and the time is the thing on this half of the screen:
+                // sized to the width, up to a ceiling.
+                app.materialclock.ui.theme.Numerals(
+                    text = clock,
+                    capHeight = minOf(72.dp, maxWidth * 0.92f / 5.7f),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    width = app.materialclock.ui.theme.ClockFace.TIMER_WIDTH,
+                    weight = app.materialclock.ui.theme.ClockFace.TIMER_WEIGHT,
+                )
+                androidx.compose.foundation.layout.Spacer(Modifier.height(8.dp))
+            } else {
+                // Upright it is the original size.
+                androidx.compose.material3.Text(
+                    clock,
+                    style = MaterialTheme.typography.displaySmall,
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center,
+                )
+            }
             val locale = java.util.Locale.getDefault()
             // The day and month in the order the system's language writes them ("CN, 27 Th12" in
             // Vietnamese, "Sun, Dec 27" in US English), not one fixed English order.
