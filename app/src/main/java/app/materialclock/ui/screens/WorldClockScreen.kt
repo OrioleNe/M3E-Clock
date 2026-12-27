@@ -139,8 +139,8 @@ fun WorldClockScreen(
 }
 
 /**
- * On its side: the dial on its own on the left, as a square that takes the full height, and on the
- * right the local time and date with the list of cities under them.
+ * On its side: the local time and date on the left, the list of cities on the right. The dial is
+ * left out here, because at this height it is too small for its city labels to stay apart.
  */
 @Composable
 private fun WorldClockWide(
@@ -153,27 +153,24 @@ private fun WorldClockWide(
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
 ) {
-    val measurer = rememberTextMeasurer()
-    androidx.compose.foundation.layout.Row(modifier.fillMaxSize()) {
+    val direction = androidx.compose.ui.platform.LocalLayoutDirection.current
+    androidx.compose.foundation.layout.Row(
+        modifier
+            .fillMaxSize()
+            // Out from under a camera cut-out or a side navigation bar.
+            .padding(
+                start = contentPadding.calculateLeftPadding(direction),
+                end = contentPadding.calculateRightPadding(direction),
+            ),
+    ) {
         Box(
             Modifier
                 .weight(1f)
                 .fillMaxHeight()
-                .padding(
-                    top = contentPadding.calculateTopPadding() + 4.dp,
-                    bottom = contentPadding.calculateBottomPadding() + 4.dp,
-                    start = 16.dp,
-                    end = 8.dp,
-                ),
+                .padding(top = contentPadding.calculateTopPadding(), start = 16.dp),
             contentAlignment = Alignment.Center,
         ) {
-            // 1:1, whatever the width: the height decides the size and the width follows.
-            CityDial(
-                cities = cities,
-                nowUtcMillis = nowUtcMillis,
-                measurer = measurer,
-                modifier = Modifier.fillMaxHeight().aspectRatio(1f),
-            )
+            LocalTimeReadout()
         }
         LazyColumn(
             modifier = Modifier.weight(1f).fillMaxHeight(),
@@ -184,7 +181,6 @@ private fun WorldClockWide(
             ),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            item { LocalTimeReadout() }
             items(cities, key = { it.zone.id }) { city ->
                 CityRow(
                     city = city,

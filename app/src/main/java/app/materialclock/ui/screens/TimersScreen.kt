@@ -198,7 +198,7 @@ private fun SetTimer(
     val armed = total > 0
 
     if (app.materialclock.ui.isLandscapeLayout()) {
-        SetTimerWide(draft, hh, mm, ss, armed, onDigit, onBackspace, onStart, modifier)
+        SetTimerWide(draft, hh, mm, ss, armed, total, onDigit, onBackspace, onWind, onStart, modifier)
         return
     }
 
@@ -257,12 +257,13 @@ private fun SetTimerWide(
     mm: String,
     ss: String,
     armed: Boolean,
+    total: Long,
     onDigit: (Char) -> Unit,
     onBackspace: () -> Unit,
+    onWind: (Int) -> Unit,
     onStart: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val model = androidx.lifecycle.viewmodel.compose.viewModel<app.materialclock.ui.ClockViewModel>()
     Row(
         modifier = modifier.padding(horizontal = 20.dp),
         horizontalArrangement = Arrangement.spacedBy(24.dp),
@@ -270,7 +271,17 @@ private fun SetTimerWide(
     ) {
         Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
             DraftReadout(hh, mm, ss)
-            app.materialclock.ui.TimerPresets(draft.seconds.toInt(), model::setTimerSeconds)
+            // Where Google puts its row of 1 / 5 / 10 / 15 minute chips, this app has the winder: drag
+            // along it to set minutes. The same control as in portrait, so it works the same way.
+            Spacer(Modifier.height(8.dp))
+            Winder(
+                value = windUnit((total / 60).toInt()),
+                range = 0..WIND_MAX_UNITS,
+                onValueChange = { onWind(windMinutes(it)) },
+                isMajor = { unit ->
+                    if (unit <= WIND_FINE_UNITS) unit % 5 == 0 else windMinutes(unit) % 60 == 0
+                },
+            )
             Spacer(Modifier.height(12.dp))
             WidePill(
                 text = stringResource(app.materialclock.R.string.timer_start),

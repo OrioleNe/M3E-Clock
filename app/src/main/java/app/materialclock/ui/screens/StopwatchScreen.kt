@@ -179,14 +179,21 @@ private fun StopwatchWide(
     val colors = MaterialTheme.colorScheme
     val idle = !stopwatch.running && elapsed.isZero
     val text = if (elapsed.toHours() > 0) "$a:$b:$c" else "$a:$b.$c"
+    val direction = androidx.compose.ui.platform.LocalLayoutDirection.current
     androidx.compose.foundation.layout.Row(
-        modifier.fillMaxSize().padding(horizontal = 24.dp),
+        modifier
+            .fillMaxSize()
+            .padding(
+                start = 24.dp + contentPadding.calculateLeftPadding(direction),
+                end = 24.dp + contentPadding.calculateRightPadding(direction),
+            ),
         horizontalArrangement = Arrangement.spacedBy(24.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         androidx.compose.foundation.layout.BoxWithConstraints(
-            Modifier.weight(1.2f).padding(top = contentPadding.calculateTopPadding()),
-            contentAlignment = Alignment.Center,
+            // At the top, not centred: the time is what you look at, and the buttons are on the right.
+            Modifier.weight(1.2f).fillMaxHeight().padding(top = contentPadding.calculateTopPadding() + 12.dp),
+            contentAlignment = Alignment.TopCenter,
         ) {
             // About six cap-heights wide for "00:00.00"; size it to the room, within a ceiling.
             val cap = minOf(72.dp, maxWidth / 5.6f)

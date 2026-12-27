@@ -2,6 +2,13 @@
 
 package app.materialclock.ui
 
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.outlined.Repeat
 import androidx.compose.material.icons.outlined.DesktopWindows
 import androidx.compose.material.icons.outlined.Bedtime
@@ -370,7 +377,11 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                 top = padding.calculateTopPadding(),
                 bottom = underDock,
             )
+            // The sides matter when the phone is on its side: the camera cut-out is on one edge and
+            // a three-button navigation bar on the other, and content must stay out from under both.
             val edgeToEdge = PaddingValues(
+                start = padding.calculateStartPadding(ld),
+                end = padding.calculateEndPadding(ld),
                 top = padding.calculateTopPadding(),
                 bottom = underDock,
             )
@@ -498,7 +509,12 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                 },
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
-                    .navigationBarsPadding()
+                    // Bottom for the gesture bar or buttons, and the sides for a navigation bar or
+                    // a camera cut-out that is on the left or right in landscape.
+                    .windowInsetsPadding(
+                        WindowInsets.systemBars.union(WindowInsets.displayCutout)
+                            .only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
+                    )
                     .padding(bottom = DOCK_CLEARANCE),
             )
           }
