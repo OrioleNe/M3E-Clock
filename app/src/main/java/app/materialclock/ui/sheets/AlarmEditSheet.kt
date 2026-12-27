@@ -1,5 +1,6 @@
 package app.materialclock.ui.sheets
 
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.scaleIn
@@ -314,23 +315,27 @@ fun AlarmEditSheet(
                             // library's own, driven by the same TimePickerState.
                             val toMinutes = { timeState.selection = TimePickerSelectionMode.Minute }
                             if (landscape) {
-                                // Like Google's: the readout on the left, the dial on the right, so
-                                // the dialog is wide and short instead of tall.
+                                // Dial on the left; the time and OK on the right, with OK down in the
+                                // bottom-right corner of the dialog instead of floating beside the
+                                // readout. The row is as tall as the dial, and the right column
+                                // stretches to that height.
                                 Row(
-                                    Modifier.padding(horizontal = 16.dp),
+                                    Modifier
+                                        .padding(horizontal = 16.dp)
+                                        .height(androidx.compose.foundation.layout.IntrinsicSize.Min),
                                     horizontalArrangement = Arrangement.spacedBy(16.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
                                 ) {
-                                    Column(Modifier.weight(1f)) {
+                                    PillDial(state = timeState, modifier = Modifier.weight(1f), onHourPicked = toMinutes)
+                                    Column(Modifier.weight(1f).fillMaxHeight()) {
+                                        Spacer(Modifier.weight(1f))
                                         WideTimeField(state = timeState)
-                                        Spacer(Modifier.height(16.dp))
+                                        Spacer(Modifier.weight(1f))
                                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                                             androidx.compose.material3.TextButton(onClick = { editingTime = false }) {
                                                 Text(stringResource(android.R.string.ok))
                                             }
                                         }
                                     }
-                                    PillDial(state = timeState, modifier = Modifier.weight(1f), onHourPicked = toMinutes)
                                 }
                             } else {
                                 WideTimeField(state = timeState)

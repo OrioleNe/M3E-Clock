@@ -170,7 +170,7 @@ private fun WorldClockWide(
                 .padding(top = contentPadding.calculateTopPadding(), start = 16.dp),
             contentAlignment = Alignment.Center,
         ) {
-            LocalTimeReadout()
+            LocalTimeReadout(large = true)
         }
         LazyColumn(
             modifier = Modifier.weight(1f).fillMaxHeight(),
@@ -435,25 +435,37 @@ private fun CityRow(
 }
 
 @Composable
-private fun LocalTimeReadout() {
+private fun LocalTimeReadout(large: Boolean = false) {
     var now by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(java.time.ZonedDateTime.now()) }
     androidx.compose.runtime.LaunchedEffect(Unit) {
         while (true) { now = java.time.ZonedDateTime.now(); kotlinx.coroutines.delay(200) }
     }
-    androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().padding(12.dp), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
-        androidx.compose.material3.Text(
-            now.format(java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss")),
-            style = MaterialTheme.typography.displaySmall,
-            modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.Center,
-        )
-        val locale = java.util.Locale.getDefault()
-        val date = now.format(java.time.format.DateTimeFormatter.ofPattern("EEE, MMM d", locale))
-        val offset = now.offset.id.takeUnless { it == "Z" } ?: "+00:00"
-        androidx.compose.material3.Text(
-            stringResource(app.materialclock.R.string.world_local_caption, date, offset),
-            modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.Center,
-        )
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().padding(12.dp)) {
+        // Sized to the room: wide enough that "00:00:00" takes most of the width, up to a ceiling.
+        val cap = minOf(72.dp, maxWidth * 0.92f / 5.7f)
+        androidx.compose.foundation.layout.Column(
+            Modifier.fillMaxWidth(),
+            horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+        ) {
+            app.materialclock.ui.theme.Numerals(
+                text = now.format(java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss")),
+                capHeight = cap,
+                color = MaterialTheme.colorScheme.onSurface,
+                width = app.materialclock.ui.theme.ClockFace.TIMER_WIDTH,
+                weight = app.materialclock.ui.theme.ClockFace.TIMER_WEIGHT,
+            )
+            androidx.compose.foundation.layout.Spacer(Modifier.height(8.dp))
+            val locale = java.util.Locale.getDefault()
+            // The day and month in the order the system's language writes them ("CN, 27 Th12" in
+            // Vietnamese, "Sun, Dec 27" in US English), not one fixed English order.
+            val pattern = android.text.format.DateFormat.getBestDateTimePattern(locale, "EEEdMMM")
+            val date = now.format(java.time.format.DateTimeFormatter.ofPattern(pattern, locale))
+            val offset = now.offset.id.takeUnless { it == "Z" } ?: "+00:00"
+            androidx.compose.material3.Text(
+                stringResource(app.materialclock.R.string.world_local_caption, date, offset),
+                modifier = Modifier.fillMaxWidth(),
+                textAlign = TextAlign.Center,
+            )
+        }
     }
 }
