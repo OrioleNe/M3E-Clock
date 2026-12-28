@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="new_alarm"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_alarm"
+        android:shortcutShortLabel="@string/shortcut_new_alarm"
+        android:shortcutLongLabel="@string/shortcut_new_alarm">
+        <intent
+            android:action="app.materialclock.SHORTCUT_NEW_ALARM"
+            android:targetPackage="com.ori.deskclock"
+            android:targetClass="app.materialclock.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="timer_5"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_timer"
+        android:shortcutShortLabel="@string/shortcut_timer_5"
+        android:shortcutLongLabel="@string/shortcut_timer_5">
+        <intent
+            android:action="app.materialclock.SHORTCUT_TIMER_5"
+            android:targetPackage="com.ori.deskclock"
+            android:targetClass="app.materialclock.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="stopwatch"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_stopwatch"
+        android:shortcutShortLabel="@string/shortcut_stopwatch"
+        android:shortcutLongLabel="@string/shortcut_stopwatch">
+        <intent
+            android:action="app.materialclock.SHORTCUT_STOPWATCH"
+            android:targetPackage="com.ori.deskclock"
+            android:targetClass="app.materialclock.MainActivity" />
+    </shortcut>
+</shortcuts>

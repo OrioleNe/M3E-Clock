@@ -371,4 +371,17 @@
     <string name="panel_auto">自動</string>
     <string name="edit_time">編集</string>
     <string name="alarm_vibrate">バイブレーション</string>
+    <string name="alarm_on_date">日付を指定して鳴らす</string>
+    <string name="sun_rise_set">日の出 %1$s · 日の入り %2$s</string>
+    <string name="menu_bedtime">就寝時間</string>
+    <string name="bedtime_wake">起床時間</string>
+    <string name="bedtime_duration">睡眠 %1$d 時間 %2$02d 分</string>
+    <string name="bedtime_on">毎日の睡眠スケジュールをオン</string>
+    <string name="shortcut_new_alarm">新しいアラーム</string>
+    <string name="shortcut_timer_5">5分タイマー</string>
+    <string name="shortcut_stopwatch">ストップウォッチを開始</string>
+    <string name="world_night">夜</string>
+    <string name="world_daytime">昼</string>
+    <string name="bedtime_prompt">就寝時間と起床時間を設定</string>
+    <string name="bedtime_dismiss">ヒントを非表示</string>
 </resources>

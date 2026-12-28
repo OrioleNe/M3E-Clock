@@ -360,4 +360,17 @@
     <string name="panel_auto">Automático</string>
     <string name="edit_time">Editar</string>
     <string name="alarm_vibrate">Vibración</string>
+    <string name="alarm_on_date">Sonar en una fecha</string>
+    <string name="sun_rise_set">Amanecer %1$s · atardecer %2$s</string>
+    <string name="menu_bedtime">Hora de dormir</string>
+    <string name="bedtime_wake">Hora de despertar</string>
+    <string name="bedtime_duration">Sueño: %1$d h %2$02d min</string>
+    <string name="bedtime_on">Activar el horario de sueño diario</string>
+    <string name="shortcut_new_alarm">Nueva alarma</string>
+    <string name="shortcut_timer_5">Temporizador de 5 minutos</string>
+    <string name="shortcut_stopwatch">Iniciar cronómetro</string>
+    <string name="world_night">Noche</string>
+    <string name="world_daytime">Día</string>
+    <string name="bedtime_prompt">Elige cuándo dormir y despertar</string>
+    <string name="bedtime_dismiss">Ocultar sugerencia</string>
 </resources>

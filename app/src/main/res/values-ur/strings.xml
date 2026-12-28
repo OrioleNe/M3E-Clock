@@ -371,4 +371,17 @@
     <string name="panel_auto">خودکار</string>
     <string name="edit_time">ترمیم</string>
     <string name="alarm_vibrate">وائبریشن</string>
+    <string name="alarm_on_date">کسی تاریخ پر بجائیں</string>
+    <string name="sun_rise_set">طلوع %1$s · غروب %2$s</string>
+    <string name="menu_bedtime">سونے کا وقت</string>
+    <string name="bedtime_wake">جاگنے کا وقت</string>
+    <string name="bedtime_duration">نیند %1$d گھنٹے %2$02d منٹ</string>
+    <string name="bedtime_on">روزانہ نیند کا شیڈول آن کریں</string>
+    <string name="shortcut_new_alarm">نیا الارم</string>
+    <string name="shortcut_timer_5">5 منٹ کا ٹائمر</string>
+    <string name="shortcut_stopwatch">اسٹاپ واچ شروع کریں</string>
+    <string name="world_night">رات</string>
+    <string name="world_daytime">دن</string>
+    <string name="bedtime_prompt">سونے اور جاگنے کا وقت مقرر کریں</string>
+    <string name="bedtime_dismiss">تجویز چھپائیں</string>
 </resources>

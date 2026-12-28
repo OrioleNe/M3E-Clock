@@ -394,4 +394,17 @@
     <string name="panel_lcd" translatable="false">LCD</string>
     <string name="edit_time">Edit</string>
     <string name="alarm_vibrate">Vibration</string>
+    <string name="alarm_on_date">Ring on a date</string>
+    <string name="sun_rise_set">Sunrise %1$s · sunset %2$s</string>
+    <string name="menu_bedtime">Bedtime</string>
+    <string name="bedtime_wake">Wake up</string>
+    <string name="bedtime_duration">Sleep: %1$d h %2$02d min</string>
+    <string name="bedtime_on">Daily sleep schedule</string>
+    <string name="shortcut_new_alarm">New alarm</string>
+    <string name="shortcut_timer_5">5 minute timer</string>
+    <string name="shortcut_stopwatch">Start stopwatch</string>
+    <string name="world_night">Night</string>
+    <string name="world_daytime">Daytime</string>
+    <string name="bedtime_prompt">Set when to sleep and wake up</string>
+    <string name="bedtime_dismiss">Dismiss suggestion</string>
 </resources>

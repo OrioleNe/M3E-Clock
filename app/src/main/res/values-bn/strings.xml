@@ -370,4 +370,17 @@
     <string name="panel_auto">স্বয়ংক্রিয়</string>
     <string name="edit_time">সম্পাদনা</string>
     <string name="alarm_vibrate">কম্পন</string>
+    <string name="alarm_on_date">নির্দিষ্ট তারিখে বাজান</string>
+    <string name="sun_rise_set">সূর্যোদয় %1$s · সূর্যাস্ত %2$s</string>
+    <string name="menu_bedtime">ঘুমানোর সময়</string>
+    <string name="bedtime_wake">জাগার সময়</string>
+    <string name="bedtime_duration">ঘুম %1$d ঘণ্টা %2$02d মিনিট</string>
+    <string name="bedtime_on">প্রতিদিনের ঘুমের সূচি চালু করুন</string>
+    <string name="shortcut_new_alarm">নতুন অ্যালার্ম</string>
+    <string name="shortcut_timer_5">৫ মিনিটের টাইমার</string>
+    <string name="shortcut_stopwatch">স্টপওয়াচ শুরু করুন</string>
+    <string name="world_night">রাত</string>
+    <string name="world_daytime">দিন</string>
+    <string name="bedtime_prompt">ঘুমানো ও জাগার সময় ঠিক করুন</string>
+    <string name="bedtime_dismiss">পরামর্শ লুকান</string>
 </resources>

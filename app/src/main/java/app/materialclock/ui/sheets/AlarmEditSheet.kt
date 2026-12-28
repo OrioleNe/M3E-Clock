@@ -1,5 +1,6 @@
 package app.materialclock.ui.sheets
 
+import androidx.compose.material.icons.outlined.Event
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.EnterTransition
@@ -122,6 +123,8 @@ fun AlarmEditSheet(
     var discard by remember(initial.id) { mutableStateOf(false) }
     var resumeDay by rememberSaveable(initial.id) { mutableStateOf(initial.resumeOnEpochDay) }
     var pickingDate by remember { mutableStateOf(false) }
+    var onDate by rememberSaveable(initial.id) { mutableStateOf(initial.onDateEpochDay) }
+    var pickingOnDate by remember { mutableStateOf(false) }
 
     val timeState = rememberTimePickerState(
         initialHour = initial.time.hour,
@@ -143,6 +146,7 @@ fun AlarmEditSheet(
                     vibrate = vibrate,
                     soundUri = soundUri,
                     resumeOnEpochDay = resumeDay,
+                    onDateEpochDay = onDate,
                 )
             )
         }
@@ -182,6 +186,11 @@ fun AlarmEditSheet(
             var editingTime by remember { mutableStateOf(false) }
             var textField by remember { mutableStateOf(0) } // 1 = name
             var draft by remember { mutableStateOf("") }
+            // On its side the time and the days go left and the settings go right, so the sheet is
+            // wide and short instead of a tall column that has to be scrolled.
+            SplitLayout(
+                split = app.materialclock.ui.isLandscapeLayout(),
+                left = {
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = EDGE),
                 verticalAlignment = Alignment.CenterVertically,
@@ -214,9 +223,15 @@ fun AlarmEditSheet(
             DayToggles(
                 order = weekStart.order(systemFirstDay()),
                 selected = days,
-                onToggle = { d -> days = if (d in days) days - d else days + d },
+                onToggle = { d ->
+                    // Choosing a weekday means a repeating alarm: the single date no longer applies.
+                    onDate = null
+                    days = if (d in days) days - d else days + d
+                },
             )
 
+                },
+                right = {
             val dateLocale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
             val dateFormat = remember(dateLocale) {
                 java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM).withLocale(dateLocale)
@@ -244,6 +259,29 @@ fun AlarmEditSheet(
                             Icon(Icons.Rounded.Add, contentDescription = null)
                         } else {
                             androidx.compose.material3.IconButton(onClick = { resumeDay = null }) {
+                                Icon(Icons.Rounded.Close, contentDescription = stringResource(app.materialclock.R.string.delete))
+                            }
+                        }
+                    }
+                }
+                SettingRow(
+                    index = 1,
+                    icon = Icons.Outlined.Event,
+                    title = stringResource(app.materialclock.R.string.alarm_on_date),
+                    value = onDate?.let { java.time.LocalDate.ofEpochDay(it).format(dateFormat) },
+                    onClick = { pickingOnDate = true },
+                ) {
+                    AnimatedContent(
+                        targetState = onDate == null,
+                        transitionSpec = {
+                            (scaleIn(initialScale = 0.4f) + fadeIn()) togetherWith (scaleOut(targetScale = 0.4f) + fadeOut())
+                        },
+                        label = "date trailing",
+                    ) { empty ->
+                        if (empty) {
+                            Icon(Icons.Rounded.Add, contentDescription = null)
+                        } else {
+                            androidx.compose.material3.IconButton(onClick = { onDate = null }) {
                                 Icon(Icons.Rounded.Close, contentDescription = stringResource(app.materialclock.R.string.delete))
                             }
                         }
@@ -285,6 +323,9 @@ fun AlarmEditSheet(
                     androidx.compose.material3.Switch(checked = vibrate, onCheckedChange = { vibrate = it })
                 }
             }
+
+                },
+            )
 
             if (editingTime) {
                 val landscape = app.materialclock.ui.isLandscapeLayout()
@@ -410,6 +451,37 @@ fun AlarmEditSheet(
                         }
                     },
                 ) { androidx.compose.material3.DatePicker(state = pickerState) }
+            }
+            if (pickingOnDate) {
+                val todayUtc = java.time.LocalDate.now()
+                    .atStartOfDay(java.time.ZoneOffset.UTC).toInstant().toEpochMilli()
+                val onDateState = androidx.compose.material3.rememberDatePickerState(
+                    initialSelectedDateMillis = onDate?.let {
+                        java.time.LocalDate.ofEpochDay(it).atStartOfDay(java.time.ZoneOffset.UTC).toInstant().toEpochMilli()
+                    }?.coerceAtLeast(todayUtc) ?: todayUtc,
+                    selectableDates = object : androidx.compose.material3.SelectableDates {
+                        override fun isSelectableDate(utcTimeMillis: Long) = utcTimeMillis >= todayUtc
+                    },
+                )
+                androidx.compose.material3.DatePickerDialog(
+                    onDismissRequest = { pickingOnDate = false },
+                    confirmButton = {
+                        androidx.compose.material3.TextButton(onClick = {
+                            onDateState.selectedDateMillis?.let {
+                                onDate = java.time.Instant.ofEpochMilli(it).atZone(java.time.ZoneOffset.UTC).toLocalDate().toEpochDay()
+                                // A dated alarm does not repeat, so the weekdays are cleared with it.
+                                days = emptySet()
+                                resumeDay = null
+                            }
+                            pickingOnDate = false
+                        }) { Text(stringResource(app.materialclock.R.string.save)) }
+                    },
+                    dismissButton = {
+                        androidx.compose.material3.TextButton(onClick = { pickingOnDate = false }) {
+                            Text(stringResource(app.materialclock.R.string.cancel))
+                        }
+                    },
+                ) { androidx.compose.material3.DatePicker(state = onDateState) }
             }
 
             Spacer(Modifier.height(18.dp))
@@ -835,5 +907,19 @@ private fun SettingRow(
                 trailing()
             }
         }
+    }
+}
+
+/** Two columns when [split], otherwise the two parts one after the other as a single column. */
+@Composable
+private fun SplitLayout(split: Boolean, left: @Composable () -> Unit, right: @Composable () -> Unit) {
+    if (split) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Column(Modifier.weight(1f)) { left() }
+            Column(Modifier.weight(1f)) { right() }
+        }
+    } else {
+        left()
+        right()
     }
 }

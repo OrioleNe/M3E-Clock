@@ -356,4 +356,17 @@
     <string name="panel_auto">Otomatis</string>
     <string name="edit_time">Ubah</string>
     <string name="alarm_vibrate">Getar</string>
+    <string name="alarm_on_date">Bunyi pada tanggal</string>
+    <string name="sun_rise_set">Terbit %1$s · terbenam %2$s</string>
+    <string name="menu_bedtime">Waktu tidur</string>
+    <string name="bedtime_wake">Waktu bangun</string>
+    <string name="bedtime_duration">Tidur %1$d jam %2$02d menit</string>
+    <string name="bedtime_on">Aktifkan jadwal tidur harian</string>
+    <string name="shortcut_new_alarm">Alarm baru</string>
+    <string name="shortcut_timer_5">Timer 5 menit</string>
+    <string name="shortcut_stopwatch">Mulai stopwatch</string>
+    <string name="world_night">Malam</string>
+    <string name="world_daytime">Siang</string>
+    <string name="bedtime_prompt">Atur waktu tidur dan bangun</string>
+    <string name="bedtime_dismiss">Sembunyikan saran</string>
 </resources>

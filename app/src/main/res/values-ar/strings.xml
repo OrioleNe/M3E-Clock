@@ -371,4 +371,17 @@
     <string name="panel_auto">تلقائي</string>
     <string name="edit_time">تعديل</string>
     <string name="alarm_vibrate">الاهتزاز</string>
+    <string name="alarm_on_date">الرنين في تاريخ</string>
+    <string name="sun_rise_set">الشروق %1$s · الغروب %2$s</string>
+    <string name="menu_bedtime">وقت النوم</string>
+    <string name="bedtime_wake">وقت الاستيقاظ</string>
+    <string name="bedtime_duration">النوم %1$d ساعة و%2$02d دقيقة</string>
+    <string name="bedtime_on">تفعيل جدول النوم اليومي</string>
+    <string name="shortcut_new_alarm">منبّه جديد</string>
+    <string name="shortcut_timer_5">مؤقّت 5 دقائق</string>
+    <string name="shortcut_stopwatch">بدء ساعة الإيقاف</string>
+    <string name="world_night">ليل</string>
+    <string name="world_daytime">نهار</string>
+    <string name="bedtime_prompt">حدّد وقت النوم والاستيقاظ</string>
+    <string name="bedtime_dismiss">إخفاء الاقتراح</string>
 </resources>

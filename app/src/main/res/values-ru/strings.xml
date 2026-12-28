@@ -369,4 +369,17 @@
     <string name="panel_auto">Авто</string>
     <string name="edit_time">Изменить</string>
     <string name="alarm_vibrate">Вибрация</string>
+    <string name="alarm_on_date">Позвонить в дату</string>
+    <string name="sun_rise_set">Восход %1$s · закат %2$s</string>
+    <string name="menu_bedtime">Время сна</string>
+    <string name="bedtime_wake">Время подъема</string>
+    <string name="bedtime_duration">Сон: %1$d ч %2$02d мин</string>
+    <string name="bedtime_on">Включить ежедневный режим сна</string>
+    <string name="shortcut_new_alarm">Новый будильник</string>
+    <string name="shortcut_timer_5">Таймер на 5 минут</string>
+    <string name="shortcut_stopwatch">Запустить секундомер</string>
+    <string name="world_night">Ночь</string>
+    <string name="world_daytime">День</string>
+    <string name="bedtime_prompt">Задайте время сна и подъема</string>
+    <string name="bedtime_dismiss">Скрыть подсказку</string>
 </resources>

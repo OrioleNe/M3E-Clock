@@ -2,6 +2,7 @@
 
 package app.materialclock.ui
 
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.displayCutout
@@ -176,6 +177,15 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
         }
         androidx.compose.runtime.LaunchedEffect(tab) { tabPrefs.edit().putString("tab", tab.key).apply() }
         var editing by remember { mutableStateOf<Alarm?>(null) }
+        var bedtime by remember { mutableStateOf(false) }
+        // Bumped whenever the bedtime schedule or its card's prompt changes, so the card re-reads.
+        var bedtimeTick by remember { mutableIntStateOf(0) }
+        androidx.compose.runtime.LaunchedEffect(app.materialclock.ui.LaunchRequest.newAlarm) {
+            if (app.materialclock.ui.LaunchRequest.newAlarm) {
+                editing = vm.blankAlarm()
+                app.materialclock.ui.LaunchRequest.newAlarm = false
+            }
+        }
         var showSettings by remember { mutableStateOf(false) }
         var showLanguages by remember { mutableStateOf(false) }
         var addingCity by remember { mutableStateOf(false) }
@@ -289,6 +299,7 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                             item(context.getString(app.materialclock.R.string.menu_float_clock), Icons.Outlined.PictureInPictureAlt) {
                                 generateSequence(context) { (it as? android.content.ContextWrapper)?.baseContext }.filterIsInstance<app.materialclock.MainActivity>().firstOrNull()?.enterFloating()
                             }()
+                            if (tab == Tab.ALARMS) item(context.getString(app.materialclock.R.string.menu_bedtime), Icons.Outlined.Bedtime) { bedtime = true }()
                             item(context.getString(app.materialclock.R.string.menu_desk_mode), Icons.Outlined.DesktopWindows) { deskMode = true }()
                             if (tab == Tab.TIMERS) item(context.getString(app.materialclock.R.string.menu_routine), Icons.Outlined.Repeat) { routine = true }()
                             if (tab == Tab.TIMERS) item(context.getString(app.materialclock.R.string.menu_sleep_timer), Icons.Outlined.Bedtime) { sleepTimer = true }()
@@ -342,6 +353,15 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                         }
                         if (sleepTimer) app.materialclock.ui.sheets.SleepTimerDialog { sleepTimer = false }
                         if (deskMode) app.materialclock.ui.sheets.DeskMode { deskMode = false }
+                        if (bedtime) {
+                            app.materialclock.ui.sheets.BedtimeSheet(
+                                onDismiss = { bedtime = false; bedtimeTick++ },
+                                onApply = { e, b, w, bl, wl ->
+                                    vm.setBedtime(e, b, w, bl, wl)
+                                    bedtimeTick++
+                                },
+                            )
+                        }
                         if (routine) {
                             app.materialclock.ui.sheets.RoutineDialog(
                                 onDismiss = { routine = false },
@@ -408,6 +428,17 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                             onEdit = { editing = it },
                             onSkip = { vm.toggleSkipNext(it) },
                             contentPadding = body,
+                            header = {
+                                app.materialclock.ui.sheets.BedtimeCard(
+                                    version = bedtimeTick,
+                                    onOpen = { bedtime = true },
+                                    onDismissPrompt = {
+                                        context.getSharedPreferences("bedtime", android.content.Context.MODE_PRIVATE)
+                                            .edit().putBoolean("promptDismissed", true).apply()
+                                        bedtimeTick++
+                                    },
+                                )
+                            },
                         )
                     }
 

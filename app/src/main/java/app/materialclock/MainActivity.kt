@@ -90,6 +90,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         startTab = intent?.getStringExtra(Notifications.EXTRA_TAB)
+        handleShortcut(intent)
         // Edge-to-edge is enabled inside ClockTheme, where the effective dark/light state is known
         // and the system-bar icon contrast can be set to match it.
         setContent {
@@ -114,5 +115,30 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         startTab = intent.getStringExtra(Notifications.EXTRA_TAB)
+        handleShortcut(intent)
+    }
+
+    /** What the three launcher shortcuts ask for. */
+    private fun handleShortcut(intent: Intent?) {
+        when (intent?.action) {
+            ACTION_NEW_ALARM -> {
+                startTab = Notifications.TAB_ALARMS
+                app.materialclock.ui.LaunchRequest.newAlarm = true
+            }
+            ACTION_TIMER_5 -> {
+                startTab = Notifications.TAB_TIMERS
+                lifecycleScope.launch { app.materialclock.alarm.TimerOps.start(applicationContext, 300L) }
+            }
+            ACTION_STOPWATCH -> {
+                startTab = Notifications.TAB_STOPWATCH
+                Notifications.broadcast(applicationContext, app.materialclock.alarm.ClockActionReceiver.ACTION_SW_TOGGLE, 66).send()
+            }
+        }
+    }
+
+    private companion object {
+        const val ACTION_NEW_ALARM = "app.materialclock.SHORTCUT_NEW_ALARM"
+        const val ACTION_TIMER_5 = "app.materialclock.SHORTCUT_TIMER_5"
+        const val ACTION_STOPWATCH = "app.materialclock.SHORTCUT_STOPWATCH"
     }
 }

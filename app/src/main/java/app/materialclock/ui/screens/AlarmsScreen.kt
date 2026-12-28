@@ -68,6 +68,8 @@ fun AlarmsScreen(
     onSkip: (Long) -> Unit,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
+    /** A strip above everything else, spanning the width. */
+    header: (@Composable () -> Unit)? = null,
 ) {
     // The setting reaches all the way into the tile, not only into the editor. An app that starts
     // the week on Monday in the picker and on Sunday in the grid is worse than one with no setting.
@@ -82,6 +84,11 @@ fun AlarmsScreen(
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Center,
             )
+            if (header != null) {
+                androidx.compose.foundation.layout.Box(
+                    Modifier.align(androidx.compose.ui.Alignment.TopCenter).padding(horizontal = 16.dp),
+                ) { header() }
+            }
         }
         return
     }
@@ -92,6 +99,9 @@ fun AlarmsScreen(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        if (header != null) {
+            item(key = "header", span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) { header() }
+        }
         items(alarms, key = { it.id }) { alarm ->
             AlarmTile(alarm, order, onToggle = { onToggle(alarm.id) }, onEdit = { onEdit(alarm) }, onSkip = { onSkip(alarm.id) })
         }
@@ -120,9 +130,12 @@ private fun AlarmTile(
         else MaterialTheme.colorScheme.onSurfaceVariant
     val context = LocalContext.current
 
-    val schedule = remember(alarm.days, alarm.isOneShot, alarm.time, armed, order) {
+    val schedule = remember(alarm.days, alarm.isOneShot, alarm.time, alarm.onDateEpochDay, armed, order) {
         when {
             !armed -> context.getString(app.materialclock.R.string.alarm_not_scheduled)
+            alarm.onDateEpochDay != null ->
+                java.time.LocalDate.ofEpochDay(alarm.onDateEpochDay)
+                    .format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM))
             alarm.isOneShot ->
                 if (alarm.time.isAfter(java.time.LocalTime.now())) {
                     app.materialclock.core.LocaleText.relativeDay(context, tomorrow = false)
@@ -193,8 +206,7 @@ private fun AlarmTile(
 
 /**
  * The repeat days as short names. Three or more days in a row are written as a range, "T.2-T.6",
- * and anything else is listed one by one. A run may wrap past the end of the week: Saturday,
- * Sunday and Monday are one run, Sat-Mon, whichever day the week starts on.
+ * and anything else is listed one by one.
  */
 private fun daysSummary(
     context: android.content.Context,
@@ -202,20 +214,7 @@ private fun daysSummary(
     days: Set<java.time.DayOfWeek>,
 ): String {
     fun name(d: java.time.DayOfWeek) = app.materialclock.core.LocaleText.shortWeekday(context, d)
-    val gap = order.indexOfFirst { it !in days }
-    // Start just after a day that is off, so no run is cut in two by where the week begins.
-    val rotated = if (gap < 0) order else order.drop(gap + 1) + order.take(gap + 1)
-    val runs = mutableListOf<MutableList<java.time.DayOfWeek>>()
-    var previousOn = false
-    for (day in rotated) {
-        if (day in days) {
-            if (previousOn) runs.last().add(day) else runs.add(mutableListOf(day))
-            previousOn = true
-        } else {
-            previousOn = false
-        }
-    }
-    return runs.sortedBy { order.indexOf(it.first()) }.joinToString(" ") { run ->
+    return app.materialclock.core.dayRuns(order, days).joinToString(" ") { run ->
         if (run.size >= 3) "${name(run.first())}-${name(run.last())}" else run.joinToString(" ") { name(it) }
     }
 }

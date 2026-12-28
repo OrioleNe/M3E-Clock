@@ -184,6 +184,29 @@ class ClockViewModel(app: Application) : AndroidViewModel(app) {
         AlarmScheduler.schedule(ctx, alarm)
     }
 
+    /**
+     * The bedtime schedule is two ordinary daily alarms. Their ids are remembered between runs so
+     * that changing a time updates them in place and switching it off removes exactly them.
+     */
+    fun setBedtime(enabled: Boolean, bed: LocalTime, wake: LocalTime, bedLabel: String, wakeLabel: String) =
+        viewModelScope.launch {
+            val prefs = ctx.getSharedPreferences("bedtime", android.content.Context.MODE_PRIVATE)
+            val existing = store.alarmsNow().map { it.id }.toSet()
+            var bedId = prefs.getLong("bedId", 0L)
+            var wakeId = prefs.getLong("wakeId", 0L)
+            if (!enabled) {
+                listOf(bedId, wakeId).filter { it != 0L && it in existing }.forEach { deleteAlarm(it).join() }
+                prefs.edit().putLong("bedId", 0L).putLong("wakeId", 0L).apply()
+                return@launch
+            }
+            if (bedId == 0L || bedId !in existing) bedId = store.nextId()
+            if (wakeId == 0L || wakeId !in existing) wakeId = store.nextId()
+            prefs.edit().putLong("bedId", bedId).putLong("wakeId", wakeId).apply()
+            val every = DayOfWeek.entries.toSet()
+            saveAlarm(Alarm(id = bedId, time = bed, label = bedLabel, days = every)).join()
+            saveAlarm(Alarm(id = wakeId, time = wake, label = wakeLabel, days = every)).join()
+        }
+
     fun deleteAlarm(id: Long) = viewModelScope.launch {
         AlarmScheduler.cancel(ctx, id)
         store.putAlarms(store.alarmsNow().filterNot { it.id == id })

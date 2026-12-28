@@ -304,6 +304,13 @@ private fun CityRow(
     val context = LocalContext.current
     val local = city.timeAt(nowUtcMillis)
     val night = city.isNight(nowUtcMillis)
+    // Sunrise and sunset for the city's own date, from a table of coordinates for well-known zones.
+    // A zone that is not in the table has no line.
+    val sun = remember(city.zone.id, local.toLocalDate()) {
+        app.materialclock.core.CityCoords.of(city.zone)?.let { (lat, lon) ->
+            app.materialclock.core.Sun.times(lat, lon, local.toLocalDate(), city.zone)
+        }
+    }
     val clock = buildString {
         if (use24h) {
             append("%02d:%02d".format(local.hour, local.minute))
@@ -390,7 +397,7 @@ private fun CityRow(
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
                         imageVector = if (night) Icons.Outlined.Bedtime else Icons.Outlined.LightMode,
-                        contentDescription = if (night) "night" else "daytime",
+                        contentDescription = stringResource(if (night) app.materialclock.R.string.world_night else app.materialclock.R.string.world_daytime),
                         tint = if (night) {
                             MaterialTheme.colorScheme.onSurfaceVariant
                         } else {
@@ -418,6 +425,20 @@ private fun CityRow(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
+                sun?.let { t ->
+                    fun hm(x: java.time.LocalTime) = if (use24h) {
+                        "%02d:%02d".format(x.hour, x.minute)
+                    } else {
+                        "%d:%02d".format((x.hour % 12).takeIf { it != 0 } ?: 12, x.minute) + if (x.hour < 12) "am" else "pm"
+                    }
+                    Text(
+                        stringResource(app.materialclock.R.string.sun_rise_set, hm(t.rise), hm(t.set)),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
             Text(
                 clock,

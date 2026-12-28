@@ -371,4 +371,17 @@
     <string name="panel_auto">自动</string>
     <string name="edit_time">编辑</string>
     <string name="alarm_vibrate">振动</string>
+    <string name="alarm_on_date">在指定日期响铃</string>
+    <string name="sun_rise_set">日出 %1$s · 日落 %2$s</string>
+    <string name="menu_bedtime">就寝时间</string>
+    <string name="bedtime_wake">起床时间</string>
+    <string name="bedtime_duration">睡眠 %1$d 小时 %2$02d 分钟</string>
+    <string name="bedtime_on">开启每日睡眠计划</string>
+    <string name="shortcut_new_alarm">新建闹钟</string>
+    <string name="shortcut_timer_5">5 分钟计时</string>
+    <string name="shortcut_stopwatch">开始秒表</string>
+    <string name="world_night">夜晚</string>
+    <string name="world_daytime">白天</string>
+    <string name="bedtime_prompt">设置就寝和起床时间</string>
+    <string name="bedtime_dismiss">隐藏提示</string>
 </resources>

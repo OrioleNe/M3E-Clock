@@ -378,4 +378,17 @@
     <string name="panel_auto">Tự động</string>
     <string name="edit_time">Chỉnh sửa</string>
     <string name="alarm_vibrate">Rung</string>
+    <string name="alarm_on_date">Reo vào ngày</string>
+    <string name="sun_rise_set">Mặt trời mọc %1$s · lặn %2$s</string>
+    <string name="menu_bedtime">Giờ đi ngủ</string>
+    <string name="bedtime_wake">Giờ dậy</string>
+    <string name="bedtime_duration">Ngủ %1$d giờ %2$02d phút</string>
+    <string name="bedtime_on">Bật lịch ngủ hằng ngày</string>
+    <string name="shortcut_new_alarm">Báo thức mới</string>
+    <string name="shortcut_timer_5">Hẹn giờ 5 phút</string>
+    <string name="shortcut_stopwatch">Bắt đầu bấm giờ</string>
+    <string name="world_night">Ban đêm</string>
+    <string name="world_daytime">Ban ngày</string>
+    <string name="bedtime_prompt">Đặt giờ đi ngủ và giờ dậy</string>
+    <string name="bedtime_dismiss">Ẩn gợi ý</string>
 </resources>

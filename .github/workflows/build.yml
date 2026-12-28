@@ -7,6 +7,10 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: 21 }
+      # Unit tests of the clock's arithmetic. They report but do not stop the build: a failing test
+      # is something to read, and the APK is still wanted.
+      - run: sh gradlew testDebugUnitTest --stacktrace
+        continue-on-error: true
       - run: sh gradlew assembleRelease --stacktrace
       - uses: actions/upload-artifact@v7
         with: { name: apk, path: app/build/outputs/apk/release/*.apk }
