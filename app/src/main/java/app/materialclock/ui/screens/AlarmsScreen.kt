@@ -172,7 +172,9 @@ private fun AlarmTile(
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                 Text(
                     timeText,
-                    style = MaterialTheme.typography.displayLarge.copy(fontSize = 56.sp, lineHeight = 64.sp),
+                    // Off: lighter and with square corners. On: the heavy, fully round Heading 1.
+                    style = (if (armed) MaterialTheme.typography.displayLarge else app.materialclock.ui.theme.alarmTimeOffStyle)
+                        .copy(fontSize = 56.sp, lineHeight = 64.sp),
                     color = ink,
                     modifier = Modifier.weight(1f),
                     maxLines = 1,

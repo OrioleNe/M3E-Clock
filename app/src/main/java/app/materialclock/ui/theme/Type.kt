@@ -116,6 +116,14 @@ private fun style(size: Int, lineHeight: Int, axes: Axes, extraWeight: Int = 0, 
     )
 }
 
+/**
+ * The time of an alarm that is switched off: light and square-cornered, where an armed alarm's is
+ * heavy and fully round. The difference in the letterform, not only in the colour, is what says
+ * the alarm is off.
+ */
+private val ALARM_OFF = Axes(wght = 300, wdth = 100f, rond = 0f, slnt = 0f)
+val alarmTimeOffStyle: TextStyle = style(26, 32, ALARM_OFF)
+
 fun clockTypography(): Typography = Typography().copy(
     // Heading 1: 28, rộng 151, đậm 1000, tròn 100
     displayLarge = style(26, 32, HEADING1_COMPACT),
