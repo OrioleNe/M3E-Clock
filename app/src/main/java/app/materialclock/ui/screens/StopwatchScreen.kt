@@ -209,7 +209,7 @@ private fun StopwatchWide(
             modifier = Modifier.weight(1f).fillMaxHeight(),
             contentPadding = PaddingValues(
                 top = contentPadding.calculateTopPadding(),
-                bottom = 88.dp + contentPadding.calculateBottomPadding(),
+                bottom = 8.dp + contentPadding.calculateBottomPadding(),
             ),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {

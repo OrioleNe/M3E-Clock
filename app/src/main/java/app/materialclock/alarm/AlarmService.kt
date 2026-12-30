@@ -230,6 +230,7 @@ class AlarmService : Service() {
                 .setContentText(context.getString(R.string.alarm_title))
                 .setCategory(NotificationCompat.CATEGORY_ALARM)
                 .setPriority(NotificationCompat.PRIORITY_MAX)
+                .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 .setOngoing(true)
                 .setAutoCancel(false)
@@ -250,8 +251,12 @@ class AlarmService : Service() {
                 .setContentText(context.getString(R.string.timer_finished))
                 .setCategory(NotificationCompat.CATEGORY_ALARM)
                 .setPriority(NotificationCompat.PRIORITY_MAX)
+                .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 .setOngoing(true)
+                // Keeps the banner on screen until it is answered, instead of sliding away after a few
+                // seconds with the sound still going; on a locked phone it opens the screen.
+                .setFullScreenIntent(TimerRingActivity.intent(context), true)
                 .setContentIntent(Notifications.openApp(context, Notifications.TAB_TIMERS))
                 .addAction(0, context.getString(R.string.stopwatch_stop), Notifications.broadcast(context, ClockActionReceiver.ACTION_TIMER_STOP, 24))
                 .build()

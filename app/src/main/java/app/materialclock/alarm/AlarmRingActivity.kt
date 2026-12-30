@@ -101,22 +101,22 @@ class AlarmRingActivity : ComponentActivity() {
     private var lastJolt = 0L
     private var finishedByShake = false
 
-    /** Four hard jolts inside a second and a half. One bump in a pocket will not do it. */
+    /** Three brisk shakes inside two seconds. One bump in a pocket will not do it. */
     private val shakeListener = object : android.hardware.SensorEventListener {
         override fun onSensorChanged(e: android.hardware.SensorEvent) {
             val g = kotlin.math.sqrt(
                 e.values[0] * e.values[0] + e.values[1] * e.values[1] + e.values[2] * e.values[2],
             ) / android.hardware.SensorManager.GRAVITY_EARTH
-            if (g < 2.6f) return
+            if (g < 1.8f) return
             val t = android.os.SystemClock.elapsedRealtime()
-            if (t - lastJolt < 150) return
+            if (t - lastJolt < 120) return
             lastJolt = t
-            if (t - shakeWindowStart > 1500) {
+            if (t - shakeWindowStart > 2000) {
                 shakeWindowStart = t
                 shakeHits = 0
             }
             shakeHits++
-            if (shakeHits >= 4 && !finishedByShake) {
+            if (shakeHits >= 3 && !finishedByShake) {
                 finishedByShake = true
                 sendBroadcast(action(ClockActionReceiver.ACTION_DISMISS, intent.getLongExtra(AlarmReceiver.EXTRA_ID, -1L)))
                 finish()

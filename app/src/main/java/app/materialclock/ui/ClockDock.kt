@@ -97,7 +97,8 @@ fun ClockDock(
     // In a pop-up or split window the four tabs and a label no longer fit side by side, so the
     // label goes and only the icons stay. Roles and descriptions still carry the names.
 
-    // Nút + nằm riêng phía trên thanh tab để không bị ép hẹp
+    // Upright, + floats above the tab bar so the tabs are not squeezed; on its side it joins the row.
+    val sideAdd = isLandscapeLayout()
     BoxWithConstraints(modifier.fillMaxWidth()) {
     // Measured, not guessed from the window mode. The room left for the selected tab's label is
     // what remains of the width once the icons, the paddings and the selected chip's own padding
@@ -111,53 +112,65 @@ fun ClockDock(
     val labels = destinations.map { stringResource(it.labelRes) }
     val longest = with(density) { labels.maxOfOrNull { measurer.measure(it, labelStyle).size.width.toDp() } ?: 0.dp }
     val unselectedWidth = maxOf(ITEM_HEIGHT, ICON_SIZE + 28.dp)
-    val labelRoom = maxWidth - 32.dp - 24.dp - unselectedWidth * (destinations.size - 1) - (ICON_SIZE + 6.dp + 32.dp)
+    val labelRoom = maxWidth - 32.dp - 24.dp - unselectedWidth * (destinations.size - 1) - (ICON_SIZE + 6.dp + 32.dp) -
+        (if (sideAdd && showAdd) DOCK_HEIGHT + FAB_GAP else 0.dp)
     val compact = labelRoom < 28.dp
     val labelMax = minOf(longest, labelRoom).coerceAtLeast(0.dp)
     Column(
         modifier = Modifier.fillMaxWidth().padding(horizontal = if (compact) 8.dp else 16.dp),  // ContainerExternalPadding 16dp
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(Modifier.fillMaxWidth().height(FAB_SIZE), contentAlignment = Alignment.CenterEnd) {
-            PlusButton(visible = showAdd, label = addLabel, onClick = onAdd)
-        }
-        Spacer(Modifier.height(16.dp))
-        // [M3E-NEW] HorizontalFloatingToolbar. Material ships **two** colour sets for it and they
-        // are not interchangeable between the two modes:
-        //
-        //  - `vibrant` is `PrimaryContainer` (`FloatingToolbarTokens.VibrantContainerColor`). In
-        //    light that is a pale tinted pill that lifts cleanly off a white page.
-        //  - `standard` is `SurfaceContainer` (`StandardContainerColor`), the elevated-surface
-        //    role, which is what a floating thing over a dark page is supposed to be.
-        //
-        // In dark mode `PrimaryContainer` resolves to a mid slate: too dark to read as lit, too
-        // light to read as glass, and muddy beside the accent-filled tiles it floats over. So the
-        // mode picks the set, rather than one set being used for both.
-        HorizontalFloatingToolbar(
-            expanded = true,
-            colors = if (dark) {
-                // `SurfaceContainer` is the token, but it is only two tones above the page and this
-                // app's dark page is near-black, so the pill disappeared into it. Since this is the
-                // highest thing on the screen, at 6 dp, the role that matches is
-                // `surfaceContainerHighest`, passed through the API's own override rather than
-                // mixed by hand.
-                FloatingToolbarDefaults.standardFloatingToolbarColors(
-                    toolbarContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                    toolbarContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            } else {
-                FloatingToolbarDefaults.vibrantFloatingToolbarColors()
-            },
-            // The no-FAB overload defaults both elevations to Level0, and a flat vibrant pill over
-            // a wall of coral tiles has nothing separating it from what it floats above.
-            expandedShadowElevation = 6.dp,
-            collapsedShadowElevation = 6.dp,
-            shape = RoundedCornerShape(50),
-            modifier = Modifier.selectableGroup().height(DOCK_HEIGHT),
-        ) {
-            destinations.forEach { d ->
-                DockItem(tab = d, selected = d == selected, dark = dark, showLabel = !compact, labelMaxWidth = labelMax, onClick = { onSelect(d) })
+        val pill: @Composable () -> Unit = {
+            // [M3E-NEW] HorizontalFloatingToolbar. Material ships **two** colour sets for it and they
+            // are not interchangeable between the two modes:
+            //
+            //  - `vibrant` is `PrimaryContainer` (`FloatingToolbarTokens.VibrantContainerColor`). In
+            //    light that is a pale tinted pill that lifts cleanly off a white page.
+            //  - `standard` is `SurfaceContainer` (`StandardContainerColor`), the elevated-surface
+            //    role, which is what a floating thing over a dark page is supposed to be.
+            //
+            // In dark mode `PrimaryContainer` resolves to a mid slate: too dark to read as lit, too
+            // light to read as glass, and muddy beside the accent-filled tiles it floats over. So the
+            // mode picks the set, rather than one set being used for both.
+            HorizontalFloatingToolbar(
+                expanded = true,
+                colors = if (dark) {
+                    // `SurfaceContainer` is the token, but it is only two tones above the page and this
+                    // app's dark page is near-black, so the pill disappeared into it. Since this is the
+                    // highest thing on the screen, at 6 dp, the role that matches is
+                    // `surfaceContainerHighest`, passed through the API's own override rather than
+                    // mixed by hand.
+                    FloatingToolbarDefaults.standardFloatingToolbarColors(
+                        toolbarContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                        toolbarContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                } else {
+                    FloatingToolbarDefaults.vibrantFloatingToolbarColors()
+                },
+                // The no-FAB overload defaults both elevations to Level0, and a flat vibrant pill over
+                // a wall of coral tiles has nothing separating it from what it floats above.
+                expandedShadowElevation = 6.dp,
+                collapsedShadowElevation = 6.dp,
+                shape = RoundedCornerShape(50),
+                modifier = Modifier.selectableGroup().height(DOCK_HEIGHT),
+            ) {
+                destinations.forEach { d ->
+                    DockItem(tab = d, selected = d == selected, dark = dark, showLabel = !compact, labelMaxWidth = labelMax, onClick = { onSelect(d) })
+                }
             }
+        }
+        if (sideAdd) {
+            // On its side there is width to spare and no height: + sits beside the pill, as tall as it.
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                pill()
+                PlusButton(visible = showAdd, label = addLabel, onClick = onAdd, size = DOCK_HEIGHT)
+            }
+        } else {
+            Box(Modifier.fillMaxWidth().height(FAB_SIZE), contentAlignment = Alignment.CenterEnd) {
+                PlusButton(visible = showAdd, label = addLabel, onClick = onAdd, size = FAB_SIZE)
+            }
+            Spacer(Modifier.height(16.dp))
+            pill()
         }
     }
     }
@@ -268,7 +281,7 @@ private fun DockItem(tab: Tab, selected: Boolean, dark: Boolean, showLabel: Bool
  * the pill beside it glide to centre in lockstep instead of jumping when the animation ends.
  */
 @Composable
-private fun PlusButton(visible: Boolean, label: String, onClick: () -> Unit) {
+private fun PlusButton(visible: Boolean, label: String, onClick: () -> Unit, size: Dp) {
     val spec = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
     val grow by animateFloatAsState(if (visible) 1f else 0f, spec, label = "plusGrow")
     val glyph by animateFloatAsState(
@@ -285,9 +298,9 @@ private fun PlusButton(visible: Boolean, label: String, onClick: () -> Unit) {
                 containerColor = MaterialTheme.colorScheme.tertiaryContainer,
                 contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
                 // 32 dp on a 64 dp button is a circle; 22 dp is the resting squircle.
-                shape = RoundedCornerShape(lerp(FAB_SIZE / 2, FAB_CORNER, grow)),
+                shape = RoundedCornerShape(lerp(size / 2, if (size < FAB_SIZE) FAB_CORNER_SMALL else FAB_CORNER, grow)),
                 modifier = Modifier
-                    .size(FAB_SIZE)
+                    .size(size)
                     .graphicsLayer { scaleX = grow; scaleY = grow },
             ) {
                 Icon(
@@ -327,4 +340,5 @@ private val ICON_SIZE = 25.dp
 
 private val FAB_SIZE = 80.dp          // M3 FAB trung: 80dp
 private val FAB_CORNER = 28.dp
+private val FAB_CORNER_SMALL = 20.dp
 private val FAB_GAP = 10.dp

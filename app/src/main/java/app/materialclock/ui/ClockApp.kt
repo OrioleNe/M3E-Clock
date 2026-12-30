@@ -390,7 +390,9 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
             // The dock floats over the content rather than displacing it, so the space it occupies
             // has to be reserved here by hand; otherwise the last alarm tile sits under the pill.
             val ld = LocalLayoutDirection.current
-            val underDock = padding.calculateBottomPadding() + DOCK_RESERVE
+            // On its side + is beside the bar, so nothing has to be kept free above it.
+            val underDock = padding.calculateBottomPadding() +
+                if (isLandscapeLayout()) DOCK_HEIGHT + DOCK_CLEARANCE + 8.dp else DOCK_RESERVE
             val body = PaddingValues(
                 start = padding.calculateStartPadding(ld) + 16.dp,
                 end = padding.calculateEndPadding(ld) + 16.dp,

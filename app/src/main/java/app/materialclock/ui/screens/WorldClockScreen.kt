@@ -178,7 +178,7 @@ private fun WorldClockWide(
             contentPadding = PaddingValues(
                 end = 16.dp,
                 top = contentPadding.calculateTopPadding(),
-                bottom = 88.dp + contentPadding.calculateBottomPadding(),
+                bottom = 8.dp + contentPadding.calculateBottomPadding(),
             ),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {

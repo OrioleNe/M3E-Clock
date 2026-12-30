@@ -433,7 +433,10 @@ private fun TimerGrid(
     var renaming by remember { mutableStateOf<ClockTimer?>(null) }
     Box(Modifier.fillMaxSize()) {
         LazyVerticalGrid(
-            columns = GridCells.Fixed(if (single) 1 else if (landscape) 3 else 2),
+            // On its side a card is wide (dial left, buttons right), so two fit a phone.
+            columns = GridCells.Fixed(
+                if (single) 1 else if (landscape && LocalConfiguration.current.screenWidthDp >= 960) 3 else 2,
+            ),
             modifier = Modifier.fillMaxSize(),
             // The bar and dock room is the grid's own padding, so cards scroll right to the dock;
             // the extra at the bottom keeps the last card clear of the + button.
@@ -441,7 +444,7 @@ private fun TimerGrid(
                 start = 16.dp + contentPadding.calculateLeftPadding(direction),
                 end = 16.dp + contentPadding.calculateRightPadding(direction),
                 top = 8.dp + contentPadding.calculateTopPadding(),
-                bottom = 88.dp + contentPadding.calculateBottomPadding(),
+                bottom = (if (landscape) 8.dp else 88.dp) + contentPadding.calculateBottomPadding(),
             ),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -452,6 +455,7 @@ private fun TimerGrid(
                     timer = t,
                     nowElapsedMillis = nowElapsedMillis,
                     large = single,
+                    sideBySide = landscape,
                     onToggle = { onToggle(t.id) },
                     onAddMinute = { onAddMinute(t.id) },
                     onReset = { onReset(t.id) },
@@ -516,6 +520,7 @@ private fun TimerCard(
     timer: ClockTimer,
     nowElapsedMillis: Long,
     large: Boolean,
+    sideBySide: Boolean,
     onToggle: () -> Unit,
     onAddMinute: () -> Unit,
     onReset: () -> Unit,
@@ -589,66 +594,93 @@ private fun TimerCard(
             }
 
             // The whole dial is the pause / resume / stop button.
-            BoxWithConstraints(
-                Modifier
-                    .widthIn(max = RING_SIZE_DP.dp)
-                    .fillMaxWidth()
-                    .aspectRatio(1f)
-                    .clip(CircleShape)
-                    .clickable(onClickLabel = action, role = Role.Button, onClick = onToggle)
-                    .background(if (finished) colors.primary else Color.Transparent),
-                contentAlignment = Alignment.Center,
-            ) {
-                val side = maxWidth
-                if (!finished) {
-                    val stroke = Stroke(
-                        width = with(LocalDensity.current) { (if (large) 14.dp else 8.dp).toPx() },
-                        cap = StrokeCap.Round,
-                    )
-                    CircularWavyProgressIndicator(
-                        progress = { timer.fractionLeft(nowElapsedMillis) },
-                        modifier = Modifier.size(side),
-                        color = colors.primary,
-                        trackColor = colors.surfaceContainerHighest,
-                        stroke = stroke,
-                        trackStroke = stroke,
-                        gapSize = if (large) 10.dp else 6.dp,
-                        wavelength = if (large) 76.dp else 40.dp,
-                        amplitude = { if (running) 1f else 0f },
-                        waveSpeed = if (running) 28.dp else 0.dp,
-                    )
-                }
-                val ink = if (finished) colors.onPrimary else colors.onSurface
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    FittedTime(text, maxWidth = side * 0.66f, maxCap = if (large) 62.dp else 34.dp, color = ink)
-                    Spacer(Modifier.height(if (large) 16.dp else 8.dp))
-                    Icon(
-                        when {
-                            finished -> Icons.Rounded.Stop
-                            running -> Icons.Rounded.Pause
-                            else -> Icons.Rounded.PlayArrow
-                        },
-                        contentDescription = null,
-                        tint = ink,
-                        modifier = Modifier.size(if (large) 32.dp else 22.dp),
-                    )
+            val dial: @Composable (Dp) -> Unit = { maxRing ->
+                BoxWithConstraints(
+                    Modifier
+                        .widthIn(max = maxRing)
+                        .fillMaxWidth()
+                        .aspectRatio(1f)
+                        .clip(CircleShape)
+                        .clickable(onClickLabel = action, role = Role.Button, onClick = onToggle)
+                        .background(if (finished) colors.primary else Color.Transparent),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    val side = maxWidth
+                    if (!finished) {
+                        val stroke = Stroke(
+                            width = with(LocalDensity.current) { (if (large) 14.dp else 8.dp).toPx() },
+                            cap = StrokeCap.Round,
+                        )
+                        CircularWavyProgressIndicator(
+                            progress = { timer.fractionLeft(nowElapsedMillis) },
+                            modifier = Modifier.size(side),
+                            color = colors.primary,
+                            trackColor = colors.surfaceContainerHighest,
+                            stroke = stroke,
+                            trackStroke = stroke,
+                            gapSize = if (large) 10.dp else 6.dp,
+                            wavelength = if (large) 76.dp else 40.dp,
+                            amplitude = { if (running) 1f else 0f },
+                            waveSpeed = if (running) 28.dp else 0.dp,
+                        )
+                    }
+                    val ink = if (finished) colors.onPrimary else colors.onSurface
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        FittedTime(text, maxWidth = side * 0.66f, maxCap = if (large) 62.dp else 34.dp, color = ink)
+                        Spacer(Modifier.height(if (large) 16.dp else 8.dp))
+                        Icon(
+                            when {
+                                finished -> Icons.Rounded.Stop
+                                running -> Icons.Rounded.Pause
+                                else -> Icons.Rounded.PlayArrow
+                            },
+                            contentDescription = null,
+                            tint = ink,
+                            modifier = Modifier.size(if (large) 32.dp else 22.dp),
+                        )
+                    }
                 }
             }
 
-            Spacer(Modifier.height(12.dp))
-            // A reset timer has no buttons, but keeps their room so cards in a row stay level.
-            val buttonHeight = if (large) 64.dp else 40.dp
-            Row(
-                Modifier.fillMaxWidth().height(buttonHeight),
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-            ) {
-                if (!idle) {
-                    CardButton(onClick = onAddMinute, height = buttonHeight, modifier = Modifier.weight(1f, fill = false).width(140.dp)) {
-                        Text("+1:00", style = MaterialTheme.typography.titleMedium, maxLines = 1)
+            if (sideBySide) {
+                // On its side: the dial on the left, +1:00 and reset stacked to its right.
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.weight(1.3f), contentAlignment = Alignment.Center) { dial(140.dp) }
+                    Column(
+                        Modifier.weight(1f).padding(start = 8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        if (!idle) {
+                            CardButton(onClick = onAddMinute, height = 44.dp, modifier = Modifier.widthIn(max = 96.dp).fillMaxWidth()) {
+                                Text("+1:00", style = MaterialTheme.typography.titleMedium, maxLines = 1)
+                            }
+                            if (!finished) {
+                                CardButton(onClick = onReset, height = 44.dp, modifier = Modifier.width(44.dp)) {
+                                    Icon(Icons.Rounded.Refresh, stringResource(app.materialclock.R.string.stopwatch_reset))
+                                }
+                            }
+                        }
                     }
-                    if (!finished) {
-                        CardButton(onClick = onReset, height = buttonHeight, modifier = Modifier.width(buttonHeight)) {
-                            Icon(Icons.Rounded.Refresh, stringResource(app.materialclock.R.string.stopwatch_reset))
+                }
+            } else {
+                dial(RING_SIZE_DP.dp)
+
+                Spacer(Modifier.height(12.dp))
+                // A reset timer has no buttons, but keeps their room so cards in a row stay level.
+                val buttonHeight = if (large) 64.dp else 40.dp
+                Row(
+                    Modifier.fillMaxWidth().height(buttonHeight),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                ) {
+                    if (!idle) {
+                        CardButton(onClick = onAddMinute, height = buttonHeight, modifier = Modifier.weight(1f, fill = false).width(140.dp)) {
+                            Text("+1:00", style = MaterialTheme.typography.titleMedium, maxLines = 1)
+                        }
+                        if (!finished) {
+                            CardButton(onClick = onReset, height = buttonHeight, modifier = Modifier.width(buttonHeight)) {
+                                Icon(Icons.Rounded.Refresh, stringResource(app.materialclock.R.string.stopwatch_reset))
+                            }
                         }
                     }
                 }
