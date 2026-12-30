@@ -473,7 +473,7 @@ private fun LocalTimeReadout(large: Boolean = false) {
                 // sized to the width, up to a ceiling.
                 app.materialclock.ui.theme.Numerals(
                     text = clock,
-                    capHeight = minOf(72.dp, maxWidth * 0.92f / 5.7f),
+                    capHeight = minOf(72.dp, this@BoxWithConstraints.maxWidth * 0.92f / 5.7f),
                     color = MaterialTheme.colorScheme.onSurface,
                     width = app.materialclock.ui.theme.ClockFace.TIMER_WIDTH,
                     weight = app.materialclock.ui.theme.ClockFace.TIMER_WEIGHT,
