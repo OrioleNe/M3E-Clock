@@ -382,4 +382,8 @@
     <string name="world_daytime">День</string>
     <string name="bedtime_prompt">Задайте время сна и подъема</string>
     <string name="bedtime_dismiss">Скрыть подсказку</string>
+    <string name="alarm_skip_next">Пропустить следующий</string>
+    <string name="alarm_skip_undo">Следующий пропущен · Отменить</string>
+    <string name="alarm_upcoming">Будильник на %1$s</string>
+    <string name="alarm_dismiss_early">Отключить сейчас</string>
 </resources>

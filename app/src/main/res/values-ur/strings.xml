@@ -384,4 +384,8 @@
     <string name="world_daytime">دن</string>
     <string name="bedtime_prompt">سونے اور جاگنے کا وقت مقرر کریں</string>
     <string name="bedtime_dismiss">تجویز چھپائیں</string>
+    <string name="alarm_skip_next">اگلی بار چھوڑیں</string>
+    <string name="alarm_skip_undo">اگلی بار چھوڑ دی گئی · واپس لیں</string>
+    <string name="alarm_upcoming">%1$s کا الارم</string>
+    <string name="alarm_dismiss_early">ابھی بند کریں</string>
 </resources>

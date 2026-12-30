@@ -368,4 +368,8 @@
     <string name="world_daytime">Jour</string>
     <string name="bedtime_prompt">Choisissez l’heure du coucher et du réveil</string>
     <string name="bedtime_dismiss">Masquer la suggestion</string>
+    <string name="alarm_skip_next">Ignorer la prochaine</string>
+    <string name="alarm_skip_undo">Prochaine ignorée · Annuler</string>
+    <string name="alarm_upcoming">Alarme à %1$s</string>
+    <string name="alarm_dismiss_early">Désactiver maintenant</string>
 </resources>

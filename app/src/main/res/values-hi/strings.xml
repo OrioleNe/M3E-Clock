@@ -382,4 +382,8 @@
     <string name="world_daytime">दिन</string>
     <string name="bedtime_prompt">सोने और जागने का समय तय करें</string>
     <string name="bedtime_dismiss">सुझाव छिपाएँ</string>
+    <string name="alarm_skip_next">अगला छोड़ें</string>
+    <string name="alarm_skip_undo">अगला छोड़ा गया · पहले जैसा करें</string>
+    <string name="alarm_upcoming">%1$s पर अलार्म</string>
+    <string name="alarm_dismiss_early">अभी बंद करें</string>
 </resources>

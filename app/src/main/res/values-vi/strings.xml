@@ -391,4 +391,8 @@
     <string name="world_daytime">Ban ngày</string>
     <string name="bedtime_prompt">Đặt giờ đi ngủ và giờ dậy</string>
     <string name="bedtime_dismiss">Ẩn gợi ý</string>
+    <string name="alarm_skip_next">Bỏ qua lần tới</string>
+    <string name="alarm_skip_undo">Đã bỏ qua lần tới · Hoàn tác</string>
+    <string name="alarm_upcoming">Báo thức lúc %1$s</string>
+    <string name="alarm_dismiss_early">Tắt ngay</string>
 </resources>

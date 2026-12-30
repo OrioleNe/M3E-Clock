@@ -369,4 +369,8 @@
     <string name="world_daytime">Siang</string>
     <string name="bedtime_prompt">Atur waktu tidur dan bangun</string>
     <string name="bedtime_dismiss">Sembunyikan saran</string>
+    <string name="alarm_skip_next">Lewati berikutnya</string>
+    <string name="alarm_skip_undo">Berikutnya dilewati · Urungkan</string>
+    <string name="alarm_upcoming">Alarm pukul %1$s</string>
+    <string name="alarm_dismiss_early">Tutup sekarang</string>
 </resources>

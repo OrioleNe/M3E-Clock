@@ -384,4 +384,8 @@
     <string name="world_daytime">昼</string>
     <string name="bedtime_prompt">就寝時間と起床時間を設定</string>
     <string name="bedtime_dismiss">ヒントを非表示</string>
+    <string name="alarm_skip_next">次回をスキップ</string>
+    <string name="alarm_skip_undo">次回をスキップしました · 元に戻す</string>
+    <string name="alarm_upcoming">%1$s のアラーム</string>
+    <string name="alarm_dismiss_early">今すぐ解除</string>
 </resources>

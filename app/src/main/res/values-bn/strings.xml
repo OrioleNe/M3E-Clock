@@ -383,4 +383,8 @@
     <string name="world_daytime">দিন</string>
     <string name="bedtime_prompt">ঘুমানো ও জাগার সময় ঠিক করুন</string>
     <string name="bedtime_dismiss">পরামর্শ লুকান</string>
+    <string name="alarm_skip_next">পরেরটি বাদ দিন</string>
+    <string name="alarm_skip_undo">পরেরটি বাদ দেওয়া হয়েছে · পূর্বাবস্থায় ফেরান</string>
+    <string name="alarm_upcoming">%1$s-এ অ্যালার্ম</string>
+    <string name="alarm_dismiss_early">এখনই বন্ধ করুন</string>
 </resources>

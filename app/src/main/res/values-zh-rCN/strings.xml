@@ -384,4 +384,8 @@
     <string name="world_daytime">白天</string>
     <string name="bedtime_prompt">设置就寝和起床时间</string>
     <string name="bedtime_dismiss">隐藏提示</string>
+    <string name="alarm_skip_next">跳过下一次</string>
+    <string name="alarm_skip_undo">已跳过下一次 · 撤销</string>
+    <string name="alarm_upcoming">%1$s 的闹钟</string>
+    <string name="alarm_dismiss_early">立即关闭</string>
 </resources>

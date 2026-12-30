@@ -372,4 +372,8 @@
     <string name="world_daytime">Dia</string>
     <string name="bedtime_prompt">Defina quando dormir e acordar</string>
     <string name="bedtime_dismiss">Ocultar sugestão</string>
+    <string name="alarm_skip_next">Pular o próximo</string>
+    <string name="alarm_skip_undo">Próximo pulado · Desfazer</string>
+    <string name="alarm_upcoming">Alarme às %1$s</string>
+    <string name="alarm_dismiss_early">Dispensar agora</string>
 </resources>
