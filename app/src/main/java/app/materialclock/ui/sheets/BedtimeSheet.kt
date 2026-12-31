@@ -1,5 +1,7 @@
 package app.materialclock.ui.sheets
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.rounded.Close
 import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
@@ -82,7 +84,7 @@ fun BedtimeSheet(
         },
     ) {
         Column(
-            Modifier.padding(horizontal = 20.dp).padding(bottom = 24.dp),
+            Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(stringResource(R.string.menu_bedtime), style = MaterialTheme.typography.headlineSmall)
@@ -112,7 +114,11 @@ fun BedtimeSheet(
             onDismissRequest = { picking = 0 },
             text = {
                 // The dial is tall; on its side the two boxes to type into are what fits.
-                if (isLandscapeLayout()) TimeInput(state = state) else TimePicker(state = state)
+                if (isLandscapeLayout() || androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 640) {
+                    TimeInput(state = state)
+                } else {
+                    TimePicker(state = state)
+                }
             },
             confirmButton = {
                 TextButton(onClick = {

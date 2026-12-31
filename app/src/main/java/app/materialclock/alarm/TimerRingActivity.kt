@@ -1,5 +1,7 @@
 package app.materialclock.alarm
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
@@ -67,7 +69,7 @@ class TimerRingActivity : ComponentActivity() {
             ClockTheme(settings.theme) {
                 Surface(color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxSize()) {
                     Column(
-                        Modifier.fillMaxSize().safeDrawingPadding().padding(24.dp),
+                        Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
                     ) {

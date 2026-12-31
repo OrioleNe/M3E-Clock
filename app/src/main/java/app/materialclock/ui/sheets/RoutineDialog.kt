@@ -1,5 +1,7 @@
 package app.materialclock.ui.sheets
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -48,7 +50,10 @@ fun RoutineDialog(onDismiss: () -> Unit, onStart: (focusMin: Int, breakMin: Int,
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.menu_routine)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(
+                Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
                 StepperRow(
                     stringResource(R.string.routine_focus),
                     stringResource(R.string.sleep_minutes, focus),

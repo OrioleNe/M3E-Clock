@@ -1,5 +1,7 @@
 package app.materialclock.ui.sheets
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import android.widget.Toast
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,7 +24,8 @@ fun SleepTimerDialog(onDismiss: () -> Unit) {
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.sleep_timer_title)) },
         text = {
-            Column {
+            // Scrolls in a window too short for all six.
+            Column(Modifier.verticalScroll(rememberScrollState())) {
                 listOf(15, 30, 45, 60, 90, 120).forEach { minutes ->
                     TextButton(
                         onClick = {

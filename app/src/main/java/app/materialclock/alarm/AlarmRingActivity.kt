@@ -1,5 +1,8 @@
 package app.materialclock.alarm
 
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.setValue
 import android.app.KeyguardManager
 import android.app.PendingIntent
@@ -288,74 +291,85 @@ private fun Ringing(
 ) {
     val now by rememberWallTicker()
     val time = LocalTime.now()
-    Column(
-        modifier = Modifier.fillMaxSize().padding(horizontal = 24.dp, vertical = 40.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        Text(
-            label.ifBlank { stringResource(app.materialclock.R.string.alarm_title) },
-            style = MaterialTheme.typography.headlineMediumEmphasized,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Spacer(Modifier.height(28.dp))
-        // The same ultra-condensed face the grid uses, at the size a room-across glance needs.
-        Numerals(
-            text = "%02d:%02d".format(time.hour, time.minute),
-            capHeight = 132.dp,
-            color = MaterialTheme.colorScheme.primary,
-            width = app.materialclock.ui.theme.ClockFace.CONDENSED,
-            weight = app.materialclock.ui.theme.ClockFace.WEIGHT_ON,
-            tracking = app.materialclock.ui.theme.ClockFace.CONDENSED_TRACKING,
-        )
-        Spacer(Modifier.height(if (math) 16.dp else 56.dp))
-        if (math) {
-            MathDismiss(onSolved = onDismiss)
-            Spacer(Modifier.height(12.dp))
-            WidePill(
-                text = stringResource(app.materialclock.R.string.snooze_minutes, snoozeMinutes),
-                onClick = onSnooze,
-                outlined = true,
-                content = MaterialTheme.colorScheme.onSurface,
-                height = 56.dp,
-                modifier = Modifier.fillMaxWidth(),
-            )
-        } else if (shake) {
+    // A split screen, a pop-up or a phone on its side: everything has to stay reachable.
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+    val room = maxHeight
+    val short = room < 560.dp
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                // At least the window's height, so it stays centred whenever it all fits.
+                .heightIn(min = room)
+                .padding(horizontal = 24.dp, vertical = if (short) 12.dp else 40.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
             Text(
-                stringResource(app.materialclock.R.string.alarm_shake_prompt),
-                style = MaterialTheme.typography.headlineSmall,
-                color = MaterialTheme.colorScheme.onSurface,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                label.ifBlank { stringResource(app.materialclock.R.string.alarm_title) },
+                style = MaterialTheme.typography.headlineMediumEmphasized,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Spacer(Modifier.height(32.dp))
-            WidePill(
-                text = stringResource(app.materialclock.R.string.snooze_minutes, snoozeMinutes),
-                onClick = onSnooze,
-                outlined = true,
-                content = MaterialTheme.colorScheme.onSurface,
-                height = 56.dp,
-                modifier = Modifier.fillMaxWidth(),
+            Spacer(Modifier.height(if (short) 8.dp else 28.dp))
+            // The same ultra-condensed face the grid uses, at the size a room-across glance needs.
+            Numerals(
+                text = "%02d:%02d".format(time.hour, time.minute),
+                // Smaller in a short window, so the buttons are on screen without scrolling.
+                capHeight = if (short) 64.dp else 132.dp,
+                color = MaterialTheme.colorScheme.primary,
+                width = app.materialclock.ui.theme.ClockFace.CONDENSED,
+                weight = app.materialclock.ui.theme.ClockFace.WEIGHT_ON,
+                tracking = app.materialclock.ui.theme.ClockFace.CONDENSED_TRACKING,
             )
-        } else if (dismissMode == DismissMode.SWIPE) {
-            SwipeAlarmControl(onSnooze = onSnooze, onDismiss = onDismiss)
-        } else {
-            WidePill(
-                text = stringResource(app.materialclock.R.string.dismiss),
-                onClick = onDismiss,
-                container = MaterialTheme.colorScheme.tertiaryContainer,
-                content = MaterialTheme.colorScheme.onTertiaryContainer,
-                height = 96.dp,
-                modifier = Modifier.fillMaxWidth(),
-            )
-            Spacer(Modifier.height(12.dp))
-            WidePill(
-                text = stringResource(app.materialclock.R.string.snooze_minutes, snoozeMinutes),
-                onClick = onSnooze,
-                outlined = true,
-                content = MaterialTheme.colorScheme.onSurface,
-                height = 56.dp,
-                modifier = Modifier.fillMaxWidth(),
-            )
+            Spacer(Modifier.height(if (math || short) 16.dp else 56.dp))
+            if (math) {
+                MathDismiss(onSolved = onDismiss)
+                Spacer(Modifier.height(12.dp))
+                WidePill(
+                    text = stringResource(app.materialclock.R.string.snooze_minutes, snoozeMinutes),
+                    onClick = onSnooze,
+                    outlined = true,
+                    content = MaterialTheme.colorScheme.onSurface,
+                    height = 56.dp,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            } else if (shake) {
+                Text(
+                    stringResource(app.materialclock.R.string.alarm_shake_prompt),
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                )
+                Spacer(Modifier.height(32.dp))
+                WidePill(
+                    text = stringResource(app.materialclock.R.string.snooze_minutes, snoozeMinutes),
+                    onClick = onSnooze,
+                    outlined = true,
+                    content = MaterialTheme.colorScheme.onSurface,
+                    height = 56.dp,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            } else if (dismissMode == DismissMode.SWIPE) {
+                SwipeAlarmControl(onSnooze = onSnooze, onDismiss = onDismiss)
+            } else {
+                WidePill(
+                    text = stringResource(app.materialclock.R.string.dismiss),
+                    onClick = onDismiss,
+                    container = MaterialTheme.colorScheme.tertiaryContainer,
+                    content = MaterialTheme.colorScheme.onTertiaryContainer,
+                    height = if (short) 64.dp else 96.dp,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Spacer(Modifier.height(12.dp))
+                WidePill(
+                    text = stringResource(app.materialclock.R.string.snooze_minutes, snoozeMinutes),
+                    onClick = onSnooze,
+                    outlined = true,
+                    content = MaterialTheme.colorScheme.onSurface,
+                    height = 56.dp,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
         }
     }
 }
