@@ -1,5 +1,6 @@
 package app.materialclock.ui.screens
 
+import app.materialclock.ui.readableWidth
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.runtime.remember
 import app.materialclock.ui.theme.ClockFace
@@ -97,7 +98,7 @@ fun StopwatchScreen(
     // the controls are the first items and stay where they are, and the laps follow underneath.
     LazyColumn(
         state = listState,
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize().readableWidth(600.dp),
         contentPadding = contentPadding,
     ) {
         item { Spacer(Modifier.height(12.dp)) }

@@ -5,6 +5,7 @@
 
 package app.materialclock.ui.screens
 
+import app.materialclock.ui.readableWidth
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
@@ -203,7 +204,7 @@ private fun SetTimer(
     }
 
     Column(
-        modifier = modifier.padding(horizontal = 20.dp),
+        modifier = modifier.readableWidth(520.dp).padding(horizontal = 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Spacer(Modifier.height(4.dp))
@@ -265,7 +266,7 @@ private fun SetTimerWide(
     modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier = modifier.padding(horizontal = 20.dp),
+        modifier = modifier.readableWidth(960.dp).padding(horizontal = 20.dp),
         horizontalArrangement = Arrangement.spacedBy(24.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

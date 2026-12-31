@@ -169,8 +169,21 @@ fun AlarmEditSheet(
         }
     }
 
+    // Two columns are for a tablet or a computer. A phone keeps one column, on its side too.
+    val twoColumns = app.materialclock.ui.isLandscapeLayout() &&
+        androidx.compose.ui.platform.LocalConfiguration.current.smallestScreenWidthDp >= 600
+
     // Only Save saves. Tapping outside, swiping the sheet down and Back all leave the alarm as it was.
-    ModalBottomSheet(onDismissRequest = { discard = true; onDismiss() }, sheetState = sheetState) {
+    ModalBottomSheet(
+        onDismissRequest = { discard = true; onDismiss() },
+        sheetState = sheetState,
+        // Two columns need the width: the usual cap left margins either side and squeezed both.
+        sheetMaxWidth = if (twoColumns) {
+            960.dp
+        } else {
+            androidx.compose.material3.BottomSheetDefaults.SheetMaxWidth
+        },
+    ) {
         // Scrollable, so that on a short screen the sheet's own drag and the content's scroll can
         // hand a gesture back and forth. With a fixed-height column taller than the window, a drag
         // down that was let go half way left the sheet with nothing to settle against and it froze.
@@ -186,10 +199,9 @@ fun AlarmEditSheet(
             var editingTime by remember { mutableStateOf(false) }
             var textField by remember { mutableStateOf(0) } // 1 = name
             var draft by remember { mutableStateOf("") }
-            // On its side the time and the days go left and the settings go right, so the sheet is
-            // wide and short instead of a tall column that has to be scrolled.
+            // On a big screen on its side the time and the days go left and the settings go right.
             SplitLayout(
-                split = app.materialclock.ui.isLandscapeLayout(),
+                split = twoColumns,
                 left = {
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = EDGE),
@@ -885,21 +897,24 @@ private fun SettingRow(
         ) {
             Icon(icon, contentDescription = null, Modifier.size(22.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.width(16.dp))
-            Text(title, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-            AnimatedContent(
-                targetState = value,
-                transitionSpec = { (fadeIn() + scaleIn(initialScale = 0.9f)) togetherWith fadeOut() },
-                label = "row value",
-            ) { shownValue ->
-                if (shownValue != null) {
-                    Text(
-                        shownValue,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.widthIn(max = 160.dp),
-                    )
+            // The value sits under its name, not beside it: side by side, a long ringtone name took
+            // the width and left the name one syllable to a line.
+            Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
+                Text(title, style = MaterialTheme.typography.bodyLarge)
+                AnimatedContent(
+                    targetState = value,
+                    transitionSpec = { fadeIn() togetherWith fadeOut() },
+                    label = "row value",
+                ) { shownValue ->
+                    if (shownValue != null) {
+                        Text(
+                            shownValue,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                 }
             }
             if (trailing != null) {

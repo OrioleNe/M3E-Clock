@@ -93,7 +93,15 @@ fun AlarmsScreen(
         return
     }
     LazyVerticalGrid(
-        columns = GridCells.Fixed(if (app.materialclock.ui.isLandscapeLayout()) 2 else 1),
+        // Cards side by side wherever one would be stretched: a phone on its side, a tablet.
+        columns = GridCells.Fixed(
+            when {
+                androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 1200 -> 3
+                app.materialclock.ui.isLandscapeLayout() ||
+                    androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 600 -> 2
+                else -> 1
+            },
+        ),
         modifier = modifier.fillMaxSize(),
         contentPadding = contentPadding,
         horizontalArrangement = Arrangement.spacedBy(12.dp),

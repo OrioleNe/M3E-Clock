@@ -1,5 +1,6 @@
 package app.materialclock.ui.screens
 
+import app.materialclock.ui.readableWidth
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -115,7 +116,8 @@ fun WorldClockScreen(
                     nowUtcMillis = nowUtcMillis,
                     measurer = measurer,
                     modifier = Modifier
-                        .fillMaxWidth()
+                        // No bigger than a large phone's, however wide the tablet is.
+                        .readableWidth(520.dp)
                         // Not a full-width circle: at 130 dp per row a 372 dp dial leaves room for
                         // barely one city, and the list is the dial's fallback for colliding offsets.
                         .padding(start = 54.dp, end = 54.dp, top = 4.dp, bottom = 18.dp)
@@ -139,8 +141,8 @@ fun WorldClockScreen(
 }
 
 /**
- * On its side: the local time and date on the left, the list of cities on the right. The dial is
- * left out here, because at this height it is too small for its city labels to stay apart.
+ * On its side: the local time and date on the left, the list of cities on the right. On a phone the
+ * dial is left out, too small for its city labels to stay apart; a tablet has room for it.
  */
 @Composable
 private fun WorldClockWide(
@@ -163,6 +165,8 @@ private fun WorldClockWide(
                 end = contentPadding.calculateRightPadding(direction),
             ),
     ) {
+        val tall = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp >= 600
+        val measurer = rememberTextMeasurer()
         Box(
             Modifier
                 .weight(1f)
@@ -171,7 +175,25 @@ private fun WorldClockWide(
             // At the top: centred, the readout ran down into the tab bar.
             contentAlignment = Alignment.TopCenter,
         ) {
-            LocalTimeReadout(large = true)
+            if (tall) {
+                Column(
+                    Modifier.padding(bottom = contentPadding.calculateBottomPadding()),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    CityDial(
+                        cities = cities,
+                        nowUtcMillis = nowUtcMillis,
+                        measurer = measurer,
+                        modifier = Modifier
+                            .weight(1f, fill = false)
+                            .padding(16.dp)
+                            .aspectRatio(1f, matchHeightConstraintsFirst = true),
+                    )
+                    LocalTimeReadout()
+                }
+            } else {
+                LocalTimeReadout(large = true)
+            }
         }
         LazyColumn(
             modifier = Modifier.weight(1f).fillMaxHeight(),
