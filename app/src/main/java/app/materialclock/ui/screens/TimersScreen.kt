@@ -5,6 +5,8 @@
 
 package app.materialclock.ui.screens
 
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
 import app.materialclock.ui.readableWidth
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -160,9 +162,11 @@ fun TimersScreen(
     }
 
     if (adding) {
+        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        val scope = rememberCoroutineScope()
         ModalBottomSheet(
             onDismissRequest = onDismissAdd,
-            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            sheetState = sheetState,
         ) {
             SetTimer(
                 draft = draft,
@@ -172,7 +176,7 @@ fun TimersScreen(
                 onStart = {
                     if (!draft.isZero) {
                         onStart()
-                        onDismissAdd()
+                        scope.launch { sheetState.hide() }.invokeOnCompletion { onDismissAdd() }
                     }
                 },
                 modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),

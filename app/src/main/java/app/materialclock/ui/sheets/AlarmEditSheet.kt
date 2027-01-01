@@ -1,5 +1,7 @@
 package app.materialclock.ui.sheets
 
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.material.icons.outlined.Event
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.animation.ExitTransition
@@ -134,8 +136,18 @@ fun AlarmEditSheet(
         is24Hour = true,
     )
 
+    // Taking the sheet out of the screen makes it vanish; slide it down first, then act.
+    val scope = rememberCoroutineScope()
+    var closing by remember { mutableStateOf(false) }
+    fun slideShut(then: () -> Unit) {
+        if (closing) return
+        closing = true
+        scope.launch { sheetState.hide() }.invokeOnCompletion { then() }
+    }
+
     /** Save runs this. */
     fun commitAndClose() {
+        slideShut {
         if (!discard) {
             onSave(
                 initial.copy(
@@ -151,6 +163,7 @@ fun AlarmEditSheet(
             )
         }
         onDismiss()
+        }
     }
 
     val ringtonePicker = rememberLauncherForActivityResult(
@@ -510,7 +523,7 @@ fun AlarmEditSheet(
                     FilledTonalButton(
                         shape = app.materialclock.ui.pressMorphShape(delPress, rest = ROW_H / 2),
                         interactionSource = delPress,
-                        onClick = { onDelete(initial.id); onDismiss() },
+                        onClick = { slideShut { onDelete(initial.id); onDismiss() } },
                         colors = ButtonDefaults.filledTonalButtonColors(
                             containerColor = MaterialTheme.colorScheme.errorContainer,
                             contentColor = MaterialTheme.colorScheme.onErrorContainer,
@@ -526,7 +539,7 @@ fun AlarmEditSheet(
                 OutlinedButton(
                     shape = app.materialclock.ui.pressMorphShape(cancelPress, rest = ROW_H / 2),
                     interactionSource = cancelPress,
-                    onClick = { discard = true; onDismiss() },
+                    onClick = { discard = true; slideShut(onDismiss) },
                     contentPadding = PaddingValues(horizontal = 12.dp),
                     modifier = Modifier.weight(1.2f).height(ROW_H),
                 ) {

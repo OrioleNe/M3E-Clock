@@ -1,5 +1,7 @@
 package app.materialclock.ui.sheets
 
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.Column
@@ -79,9 +81,11 @@ fun AddCitySheet(
             .take(200)
     }
 
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val scope = rememberCoroutineScope()
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        sheetState = sheetState,
     ) {
         // Fixed rather than capped: this sheet is a search field over six hundred rows, so it
         // wants to be as tall as it is allowed to be every time, not to grow as you type.
@@ -114,7 +118,8 @@ fun AddCitySheet(
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                         modifier = Modifier.clickable {
                             onAdd(city)
-                            onDismiss()
+                            // Slides shut instead of vanishing.
+                            scope.launch { sheetState.hide() }.invokeOnCompletion { onDismiss() }
                         },
                     )
                 }

@@ -78,7 +78,7 @@ import kotlin.math.sin
  * exactly the same place. London and Algiers do it for most of the year. The dial draws them in
  * order and the list underneath is the fallback, which is why the list is not optional.
  */
-private const val ROW_HEIGHT_DP = 128
+private const val ROW_HEIGHT_DP = 96
 
 @Composable
 fun WorldClockScreen(
@@ -260,15 +260,16 @@ private fun CityDial(
             val hours12 = (local.hour % 12) + local.minute / 60f
             val angle = hours12 / 12f * 360f - 90f
             val rad = angle * PI.toFloat() / 180f
-            val len = r - 62.dp.toPx()
-            val tip = Offset(c.x + cos(rad) * len, c.y + sin(rad) * len)
-
-            drawLine(accent, start = c, end = tip, strokeWidth = 2.dp.toPx())
-
             val m = measurer.measure(city.city, pillStyle)
             val padH = 7.dp.toPx()
             val w = m.size.width + padH * 2
             val h = m.size.height + 5.dp.toPx()
+            // A long name is pulled inwards, so that its outer end stays clear of the numbers.
+            val len = (r - 64.dp.toPx() - w / 2f).coerceAtLeast(r * 0.35f)
+            val tip = Offset(c.x + cos(rad) * len, c.y + sin(rad) * len)
+
+            drawLine(accent, start = c, end = tip, strokeWidth = 2.dp.toPx())
+
             // Flip through 180° in the lower half so a name is never upside down, which is what
             // the render does: its upper-left hands read normally rather than mirrored.
             val flip = if (angle.mod(360f) in 90f..270f) 180f else 0f
@@ -414,7 +415,7 @@ private fun CityRow(
                     MaterialTheme.colorScheme.primaryContainer
                 },
                 shape = CircleShape,
-                modifier = Modifier.size(51.dp),
+                modifier = Modifier.size(44.dp),
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(

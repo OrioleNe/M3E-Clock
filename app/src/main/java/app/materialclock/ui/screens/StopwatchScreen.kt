@@ -1,5 +1,7 @@
 package app.materialclock.ui.screens
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import app.materialclock.ui.readableWidth
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.runtime.remember
@@ -103,20 +105,29 @@ fun StopwatchScreen(
     ) {
         item { Spacer(Modifier.height(12.dp)) }
         item {
-            StackedDigits(
-                parts = listOf(a, b, c),
-                capHeight = READOUT_CAP,
-                color = MaterialTheme.colorScheme.primary,
-                leading = Icons.Rounded.Timer,
-                label = stringResource(
+            // One line, mm:ss.cc, as large as the width allows.
+            val spoken = stringResource(
                     app.materialclock.R.string.stopwatch_duration_accessibility,
                     a,
                     b,
                     c,
                     stringResource(if (stopwatch.running) app.materialclock.R.string.running else app.materialclock.R.string.stopped),
-                ),
-                modifier = Modifier.padding(horizontal = 20.dp),
-            )
+                )
+            androidx.compose.foundation.layout.BoxWithConstraints(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 24.dp)
+                    .clearAndSetSemantics { contentDescription = spoken },
+                contentAlignment = Alignment.Center,
+            ) {
+                Numerals(
+                    text = if (elapsed.toHours() > 0) "$a:$b:$c" else "$a:$b.$c",
+                    capHeight = minOf(104.dp, maxWidth / 5.6f),
+                    color = MaterialTheme.colorScheme.primary,
+                    width = ClockFace.TIMER_WIDTH,
+                    weight = ClockFace.TIMER_WEIGHT,
+                )
+            }
         }
         // The same 35 dp that separates mm from ss inside the readout, so the button sits on the
         // stack's own rhythm.
@@ -138,7 +149,7 @@ fun StopwatchScreen(
                 Modifier.fillMaxWidth().height(44.dp).padding(horizontal = 12.dp),
                 contentAlignment = Alignment.CenterEnd,
             ) {
-                if (stopwatch.laps.isNotEmpty()) {
+                androidx.compose.animation.AnimatedVisibility(visible = stopwatch.laps.isNotEmpty()) {
                     androidx.compose.material3.TextButton(onClick = { shareLaps(context, stopwatch.laps, shareLabel) }) {
                         androidx.compose.material3.Icon(
                             Icons.Rounded.Share,
@@ -152,7 +163,7 @@ fun StopwatchScreen(
             }
         }
         items(stopwatch.laps, key = { it.index }) { lap ->
-            Box(Modifier.padding(start = 20.dp, end = 20.dp, bottom = LAP_GAP)) {
+            Box(Modifier.animateItem().padding(start = 20.dp, end = 20.dp, bottom = LAP_GAP)) {
                 LapRow(lap, fastest == lap.index, slowest == lap.index, average?.let { lap.split.toMillis() - it })
             }
         }
@@ -223,28 +234,34 @@ private fun StopwatchWide(
                 )
             }
             if (!idle) {
-                item {
-                    WideButton(
-                        text = stringResource(app.materialclock.R.string.stopwatch_reset),
-                        container = colors.surfaceContainerHigh,
-                        content = colors.onSurface,
-                        onClick = onReset,
-                    )
-                }
-                if (stopwatch.running) {
-                    item {
+                item(key = "reset") {
+                    Box(Modifier.animateItem()) {
                         WideButton(
-                            text = stringResource(app.materialclock.R.string.stopwatch_lap),
+                            text = stringResource(app.materialclock.R.string.stopwatch_reset),
                             container = colors.surfaceContainerHigh,
                             content = colors.onSurface,
-                            onClick = onLap,
+                            onClick = onReset,
                         )
+                    }
+                }
+                if (stopwatch.running) {
+                    item(key = "lap") {
+                        Box(Modifier.animateItem()) {
+                            WideButton(
+                                text = stringResource(app.materialclock.R.string.stopwatch_lap),
+                                container = colors.surfaceContainerHigh,
+                                content = colors.onSurface,
+                                onClick = onLap,
+                            )
+                        }
                     }
                 }
             }
             val average = if (stopwatch.laps.size >= 2) stopwatch.laps.map { it.split.toMillis() }.average().toLong() else null
             items(stopwatch.laps, key = { it.index }) { lap ->
-                LapRow(lap, stopwatch.fastest == lap.index, stopwatch.slowest == lap.index, average?.let { lap.split.toMillis() - it })
+                Box(Modifier.animateItem()) {
+                    LapRow(lap, stopwatch.fastest == lap.index, stopwatch.slowest == lap.index, average?.let { lap.split.toMillis() - it })
+                }
             }
         }
     }
@@ -393,7 +410,7 @@ private fun StopwatchControls(
         // the eye actually checks, and it stays correct if the label clamp below widens the button
         // leftwards.
         val collapsedW = maxOf(rowWidth - inset, natural).coerceAtMost(full)
-        val collapsedX = ((full - rowWidth) / 2 + rowWidth - collapsedW).coerceAtLeast(0)
+        val collapsedX = ((full - collapsedW) / 2).coerceAtLeast(0)
 
         val w = lerp(collapsedW, full, e)
         val x = lerp(collapsedX, 0, e)

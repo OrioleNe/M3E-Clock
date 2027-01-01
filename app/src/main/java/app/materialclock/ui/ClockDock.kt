@@ -115,6 +115,8 @@ fun ClockDock(
     val labelRoom = maxWidth - 32.dp - 24.dp - unselectedWidth * (destinations.size - 1) - (ICON_SIZE + 6.dp + 32.dp) -
         (if (sideAdd && showAdd) DOCK_HEIGHT + FAB_GAP else 0.dp)
     val compact = labelRoom < 28.dp
+    // A tablet or a laptop has room to name every tab, not only the one in use.
+    val roomy = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 600
     val labelMax = minOf(longest, labelRoom).coerceAtLeast(0.dp)
     Column(
         modifier = Modifier.fillMaxWidth().padding(horizontal = if (compact) 8.dp else 16.dp),  // ContainerExternalPadding 16dp
@@ -155,7 +157,7 @@ fun ClockDock(
                 modifier = Modifier.selectableGroup().height(DOCK_HEIGHT),
             ) {
                 destinations.forEach { d ->
-                    DockItem(tab = d, selected = d == selected, dark = dark, showLabel = !compact, labelMaxWidth = labelMax, onClick = { onSelect(d) })
+                    DockItem(tab = d, selected = d == selected, dark = dark, showLabel = !compact, named = roomy || d == selected, labelMaxWidth = labelMax, onClick = { onSelect(d) })
                 }
             }
         }
@@ -177,7 +179,15 @@ fun ClockDock(
 }
 
 @Composable
-private fun DockItem(tab: Tab, selected: Boolean, dark: Boolean, showLabel: Boolean, labelMaxWidth: Dp, onClick: () -> Unit) {
+private fun DockItem(
+    tab: Tab,
+    selected: Boolean,
+    dark: Boolean,
+    showLabel: Boolean,
+    named: Boolean,
+    labelMaxWidth: Dp,
+    onClick: () -> Unit,
+) {
     // The selected chip is a *solid* container, not a wash of the content colour over the pill.
     // In each mode exactly one of the pill and the chip carries the accent, never both.
     //
@@ -234,7 +244,7 @@ private fun DockItem(tab: Tab, selected: Boolean, dark: Boolean, showLabel: Bool
             imageVector = tab.icon,
             // The label below is the accessible name when it is shown; when it is not, the icon
             // has to carry it.
-            contentDescription = if (selected && showLabel) null else stringResource(tab.labelRes),
+            contentDescription = if (named && showLabel) null else stringResource(tab.labelRes),
             tint = content,
             modifier = Modifier.size(ICON_SIZE).graphicsLayer {
                 scaleX = iconScale
@@ -242,7 +252,7 @@ private fun DockItem(tab: Tab, selected: Boolean, dark: Boolean, showLabel: Bool
             },
         )
         AnimatedVisibility(
-            visible = selected && showLabel,
+            visible = named && showLabel,
             enter = fadeIn(motion.defaultEffectsSpec()) + expandHorizontally(motion.defaultSpatialSpec(), clip = false),
             exit = fadeOut(motion.fastEffectsSpec()) + shrinkHorizontally(motion.fastSpatialSpec(), clip = false),
         ) {

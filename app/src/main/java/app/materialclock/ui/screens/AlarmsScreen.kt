@@ -108,10 +108,15 @@ fun AlarmsScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (header != null) {
-            item(key = "header", span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) { header() }
+            item(key = "header", span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) {
+                androidx.compose.foundation.layout.Box(Modifier.animateItem()) { header() }
+            }
         }
         items(alarms, key = { it.id }) { alarm ->
-            AlarmTile(alarm, order, onToggle = { onToggle(alarm.id) }, onEdit = { onEdit(alarm) }, onSkip = { onSkip(alarm.id) })
+            // Added, removed and re-sorted cards move instead of jumping.
+            androidx.compose.foundation.layout.Box(Modifier.animateItem()) {
+                AlarmTile(alarm, order, onToggle = { onToggle(alarm.id) }, onEdit = { onEdit(alarm) }, onSkip = { onSkip(alarm.id) })
+            }
         }
     }
 }
@@ -200,9 +205,15 @@ private fun AlarmTile(
                     ),
                 )
             }
-            if (armed && !alarm.isOneShot) {
+            androidx.compose.animation.AnimatedVisibility(visible = armed && !alarm.isOneShot) {
                 val skipped = alarm.skipAtMillis != null && alarm.skipAtMillis > System.currentTimeMillis()
-                androidx.compose.material3.TextButton(onClick = onSkip) {
+                androidx.compose.material3.FilledTonalButton(
+                    onClick = onSkip,
+                    colors = androidx.compose.material3.ButtonDefaults.filledTonalButtonColors(
+                        containerColor = ink.copy(alpha = .14f),
+                        contentColor = ink,
+                    ),
+                ) {
                     Text(
                         stringResource(if (skipped) app.materialclock.R.string.alarm_skip_undo else app.materialclock.R.string.alarm_skip_next),
                         color = ink,
