@@ -19,6 +19,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.getSystemService
 import app.materialclock.R
+import app.materialclock.core.TimerState
 import app.materialclock.data.ClockStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -161,7 +162,7 @@ class AlarmService : Service() {
     private fun announceTimer() {
         if (!scope.isActive) return
         val words = app.materialclock.AppLanguage.wrap(this)
-        val app = applicationContext
+        val appContext = applicationContext
         val shown = overlay.show(
             title = words.getString(R.string.timer_finished),
             subtitle = words.getString(R.string.timer_title),
@@ -172,9 +173,9 @@ class AlarmService : Service() {
                 overlay.hide()
                 // Its own scope: restarting the timer ends this service part-way.
                 CoroutineScope(Dispatchers.Default).launch {
-                    ClockStore(app).timersNow()
-                        .filter { it.state == app.materialclock.core.TimerState.FINISHED }
-                        .forEach { TimerOps.addMinute(app, it.id) }
+                    ClockStore(appContext).timersNow()
+                        .filter { it.state == TimerState.FINISHED }
+                        .forEach { TimerOps.addMinute(appContext, it.id) }
                 }
             },
         )
