@@ -49,5 +49,33 @@ object CityCoords {
         "Africa/Casablanca" to (33.57 to -7.59),
     )
 
-    fun of(zone: ZoneId): Pair<Double, Double>? = table[zone.id]
+    /**
+     * Places that share a zone with a bigger city but see the sun at another time, by the name on
+     * the row (accents and case ignored). The zone must match too.
+     */
+    private val named: Map<Pair<String, String>, Pair<Double, Double>> = listOf(
+        Triple("America/Los_Angeles", "San Francisco", 37.77 to -122.42),
+        Triple("America/Los_Angeles", "Seattle", 47.61 to -122.33),
+        Triple("America/Los_Angeles", "Las Vegas", 36.17 to -115.14),
+        Triple("America/Los_Angeles", "San Diego", 32.72 to -117.16),
+        Triple("America/New_York", "Washington", 38.91 to -77.04),
+        Triple("America/New_York", "Boston", 42.36 to -71.06),
+        Triple("America/New_York", "Miami", 25.76 to -80.19),
+        Triple("Asia/Ho_Chi_Minh", "Hà Nội", 21.03 to 105.85),
+        Triple("Asia/Ho_Chi_Minh", "Hải Phòng", 20.86 to 106.68),
+        Triple("Asia/Ho_Chi_Minh", "Huế", 16.46 to 107.59),
+        Triple("Asia/Ho_Chi_Minh", "Đà Nẵng", 16.05 to 108.22),
+        Triple("Asia/Ho_Chi_Minh", "Nha Trang", 12.24 to 109.19),
+        Triple("Asia/Ho_Chi_Minh", "Đà Lạt", 11.94 to 108.46),
+        Triple("Asia/Ho_Chi_Minh", "Cần Thơ", 10.05 to 105.75),
+        Triple("Asia/Tokyo", "Osaka", 34.69 to 135.50),
+        Triple("Asia/Shanghai", "Bắc Kinh", 39.90 to 116.41),
+        Triple("Asia/Shanghai", "Beijing", 39.90 to 116.41),
+        Triple("Asia/Kolkata", "Mumbai", 19.08 to 72.88),
+    ).associate { (zone, city, at) -> (zone to CityNames.fold(city)) to at }
+
+    fun of(zone: ZoneId, city: String): Pair<Double, Double>? {
+        val id = if (zone.id == "Asia/Saigon") "Asia/Ho_Chi_Minh" else zone.id
+        return named[id to CityNames.fold(city.trim())] ?: table[zone.id]
+    }
 }

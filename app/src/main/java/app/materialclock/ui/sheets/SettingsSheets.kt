@@ -181,6 +181,7 @@ fun AlarmSettingsSection(
                 forceDialog = true,
             )
             FullScreenIntentRow()
+            RingPopupRow()
             ChoiceRow(
                 title = stringResource(app.materialclock.R.string.week_starts),
                 // "System" is no longer offered: the person picks a day. A setting still stored as
@@ -255,6 +256,25 @@ private fun FullScreenIntentRow() {
             runCatching {
                 context.startActivity(
                     Intent(android.provider.Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT)
+                        .setData(android.net.Uri.parse("package:${context.packageName}"))
+                )
+            }
+        },
+    )
+}
+
+/** Offers the floating card until "display over other apps" has been allowed. */
+@Composable
+private fun RingPopupRow() {
+    val context = LocalContext.current
+    if (android.provider.Settings.canDrawOverlays(context)) return
+    NavigateRow(
+        title = stringResource(app.materialclock.R.string.ring_popup),
+        subtitle = stringResource(app.materialclock.R.string.ring_popup_hint),
+        onClick = {
+            runCatching {
+                context.startActivity(
+                    Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION)
                         .setData(android.net.Uri.parse("package:${context.packageName}"))
                 )
             }

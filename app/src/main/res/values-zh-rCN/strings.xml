@@ -388,4 +388,6 @@
     <string name="alarm_skip_undo">已跳过下一次 · 撤销</string>
     <string name="alarm_upcoming">%1$s 的闹钟</string>
     <string name="alarm_dismiss_early">立即关闭</string>
+    <string name="ring_popup">响铃悬浮卡片</string>
+    <string name="ring_popup_hint">允许“显示在其他应用上层”，使用手机时闹钟和计时器会弹出</string>
 </resources>

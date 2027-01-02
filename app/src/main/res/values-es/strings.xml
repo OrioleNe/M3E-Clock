@@ -377,4 +377,6 @@
     <string name="alarm_skip_undo">Próxima omitida · Deshacer</string>
     <string name="alarm_upcoming">Alarma a las %1$s</string>
     <string name="alarm_dismiss_early">Descartar ahora</string>
+    <string name="ring_popup">Tarjeta de alarma flotante</string>
+    <string name="ring_popup_hint">Permite mostrar sobre otras apps para ver alarmas y temporizadores mientras usas el teléfono</string>
 </resources>

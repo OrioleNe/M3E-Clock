@@ -387,4 +387,6 @@
     <string name="alarm_skip_undo">পরেরটি বাদ দেওয়া হয়েছে · পূর্বাবস্থায় ফেরান</string>
     <string name="alarm_upcoming">%1$s-এ অ্যালার্ম</string>
     <string name="alarm_dismiss_early">এখনই বন্ধ করুন</string>
+    <string name="ring_popup">ভাসমান অ্যালার্ম কার্ড</string>
+    <string name="ring_popup_hint">“অন্য অ্যাপের উপরে দেখানো” অনুমতি দিন, যাতে ফোন ব্যবহারের সময় অ্যালার্ম ও টাইমার ভেসে ওঠে</string>
 </resources>

@@ -372,4 +372,6 @@
     <string name="alarm_skip_undo">Prochaine ignorée · Annuler</string>
     <string name="alarm_upcoming">Alarme à %1$s</string>
     <string name="alarm_dismiss_early">Désactiver maintenant</string>
+    <string name="ring_popup">Carte d’alarme flottante</string>
+    <string name="ring_popup_hint">Autorisez l’affichage par-dessus les autres applis pour voir alarmes et minuteurs en utilisant le téléphone</string>
 </resources>

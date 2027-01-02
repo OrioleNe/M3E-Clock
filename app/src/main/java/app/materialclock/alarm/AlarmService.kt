@@ -1,5 +1,6 @@
 package app.materialclock.alarm
 
+import kotlinx.coroutines.isActive
 import android.app.Service
 import android.content.Context
 import android.content.Intent
@@ -60,6 +61,8 @@ class AlarmService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private var silenceJob: Job? = null
     private var rampJob: Job? = null
+    private val overlay by lazy { RingOverlay(this) }
+    private val main = android.os.Handler(android.os.Looper.getMainLooper())
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -82,7 +85,10 @@ class AlarmService : Service() {
             val settings = store.settingsNow()
             val label = alarm?.label?.ifBlank { null } ?: getString(R.string.alarm_title)
 
-            foreground(ringingNotification(this@AlarmService, id, label, settings.alarms.mathToDismiss || settings.alarms.shakeToDismiss))
+            val guarded = settings.alarms.mathToDismiss || settings.alarms.shakeToDismiss
+            val floating = RingOverlay.usable(this@AlarmService)
+            foreground(ringingNotification(this@AlarmService, id, label, guarded, floating))
+            if (floating) main.post { announceAlarm(id, label, guarded) }
             val loudness = if (settings.alarms.escalateOnSnooze) {
                 (0.5f + 0.25f * SnoozeCount.get(this@AlarmService, id)).coerceAtMost(1f)
             } else {
@@ -109,7 +115,9 @@ class AlarmService : Service() {
     private fun startTimerChime() {
         scope.launch {
             val settings = ClockStore(this@AlarmService).settingsNow()
-            foreground(timerNotification(this@AlarmService))
+            val floating = RingOverlay.usable(this@AlarmService)
+            foreground(timerNotification(this@AlarmService, floating))
+            if (floating) main.post { announceTimer() }
             play(
                 settings.timers.soundUri?.let(Uri::parse) ?: defaultAlarmUri(),
                 settings.timers.volumeRampSeconds,
@@ -122,6 +130,63 @@ class AlarmService : Service() {
                 stopSelf()
             }
         }
+    }
+
+    private fun announceAlarm(id: Long, label: String, guarded: Boolean) {
+        // Stopped while this was waiting its turn on the main thread.
+        if (!scope.isActive) return
+        val open = Intent(this, AlarmRingActivity::class.java)
+            .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            .putExtra(AlarmReceiver.EXTRA_ID, id)
+            .putExtra(AlarmRingActivity.EXTRA_LABEL, label)
+        // A sum or a shake is asked for on the alarm screen, so go straight to it; shaking only
+        // works while it is open.
+        if (guarded) {
+            runCatching { startActivity(open) }
+            return
+        }
+        val words = app.materialclock.AppLanguage.wrap(this)
+        val now = java.text.SimpleDateFormat("HH:mm", java.util.Locale.US).format(java.util.Date())
+        val shown = overlay.show(
+            title = now,
+            subtitle = label,
+            stopLabel = words.getString(R.string.dismiss),
+            moreLabel = words.getString(R.string.snooze),
+            onStop = { overlay.hide(); send(ClockActionReceiver.ACTION_DISMISS, id) },
+            onMore = { overlay.hide(); send(ClockActionReceiver.ACTION_SNOOZE, id) },
+        )
+        if (!shown) runCatching { startActivity(open) }
+    }
+
+    private fun announceTimer() {
+        if (!scope.isActive) return
+        val words = app.materialclock.AppLanguage.wrap(this)
+        val app = applicationContext
+        val shown = overlay.show(
+            title = words.getString(R.string.timer_finished),
+            subtitle = words.getString(R.string.timer_title),
+            stopLabel = words.getString(R.string.stopwatch_stop),
+            moreLabel = words.getString(R.string.timer_add_minute),
+            onStop = { overlay.hide(); send(ClockActionReceiver.ACTION_TIMER_STOP, 0L) },
+            onMore = {
+                overlay.hide()
+                // Its own scope: restarting the timer ends this service part-way.
+                CoroutineScope(Dispatchers.Default).launch {
+                    ClockStore(app).timersNow()
+                        .filter { it.state == app.materialclock.core.TimerState.FINISHED }
+                        .forEach { TimerOps.addMinute(app, it.id) }
+                }
+            },
+        )
+        if (!shown) {
+            runCatching {
+                startActivity(Intent(this, TimerRingActivity::class.java).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            }
+        }
+    }
+
+    private fun send(action: String, id: Long) {
+        runCatching { Notifications.broadcast(this, action, 30, id).send() }
     }
 
     private fun foreground(n: android.app.Notification) {
@@ -196,6 +261,7 @@ class AlarmService : Service() {
     }
 
     override fun onDestroy() {
+        overlay.hide()
         silenceJob?.cancel()
         rampJob?.cancel()
         runCatching { player?.stop() }
@@ -223,8 +289,8 @@ class AlarmService : Service() {
             context.stopService(Intent(context, AlarmService::class.java))
         }
 
-        private fun ringingNotification(context: Context, id: Long, label: String, math: Boolean) =
-            NotificationCompat.Builder(context, Notifications.CHANNEL_ALARM)
+        private fun ringingNotification(context: Context, id: Long, label: String, math: Boolean, quiet: Boolean) =
+            NotificationCompat.Builder(context, if (quiet) Notifications.CHANNEL_QUIET else Notifications.CHANNEL_ALARM)
                 .setSmallIcon(R.drawable.ic_stat_alarm)
                 .setContentTitle(label)
                 .setContentText(context.getString(R.string.alarm_title))
@@ -237,15 +303,15 @@ class AlarmService : Service() {
                 // The full-screen intent is what wakes the device and puts the dismiss screen in
                 // front of a locked phone. It degrades to a heads-up banner where the permission
                 // is not held. That is still usable, since both actions are on the notification.
-                .setFullScreenIntent(AlarmRingActivity.intent(context, id, label), true)
+                .apply { if (!quiet) setFullScreenIntent(AlarmRingActivity.intent(context, id, label), true) }
                 .setContentIntent(AlarmRingActivity.intent(context, id, label))
                 .addAction(0, context.getString(R.string.snooze), Notifications.broadcast(context, ClockActionReceiver.ACTION_SNOOZE, 10, id))
                 // With a sum required, the only way to stop it is the alarm screen.
                 .apply { if (!math) addAction(0, context.getString(R.string.dismiss), Notifications.broadcast(context, ClockActionReceiver.ACTION_DISMISS, 11, id)) }
                 .build()
 
-        private fun timerNotification(context: Context) =
-            NotificationCompat.Builder(context, Notifications.CHANNEL_ALARM)
+        private fun timerNotification(context: Context, quiet: Boolean) =
+            NotificationCompat.Builder(context, if (quiet) Notifications.CHANNEL_QUIET else Notifications.CHANNEL_ALARM)
                 .setSmallIcon(R.drawable.ic_stat_timer)
                 .setContentTitle(context.getString(R.string.timer_title))
                 .setContentText(context.getString(R.string.timer_finished))
@@ -256,7 +322,7 @@ class AlarmService : Service() {
                 .setOngoing(true)
                 // Keeps the banner on screen until it is answered, instead of sliding away after a few
                 // seconds with the sound still going; on a locked phone it opens the screen.
-                .setFullScreenIntent(TimerRingActivity.intent(context), true)
+                .apply { if (!quiet) setFullScreenIntent(TimerRingActivity.intent(context), true) }
                 .setContentIntent(Notifications.openApp(context, Notifications.TAB_TIMERS))
                 .addAction(0, context.getString(R.string.stopwatch_stop), Notifications.broadcast(context, ClockActionReceiver.ACTION_TIMER_STOP, 24))
                 .build()

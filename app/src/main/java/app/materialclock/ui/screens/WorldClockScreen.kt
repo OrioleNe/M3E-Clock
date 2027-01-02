@@ -329,8 +329,8 @@ private fun CityRow(
     val night = city.isNight(nowUtcMillis)
     // Sunrise and sunset for the city's own date, from a table of coordinates for well-known zones.
     // A zone that is not in the table has no line.
-    val sun = remember(city.zone.id, local.toLocalDate()) {
-        app.materialclock.core.CityCoords.of(city.zone)?.let { (lat, lon) ->
+    val sun = remember(city.zone.id, city.city, local.toLocalDate()) {
+        app.materialclock.core.CityCoords.of(city.zone, city.city)?.let { (lat, lon) ->
             app.materialclock.core.Sun.times(lat, lon, local.toLocalDate(), city.zone)
         }
     }

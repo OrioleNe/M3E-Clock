@@ -386,4 +386,6 @@
     <string name="alarm_skip_undo">Следующий пропущен · Отменить</string>
     <string name="alarm_upcoming">Будильник на %1$s</string>
     <string name="alarm_dismiss_early">Отключить сейчас</string>
+    <string name="ring_popup">Всплывающая карточка</string>
+    <string name="ring_popup_hint">Разрешите показ поверх других приложений, чтобы будильники и таймеры всплывали при использовании телефона</string>
 </resources>

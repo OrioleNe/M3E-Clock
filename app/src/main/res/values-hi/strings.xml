@@ -386,4 +386,6 @@
     <string name="alarm_skip_undo">अगला छोड़ा गया · पहले जैसा करें</string>
     <string name="alarm_upcoming">%1$s पर अलार्म</string>
     <string name="alarm_dismiss_early">अभी बंद करें</string>
+    <string name="ring_popup">तैरता अलार्म कार्ड</string>
+    <string name="ring_popup_hint">“दूसरे ऐप के ऊपर दिखाने” की अनुमति दें, ताकि फ़ोन चलाते समय अलार्म और टाइमर सामने आएँ</string>
 </resources>

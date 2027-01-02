@@ -388,4 +388,6 @@
     <string name="alarm_skip_undo">اگلی بار چھوڑ دی گئی · واپس لیں</string>
     <string name="alarm_upcoming">%1$s کا الارم</string>
     <string name="alarm_dismiss_early">ابھی بند کریں</string>
+    <string name="ring_popup">تیرتا الارم کارڈ</string>
+    <string name="ring_popup_hint">“دیگر ایپس کے اوپر دکھانے” کی اجازت دیں تاکہ فون استعمال کرتے وقت الارم اور ٹائمر سامنے آئیں</string>
 </resources>

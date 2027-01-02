@@ -395,4 +395,6 @@
     <string name="alarm_skip_undo">Đã bỏ qua lần tới · Hoàn tác</string>
     <string name="alarm_upcoming">Báo thức lúc %1$s</string>
     <string name="alarm_dismiss_early">Tắt ngay</string>
+    <string name="ring_popup">Khung nổi khi reo</string>
+    <string name="ring_popup_hint">Cho phép “hiển thị trên ứng dụng khác” để báo thức và hẹn giờ bật lên khi bạn đang dùng máy</string>
 </resources>

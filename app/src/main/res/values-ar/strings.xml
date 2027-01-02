@@ -388,4 +388,6 @@
     <string name="alarm_skip_undo">تم تخطي المرة القادمة · تراجع</string>
     <string name="alarm_upcoming">منبّه الساعة %1$s</string>
     <string name="alarm_dismiss_early">إيقاف الآن</string>
+    <string name="ring_popup">بطاقة منبّه عائمة</string>
+    <string name="ring_popup_hint">اسمح بـ“الظهور فوق التطبيقات الأخرى” لتظهر المنبّهات والمؤقّتات أثناء استخدام الهاتف</string>
 </resources>

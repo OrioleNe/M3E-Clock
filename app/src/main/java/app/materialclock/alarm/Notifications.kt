@@ -39,6 +39,8 @@ import app.materialclock.core.clockFormat
 object Notifications {
 
     const val CHANNEL_ALARM = "alarm"
+    /** For a ring the floating card already announces, so that no banner lands on top of it. */
+    const val CHANNEL_QUIET = "ringing_quiet"
     const val CHANNEL_TIMER = "timer"
     const val CHANNEL_STOPWATCH = "stopwatch"
 
@@ -68,6 +70,12 @@ object Notifications {
             NotificationChannel(CHANNEL_UPCOMING, context.getString(R.string.alarm_pre_notice), NotificationManager.IMPORTANCE_DEFAULT).apply {
                 setSound(null, null)
                 enableVibration(false)
+            }
+        )
+        nm.createNotificationChannel(
+            NotificationChannel(CHANNEL_QUIET, context.getString(R.string.alarm_ringing), NotificationManager.IMPORTANCE_LOW).apply {
+                setSound(null, null)
+                lockscreenVisibility = android.app.Notification.VISIBILITY_PUBLIC
             }
         )
         // Unlike the timer channel this one has a sound: it marks the hand-over between two steps.

@@ -376,4 +376,6 @@
     <string name="alarm_skip_undo">Próximo pulado · Desfazer</string>
     <string name="alarm_upcoming">Alarme às %1$s</string>
     <string name="alarm_dismiss_early">Dispensar agora</string>
+    <string name="ring_popup">Cartão de alarme flutuante</string>
+    <string name="ring_popup_hint">Permita a sobreposição a outros apps para alarmes e timers aparecerem durante o uso</string>
 </resources>

@@ -388,4 +388,6 @@
     <string name="alarm_skip_undo">次回をスキップしました · 元に戻す</string>
     <string name="alarm_upcoming">%1$s のアラーム</string>
     <string name="alarm_dismiss_early">今すぐ解除</string>
+    <string name="ring_popup">アラームのフローティング表示</string>
+    <string name="ring_popup_hint">「他のアプリの上に重ねて表示」を許可すると、使用中もアラームとタイマーが表示されます</string>
 </resources>

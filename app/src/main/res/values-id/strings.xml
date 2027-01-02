@@ -373,4 +373,6 @@
     <string name="alarm_skip_undo">Berikutnya dilewati · Urungkan</string>
     <string name="alarm_upcoming">Alarm pukul %1$s</string>
     <string name="alarm_dismiss_early">Tutup sekarang</string>
+    <string name="ring_popup">Kartu alarm melayang</string>
+    <string name="ring_popup_hint">Izinkan tampil di atas aplikasi lain agar alarm dan timer muncul saat ponsel dipakai</string>
 </resources>

@@ -407,4 +407,6 @@
     <string name="world_daytime">Daytime</string>
     <string name="bedtime_prompt">Set when to sleep and wake up</string>
     <string name="bedtime_dismiss">Dismiss suggestion</string>
+    <string name="ring_popup">Floating alarm card</string>
+    <string name="ring_popup_hint">Allow “display over other apps” so alarms and timers pop up while you use the phone</string>
 </resources>
