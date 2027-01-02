@@ -230,6 +230,7 @@ private fun StopwatchWide(
             item {
                 WideButton(
                     text = stringResource(if (stopwatch.running) app.materialclock.R.string.stopwatch_stop else app.materialclock.R.string.stopwatch_start),
+                    icon = if (stopwatch.running) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
                     container = if (stopwatch.running) colors.errorContainer else colors.primaryContainer,
                     content = if (stopwatch.running) colors.onErrorContainer else colors.onPrimaryContainer,
                     onClick = onToggle,
