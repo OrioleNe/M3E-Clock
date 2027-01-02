@@ -76,6 +76,7 @@ class TimerRingActivity : ComponentActivity() {
                         Text(stringResource(R.string.timer_title), style = MaterialTheme.typography.titleLarge)
                         Text(stringResource(R.string.timer_finished), style = MaterialTheme.typography.displayMedium)
                         Button(
+                            shapes = androidx.compose.material3.ButtonDefaults.shapes(),
                             onClick = {
                                 sendBroadcast(
                                     Intent(app, ClockActionReceiver::class.java)
@@ -86,6 +87,7 @@ class TimerRingActivity : ComponentActivity() {
                             modifier = Modifier.widthIn(max = 360.dp).fillMaxWidth().height(72.dp),
                         ) { Text(stringResource(R.string.stopwatch_stop), style = MaterialTheme.typography.titleLarge) }
                         FilledTonalButton(
+                            shapes = androidx.compose.material3.ButtonDefaults.shapes(),
                             onClick = {
                                 // Its own scope: restarting the timer closes this screen part-way.
                                 CoroutineScope(Dispatchers.Default).launch {

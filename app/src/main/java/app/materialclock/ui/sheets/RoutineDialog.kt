@@ -75,11 +75,11 @@ fun RoutineDialog(onDismiss: () -> Unit, onStart: (focusMin: Int, breakMin: Int,
             }
         },
         confirmButton = {
-            TextButton(onClick = { onStart(focus, rest, rounds); onDismiss() }) {
+            TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = { onStart(focus, rest, rounds); onDismiss() }) {
                 Text(stringResource(R.string.routine_start))
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+        dismissButton = { TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }
 

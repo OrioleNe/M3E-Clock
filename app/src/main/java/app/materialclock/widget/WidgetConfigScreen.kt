@@ -269,12 +269,14 @@ fun WidgetConfigScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 OutlinedButton(
+                    shapes = androidx.compose.material3.ButtonDefaults.shapes(),
                     onClick = { if (custom) custom = false else onCancel() },
                     modifier = Modifier.weight(1f).height(56.dp),
                 ) {
                     Text(if (custom) stringResource(R.string.widget_back) else stringResource(R.string.cancel))
                 }
                 Button(
+                    shapes = androidx.compose.material3.ButtonDefaults.shapes(),
                     onClick = { onSave(config) },
                     modifier = Modifier.weight(1.6f).height(56.dp),
                 ) {

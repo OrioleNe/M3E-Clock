@@ -153,7 +153,7 @@ fun StopwatchScreen(
                 contentAlignment = Alignment.CenterEnd,
             ) {
                 androidx.compose.animation.AnimatedVisibility(visible = stopwatch.laps.isNotEmpty()) {
-                    androidx.compose.material3.TextButton(onClick = { shareLaps(context, stopwatch.laps, shareLabel) }) {
+                    androidx.compose.material3.TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = { shareLaps(context, stopwatch.laps, shareLabel) }) {
                         androidx.compose.material3.Icon(
                             Icons.Rounded.Share,
                             contentDescription = null,
@@ -355,12 +355,16 @@ private fun StopwatchControls(
     val e = expand.coerceIn(0f, 1f)
 
     val stopPress = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+    val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current
     val startStop: @Composable (Boolean) -> Unit = { compact ->
         WidePill(
             interaction = stopPress,
             text = stringResource(if (running) app.materialclock.R.string.stopwatch_stop else app.materialclock.R.string.stopwatch_start),
             icon = if (running) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-            onClick = onToggle,
+            onClick = {
+                haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                onToggle()
+            },
             container = if (running) {
                 MaterialTheme.colorScheme.tertiaryContainer
             } else {

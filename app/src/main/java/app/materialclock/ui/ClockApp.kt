@@ -292,7 +292,7 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                                 onClick = { menu = false; run() },
                             )
                         }
-                        androidx.compose.material3.IconButton(onClick = { menu = true }) {
+                        androidx.compose.material3.IconButton(shapes = androidx.compose.material3.IconButtonDefaults.shapes(), onClick = { menu = true }) {
                             androidx.compose.material3.Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(app.materialclock.R.string.action_more))
                         }
                         androidx.compose.material3.DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp)) {

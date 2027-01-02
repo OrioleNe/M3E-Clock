@@ -12,11 +12,11 @@ import androidx.compose.runtime.getValue
  * the room because their shares are weighed against it. Use as a weight or a width factor.
  */
 @Composable
-fun pressGrow(interaction: InteractionSource, base: Float = 1f, by: Float = 0.3f): Float {
+fun pressGrow(interaction: InteractionSource, base: Float = 1f, by: Float = 0.4f): Float {
     val pressed by interaction.collectIsPressedAsState()
     val value by animateFloatAsState(
         targetValue = if (pressed) base * (1f + by) else base,
-        animationSpec = spring(dampingRatio = 0.6f, stiffness = 800f),
+        animationSpec = spring(dampingRatio = 0.4f, stiffness = 800f),
         label = "press grow",
     )
     return value

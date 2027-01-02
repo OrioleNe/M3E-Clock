@@ -28,6 +28,7 @@ fun SleepTimerDialog(onDismiss: () -> Unit) {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 listOf(15, 30, 45, 60, 90, 120).forEach { minutes ->
                     TextButton(
+                        shapes = androidx.compose.material3.ButtonDefaults.shapes(),
                         onClick = {
                             SleepTimerService.start(context, minutes)
                             Toast.makeText(
@@ -44,11 +45,11 @@ fun SleepTimerDialog(onDismiss: () -> Unit) {
         },
         confirmButton = {
             if (active) {
-                TextButton(onClick = { SleepTimerService.stop(context); onDismiss() }) {
+                TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = { SleepTimerService.stop(context); onDismiss() }) {
                     Text(stringResource(R.string.sleep_timer_off))
                 }
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+        dismissButton = { TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }

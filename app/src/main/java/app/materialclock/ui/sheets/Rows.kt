@@ -147,7 +147,7 @@ fun <T> ChoiceRow(
     if (open) {
         AlertDialog(
             onDismissRequest = { open = false },
-            confirmButton = { TextButton(onClick = { open = false }) { Text(stringResource(app.materialclock.R.string.cancel)) } },
+            confirmButton = { TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = { open = false }) { Text(stringResource(app.materialclock.R.string.cancel)) } },
             title = { Text(title) },
             text = {
                 Column(

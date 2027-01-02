@@ -85,11 +85,11 @@ fun ReliabilityCard() {
             Text(stringResource(problem.message), style = MaterialTheme.typography.bodyMedium)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
                 if (problem.hideable) {
-                    TextButton(onClick = { prefs.edit().putBoolean("batteryHidden", true).apply(); tick++ }) {
+                    TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = { prefs.edit().putBoolean("batteryHidden", true).apply(); tick++ }) {
                         Text(stringResource(R.string.warn_hide), color = MaterialTheme.colorScheme.onErrorContainer)
                     }
                 }
-                Button(onClick = {
+                Button(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = {
                     runCatching {
                         val intent = Intent(problem.action)
                         if (problem.ownPackage) intent.data = Uri.parse("package:${context.packageName}")

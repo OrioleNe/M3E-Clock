@@ -66,7 +66,7 @@ fun ZoneConverter(cities: List<WorldCity>, onClose: () -> Unit) {
                             Text(it.city, Modifier.weight(1f))
                             Text(t.format(DateTimeFormatter.ofPattern("HH:mm  dd/MM")), style = MaterialTheme.typography.titleMedium)
                             if (removable) {
-                                IconButton(onClick = { saveExtra(extra.filter { e -> e.zone != it.zone }) }, modifier = Modifier.size(28.dp)) {
+                                IconButton(shapes = androidx.compose.material3.IconButtonDefaults.shapes(), onClick = { saveExtra(extra.filter { e -> e.zone != it.zone }) }, modifier = Modifier.size(28.dp)) {
                                     Icon(Icons.Rounded.Close, contentDescription = stringResource(app.materialclock.R.string.delete), modifier = Modifier.size(16.dp))
                                 }
                             } else {
@@ -74,13 +74,13 @@ fun ZoneConverter(cities: List<WorldCity>, onClose: () -> Unit) {
                             }
                         }
                     }
-                    IconButton(onClick = { adding = true }) {
+                    IconButton(shapes = androidx.compose.material3.IconButtonDefaults.shapes(), onClick = { adding = true }) {
                         Icon(Icons.Rounded.Add, contentDescription = stringResource(app.materialclock.R.string.action_add_city))
                     }
                 }
             },
-            confirmButton = { TextButton(onClick = onClose) { Text(stringResource(app.materialclock.R.string.close)) } },
-            dismissButton = { TextButton(onClick = { round++ }) { Text(stringResource(app.materialclock.R.string.reset)) } },
+            confirmButton = { TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = onClose) { Text(stringResource(app.materialclock.R.string.close)) } },
+            dismissButton = { TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = { round++ }) { Text(stringResource(app.materialclock.R.string.reset)) } },
         )
     }
     if (adding) {

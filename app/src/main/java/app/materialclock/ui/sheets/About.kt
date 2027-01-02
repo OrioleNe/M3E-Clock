@@ -90,7 +90,7 @@ fun AboutRows() {
     open?.let { page ->
         AlertDialog(
             onDismissRequest = { open = null },
-            confirmButton = { TextButton(onClick = { open = null }) { Text(stringResource(R.string.close)) } },
+            confirmButton = { TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = { open = null }) { Text(stringResource(R.string.close)) } },
             title = { Text(stringResource(page.title)) },
             text = {
                 Column(

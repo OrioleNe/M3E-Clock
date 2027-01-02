@@ -1,5 +1,6 @@
 package app.materialclock.ui.sheets
 
+import androidx.compose.material3.SwitchDefaults
 import app.materialclock.ui.pressGrow
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.rememberCoroutineScope
@@ -284,7 +285,7 @@ fun AlarmEditSheet(
                         if (empty) {
                             Icon(Icons.Rounded.Add, contentDescription = null)
                         } else {
-                            androidx.compose.material3.IconButton(onClick = { resumeDay = null }) {
+                            androidx.compose.material3.IconButton(shapes = androidx.compose.material3.IconButtonDefaults.shapes(), onClick = { resumeDay = null }) {
                                 Icon(Icons.Rounded.Close, contentDescription = stringResource(app.materialclock.R.string.delete))
                             }
                         }
@@ -307,7 +308,7 @@ fun AlarmEditSheet(
                         if (empty) {
                             Icon(Icons.Rounded.Add, contentDescription = null)
                         } else {
-                            androidx.compose.material3.IconButton(onClick = { onDate = null }) {
+                            androidx.compose.material3.IconButton(shapes = androidx.compose.material3.IconButtonDefaults.shapes(), onClick = { onDate = null }) {
                                 Icon(Icons.Rounded.Close, contentDescription = stringResource(app.materialclock.R.string.delete))
                             }
                         }
@@ -346,7 +347,21 @@ fun AlarmEditSheet(
                     value = null,
                     onClick = { vibrate = !vibrate },
                 ) {
-                    androidx.compose.material3.Switch(checked = vibrate, onCheckedChange = { vibrate = it })
+                    androidx.compose.material3.Switch(
+                        checked = vibrate,
+                        onCheckedChange = { vibrate = it },
+                        thumbContent = if (vibrate) {
+                            {
+                                androidx.compose.material3.Icon(
+                                    androidx.compose.material.icons.Icons.Rounded.Check,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(SwitchDefaults.IconSize),
+                                )
+                            }
+                        } else {
+                            null
+                        },
+                    )
                 }
             }
 
@@ -398,7 +413,7 @@ fun AlarmEditSheet(
                                         WideTimeField(state = timeState)
                                         Spacer(Modifier.weight(1f))
                                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                                            androidx.compose.material3.TextButton(onClick = { editingTime = false }) {
+                                            androidx.compose.material3.TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = { editingTime = false }) {
                                                 Text(stringResource(android.R.string.ok))
                                             }
                                         }
@@ -415,7 +430,7 @@ fun AlarmEditSheet(
                                     onHourPicked = toMinutes,
                                 )
                                 Row(Modifier.fillMaxWidth().padding(end = 16.dp), horizontalArrangement = Arrangement.End) {
-                                    androidx.compose.material3.TextButton(onClick = { editingTime = false }) {
+                                    androidx.compose.material3.TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = { editingTime = false }) {
                                         Text(stringResource(android.R.string.ok))
                                     }
                                 }
@@ -438,13 +453,13 @@ fun AlarmEditSheet(
                         )
                     },
                     confirmButton = {
-                        androidx.compose.material3.TextButton(onClick = {
+                        androidx.compose.material3.TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = {
                             label = draft
                             textField = 0
                         }) { Text(stringResource(app.materialclock.R.string.save)) }
                     },
                     dismissButton = {
-                        androidx.compose.material3.TextButton(onClick = { textField = 0 }) {
+                        androidx.compose.material3.TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = { textField = 0 }) {
                             Text(stringResource(app.materialclock.R.string.cancel))
                         }
                     },
@@ -464,7 +479,7 @@ fun AlarmEditSheet(
                 androidx.compose.material3.DatePickerDialog(
                     onDismissRequest = { pickingDate = false },
                     confirmButton = {
-                        androidx.compose.material3.TextButton(onClick = {
+                        androidx.compose.material3.TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = {
                             pickerState.selectedDateMillis?.let {
                                 resumeDay = java.time.Instant.ofEpochMilli(it).atZone(java.time.ZoneOffset.UTC).toLocalDate().toEpochDay()
                             }
@@ -472,7 +487,7 @@ fun AlarmEditSheet(
                         }) { Text(stringResource(app.materialclock.R.string.save)) }
                     },
                     dismissButton = {
-                        androidx.compose.material3.TextButton(onClick = { pickingDate = false }) {
+                        androidx.compose.material3.TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = { pickingDate = false }) {
                             Text(stringResource(app.materialclock.R.string.cancel))
                         }
                     },
@@ -492,7 +507,7 @@ fun AlarmEditSheet(
                 androidx.compose.material3.DatePickerDialog(
                     onDismissRequest = { pickingOnDate = false },
                     confirmButton = {
-                        androidx.compose.material3.TextButton(onClick = {
+                        androidx.compose.material3.TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = {
                             onDateState.selectedDateMillis?.let {
                                 onDate = java.time.Instant.ofEpochMilli(it).atZone(java.time.ZoneOffset.UTC).toLocalDate().toEpochDay()
                                 // A dated alarm does not repeat, so the weekdays are cleared with it.
@@ -503,7 +518,7 @@ fun AlarmEditSheet(
                         }) { Text(stringResource(app.materialclock.R.string.save)) }
                     },
                     dismissButton = {
-                        androidx.compose.material3.TextButton(onClick = { pickingOnDate = false }) {
+                        androidx.compose.material3.TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = { pickingOnDate = false }) {
                             Text(stringResource(app.materialclock.R.string.cancel))
                         }
                     },

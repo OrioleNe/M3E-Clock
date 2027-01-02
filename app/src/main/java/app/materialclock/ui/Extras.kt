@@ -50,8 +50,8 @@ fun ListEditor(title: String, rows: List<Pair<String, Int>>, onClose: () -> Unit
         text = {
             Column {
                 Row {
-                    TextButton(onClick = { chosen = if (chosen.size == order.size) emptySet() else order.toSet() }) { Text(stringResource(app.materialclock.R.string.select_all)) }
-                    TextButton(onClick = { order = order.sortedBy { rows[it].second } }) { Text(stringResource(app.materialclock.R.string.sort_by_time)) }
+                    TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = { chosen = if (chosen.size == order.size) emptySet() else order.toSet() }) { Text(stringResource(app.materialclock.R.string.select_all)) }
+                    TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = { order = order.sortedBy { rows[it].second } }) { Text(stringResource(app.materialclock.R.string.sort_by_time)) }
                 }
                 val rowPx = with(androidx.compose.ui.platform.LocalDensity.current) { 56.dp.toPx() }
                 LazyColumn(Modifier.fillMaxWidth().heightIn(max = 320.dp)) {
@@ -136,11 +136,11 @@ fun ListEditor(title: String, rows: List<Pair<String, Int>>, onClose: () -> Unit
                         }
                     }
                 }
-                TextButton(enabled = chosen.isNotEmpty(), onClick = { order = order - chosen; chosen = emptySet() }) { Text(stringResource(app.materialclock.R.string.delete_selected)) }
+                TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), enabled = chosen.isNotEmpty(), onClick = { order = order - chosen; chosen = emptySet() }) { Text(stringResource(app.materialclock.R.string.delete_selected)) }
             }
         },
-        confirmButton = { TextButton(onClick = { onSave(order); onClose() }) { Text(stringResource(app.materialclock.R.string.save)) } },
-        dismissButton = { TextButton(onClick = onClose) { Text(stringResource(app.materialclock.R.string.cancel)) } },
+        confirmButton = { TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = { onSave(order); onClose() }) { Text(stringResource(app.materialclock.R.string.save)) } },
+        dismissButton = { TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = onClose) { Text(stringResource(app.materialclock.R.string.cancel)) } },
     )
 }
 
@@ -159,14 +159,14 @@ fun TimerPresets(seconds: Int, onPick: (Int) -> Unit) {
         all.forEach { (label, s) ->
             Spacer(Modifier.width(ButtonDefaults.IconSpacing))
             InputChip(selected = false, onClick = { onPick(s) }, label = { Text(label) },
-                trailingIcon = { TextButton(onClick = { prefs.edit().remove(label).apply(); reload(); app.materialclock.widget.QuickTimerWidget.refresh(ctxW) }) { Text("×") } })
+                trailingIcon = { TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = { prefs.edit().remove(label).apply(); reload(); app.materialclock.widget.QuickTimerWidget.refresh(ctxW) }) { Text("×") } })
         }
     }
     if (naming) AlertDialog(
         onDismissRequest = { naming = false },
         title = { Text(stringResource(app.materialclock.R.string.preset_name)) },
         text = { OutlinedTextField(name, { name = it }, singleLine = true) },
-        confirmButton = { TextButton(onClick = { prefs.edit().putInt(name.ifBlank { "${seconds}s" }, seconds).apply(); reload(); app.materialclock.widget.QuickTimerWidget.refresh(ctxW); naming = false; name = "" }) { Text(stringResource(app.materialclock.R.string.add)) } },
-        dismissButton = { TextButton(onClick = { naming = false }) { Text(stringResource(app.materialclock.R.string.cancel)) } },
+        confirmButton = { TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = { prefs.edit().putInt(name.ifBlank { "${seconds}s" }, seconds).apply(); reload(); app.materialclock.widget.QuickTimerWidget.refresh(ctxW); naming = false; name = "" }) { Text(stringResource(app.materialclock.R.string.add)) } },
+        dismissButton = { TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = { naming = false }) { Text(stringResource(app.materialclock.R.string.cancel)) } },
     )
 }

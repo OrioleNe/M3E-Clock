@@ -1,5 +1,7 @@
 package app.materialclock.ui.sheets
 
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.rounded.Close
@@ -102,7 +104,21 @@ fun BedtimeSheet(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(stringResource(R.string.bedtime_on), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-                Switch(checked = enabled, onCheckedChange = { enabled = it; commit(it, bed, wake) })
+                Switch(
+                    checked = enabled,
+                    onCheckedChange = { enabled = it; commit(it, bed, wake) },
+                    thumbContent = if (enabled) {
+                        {
+                            androidx.compose.material3.Icon(
+                                androidx.compose.material.icons.Icons.Rounded.Check,
+                                contentDescription = null,
+                                modifier = Modifier.size(SwitchDefaults.IconSize),
+                            )
+                        }
+                    } else {
+                        null
+                    },
+                )
             }
         }
     }
@@ -121,14 +137,14 @@ fun BedtimeSheet(
                 }
             },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = {
                     val chosen = LocalTime.of(state.hour, state.minute)
                     if (picking == 1) bed = chosen else wake = chosen
                     picking = 0
                     if (enabled) commit(true, bed, wake)
                 }) { Text(stringResource(R.string.save)) }
             },
-            dismissButton = { TextButton(onClick = { picking = 0 }) { Text(stringResource(R.string.cancel)) } },
+            dismissButton = { TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = { picking = 0 }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }
@@ -197,7 +213,7 @@ fun BedtimeCard(version: Int, onOpen: () -> Unit, onDismissPrompt: () -> Unit, m
                 )
             }
             if (!enabled) {
-                androidx.compose.material3.IconButton(onClick = onDismissPrompt) {
+                androidx.compose.material3.IconButton(shapes = androidx.compose.material3.IconButtonDefaults.shapes(), onClick = onDismissPrompt) {
                     Icon(
                         androidx.compose.material.icons.Icons.Rounded.Close,
                         contentDescription = stringResource(R.string.bedtime_dismiss),

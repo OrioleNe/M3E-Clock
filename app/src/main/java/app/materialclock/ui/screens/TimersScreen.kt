@@ -493,7 +493,7 @@ private fun RenameDialog(timer: ClockTimer, onDismiss: () -> Unit, onRename: (St
                     singleLine = true,
                 )
                 Spacer(Modifier.height(8.dp))
-                androidx.compose.material3.TextButton(onClick = {
+                androidx.compose.material3.TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = {
                     val secs = timer.base.seconds.toInt()
                     val key = name.trim().ifBlank { clockText(secs.toLong()) }
                     context.getSharedPreferences("presets", android.content.Context.MODE_PRIVATE)
@@ -509,12 +509,12 @@ private fun RenameDialog(timer: ClockTimer, onDismiss: () -> Unit, onRename: (St
             }
         },
         confirmButton = {
-            androidx.compose.material3.TextButton(onClick = { onRename(name.trim()); onDismiss() }) {
+            androidx.compose.material3.TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = { onRename(name.trim()); onDismiss() }) {
                 Text(stringResource(app.materialclock.R.string.save))
             }
         },
         dismissButton = {
-            androidx.compose.material3.TextButton(onClick = onDismiss) {
+            androidx.compose.material3.TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = onDismiss) {
                 Text(stringResource(app.materialclock.R.string.cancel))
             }
         },
@@ -594,7 +594,7 @@ private fun TimerCard(
                         .clickable(enabled = !finished, onClickLabel = renameLabel, onClick = onRename)
                         .padding(horizontal = 4.dp, vertical = 10.dp),
                 )
-                IconButton(onClick = onDelete) {
+                IconButton(shapes = androidx.compose.material3.IconButtonDefaults.shapes(), onClick = onDelete) {
                     Icon(Icons.Rounded.Close, stringResource(app.materialclock.R.string.delete), tint = onCard)
                 }
             }

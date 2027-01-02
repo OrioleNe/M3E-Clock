@@ -465,13 +465,13 @@ private fun BackupRows(
             title = { Text(stringResource(app.materialclock.R.string.restore_confirm_title)) },
             text = { Text(stringResource(app.materialclock.R.string.restore_confirm_message)) },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = {
                     confirmRestore = false
                     onRestoreRequested()
                 }) { Text(stringResource(app.materialclock.R.string.choose_file)) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmRestore = false }) { Text(stringResource(app.materialclock.R.string.cancel)) }
+                TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = { confirmRestore = false }) { Text(stringResource(app.materialclock.R.string.cancel)) }
             },
         )
     }
@@ -726,7 +726,7 @@ private fun HomeTimeZoneRow(
                 }
             },
             confirmButton = {
-                TextButton(onClick = { open = false }) { Text(stringResource(app.materialclock.R.string.cancel)) }
+                TextButton(shapes = androidx.compose.material3.ButtonDefaults.shapes(), onClick = { open = false }) { Text(stringResource(app.materialclock.R.string.cancel)) }
             },
         )
     }

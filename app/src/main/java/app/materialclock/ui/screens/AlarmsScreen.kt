@@ -1,5 +1,6 @@
 package app.materialclock.ui.screens
 
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.background
@@ -17,9 +18,10 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
+import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
+import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
+import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -92,9 +94,10 @@ fun AlarmsScreen(
         }
         return
     }
-    LazyVerticalGrid(
+    // Each card goes into whichever column is shorter, so a tall one leaves no hole beside it.
+    LazyVerticalStaggeredGrid(
         // Cards side by side wherever one would be stretched: a phone on its side, a tablet.
-        columns = GridCells.Fixed(
+        columns = StaggeredGridCells.Fixed(
             when {
                 androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 1200 -> 3
                 app.materialclock.ui.isLandscapeLayout() ||
@@ -105,16 +108,17 @@ fun AlarmsScreen(
         modifier = modifier.fillMaxSize(),
         contentPadding = contentPadding,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalItemSpacing = 12.dp,
     ) {
         if (header != null) {
-            item(key = "header", span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) {
-                androidx.compose.foundation.layout.Box(Modifier.animateItem()) { header() }
+            item(key = "header", span = StaggeredGridItemSpan.FullLine) {
+                androidx.compose.foundation.layout.Box(Modifier.animateItem(placementSpec = null)) { header() }
             }
         }
         items(alarms, key = { it.id }) { alarm ->
-            // Added, removed and re-sorted cards move instead of jumping.
-            androidx.compose.foundation.layout.Box(Modifier.animateItem()) {
+            // Added and removed cards fade. No sliding into place: it ran a beat behind a card that
+            // was shrinking, so the ones below overlapped it and then jumped.
+            androidx.compose.foundation.layout.Box(Modifier.animateItem(placementSpec = null)) {
                 AlarmTile(alarm, order, onToggle = { onToggle(alarm.id) }, onEdit = { onEdit(alarm) }, onSkip = { onSkip(alarm.id) })
             }
         }
@@ -180,8 +184,10 @@ private fun AlarmTile(
                 )
             },
     ) {
-        Column(Modifier.padding(horizontal = 24.dp, vertical = 24.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+        val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current
+        Column(Modifier.padding(horizontal = 24.dp, vertical = 24.dp)) {
             Text(header, style = MaterialTheme.typography.titleMedium, color = ink, maxLines = 1)
+            androidx.compose.foundation.layout.Spacer(Modifier.height(20.dp))
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                 Text(
                     timeText,
@@ -194,7 +200,25 @@ private fun AlarmTile(
                 )
                 Switch(
                     checked = armed,
-                    onCheckedChange = { onToggle() },
+                    onCheckedChange = { on ->
+                        // The tick of a switch that took.
+                        haptics.performHapticFeedback(
+                            if (on) androidx.compose.ui.hapticfeedback.HapticFeedbackType.ToggleOn
+                            else androidx.compose.ui.hapticfeedback.HapticFeedbackType.ToggleOff,
+                        )
+                        onToggle()
+                    },
+                    thumbContent = if (armed) {
+                        {
+                            androidx.compose.material3.Icon(
+                                androidx.compose.material.icons.Icons.Rounded.Check,
+                                contentDescription = null,
+                                modifier = Modifier.size(SwitchDefaults.IconSize),
+                            )
+                        }
+                    } else {
+                        null
+                    },
                     colors = SwitchDefaults.colors(
                         checkedThumbColor = container,
                         checkedTrackColor = ink,
@@ -208,7 +232,10 @@ private fun AlarmTile(
             androidx.compose.animation.AnimatedVisibility(visible = armed && !alarm.isOneShot) {
                 val skipped = alarm.skipAtMillis != null && alarm.skipAtMillis > System.currentTimeMillis()
                 androidx.compose.material3.FilledTonalButton(
+                    shapes = androidx.compose.material3.ButtonDefaults.shapes(),
                     onClick = onSkip,
+                    // Inside what collapses, so the space goes with the button.
+                    modifier = Modifier.padding(top = 20.dp),
                     colors = androidx.compose.material3.ButtonDefaults.filledTonalButtonColors(
                         containerColor = ink.copy(alpha = .14f),
                         contentColor = ink,

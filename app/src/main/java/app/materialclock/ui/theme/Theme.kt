@@ -1,5 +1,7 @@
 package app.materialclock.ui.theme
 
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.FiniteAnimationSpec
 import android.graphics.Color as AndroidColor
 import android.os.Build
 import androidx.activity.ComponentActivity
@@ -84,7 +86,7 @@ fun ClockTheme(
             // [M3E-NEW] Under-damped spatial springs paired with critically damped effects
             // springs. Movement overshoots; colour never does. On a clock that asymmetry has more
             // to do than usual, since every screen here has something in continuous motion.
-            motionScheme = MotionScheme.expressive(),
+            motionScheme = BouncyMotion,
             typography = remember { clockTypography() },
             content = content,
         )
@@ -108,3 +110,13 @@ fun ColorScheme.toAmoledBlack(): ColorScheme = copy(
     surfaceContainer = Color(0xFF141018),
     scrim = Color.Black,
 )
+
+/**
+ * The expressive scheme with looser spatial springs, so movement bounces more. Colour and fade keep
+ * the stock, critically damped ones. Lower the first number for more bounce.
+ */
+private object BouncyMotion : MotionScheme by MotionScheme.expressive() {
+    override fun <T> defaultSpatialSpec(): FiniteAnimationSpec<T> = spring(dampingRatio = 0.55f, stiffness = 380f)
+    override fun <T> fastSpatialSpec(): FiniteAnimationSpec<T> = spring(dampingRatio = 0.45f, stiffness = 800f)
+    override fun <T> slowSpatialSpec(): FiniteAnimationSpec<T> = spring(dampingRatio = 0.6f, stiffness = 200f)
+}
