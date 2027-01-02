@@ -397,4 +397,13 @@
     <string name="alarm_dismiss_early">Tắt ngay</string>
     <string name="ring_popup">Khung nổi khi reo</string>
     <string name="ring_popup_hint">Cho phép “hiển thị trên ứng dụng khác” để báo thức và hẹn giờ bật lên khi bạn đang dùng máy</string>
+    <string name="test_alarm">Thử báo thức</string>
+    <string name="test_alarm_hint">Reo ngay để kiểm tra âm thanh và cách tắt</string>
+    <string name="warn_title">Báo thức có thể không reo đúng</string>
+    <string name="warn_notifications">Thông báo của ứng dụng đang tắt.</string>
+    <string name="warn_exact">Ứng dụng chưa được phép đặt báo thức chính xác.</string>
+    <string name="warn_fullscreen">Chưa cho phép báo thức toàn màn hình.</string>
+    <string name="warn_battery">Tiết kiệm pin có thể làm báo thức trễ. Hãy đặt ứng dụng thành “Không hạn chế”.</string>
+    <string name="warn_fix">Sửa</string>
+    <string name="warn_hide">Ẩn</string>
 </resources>

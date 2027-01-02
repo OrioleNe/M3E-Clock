@@ -1,5 +1,6 @@
 package app.materialclock.alarm
 
+import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.app.KeyguardManager
 import android.content.Context
@@ -54,6 +55,22 @@ class RingOverlay(private val context: Context) {
             isClickable = true
             isFocusable = true
             setOnClickListener { action() }
+            // The pressed one takes room from its neighbour, as the app's button rows do.
+            setOnTouchListener { v, e ->
+                val to = when (e.actionMasked) {
+                    MotionEvent.ACTION_DOWN -> 1.35f
+                    MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> 1f
+                    else -> null
+                }
+                val params = v.layoutParams as? LinearLayout.LayoutParams
+                if (to != null && params != null) {
+                    ValueAnimator.ofFloat(params.weight, to).setDuration(120).apply {
+                        addUpdateListener { params.weight = it.animatedValue as Float; v.requestLayout() }
+                        start()
+                    }
+                }
+                false
+            }
         }
 
         val card = LinearLayout(context).apply {

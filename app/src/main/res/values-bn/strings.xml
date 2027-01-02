@@ -389,4 +389,13 @@
     <string name="alarm_dismiss_early">এখনই বন্ধ করুন</string>
     <string name="ring_popup">ভাসমান অ্যালার্ম কার্ড</string>
     <string name="ring_popup_hint">“অন্য অ্যাপের উপরে দেখানো” অনুমতি দিন, যাতে ফোন ব্যবহারের সময় অ্যালার্ম ও টাইমার ভেসে ওঠে</string>
+    <string name="test_alarm">অ্যালার্ম পরীক্ষা</string>
+    <string name="test_alarm_hint">শব্দ ও বন্ধ করার উপায় দেখতে এখনই বাজবে</string>
+    <string name="warn_title">অ্যালার্ম ঠিকমতো নাও বাজতে পারে</string>
+    <string name="warn_notifications">এই অ্যাপের বিজ্ঞপ্তি বন্ধ আছে।</string>
+    <string name="warn_exact">অ্যাপটির নির্ভুল অ্যালার্ম সেট করার অনুমতি নেই।</string>
+    <string name="warn_fullscreen">পূর্ণ স্ক্রিন অ্যালার্মের অনুমতি নেই।</string>
+    <string name="warn_battery">ব্যাটারি সেভার অ্যালার্ম দেরি করাতে পারে। অ্যাপটিকে “সীমাহীন” করুন।</string>
+    <string name="warn_fix">ঠিক করুন</string>
+    <string name="warn_hide">লুকান</string>
 </resources>

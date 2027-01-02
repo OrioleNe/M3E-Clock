@@ -390,4 +390,13 @@
     <string name="alarm_dismiss_early">إيقاف الآن</string>
     <string name="ring_popup">بطاقة منبّه عائمة</string>
     <string name="ring_popup_hint">اسمح بـ“الظهور فوق التطبيقات الأخرى” لتظهر المنبّهات والمؤقّتات أثناء استخدام الهاتف</string>
+    <string name="test_alarm">تجربة المنبّه</string>
+    <string name="test_alarm_hint">يرنّ الآن لتتحقق من الصوت وطريقة الإيقاف</string>
+    <string name="warn_title">قد لا يرنّ المنبّه كما يجب</string>
+    <string name="warn_notifications">إشعارات التطبيق متوقفة.</string>
+    <string name="warn_exact">لا يُسمح للتطبيق بضبط منبّهات دقيقة.</string>
+    <string name="warn_fullscreen">منبّهات ملء الشاشة غير مسموح بها.</string>
+    <string name="warn_battery">قد يؤخّر توفير البطارية المنبّهات. اضبط التطبيق على “غير مقيّد”.</string>
+    <string name="warn_fix">إصلاح</string>
+    <string name="warn_hide">إخفاء</string>
 </resources>

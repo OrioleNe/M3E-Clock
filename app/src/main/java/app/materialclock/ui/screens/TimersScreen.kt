@@ -5,6 +5,7 @@
 
 package app.materialclock.ui.screens
 
+import app.materialclock.ui.pressGrow
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.rememberCoroutineScope
 import app.materialclock.ui.readableWidth
@@ -679,11 +680,13 @@ private fun TimerCard(
                     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
                 ) {
                     if (!idle) {
-                        CardButton(onClick = onAddMinute, height = buttonHeight, modifier = Modifier.weight(1f, fill = false).width(140.dp)) {
+                        val addPress = remember { MutableInteractionSource() }
+                        val resetPress = remember { MutableInteractionSource() }
+                        CardButton(onClick = onAddMinute, height = buttonHeight, modifier = Modifier.weight(1f, fill = false).width(140.dp * pressGrow(addPress, by = 0.2f)), interaction = addPress) {
                             Text("+1:00", style = MaterialTheme.typography.titleMedium, maxLines = 1)
                         }
                         if (!finished) {
-                            CardButton(onClick = onReset, height = buttonHeight, modifier = Modifier.width(buttonHeight)) {
+                            CardButton(onClick = onReset, height = buttonHeight, modifier = Modifier.width(buttonHeight * pressGrow(resetPress)), interaction = resetPress) {
                                 Icon(Icons.Rounded.Refresh, stringResource(app.materialclock.R.string.stopwatch_reset))
                             }
                         }
@@ -695,8 +698,13 @@ private fun TimerCard(
 }
 
 @Composable
-private fun CardButton(onClick: () -> Unit, height: Dp, modifier: Modifier, content: @Composable () -> Unit) {
-    val interaction = remember { MutableInteractionSource() }
+private fun CardButton(
+    onClick: () -> Unit,
+    height: Dp,
+    modifier: Modifier,
+    interaction: MutableInteractionSource = remember { MutableInteractionSource() },
+    content: @Composable () -> Unit,
+) {
     Surface(
         onClick = onClick,
         color = MaterialTheme.colorScheme.secondaryContainer,

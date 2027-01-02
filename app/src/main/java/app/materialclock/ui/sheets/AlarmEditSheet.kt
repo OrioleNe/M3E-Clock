@@ -1,5 +1,6 @@
 package app.materialclock.ui.sheets
 
+import app.materialclock.ui.pressGrow
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.material.icons.outlined.Event
@@ -529,7 +530,7 @@ fun AlarmEditSheet(
                             contentColor = MaterialTheme.colorScheme.onErrorContainer,
                         ),
                         contentPadding = PaddingValues(horizontal = 12.dp),
-                        modifier = Modifier.weight(1f).height(ROW_H),
+                        modifier = Modifier.weight(pressGrow(delPress, 1f, by = 0.6f)).height(ROW_H),
                     ) {
                         Icon(Icons.Outlined.Delete, contentDescription = null, Modifier.size(20.dp))
                     }
@@ -541,7 +542,7 @@ fun AlarmEditSheet(
                     interactionSource = cancelPress,
                     onClick = { discard = true; slideShut(onDismiss) },
                     contentPadding = PaddingValues(horizontal = 12.dp),
-                    modifier = Modifier.weight(1.2f).height(ROW_H),
+                    modifier = Modifier.weight(pressGrow(cancelPress, 1.2f)).height(ROW_H),
                 ) {
                     Text(stringResource(app.materialclock.R.string.cancel), style = MaterialTheme.typography.labelLargeEmphasized)
                 }
@@ -551,7 +552,7 @@ fun AlarmEditSheet(
                     interactionSource = savePress,
                     onClick = { commitAndClose() },
                     contentPadding = PaddingValues(horizontal = 12.dp),
-                    modifier = Modifier.weight(if (onDelete != null) 1.8f else 2.4f).height(ROW_H),
+                    modifier = Modifier.weight(pressGrow(savePress, if (onDelete != null) 1.8f else 2.4f)).height(ROW_H),
                 ) {
                     Icon(Icons.Rounded.Check, contentDescription = null, Modifier.size(20.dp))
                     Spacer(Modifier.width(8.dp))

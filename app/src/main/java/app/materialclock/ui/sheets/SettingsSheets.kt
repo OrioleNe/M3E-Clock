@@ -182,6 +182,7 @@ fun AlarmSettingsSection(
             )
             FullScreenIntentRow()
             RingPopupRow()
+            TestAlarmRow()
             ChoiceRow(
                 title = stringResource(app.materialclock.R.string.week_starts),
                 // "System" is no longer offered: the person picks a day. A setting still stored as
@@ -773,4 +774,23 @@ fun AllSettingsSheet(
 private fun weekStartLabel(start: WeekStart): String {
     val day = start.day ?: return stringResource(app.materialclock.R.string.system)
     return app.materialclock.core.LocaleText.shortWeekday(LocalContext.current, day)
+}
+
+/** Rings now, through the real ringer, to check sound, the floating card and shaking. */
+@Composable
+private fun TestAlarmRow() {
+    val context = LocalContext.current
+    NavigateRow(
+        title = stringResource(app.materialclock.R.string.test_alarm),
+        subtitle = stringResource(app.materialclock.R.string.test_alarm_hint),
+        onClick = {
+            // No stored alarm has this id, so nothing is changed by snoozing or stopping it.
+            androidx.core.content.ContextCompat.startForegroundService(
+                context,
+                Intent(context, app.materialclock.alarm.AlarmService::class.java)
+                    .setAction(app.materialclock.alarm.AlarmService.ACTION_START)
+                    .putExtra(app.materialclock.alarm.AlarmReceiver.EXTRA_ID, -1L),
+            )
+        },
+    )
 }

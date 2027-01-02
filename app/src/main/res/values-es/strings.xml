@@ -379,4 +379,13 @@
     <string name="alarm_dismiss_early">Descartar ahora</string>
     <string name="ring_popup">Tarjeta de alarma flotante</string>
     <string name="ring_popup_hint">Permite mostrar sobre otras apps para ver alarmas y temporizadores mientras usas el teléfono</string>
+    <string name="test_alarm">Probar alarma</string>
+    <string name="test_alarm_hint">Suena ahora para comprobar el sonido y cómo apagarla</string>
+    <string name="warn_title">Puede que tu alarma no suene bien</string>
+    <string name="warn_notifications">Las notificaciones de la app están desactivadas.</string>
+    <string name="warn_exact">La app no tiene permiso para alarmas exactas.</string>
+    <string name="warn_fullscreen">No se permiten alarmas a pantalla completa.</string>
+    <string name="warn_battery">El ahorro de batería puede retrasar las alarmas. Pon la app como “Sin restricciones”.</string>
+    <string name="warn_fix">Arreglar</string>
+    <string name="warn_hide">Ocultar</string>
 </resources>

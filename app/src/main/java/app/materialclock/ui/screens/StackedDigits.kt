@@ -197,8 +197,9 @@ fun WidePill(
     contentAlpha: Float = 1f,
     /** Draws the icon alone; [text] stays as the accessibility label so nothing can be clipped. */
     iconOnly: Boolean = false,
+    /** Hoisted by a row of pills that resizes them as one is pressed. */
+    interaction: MutableInteractionSource = remember { MutableInteractionSource() },
 ) {
-    val interaction = remember { MutableInteractionSource() }
     androidx.compose.material3.Button(
         onClick = onClick,
         modifier = modifier.then(if (fillWidth) Modifier.fillMaxWidth() else Modifier).height(height),

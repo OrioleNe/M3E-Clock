@@ -388,4 +388,13 @@
     <string name="alarm_dismiss_early">अभी बंद करें</string>
     <string name="ring_popup">तैरता अलार्म कार्ड</string>
     <string name="ring_popup_hint">“दूसरे ऐप के ऊपर दिखाने” की अनुमति दें, ताकि फ़ोन चलाते समय अलार्म और टाइमर सामने आएँ</string>
+    <string name="test_alarm">अलार्म आज़माएँ</string>
+    <string name="test_alarm_hint">आवाज़ और बंद करने का तरीका जाँचने के लिए अभी बजेगा</string>
+    <string name="warn_title">अलार्म ठीक से न बजने की आशंका है</string>
+    <string name="warn_notifications">इस ऐप की सूचनाएँ बंद हैं।</string>
+    <string name="warn_exact">ऐप को सटीक अलार्म लगाने की अनुमति नहीं है।</string>
+    <string name="warn_fullscreen">फ़ुल-स्क्रीन अलार्म की अनुमति नहीं है।</string>
+    <string name="warn_battery">बैटरी सेवर अलार्म में देरी कर सकता है। ऐप को “अप्रतिबंधित” करें।</string>
+    <string name="warn_fix">ठीक करें</string>
+    <string name="warn_hide">छिपाएँ</string>
 </resources>

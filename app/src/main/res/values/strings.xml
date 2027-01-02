@@ -409,4 +409,13 @@
     <string name="bedtime_dismiss">Dismiss suggestion</string>
     <string name="ring_popup">Floating alarm card</string>
     <string name="ring_popup_hint">Allow “display over other apps” so alarms and timers pop up while you use the phone</string>
+    <string name="test_alarm">Test alarm</string>
+    <string name="test_alarm_hint">Rings now, so you can check the sound and how to stop it</string>
+    <string name="warn_title">Your alarm may not ring properly</string>
+    <string name="warn_notifications">Notifications are off for this app.</string>
+    <string name="warn_exact">The app is not allowed to set exact alarms.</string>
+    <string name="warn_fullscreen">Full-screen alarms are not allowed.</string>
+    <string name="warn_battery">Battery saving may delay alarms. Set this app to “Unrestricted”.</string>
+    <string name="warn_fix">Fix</string>
+    <string name="warn_hide">Hide</string>
 </resources>

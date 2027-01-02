@@ -1,5 +1,6 @@
 package app.materialclock.ui.screens
 
+import app.materialclock.ui.pressGrow
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Flag
 import androidx.compose.ui.semantics.contentDescription
@@ -353,8 +354,10 @@ private fun StopwatchControls(
     // interpolation out of range.
     val e = expand.coerceIn(0f, 1f)
 
+    val stopPress = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     val startStop: @Composable (Boolean) -> Unit = { compact ->
         WidePill(
+            interaction = stopPress,
             text = stringResource(if (running) app.materialclock.R.string.stopwatch_stop else app.materialclock.R.string.stopwatch_start),
             icon = if (running) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
             onClick = onToggle,
@@ -448,11 +451,14 @@ private fun StopwatchControls(
             subcompose("trio") {
                 Box(Modifier.graphicsLayer { alpha = split }) {
                     Row(horizontalArrangement = Arrangement.spacedBy(GAP * split)) {
-                        Box(Modifier.weight(1f)) {
-                            WidePill(text = stringResource(app.materialclock.R.string.stopwatch_lap), icon = Icons.Rounded.Flag, onClick = onLap, height = ROW_HEIGHT, compact = true)
+                        val lapPress = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+                        val resetPress = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+                        Box(Modifier.weight(pressGrow(lapPress))) {
+                            WidePill(text = stringResource(app.materialclock.R.string.stopwatch_lap), icon = Icons.Rounded.Flag, onClick = onLap, height = ROW_HEIGHT, compact = true, interaction = lapPress)
                         }
-                        Box(Modifier.weight(1f)) {
+                        Box(Modifier.weight(pressGrow(resetPress))) {
                             WidePill(
+                                interaction = resetPress,
                                 text = stringResource(app.materialclock.R.string.stopwatch_reset),
                                 icon = Icons.Rounded.Refresh,
                                 onClick = onReset,
@@ -462,7 +468,7 @@ private fun StopwatchControls(
                                 compact = true,
                             )
                         }
-                        Box(Modifier.weight(1f)) { startStop(true) }
+                        Box(Modifier.weight(pressGrow(stopPress))) { startStop(true) }
                     }
                 }
             }.first().measure(Constraints.fixed(full, h))

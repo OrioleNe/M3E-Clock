@@ -374,4 +374,13 @@
     <string name="alarm_dismiss_early">Désactiver maintenant</string>
     <string name="ring_popup">Carte d’alarme flottante</string>
     <string name="ring_popup_hint">Autorisez l’affichage par-dessus les autres applis pour voir alarmes et minuteurs en utilisant le téléphone</string>
+    <string name="test_alarm">Tester l’alarme</string>
+    <string name="test_alarm_hint">Sonne tout de suite pour vérifier le son et l’arrêt</string>
+    <string name="warn_title">Votre alarme risque de mal sonner</string>
+    <string name="warn_notifications">Les notifications de l’application sont désactivées.</string>
+    <string name="warn_exact">L’application n’a pas le droit de programmer des alarmes exactes.</string>
+    <string name="warn_fullscreen">Les alarmes en plein écran ne sont pas autorisées.</string>
+    <string name="warn_battery">L’économie de batterie peut retarder les alarmes. Choisissez « Non restreinte ».</string>
+    <string name="warn_fix">Corriger</string>
+    <string name="warn_hide">Masquer</string>
 </resources>

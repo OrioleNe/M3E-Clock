@@ -431,6 +431,8 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                             onSkip = { vm.toggleSkipNext(it) },
                             contentPadding = body,
                             header = {
+                              androidx.compose.foundation.layout.Column {
+                                app.materialclock.ui.sheets.ReliabilityCard()
                                 app.materialclock.ui.sheets.BedtimeCard(
                                     version = bedtimeTick,
                                     onOpen = { bedtime = true },
@@ -440,6 +442,7 @@ fun ClockApp(startTab: String? = null, vm: ClockViewModel = viewModel()) {
                                         bedtimeTick++
                                     },
                                 )
+                              }
                             },
                         )
                     }

@@ -388,4 +388,13 @@
     <string name="alarm_dismiss_early">Отключить сейчас</string>
     <string name="ring_popup">Всплывающая карточка</string>
     <string name="ring_popup_hint">Разрешите показ поверх других приложений, чтобы будильники и таймеры всплывали при использовании телефона</string>
+    <string name="test_alarm">Проверить будильник</string>
+    <string name="test_alarm_hint">Зазвонит сейчас: проверьте звук и отключение</string>
+    <string name="warn_title">Будильник может не сработать как надо</string>
+    <string name="warn_notifications">Уведомления приложения отключены.</string>
+    <string name="warn_exact">Приложению запрещены точные будильники.</string>
+    <string name="warn_fullscreen">Полноэкранные будильники не разрешены.</string>
+    <string name="warn_battery">Экономия батареи может задерживать будильники. Снимите ограничения для приложения.</string>
+    <string name="warn_fix">Исправить</string>
+    <string name="warn_hide">Скрыть</string>
 </resources>

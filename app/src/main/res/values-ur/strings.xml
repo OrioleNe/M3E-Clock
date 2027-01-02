@@ -390,4 +390,13 @@
     <string name="alarm_dismiss_early">ابھی بند کریں</string>
     <string name="ring_popup">تیرتا الارم کارڈ</string>
     <string name="ring_popup_hint">“دیگر ایپس کے اوپر دکھانے” کی اجازت دیں تاکہ فون استعمال کرتے وقت الارم اور ٹائمر سامنے آئیں</string>
+    <string name="test_alarm">الارم آزمائیں</string>
+    <string name="test_alarm_hint">آواز اور بند کرنے کا طریقہ دیکھنے کے لیے ابھی بجے گا</string>
+    <string name="warn_title">ممکن ہے الارم ٹھیک سے نہ بجے</string>
+    <string name="warn_notifications">اس ایپ کی اطلاعات بند ہیں۔</string>
+    <string name="warn_exact">ایپ کو درست وقت کے الارم کی اجازت نہیں۔</string>
+    <string name="warn_fullscreen">پوری اسکرین والے الارم کی اجازت نہیں۔</string>
+    <string name="warn_battery">بیٹری سیور الارم میں تاخیر کر سکتا ہے۔ ایپ کو “غیر محدود” پر رکھیں۔</string>
+    <string name="warn_fix">درست کریں</string>
+    <string name="warn_hide">چھپائیں</string>
 </resources>

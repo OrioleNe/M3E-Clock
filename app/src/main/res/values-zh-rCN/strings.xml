@@ -390,4 +390,13 @@
     <string name="alarm_dismiss_early">立即关闭</string>
     <string name="ring_popup">响铃悬浮卡片</string>
     <string name="ring_popup_hint">允许“显示在其他应用上层”，使用手机时闹钟和计时器会弹出</string>
+    <string name="test_alarm">测试闹钟</string>
+    <string name="test_alarm_hint">立即响铃，检查声音和关闭方式</string>
+    <string name="warn_title">闹钟可能无法正常响铃</string>
+    <string name="warn_notifications">此应用的通知已关闭。</string>
+    <string name="warn_exact">应用没有设置精确闹钟的权限。</string>
+    <string name="warn_fullscreen">未允许全屏闹钟。</string>
+    <string name="warn_battery">省电功能可能延迟闹钟，请将本应用设为“不受限制”。</string>
+    <string name="warn_fix">修复</string>
+    <string name="warn_hide">隐藏</string>
 </resources>

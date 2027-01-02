@@ -378,4 +378,13 @@
     <string name="alarm_dismiss_early">Dispensar agora</string>
     <string name="ring_popup">Cartão de alarme flutuante</string>
     <string name="ring_popup_hint">Permita a sobreposição a outros apps para alarmes e timers aparecerem durante o uso</string>
+    <string name="test_alarm">Testar alarme</string>
+    <string name="test_alarm_hint">Toca agora para conferir o som e como desligar</string>
+    <string name="warn_title">Seu alarme pode não tocar direito</string>
+    <string name="warn_notifications">As notificações do app estão desativadas.</string>
+    <string name="warn_exact">O app não pode definir alarmes exatos.</string>
+    <string name="warn_fullscreen">Alarmes em tela cheia não são permitidos.</string>
+    <string name="warn_battery">A economia de bateria pode atrasar alarmes. Defina o app como “Sem restrições”.</string>
+    <string name="warn_fix">Corrigir</string>
+    <string name="warn_hide">Ocultar</string>
 </resources>

@@ -375,4 +375,13 @@
     <string name="alarm_dismiss_early">Tutup sekarang</string>
     <string name="ring_popup">Kartu alarm melayang</string>
     <string name="ring_popup_hint">Izinkan tampil di atas aplikasi lain agar alarm dan timer muncul saat ponsel dipakai</string>
+    <string name="test_alarm">Uji alarm</string>
+    <string name="test_alarm_hint">Berbunyi sekarang untuk memeriksa suara dan cara mematikannya</string>
+    <string name="warn_title">Alarm mungkin tidak berbunyi dengan benar</string>
+    <string name="warn_notifications">Notifikasi aplikasi ini mati.</string>
+    <string name="warn_exact">Aplikasi tidak diizinkan memasang alarm akurat.</string>
+    <string name="warn_fullscreen">Alarm layar penuh belum diizinkan.</string>
+    <string name="warn_battery">Penghemat baterai bisa menunda alarm. Setel aplikasi ke “Tidak dibatasi”.</string>
+    <string name="warn_fix">Perbaiki</string>
+    <string name="warn_hide">Sembunyikan</string>
 </resources>
