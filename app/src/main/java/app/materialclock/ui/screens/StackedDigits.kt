@@ -216,36 +216,44 @@ fun WidePill(
         },
         contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = contentPaddingH),
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.graphicsLayer { alpha = contentAlpha },
-        ) {
-            if (iconOnly && icon != null) {
-                androidx.compose.material3.Icon(
-                    icon,
-                    contentDescription = text,
-                    modifier = Modifier.size(34.dp),
+        val style = if (compact) {
+            MaterialTheme.typography.titleLargeEmphasized
+        } else {
+            // Heading 1 gốc quá rộng cho nút, nên dùng bản thu hẹp để không bị cắt chữ
+            MaterialTheme.typography.headlineMedium
+        }
+        Box(Modifier.graphicsLayer { alpha = contentAlpha }) {
+            when {
+                icon == null -> androidx.compose.material3.Text(text, style = style, maxLines = 1)
+                iconOnly -> androidx.compose.material3.Icon(icon, contentDescription = text, modifier = Modifier.size(34.dp))
+                else -> IconLabel(
+                    icon = icon,
+                    text = text,
+                    style = style,
+                    iconSize = if (compact) 22.dp else 30.dp,
+                    gap = if (compact) 8.dp else 14.dp,
                 )
-            } else {
-            if (icon != null) {
-                androidx.compose.material3.Icon(
-                    icon,
-                    contentDescription = null,
-                    modifier = Modifier.size(if (compact) 22.dp else 30.dp),
-                )
-                Spacer(Modifier.width(if (compact) 8.dp else 14.dp))
             }
-            androidx.compose.material3.Text(
-                text,
-                style = if (compact) {
-                    MaterialTheme.typography.titleLargeEmphasized
-                } else {
-                    // Heading 1 gốc quá rộng cho nút, nên dùng bản thu hẹp để không bị cắt chữ
-                    MaterialTheme.typography.headlineMedium
-                },
-                maxLines = 1,
-            )
+        }
+    }
+}
+
+/** An icon and its word, or the icon alone where the word would have to be cut. */
+@Composable
+fun IconLabel(icon: ImageVector, text: String, style: androidx.compose.ui.text.TextStyle, iconSize: Dp, gap: Dp) {
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    androidx.compose.foundation.layout.BoxWithConstraints(contentAlignment = Alignment.Center) {
+        val needed = with(androidx.compose.ui.platform.LocalDensity.current) { (iconSize + gap).roundToPx() } +
+            measurer.measure(text, style, maxLines = 1).size.width
+        if (needed <= constraints.maxWidth) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                androidx.compose.material3.Icon(icon, contentDescription = null, modifier = Modifier.size(iconSize))
+                Spacer(Modifier.width(gap))
+                androidx.compose.material3.Text(text, style = style, maxLines = 1)
             }
+        } else {
+            // The word stays as what a screen reader says.
+            androidx.compose.material3.Icon(icon, contentDescription = text, modifier = Modifier.size(iconSize + 4.dp))
         }
     }
 }

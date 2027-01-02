@@ -1,5 +1,7 @@
 package app.materialclock.ui.screens
 
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Flag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import app.materialclock.ui.readableWidth
@@ -238,6 +240,7 @@ private fun StopwatchWide(
                     Box(Modifier.animateItem()) {
                         WideButton(
                             text = stringResource(app.materialclock.R.string.stopwatch_reset),
+                            icon = Icons.Rounded.Refresh,
                             container = colors.surfaceContainerHigh,
                             content = colors.onSurface,
                             onClick = onReset,
@@ -249,6 +252,7 @@ private fun StopwatchWide(
                         Box(Modifier.animateItem()) {
                             WideButton(
                                 text = stringResource(app.materialclock.R.string.stopwatch_lap),
+                                icon = Icons.Rounded.Flag,
                                 container = colors.surfaceContainerHigh,
                                 content = colors.onSurface,
                                 onClick = onLap,
@@ -268,7 +272,7 @@ private fun StopwatchWide(
 }
 
 @Composable
-private fun WideButton(text: String, container: androidx.compose.ui.graphics.Color, content: androidx.compose.ui.graphics.Color, onClick: () -> Unit) {
+private fun WideButton(text: String, icon: androidx.compose.ui.graphics.vector.ImageVector, container: androidx.compose.ui.graphics.Color, content: androidx.compose.ui.graphics.Color, onClick: () -> Unit) {
     val press = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     androidx.compose.material3.Surface(
         onClick = onClick,
@@ -279,7 +283,7 @@ private fun WideButton(text: String, container: androidx.compose.ui.graphics.Col
         modifier = Modifier.fillMaxWidth().height(56.dp),
     ) {
         Box(contentAlignment = Alignment.Center) {
-            Text(text, style = MaterialTheme.typography.titleMedium, maxLines = 1)
+            IconLabel(icon, text, MaterialTheme.typography.titleMedium, iconSize = 22.dp, gap = 8.dp)
         }
     }
 }
@@ -444,11 +448,12 @@ private fun StopwatchControls(
                 Box(Modifier.graphicsLayer { alpha = split }) {
                     Row(horizontalArrangement = Arrangement.spacedBy(GAP * split)) {
                         Box(Modifier.weight(1f)) {
-                            WidePill(text = stringResource(app.materialclock.R.string.stopwatch_lap), onClick = onLap, height = ROW_HEIGHT, compact = true)
+                            WidePill(text = stringResource(app.materialclock.R.string.stopwatch_lap), icon = Icons.Rounded.Flag, onClick = onLap, height = ROW_HEIGHT, compact = true)
                         }
                         Box(Modifier.weight(1f)) {
                             WidePill(
                                 text = stringResource(app.materialclock.R.string.stopwatch_reset),
+                                icon = Icons.Rounded.Refresh,
                                 onClick = onReset,
                                 outlined = true,
                                 content = MaterialTheme.colorScheme.onSurface,
